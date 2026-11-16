@@ -18,6 +18,7 @@ Mandatory:
 Optional:
 - yq (required by `Ports/Targets/_build.sh`, which builds every target)
 - python3 (for building libraries such as Tensorflow Lite)
+- ninja (required by the CMake presets)
 - toolchain for Arm processors with picolibc
 - toolchain for RISC-V processors with picolibc
 - toolchain for Arm processors with LLVM libc

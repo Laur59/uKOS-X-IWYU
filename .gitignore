@@ -23,6 +23,12 @@ Artefacts*/
 *.ck
 FLASH.cnf
 
+# Files generated for neural applications
+*.xxd
+*.tflite
+*.keras
+**/_Models/*.c_inc
+
 # Replayable results recorded by Tools/Developer/run-regression.sh
 regression-results-*.sh
 

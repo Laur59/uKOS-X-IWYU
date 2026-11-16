@@ -70,7 +70,7 @@ message("")
 #------------------------------------------------------------------------
 
 # Package version and commit hash
-set(DECNUMBER_HASH "f8d97fcb")
+set(DECNUMBER_HASH "c9941e5")
 
 message(STATUS "Fetching decnumber (commit ${DECNUMBER_HASH})")
 
