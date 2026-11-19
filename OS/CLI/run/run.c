@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "linker.h"
@@ -32,7 +33,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Launch a function module\n"
 
                                     "This tool runs a downloaded code.\n\n"
 
-                                    "Input format:  run\n"
+                                    "Input format:  run [address]\n"
                                     "Output format: [result]\n\n"
 
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
@@ -67,6 +68,13 @@ static  void    local_syncCode(void);
  */
 static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     int32_t     status, (*code)(uint32_t argc, const char_t *argv[]);
+
+    if (argc == 2U) {
+        code = (int32_t (*)(uint32_t, const char_t *[]))(uintptr_t)strtoul(argv[1], nullptr, 16U);
+
+        status = (*code)(argc, argv);
+        return (status);
+    }
 
     (void)dprintf(KSYST, "Execute the downloaded application.\n");
 
@@ -152,6 +160,7 @@ static  bool    local_isApplication(int32_t (*code)(uint32_t argc, const char_t 
             if (*ptr == 0U) {
                 return true;
             }
+
         }
         else {
 

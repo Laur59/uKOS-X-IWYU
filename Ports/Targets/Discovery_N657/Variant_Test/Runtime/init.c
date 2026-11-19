@@ -65,7 +65,7 @@ extern  uint32_t                    linker_lnLCD_F_BUFFER[];
 
 #undef  APSRAM_READ_REGISTER
 #define APSRAM_WRITE_REGISTER
-#define XSPI_UNIT                   REG(XSPI1)
+#define XSPI_APSRAM                 REG(XSPI1)
 #define xspi_apsram_init            model_xspi_apsram_init
 
 // Bound for the NPU / CACHEAXI reset release poll (see local_RCC_Configuration)
@@ -1107,12 +1107,12 @@ static  void    local_CACHE_Enable(void) {
 }
 
 /*
- * \brief cb_enable
+ * \brief cb_enableAPSRAM
  *
  * - Enable the the necessary harware
  *
  */
-static  void    cb_enable(void) {
+static  void    cb_enableAPSRAM(void) {
 
     REG(RCC)->AHB5ENR  |=  RCC_AHB5ENR_XSPI1EN;
     REG(RCC)->AHB5ENR  |=  RCC_AHB5ENR_XSPIMEN;
@@ -1237,4 +1237,4 @@ static  void    local_wait_us(uint32_t us) {
     for (time = 0; time < us; time++) { NOP; }
 }
 
-#include "model_xpi_apsram.c_inc"
+#include    "model_xspi_apsram.c_inc"
