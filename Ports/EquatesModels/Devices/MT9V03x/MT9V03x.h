@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Aptina MT9V03x imager equates.
+ * Goal:    Aptina MT9V03x imager equates.
  */
 
 #pragma once

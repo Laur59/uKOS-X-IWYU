@@ -3,8 +3,8 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     startUp process; execute some important initialisations
- *           before jumping to the selected function.
+ * Goal:    startUp process; execute some important initialisations
+ *          before jumping to the selected function.
  */
 
 #include "startUp/startUp.h"

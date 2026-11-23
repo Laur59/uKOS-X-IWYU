@@ -6,8 +6,8 @@
 #           STLink
 #           SWD hla transport
 #
-#           - Usage:
-#             ./stlink.sh
+# Usage:
+#           ./stlink.sh
 
 set -e
 

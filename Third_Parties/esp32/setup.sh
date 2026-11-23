@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
 #
-# Goal: Setup the esp32 environment.
+# Goal:     Setup the esp32 environment.
 #
-#       usage:
-#       source setup.sh
+# Usage:
+#           source setup.sh
 
 # Set the esp32 tool paths
 

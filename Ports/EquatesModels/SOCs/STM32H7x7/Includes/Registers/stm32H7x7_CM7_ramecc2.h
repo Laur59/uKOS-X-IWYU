@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32H7x7_CM7_ramecc2 equates.
+ * Goal:    stm32H7x7_CM7_ramecc2 equates.
  */
 
 #pragma once
@@ -121,7 +121,7 @@ typedef struct {
 #define RAMECC2_M2FAR_FADD_0        (0x1U<<0U)
 
 // M2FDRL Configuration
-    
+
 #define RAMECC2_M2FDRL_FDATAL       (0xFFFFFFFFU<<0U)
 #define RAMECC2_M2FDRL_FDATAL_0     (0x1U<<0U)
 

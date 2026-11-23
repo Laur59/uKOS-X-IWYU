@@ -26,7 +26,7 @@
 #define model_sdcard_write          stub_sdcard_write
 #define model_sdcard_ioctl          stub_sdcard_ioctl
 
-enum {
+enum : uint8_t {
         KSDCARD_INIT = 0U,
 };
 

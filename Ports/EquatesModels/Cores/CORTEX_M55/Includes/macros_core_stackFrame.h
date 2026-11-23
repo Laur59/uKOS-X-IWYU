@@ -349,7 +349,7 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 // r0 -> *stackBefore saving the frame
 // r1 -> *stackAfter having saved the frame
 
-enum {
+enum : uint8_t {
         SPP = 0U,                                                                           // spp + 0
         PSP, MSP,                                                                           // spp + 1..2
         LR,                                                                                 // spp + 3

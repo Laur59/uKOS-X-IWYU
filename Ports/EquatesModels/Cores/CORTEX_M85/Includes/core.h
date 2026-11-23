@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Collection of core routines
+ * Goal:    Collection of core routines
  */
 
 #pragma once

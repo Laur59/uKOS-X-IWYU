@@ -3,9 +3,9 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Stack frame management macros.
- *           This file conains the most sensitive macros
- *           for the uKernel management
+ * Goal:    Stack frame management macros.
+ *          This file conains the most sensitive macros
+ *          for the uKernel management
  */
 
 #pragma once
@@ -608,7 +608,7 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 // a0 -> *stackBefore saving the frame
 // a1 -> *stackAfter having saved the frame
 
-enum {
+enum : uint8_t {
         sp = 0U,                                        // sp + 0
         epcm, causem, statusm,                          // sp + 1..3
         Reserve,                                        // sp + 4

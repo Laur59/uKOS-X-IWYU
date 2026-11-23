@@ -8,7 +8,9 @@
 #include    <stdint.h>
 
 #include    "Registers/stm32H7x7_CM7_rcc.h"
+#include    "Registers/stm32H7x7_CM7_sdmmc.h"
 #include    "clockTree.h"
+#include    "sdnand/sdnand.h"
 
 // Connect the physical device to the logical manager
 // --------------------------------------------------
@@ -23,7 +25,7 @@
 #define model_sdnand_write          stub_sdnand_write
 #define model_sdnand_ioctl          stub_sdnand_ioctl
 
-enum {
+enum : uint8_t {
         KSDNAND_INIT = 0U,
 };
 

@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32U5Gx_gtzc2_tzsc equates.
+ * Goal:    stm32U5Gx_gtzc2_tzsc equates.
  */
 
 #pragma once

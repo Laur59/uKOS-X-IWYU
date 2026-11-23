@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:        stub for the "switch" manager module.
+ * Goal:    stub for the "switch" manager module.
  */
 
 #include "switch/switch.h"

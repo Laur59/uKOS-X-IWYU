@@ -1,6 +1,6 @@
 {
   "app": "i_MoreKernels/tracing",
-  "note": "Counts down 20 s and then crashes on purpose with a HardFault, whose core dump is the point of the demo. The console is gone afterwards; the next reset brings the board back.",
+  "note": "Counts down 20 s and then crashes on purpose, whose core dump is the point of the demo. The console is gone afterwards; the next reset brings the board back. The exception class depends on the board: a HardFault where the fault escalates, a MemoryManagement fault on Nucleo_N657, whose MPU catches the access.",
   "tests": [
     {
       "id": "i_MoreKernels/tracing/crashes-with-a-dump",
@@ -10,7 +10,7 @@
       ],
       "dump": [
         "^System dead! Core DUMP!!",
-        "^Exception: +HardFault$"
+        "^Exception: +(HardFault|MemoryManagement|BusFault)$"
       ],
       "timeout": 35,
       "console": false

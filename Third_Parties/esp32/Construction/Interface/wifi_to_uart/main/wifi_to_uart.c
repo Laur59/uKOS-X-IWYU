@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Bridge between uart1 and Wi-Fi TCP socket (transparent mode).
- *           This firmware connect the board to an existing network.
- *           It is necessary to provide KWIFI_SSID and KWIFI_PASSWORD.
+ * Goal:    Bridge between uart1 and Wi-Fi TCP socket (transparent mode).
+ *          This firmware connect the board to an existing network.
+ *          It is necessary to provide KWIFI_SSID and KWIFI_PASSWORD.
  */
 
 #include    <stdio.h>

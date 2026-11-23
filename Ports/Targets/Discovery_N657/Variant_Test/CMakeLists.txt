@@ -3,7 +3,7 @@
 #
 # CMake file to set up the building for uKOS-X system.
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 # uKOS-X CMake module setup
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/../../../cmake")
@@ -51,6 +51,10 @@ add_compile_definitions(
 
 # Flash programming script selection
 set(BURN secure_discovery)
+
+# SRAM load in development boot (BOOT1 = 1): cmake --build build --target load;
+# the board name its ST-Link reports selects the probe
+set(RAMLOAD STM32N6570-DK)
 
 # Extra compilation options
 add_compile_options(
@@ -138,6 +142,8 @@ add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/cdc0/cdc0.c CONFIG_MAN_CD
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/cdc1/cdc1.c CONFIG_MAN_CDC1_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/serial/serial.c CONFIG_MAN_SERIAL_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/urt0/urt0.c CONFIG_MAN_URT0_S)
+add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/sdcard/sdcard.c CONFIG_MAN_SDCARD_S)
+add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/storage/storage.c CONFIG_MAN_STORAGE_S)
 target_sources(libx_p PRIVATE
     ${PATH_BASE}/Lib_generics/machine/stub_machine.c
     ${PATH_BASE}/Lib_peripherals/i2c0/stub_i2c0_si2c2.c
@@ -147,6 +153,7 @@ target_sources(libx_p PRIVATE
     ${PATH_BASE}/Lib_peripherals/switch/stub_switch.c
     ${PATH_BASE}/Lib_peripherals/watchdog/stub_watchdog.c
     ${PATH_BASE}/Lib_serials/urt0/stub_urt0_usart1.c
+    ${PATH_BASE}/Lib_storages/sdcard/stub_sdcard.c
 )
 target_link_libraries(libx_p PUBLIC system_compiler_flags ${TINYUSB})
 
@@ -223,12 +230,20 @@ target_sources(tool_u PRIVATE
     ${PATH_OSYS}/CLI/szkern/szkern.c
     ${PATH_OSYS}/CLI/test_malloc/test_malloc.c
     ${PATH_OSYS}/CLI/test_ram/test_ram.c
+    ${PATH_OSYS}/CLI/test_sdcard/test_sdcard.c
     ${PATH_OSYS}/CLI/uKOS/uKOS.c
     ${PATH_OSYS}/CLI/wki2c/wki2c.c
     ${PATH_OSYS}/CLI/wkserial/wkserial.c
     ${PATH_OSYS}/CLI/wkspi/wkspi.c
 )
 target_link_libraries(tool_u PUBLIC system_compiler_flags ${TINYUSB})
+# Command line to manage file system
+target_sources(tool_u PRIVATE
+    ${PATH_OSYS}/CLI/fs/fs.c
+)
+target_include_directories(tool_u PUBLIC
+    ${PATH_UKOS}/Third_Parties/Library/FatFs/include
+)
 
 # All library components
 set(UKOS_COMPONENTS rtcb_p kern_p kern_u libx_p libx_u proc_p proc_u tool_u ${TINYUSB})
@@ -237,6 +252,7 @@ set(UKOS_COMPONENTS rtcb_p kern_p kern_u libx_p libx_u proc_p proc_u tool_u ${TI
 add_MicroPython()
 add_LVGL(DISPLAY RK050HR18_5_Inches)
 target_include_directories(proc_u PRIVATE ${LVGL_INCLUDE_DIRECTORIES})
+add_FatFs()
 
 # System configuration flags
 

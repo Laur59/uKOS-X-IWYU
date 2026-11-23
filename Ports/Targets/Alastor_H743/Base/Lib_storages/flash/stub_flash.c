@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     stub for the connection of the "serialFlash" manager 1-Wire device by spi1 device.
+ * Goal:    stub for the connection of the "serialFlash" manager 1-Wire device by spi1 device.
  */
 
 #include <stdint.h>
@@ -24,7 +24,7 @@
 #define model_flash_spi_write       stub_flash_write
 #define model_flash_spi_ioctl       stub_flash_ioctl
 
-enum {
+enum : uint8_t {
         KFLASH_INIT = 0U,
         KFLASH_RESERVE_SPI,
         KFLASH_RELEASE_SPI,

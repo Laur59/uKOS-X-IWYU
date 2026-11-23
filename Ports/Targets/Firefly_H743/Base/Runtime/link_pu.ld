@@ -1,11 +1,11 @@
 /*
  * SPDX-License-Identifier: MIT
  *
- * Goal:        Linker description for the uKOS-X system.
+ * Goal:    Linker description for the uKOS-X system.
  *          Privileged / user support
  *
  *                       CODE
- * linker_stTEXT            +-----------------+
+ * linker_stTEXT        +-----------------+
  *                      |                 |
  *                      | .isr_vector     |
  *                      | .text           |
@@ -14,10 +14,10 @@
  *                      +-----------------+
  * linker_stSignature   |                 |             DATA
  *                      +-----------------+ ........... +-----------------+ linker_stDATA_p
- * linker_stINDATA_p        |                 |             |                 |
+ * linker_stINDATA_p    |                 |             |                 |
  *                      | .data_p         |             | .data_p         |
  *                      |                 |             |                 | linker_enDATA_p
- * linker_stINDATA_u        |                 |             |                 | linker_stDATA_u
+ * linker_stINDATA_u    |                 |             |                 | linker_stDATA_u
  *                      | .data_u         |             | .data_u         |
  *                      |                 |             |                 | linker_enDATA_u
  *                      +-----------------+ ........... +-----------------+

@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     This tool allows to dump a memory area.
+ * Goal:    This tool allows to dump a memory area.
  */
 
 #include <inttypes.h>

@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     stub for the connection of the "urt0" manager to the lpuart1 device.
+ * Goal:    stub for the connection of the "urt0" manager to the lpuart1 device.
  */
 
 #include "clockTree.h"

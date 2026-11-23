@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     serial_commun equates.
+ * Goal:    serial_commun equates.
  */
 
 #pragma once
@@ -44,21 +44,21 @@ struct cdcxCnf {
 
 // Number of bits (oNBBits)
 
-enum {
+enum : uint8_t {
             KSERIAL_NB_BITS_7 = 0U,                             // Word of 7-bits
             KSERIAL_NB_BITS_8                                   // Word of 8-bits
 };
 
 // Number of stop bits (oStopBits)
 
-enum {
+enum : uint8_t {
             KSERIAL_STOPBITS_1 = 0U,                            // 1-stop bits
             KSERIAL_STOPBITS_2                                  // 2-stop bits
 };
 
 // Parity (oParity)
 
-enum {
+enum : uint8_t {
             KSERIAL_PARITY_NONE = 0U,                           // No Parity
             KSERIAL_PARITY_EVEN,                                // Parity even
             KSERIAL_PARITY_ODD                                  // Parity odd
@@ -67,7 +67,7 @@ enum {
 
 // Baudrates (oBaudRate)
 
-enum {
+enum : uint8_t {
             KSERIAL_BAUDRATE_DEFAULT = 0U,                      // Default baudrate
             KSERIAL_BAUDRATE_2400,                              // 2400-bit/s
             KSERIAL_BAUDRATE_4800,                              // 4800-bit/s
@@ -90,7 +90,7 @@ enum {
 
 // Kernel synchro semaphores (oKernSync)
 
-enum {
+enum : uint8_t {
             BSERIAL_SEMAPHORE_RX = 0U,                          // RX semaphore
             BSERIAL_SEMAPHORE_TX                                // TX semaphore
 };

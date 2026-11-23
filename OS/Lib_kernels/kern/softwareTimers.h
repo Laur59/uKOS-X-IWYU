@@ -2,18 +2,18 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Kern - Software timers.
+ * Goal:    Kern - Software timers.
  *
- *           This module implements the software primitives.
+ *          This module implements the software primitives.
  *
- *           Software timer system calls
- *           ---------------------------
+ *          Software timer system calls
+ *          ---------------------------
  *
- *           void    softwareTimers_init(void) *
- *           int32_t kern_createSoftwareTimer(const char_t *identifier, stim_t **handle) *
- *           int32_t kern_setSoftwareTimer(stim_t *handle, const tspc_t *configure) *
- *           int32_t kern_killSoftwareTimer(stim_t *handle) *
- *           int32_t kern_getSoftwareTimerById(const char_t *identifier, stim_t **handle) *
+ *          void    softwareTimers_init(void) *
+ *          int32_t kern_createSoftwareTimer(const char_t *identifier, stim_t **handle) *
+ *          int32_t kern_setSoftwareTimer(stim_t *handle, const tspc_t *configure) *
+ *          int32_t kern_killSoftwareTimer(stim_t *handle) *
+ *          int32_t kern_getSoftwareTimerById(const char_t *identifier, stim_t **handle) *
  */
 
 #pragma once
@@ -57,7 +57,7 @@ struct  tspc {
 
 // Mode (oMode)
 
-enum {
+enum : uint8_t {
             KSTIM_STOP = 0U,                                    // Stop the execution of the timer
             KSTIM_SINGLE_SHOT,                                  // Single shot software timer (with start)
             KSTIM_CONTINUOUS,                                   // Continuous software timer (with start)

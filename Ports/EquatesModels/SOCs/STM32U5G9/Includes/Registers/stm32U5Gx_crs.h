@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32U5Gx_crs equates.
+ * Goal:    stm32U5Gx_crs equates.
  */
 
 #pragma once

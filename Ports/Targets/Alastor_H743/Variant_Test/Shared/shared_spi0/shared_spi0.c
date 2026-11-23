@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     For the shared_spi0 manager module.
+ * Goal:    For the shared_spi0 manager module.
  */
 
 #include "shared_spi0.h"

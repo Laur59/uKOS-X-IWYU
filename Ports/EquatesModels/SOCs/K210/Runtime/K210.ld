@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Specs of K210.
- *           References:
- *           - K210 Technical Reference Manual Rev 1.x, p. 67
+ * Goal:    Specs of K210.
+ *          References:
+ *          - K210 Technical Reference Manual Rev 1.x, p. 67
  */
 
 k210_stSRAM_Cache           = 0x80000000;                                           /* 0x80000000: Starting address of SRAM                     */

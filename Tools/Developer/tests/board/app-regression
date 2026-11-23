@@ -80,9 +80,10 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 
-from ukos_board import (KHERE, KJLINK, KROOT, Refusal,  # noqa: E402
-                        elf_revision, find_programmer, have_tags, jlink_run,
-                        log_mark, log_since, rundir, send_json, serial)
+from ukos_board import (KHERE, KJLINK, KRAMBOOT, KROOT,  # noqa: E402
+                        SELF_BOOT_SKIP, Refusal, elf_revision,
+                        find_programmer, have_tags, jlink_run, log_mark,
+                        log_since, ram_boot, rundir, send_json, serial)
 
 KAPPS_DIR  = os.path.join(KROOT, "Applications", "uKOS_Appls_Downloadable")
 KAPPS_YAML = os.path.join(KAPPS_DIR, "apps.yaml")
@@ -210,6 +211,8 @@ def skip_reason(row, board, have, allow_unsafe):
             return "%s not available (pass --have %s)" % (need, need[3:])
         if need == "unsafe" and not allow_unsafe:
             return "needs --allow-unsafe"
+        if need == "self-boot" and board in KRAMBOOT:
+            return SELF_BOOT_SKIP
     return None
 
 
@@ -311,6 +314,11 @@ def reset(ctx, console):
         ran, output = jlink_run(other[0]["sn"], ["r", "g"], other[0]["name"])
         if not ran:
             return "J-Link reset failed: %s" % output.strip().splitlines()[-1:]
+    elif ctx["board"] in KRAMBOOT:
+        problem = ram_boot(ctx["board"], console["sn"],
+                           os.path.join(console["variant"], "Artefacts"))
+        if problem:
+            return problem
     else:
         cli = find_programmer()
         if cli is None:

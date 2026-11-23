@@ -4,7 +4,7 @@
 #
 # Goal:     Burn the flash of the esp32 device
 #
-#           Usage:
+# Usage:
 #           Connect and boot uKOS
 #           From the console type:
 #               esp32 -reset

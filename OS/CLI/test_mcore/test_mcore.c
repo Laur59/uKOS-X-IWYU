@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Test of the multi-core communications layer ASMP.
+ * Goal:    Test of the multi-core communications layer ASMP.
  */
 
 #include <stdint.h>

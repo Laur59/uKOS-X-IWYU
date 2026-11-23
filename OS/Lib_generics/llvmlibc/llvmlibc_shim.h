@@ -2,25 +2,25 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2026 Laurent von Allmen
  *
- * Goal:     Force-included declaration shim for the LLVM libc build.
+ * Goal:    Force-included declaration shim for the LLVM libc build.
  *
- *           uKOS-X code prints through the POSIX dprintf(fd, ...) function,
- *           obtained from <stdio.h> when building with newlib or picolibc.
- *           Baremetal LLVM libc has no FILE* support and therefore does NOT
- *           declare (or define) dprintf/vdprintf. uKOS-X provides its own
- *           implementation in llvmlibc.c, but the many callers that only
- *           include <stdio.h> need a visible prototype.
+ *          uKOS-X code prints through the POSIX dprintf(fd, ...) function,
+ *          obtained from <stdio.h> when building with newlib or picolibc.
+ *          Baremetal LLVM libc has no FILE* support and therefore does NOT
+ *          declare (or define) dprintf/vdprintf. uKOS-X provides its own
+ *          implementation in llvmlibc.c, but the many callers that only
+ *          include <stdio.h> need a visible prototype.
  *
- *           Only what LLVM libc does not declare itself belongs here: a
- *           declaration that the library also provides must match it exactly,
- *           including the __NOEXCEPT qualifier, or every C++ translation unit
- *           fails to compile.
+ *          Only what LLVM libc does not declare itself belongs here: a
+ *          declaration that the library also provides must match it exactly,
+ *          including the __NOEXCEPT qualifier, or every C++ translation unit
+ *          fails to compile.
  *
- *           This header is injected into every translation unit via the
- *           compiler's -include option, but ONLY when C_LIBRARY=llvmlibc
- *           (see Ports/cmake/system.cmake and Applications/cmake/application.cmake).
- *           It therefore adds zero cost and zero risk to the newlib/picolibc
- *           builds, and does not require touching the dozens of call sites.
+ *          This header is injected into every translation unit via the
+ *          compiler's -include option, but ONLY when C_LIBRARY=llvmlibc
+ *          (see Ports/cmake/system.cmake and Applications/cmake/application.cmake).
+ *          It therefore adds zero cost and zero risk to the newlib/picolibc
+ *          builds, and does not require touching the dozens of call sites.
  */
 
 #ifndef LLVMLIBC_SHIM_H_

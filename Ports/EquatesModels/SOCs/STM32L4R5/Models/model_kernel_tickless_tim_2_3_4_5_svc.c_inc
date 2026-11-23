@@ -3,23 +3,23 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Model for controlling the "model_kernel_tickless_tim_2_3_4_5_svc" device.
+ * Goal:    Model for controlling the "model_kernel_tickless_tim_2_3_4_5_svc" device.
  *
- *           Tim 2   - 1-us free running timer
- *           Tim 3   - 20-ms process timeout
- *           Tim 4   - user defined intervals for precise signals
- *           Tim 5   - Nx1-ms reference time for tickless
- *           svc     - software interruption for message passing
- *           PendSV  - software interruption for the preemption
+ *          Tim 2   - 1-us free running timer
+ *          Tim 3   - 20-ms process timeout
+ *          Tim 4   - user defined intervals for precise signals
+ *          Tim 5   - Nx1-ms reference time for tickless
+ *          svc     - software interruption for message passing
+ *          PendSV  - software interruption for the preemption
  *
- *           This code has to support the following routines:
- *           - model_kernel_init
- *           - model_kernel_runKernel
- *           - model_kernel_setLowPower
- *           - model_kernel_setPreciseSignal
- *           - model_kernel_readTickCount
- *           - model_kernel_newProcessTimeout
- *           - model_kernel_stopProcessTimeout
+ *          This code has to support the following routines:
+ *          - model_kernel_init
+ *          - model_kernel_runKernel
+ *          - model_kernel_setLowPower
+ *          - model_kernel_setPreciseSignal
+ *          - model_kernel_readTickCount
+ *          - model_kernel_newProcessTimeout
+ *          - model_kernel_stopProcessTimeout
  *
  * Composition: this fragment is a template; the including .c must define:
  *   KFREQUENCY_T2 KFREQUENCY_T3 KFREQUENCY_T4 KFREQUENCY_T5
@@ -66,7 +66,7 @@
 #define KPSCT5      ((KFREQUENCY_T5 / (N * KFREQUENCY_1KHz)) - 1U)                      // Prescaler for 1'000'000-Hz
 #define KARRT5      ((uint32_t)((N * KFREQUENCY_1KHz * KKERN_TIC_TIME * K1ms) - 1U))    // Autoreload
 
-enum {
+enum : uint8_t {
         KWUNORTO = 0U,                                                                  // Tickless wake-up by a normal timeout
         KWUINTPR,                                                                       // Tickless wake-up by a preemption interruption
 };

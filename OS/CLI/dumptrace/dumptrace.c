@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Display the trace fifo captured with record_trace().
+ * Goal:    Display the trace fifo captured with record_trace().
  */
 
 #include <inttypes.h>

@@ -27,3 +27,13 @@ make -j USER_MODE=1 WITHAPP=debris
 
 
 
+### Generate DB files
+
+Files `DB_L_file.txt` and `DB_V_file.txt` are created by extracting the columns:
+
+| adu-error_norm | apd_norm | apogee_norm | inclination_norm | orbital-period_norm | period_norm | points_norm | stdpd_norm | y_debris | y_rocket body | y_spacecraft |
+| -------------- | -------- | ----------- | ---------------- | ------------------- | ----------- | ----------- | ---------- | -------- | ------------- | ------------ |
+|                |          |             |                  |                     |             |             |            |          |               |              |
+
+of the Excel file `sdlcd.xlsx`. Both files are identical.
+

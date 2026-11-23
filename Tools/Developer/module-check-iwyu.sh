@@ -4,11 +4,11 @@
 #
 # Goal:     Execute IWYU check for all files in a module across all targets
 #
-#           Usage:
-#               ./module-check-iwyu.sh <module_path>
+# Usage:
+#           ./module-check-iwyu.sh <module_path>
 #
-#           Example:
-#               ./module-check-iwyu.sh OS/CLI
+# Example:
+#           ./module-check-iwyu.sh OS/CLI
 
 emulate -L zsh
 setopt ERR_EXIT NO_UNSET PIPE_FAIL EXTENDED_GLOB

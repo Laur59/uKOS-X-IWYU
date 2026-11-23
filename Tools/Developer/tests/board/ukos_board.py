@@ -555,7 +555,7 @@ def prepare(ident, modules, variant_dir, specs_dir, expect_sha):
 
 
 def skip_reason(test, modules, have, allow_unsafe, offline,
-                allow_poison=False, allow_terminal=False):
+                allow_poison=False, allow_terminal=False, board=None):
     """Why a row cannot run here, or None."""
 
     if test.get("terminal") and not allow_terminal:
@@ -576,7 +576,23 @@ def skip_reason(test, modules, have, allow_unsafe, offline,
             return "%s not available (pass --have %s)" % (need, need[3:])
         elif need == "unsafe" and not allow_unsafe:
             return "needs --allow-unsafe"
+        elif need == "self-boot" and board in KRAMBOOT:
+            return SELF_BOOT_SKIP
+        elif need == "mapped-flash" and board in KRAMBOOT:
+            return MAPPED_FLASH_SKIP
     return None
+
+
+# Rows that wait for the boot banner after the board reset itself require
+# "self-boot": in development boot that reset stops in the boot ROM.
+SELF_BOOT_SKIP = "a reset in development boot stops in the boot ROM, " \
+                 "which loads no image"
+
+# Rows that read the external flash through its memory mapping require
+# "mapped-flash": only the FSBL of a flash boot maps it, and a read of the
+# unmapped window hangs the bus.
+MAPPED_FLASH_SKIP = "the external flash is mapped only in a flash boot; " \
+                    "reading it in development boot hangs the bus"
 
 
 def have_tags(have):
@@ -781,6 +797,25 @@ KRESET = {
 }
 KRESET_DEFAULT = ["mode=UR"]
 
+# Boards kept in development boot (BOOT1 = 1, JP2 on 2-3 on the Nucleo, SW1
+# on the Discovery): the boot ROM opens the debug port and waits, and loads no
+# image, so a reset leaves the core in the ROM and the image is loaded into the
+# SRAM after every one of them. The loader is the script behind the variant's
+# "cmake --build build --target load", so developers and these tools share it.
+KRAMBOOT = {
+    "Discovery_N657": os.path.join(KROOT, "Ports", "EquatesModels", "SOCs",
+                                   "STM32N657", "Burn", "ram_load.sh"),
+    "Nucleo_N657":    os.path.join(KROOT, "Ports", "EquatesModels", "SOCs",
+                                   "STM32N657", "Burn", "ram_load.sh"),
+}
+
+# The board name the ST-Link firmware of each of them reports, the only thing
+# telling the two N657 boards apart without connecting to a target.
+KRAMBOOT_PROBE = {
+    "Discovery_N657": "STM32N6570-DK",
+    "Nucleo_N657":    "NUCLEO-N657X0-Q",
+}
+
 KREVIVE_TRIES = 8
 KREVIVE_WAIT  = 2          # seconds between attempts
 
@@ -908,6 +943,34 @@ def stlink_ports():
             and "STLINK" in (info.product or "").upper()]
 
 
+def stlink_board_names():
+    """{ST-Link serial number: board name its firmware reports}.
+
+    "-l st" only enumerates the probes, so no attached board is reset. Only
+    the probe list is parsed: the UART section after it repeats the names.
+    """
+
+    cli = find_programmer()
+    if cli is None:
+        return {}
+    out = subprocess.run([cli, "-l", "st"], capture_output=True,
+                         text=True).stdout
+    out = re.sub(r"\x1b\[[0-9;]*m", "", out)
+    names, sn, listing = {}, None, False
+    for line in out.splitlines():
+        if "ST-LINK Probes List" in line:
+            listing = True
+        elif not listing:
+            continue
+        elif re.match(r"^\s*(-----|=====)", line):
+            break
+        elif re.search(r"ST-LINK SN *: *(\S+)", line):
+            sn = re.search(r"ST-LINK SN *: *(\S+)", line).group(1)
+        elif re.search(r"Board Name *: *(\S+)", line) and sn:
+            names[sn] = re.search(r"Board Name *: *(\S+)", line).group(1)
+    return names
+
+
 def console_ports(board):
     """The ports that may carry a console of a board in KJLINK, which has no
     ST-Link to name it. Only the board's answer on them tells which is which."""
@@ -933,6 +996,42 @@ def console_answers(name, timeout=6):
 RX_BANNER = re.compile(r"^uKOS-X, \(c\) ", re.M)
 
 
+def variant_artefacts(board):
+    """The Artefacts directory of a single-variant board."""
+
+    return os.path.join(KROOT, "Ports", "Targets", board, "Variant_Test",
+                        "Artefacts")
+
+
+def ram_boot(board, sn, artefacts, log=None):
+    """Reset a board in development boot, load its FLASH.bin into the SRAM and
+    start it; None or the problem. `log` receives the programmer's output.
+
+    The reset is a hardware one, through the ST-Link's NRST, by connecting
+    under reset: a core whose bus hangs (an access to the external flash that
+    only the FSBL maps) leaves access port 1 unreachable, so a reset over SWD
+    cannot get through. The core then waits in the boot ROM with the debug
+    port open. The image is started like a reset would: VTOR, MSP and PC from
+    its own vector table. Whether it boots is for the caller to see on the
+    console. The work is done by the variant's ram_load.sh (KRAMBOOT).
+    """
+
+    cli = find_programmer()
+    if cli is None:
+        return "STM32_Programmer_CLI not found"
+    if not os.path.isfile(os.path.join(artefacts, "FLASH.bin")):
+        return "no FLASH.bin in %s" % artefacts
+    env = dict(os.environ, SN=sn, STM32_PROGRAMMER_CLI=cli, RAMLOAD_VERBOSE="1")
+    load = subprocess.run([KRAMBOOT[board], KRAMBOOT_PROBE[board], artefacts],
+                          capture_output=True, text=True, env=env)
+    if log:
+        with open(log, "w") as handle:
+            handle.write(load.stdout + load.stderr)
+    if load.returncode != 0:
+        return "loading FLASH.bin into the SRAM failed (BOOT1 not at 1?)"
+    return None
+
+
 def reset_board(board, sn, name):
     """Reset one board over SWD and wait for its console. `sn` is what
     probe_for_port() returned: an ST-Link serial number or a J-Link device.
@@ -952,6 +1051,10 @@ def reset_board(board, sn, name):
     started = time.time()
     if board in KJLINK:
         jlink_run(sn, ["r", "g"], name)
+    elif board in KRAMBOOT:
+        problem = ram_boot(board, sn, variant_artefacts(board))
+        if problem:
+            return False, time.time() - started, problem
     else:
         subprocess.run([cli, "-c", "port=SWD", "sn=" + sn]
                        + KRESET.get(board, KRESET_DEFAULT) + ["-rst"],

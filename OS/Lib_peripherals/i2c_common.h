@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     i2c_commun equates.
+ * Goal:    i2c_commun equates.
  */
 
 #pragma once

@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Specs of STM32U5A5xJ.
- *           References:
- *           - nRF5340 Rev 1.3, p. 21 * Product Specification
+ * Goal:    Specs of STM32U5A5xJ.
+ *          References:
+ *          - nRF5340 Rev 1.3, p. 21 * Product Specification
  */
 
 nrf_stINTFLASH_APP      = 0x00000000;                                               /* 0x00000000: Starting address of internal flash APP       */

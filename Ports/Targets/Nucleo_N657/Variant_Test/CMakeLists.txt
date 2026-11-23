@@ -3,7 +3,7 @@
 #
 # CMake file to set up the building for uKOS-X system.
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 # uKOS-X CMake module setup
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/../../../cmake")
@@ -51,6 +51,10 @@ add_compile_definitions(
 
 # Flash programming script selection
 set(BURN secure_nucleo)
+
+# SRAM load in development boot (BOOT1 = 1): cmake --build build --target load;
+# the board name its ST-Link reports selects the probe
+set(RAMLOAD NUCLEO-N657X0-Q)
 
 # Extra compilation options
 add_compile_options(

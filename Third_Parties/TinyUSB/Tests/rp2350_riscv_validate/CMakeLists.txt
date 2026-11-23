@@ -4,16 +4,16 @@
 # Standalone Pico SDK app that links against our prebuilt validation
 # archive (libTinyUSB_FS.a built with BUILD_VALIDATE_PICO=ON, OPT_OS_PICO).
 #
-# Goal: confirm that the prebuilt archive itself is functional outside
-# uKOS-X by enumerating as a USB CDC device on real hardware.
+# Goal:     confirm that the prebuilt archive itself is functional outside
+#           uKOS-X by enumerating as a USB CDC device on real hardware.
 #
 # Build (from this directory):
-#   export PICO_SDK_PATH="/Users/.../Pico2/Using RISC-V/pico-sdk"
-#   export PATH=/opt/embedded/cross/gcc-current/riscv/bin:$PATH
-#   cmake -S . -B build -DPICO_PLATFORM=rp2350-riscv \
-#         -DPICO_GCC_TRIPLE=riscv64-unknown-elf \
-#         -DPICO_TOOLCHAIN_PATH=/opt/embedded/cross/gcc-current/riscv
-#   cmake --build build -j
+#           export PICO_SDK_PATH="/Users/.../Pico2/Using RISC-V/pico-sdk"
+#           export PATH=/opt/embedded/cross/gcc-current/riscv/bin:$PATH
+#           cmake -S . -B build -DPICO_PLATFORM=rp2350-riscv \
+#                 -DPICO_GCC_TRIPLE=riscv64-unknown-elf \
+#                 -DPICO_TOOLCHAIN_PATH=/opt/embedded/cross/gcc-current/riscv
+#           cmake --build build -j
 
 cmake_minimum_required(VERSION 3.13)
 

@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Specs of rp2350J.
- *           References:
- *           - rp2350 Rev 1, p. 338 * Datasheet
+ * Goal:    Specs of rp2350J.
+ *          References:
+ *          - rp2350 Rev 1, p. 338 * Datasheet
  */
 
 rp_stINTFLASH           = 0x10000000;                                               /* 0x10000000: Starting address of internal flash of SOC    */

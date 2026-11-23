@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Interface for "TinyUSB video" device.
- *           !! This is only for tests.
+ * Goal:    Interface for "TinyUSB video" device.
+ *          !! This is only for tests.
  */
 
 // Mandatory, FRAME_WIDTH x FRAME_HEIGHT HAS to be multiple of 512
@@ -11,6 +11,7 @@
 #define FRAME_WIDTH         768U
 #define FRAME_HEIGHT        480U
 
+#include    <stdint.h>
 #include    <stdlib.h>
 
 #include    "kern/kern.h"

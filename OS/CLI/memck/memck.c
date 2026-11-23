@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     This tool cyclically verify the memory integrity.
+ * Goal:    This tool cyclically verify the memory integrity.
  */
 
 #include <inttypes.h>

@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     i2c3 manager.
+ * Goal:    i2c3 manager.
  */
 
 #pragma once

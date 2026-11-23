@@ -2,31 +2,31 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2026 Laurent von Allmen
  *
- * Goal:     LLVM libc interface for the Arm Toolchain for Embedded (ATfE >= 22.1.0).
+ * Goal:    LLVM libc interface for the Arm Toolchain for Embedded (ATfE >= 22.1.0).
  *
- *           This module provides the integration layer between LLVM libc and
- *           uKOS-X kernel services. It implements:
- *           - I/O retargeting hooks (__llvm_libc_stdio_read/write + cookies)
- *           - dprintf/vdprintf shim (LLVM libc has no FILE*-based dprintf)
- *           - Memory allocation wrapping to uKOS-X memo_malloc
- *           - The time source (time, gettimeofday, clock) on top of the
- *             kernel 64-bit Unix-time counter
- *           - Finalisation (__llvm_libc_exit) and heap boundary symbol
+ *          This module provides the integration layer between LLVM libc and
+ *          uKOS-X kernel services. It implements:
+ *          - I/O retargeting hooks (__llvm_libc_stdio_read/write + cookies)
+ *          - dprintf/vdprintf shim (LLVM libc has no FILE*-based dprintf)
+ *          - Memory allocation wrapping to uKOS-X memo_malloc
+ *          - The time source (time, gettimeofday, clock) on top of the
+ *            kernel 64-bit Unix-time counter
+ *          - Finalisation (__llvm_libc_exit) and heap boundary symbol
  *
- *           The POSIX environment and timezone half (setenv, getenv, unsetenv,
- *           tzset, and the localtime_r / localtime / mktime overrides) lives in
- *           llvmlibc_tz.c, which the build compiles alongside this file.
+ *          The POSIX environment and timezone half (setenv, getenv, unsetenv,
+ *          tzset, and the localtime_r / localtime / mktime overrides) lives in
+ *          llvmlibc_tz.c, which the build compiles alongside this file.
  *
- *           Unlike newlib/picolibc, baremetal LLVM libc:
- *           - does not use the POSIX _open/_close/_read/_write syscall layer
- *             (standard I/O is retargeted via the __llvm_libc_stdio_* hooks),
- *           - does not provide unistd.h / sys headers or FILE* (a <sys/time.h>
- *             compatibility header is supplied in compat/, see that file),
- *           - owns its own errno storage: one global, reached both by
- *             __llvm_libc_errno() and by the library's internal Errno operators,
- *             which share a libc.a member and so cannot be overridden. The
- *             kernel makes it per-process by swapping it at each context switch
- *             (xLibrary_update() in OS/Lib_kernels/kern/xLibrary.c).
+ *          Unlike newlib/picolibc, baremetal LLVM libc:
+ *          - does not use the POSIX _open/_close/_read/_write syscall layer
+ *            (standard I/O is retargeted via the __llvm_libc_stdio_* hooks),
+ *          - does not provide unistd.h / sys headers or FILE* (a <sys/time.h>
+ *            compatibility header is supplied in compat/, see that file),
+ *          - owns its own errno storage: one global, reached both by
+ *            __llvm_libc_errno() and by the library's internal Errno operators,
+ *            which share a libc.a member and so cannot be overridden. The
+ *            kernel makes it per-process by swapping it at each context switch
+ *            (xLibrary_update() in OS/Lib_kernels/kern/xLibrary.c).
  */
 
 #include "llvmlibc.h"

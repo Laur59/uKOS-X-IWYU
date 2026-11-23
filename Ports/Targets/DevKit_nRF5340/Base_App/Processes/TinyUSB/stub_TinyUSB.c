@@ -3,16 +3,13 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     stub for the "TinyUSB" library.
- *           Multiple profiles
+ * Goal:    stub for the "TinyUSB" library.
+ *          Multiple profiles
  */
 
 #include <tusb.h>             // for SystemCoreClock
 
 #include "TinyUSB/TinyUSB.h"
-#include "cdc0/cdc0.h"
-#include "cdc1/cdc1.h"
-#include "os_errors.h"
 #include "tusb_option.h"      // for BOARD_TUD_RHPORT, CFG_TUD_CDC, CFG_TUD_MSC
 
 // Save the GCC diagnostic

@@ -9,10 +9,6 @@
 The Third_Parties Tflite-micro has to be installed
 
 ```bash
-# Activate the the virtual environment
-cd Third_Parties/Tflite-micro/Construction/Pyenv
-source Tflite_Pyenv/bin/activate
-
 # Train the network
 cd Applications/uKOS_Demos/gan/Classifier/_Training
 ./build
@@ -21,8 +17,8 @@ cd Applications/uKOS_Demos/gan/Classifier/_Training
 # of the trained model; xxd -r NN_model.xxd NN_model.tflite recreates the
 # flatbuffer). The build generates mlp_model.c_inc from it automatically
 # Now, build the system with the embedded the demo
-cd Ports/Targets/Discovery_xyz/Variant_Test/System
-make -j USER_MODE=1 WITHAPP=gan
+cd Ports/Targets/Discovery_xyz/Variant_Test
+cmake --preset llvm -DWITHAPP=gan
 ```
 
 ### How to use a better model?

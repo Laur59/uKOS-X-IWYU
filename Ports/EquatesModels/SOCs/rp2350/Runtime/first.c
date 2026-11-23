@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Vectors for the uKOS-X system (first).
+ * Goal:    Vectors for the uKOS-X system (first).
  */
 
 #ifdef __riscv

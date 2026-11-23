@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileContributor: Florence Lorenzin
  *
- * Goal:     ST STTS22H equates.
+ * Goal:    ST STTS22H equates.
  */
 
 #pragma once

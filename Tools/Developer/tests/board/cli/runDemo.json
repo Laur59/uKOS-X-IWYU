@@ -1,6 +1,6 @@
 {
   "module": "runDemo",
-  "note": "runDemo copies a demo from external flash (linker_stExtFlash + 0x300400) into the user memory and runs it - and a demo need never return. So the row first reads that header with dump -S and goes no further unless the flash is erased; only then is runDemo safe to call.",
+  "note": "runDemo copies a demo from external flash (linker_stExtFlash + 0x300400) into the user memory and runs it - and a demo need never return. The flash is reached through the memory mapping the FSBL of a flash boot sets up, so in development boot both the dump and runDemo would hang the bus: the row requires mapped-flash. So the row first reads that header with dump -S and goes no further unless the flash is erased; only then is runDemo safe to call.",
 
   "tests": [
     {
@@ -12,7 +12,7 @@
       ],
       "stop_on_fail": true,
       "timeout": 10,
-      "requires": ["module:dump"],
+      "requires": ["module:dump", "mapped-flash"],
       "note": "if a demo is installed, the header is not erased, the guard fails and runDemo is never started"
     }
   ]

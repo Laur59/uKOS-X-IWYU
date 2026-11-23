@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     battery manager.
+ * Goal:    battery manager.
  */
 
 #include "battery.h"

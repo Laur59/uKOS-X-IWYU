@@ -3,8 +3,8 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     stm32U5Gx equates.
- *           Generated using the .svd description
+ * Goal:    stm32U5Gx equates.
+ *          Generated using the .svd description
  */
 
 #pragma once

@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     stim daemon; software timer management
+ * Goal:    stim daemon; software timer management
  */
 
 // Everything below the #if is compiled only when the kernel is configured with

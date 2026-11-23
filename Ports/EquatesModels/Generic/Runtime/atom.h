@@ -3,9 +3,9 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Atomic primitives for multi-core.
- *           These calls uses the low level gcc implementation and
- *           are core independent
+ * Goal:    Atomic primitives for multi-core.
+ *          These calls uses the low level gcc implementation and
+ *          are core independent
  */
 
 #pragma once

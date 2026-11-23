@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Control the temperature.
+ * Goal:    Control the temperature.
  */
 
 #include <stdint.h>

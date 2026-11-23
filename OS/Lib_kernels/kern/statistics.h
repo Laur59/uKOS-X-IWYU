@@ -2,10 +2,10 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Kern - Statistic management.
+ * Goal:    Kern - Statistic management.
  *
- *           This module is responsible for computing the statistic of
- *           the uKernel.
+ *          This module is responsible for computing the statistic of
+ *          the uKernel.
  */
 
 #pragma once

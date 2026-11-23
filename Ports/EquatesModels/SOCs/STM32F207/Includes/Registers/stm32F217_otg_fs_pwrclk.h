@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32F217_otg_fs_pwrclk equates.
+ * Goal:    stm32F217_otg_fs_pwrclk equates.
  */
 
 #pragma once

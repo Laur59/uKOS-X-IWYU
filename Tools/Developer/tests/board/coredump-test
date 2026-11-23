@@ -44,7 +44,8 @@ KSERIAL = os.path.normpath(os.path.join(KHERE, "..", "..", "ukos-serial"))
 
 sys.path.insert(0, KHERE)
 
-from ukos_board import jlink_device, jlink_run  # noqa: E402
+from ukos_board import (KRAMBOOT, jlink_device, jlink_run,  # noqa: E402
+                        ram_boot, variant_artefacts)
 
 # Per board: an address whose read faults, and the device name the ST-Link
 # programmer reports for it. The address is deliberately far outside anything
@@ -54,10 +55,12 @@ from ukos_board import jlink_device, jlink_run  # noqa: E402
 # in ukos_board.KJLINK has no ST-Link, hence no device name.
 KBOARDS = {
     "Asmodee_H747":   {"addr": "F0000000", "device": None},
+    "Discovery_N657": {"addr": "F0000000", "device": "ST32N657"},
     "Discovery_U5G9": {"addr": "F0000000", "device": "STM32U5xx"},
     "Firefly_H757":   {"addr": "F0000000", "device": None},
     "Nucleo_H753":    {"addr": "F0000000", "device": "STM32H7xx"},
     "Nucleo_L4R5":    {"addr": "F0000000", "device": "STM32L4Rxxx/STM32L4Sxxx"},
+    "Nucleo_N657":    {"addr": "F0000000", "device": "ST32N657"},
 }
 
 KREVIVE_TRIES = 6
@@ -252,8 +255,15 @@ def main():
                 sys.stderr.write("error: no ST-Link reporting %s\n"
                                  % spec["device"])
                 return 1
-            subprocess.run([cli, "-c", "port=SWD", "mode=UR", "sn=" + sn, "-rst"],
-                           capture_output=True, text=True)
+            if board in KRAMBOOT:
+                # Development boot: the reset stops in the boot ROM
+                problem = ram_boot(board, sn, variant_artefacts(board))
+                if problem:
+                    sys.stderr.write("error: %s\n" % problem)
+                    return 1
+            else:
+                subprocess.run([cli, "-c", "port=SWD", "mode=UR", "sn=" + sn,
+                                "-rst"], capture_output=True, text=True)
 
         # The reset returns as soon as the core is released, well before the
         # firmware has booted far enough to answer, so a single verify here

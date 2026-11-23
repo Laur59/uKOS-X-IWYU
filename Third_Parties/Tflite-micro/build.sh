@@ -6,9 +6,9 @@
 # Goal:     Build the Tflite-micro package
 #
 # Usage:
-#   ./build.sh [-G]
+#           ./build.sh [-G]
 #
-#   -G  Build with GNU gcc instead of Clang/LLVM (the default)
+#           -G  Build with GNU gcc instead of Clang/LLVM (the default)
 #
 # Upstream's make is only used to export the standalone source trees
 # (create_tflm_tree.py); CMakeLists.txt compiles them with the uKOS-X toolchains.
@@ -53,7 +53,7 @@ fi
 # Packages
 # --------
 
-readonly hash=9611ed2
+readonly hash=38a8f0f
 
 printf '\n%bDownload the Tflite-micro package ...%b\n\n' "${BOLD}" "${NC}"
 

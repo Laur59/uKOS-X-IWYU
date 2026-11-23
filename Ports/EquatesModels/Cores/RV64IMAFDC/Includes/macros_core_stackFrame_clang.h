@@ -3,12 +3,14 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Stack frame management macros (clang version).
- *           This file conains the most sensitive macros
- *           for the uKernel management
+ * Goal:    Stack frame management macros (clang version).
+ *          This file conains the most sensitive macros
+ *          for the uKernel management
  */
 
 #pragma once
+
+#include <stdint.h>
 
 // Stack frame macros
 // ------------------
@@ -587,7 +589,7 @@
 // a2 -> *stackBefore
 // a3 -> *stackAfter
 
-enum {
+enum : uint8_t {
         sp = 0U,                                                        // sp + 0
         Reserve,                                                        // sp + 1
         coreId,                                                         // sp + 2

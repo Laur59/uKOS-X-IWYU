@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     watchdog manager.
+ * Goal:    watchdog manager.
  */
 
 #pragma once
@@ -27,7 +27,7 @@
 // Watchdog modes
 // --------------
 
-enum {
+enum : uint8_t {
         KWATCHDOG_AUTO = 0U,                                    // Mode auto (create a daemon to re-activate the watchdog)
         KWATCHDOG_MANUAL                                        // Mode manual (the user is responsible to re-activate the watchdog)
 };

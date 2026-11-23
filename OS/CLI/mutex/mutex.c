@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     List the mutexes.
+ * Goal:    List the mutexes.
  */
 
 #include <inttypes.h>

@@ -115,7 +115,7 @@ typedef enum    _sysctl_dma_select_t {
     SYSCTL_DMA_SELECT_MAX                           //
 } sysctl_dma_select_t;
 
-typedef enum    _sysctl_clock_t {
+typedef enum    _sysctl_clock_t : uint8_t {
     SYSCTL_CLOCK_PLL0,                              //
     SYSCTL_CLOCK_PLL1,                              //
     SYSCTL_CLOCK_PLL2,                              //
@@ -160,7 +160,7 @@ typedef enum    _sysctl_clock_t {
     SYSCTL_CLOCK_MAX                                //
 } sysctl_clock_t;
 
-typedef enum    _sysctl_clock_select_t {
+typedef enum    _sysctl_clock_select_t : uint8_t {
     SYSCTL_CLOCK_SELECT_PLL0_BYPASS,                //
     SYSCTL_CLOCK_SELECT_PLL1_BYPASS,                //
     SYSCTL_CLOCK_SELECT_PLL2_BYPASS,                //
@@ -174,7 +174,7 @@ typedef enum    _sysctl_clock_select_t {
     SYSCTL_CLOCK_SELECT_MAX = 11U                   //
 } sysctl_clock_select_t;
 
-typedef enum    _sysctl_threshold_t {
+typedef enum    _sysctl_threshold_t : uint8_t {
     SYSCTL_THRESHOLD_ACLK,                          //
     SYSCTL_THRESHOLD_APB0,                          //
     SYSCTL_THRESHOLD_APB1,                          //
@@ -205,7 +205,7 @@ typedef enum    _sysctl_threshold_t {
     SYSCTL_THRESHOLD_MAX = 28U                      //
 } sysctl_threshold_t;
 
-typedef enum    _sysctl_reset_t {
+typedef enum    _sysctl_reset_t : uint8_t {
     SYSCTL_RESET_SOC,                               //
     SYSCTL_RESET_ROM,                               //
     SYSCTL_RESET_DMA,                               //

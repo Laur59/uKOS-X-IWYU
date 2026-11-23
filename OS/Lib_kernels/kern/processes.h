@@ -2,21 +2,21 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Kern - Process management.
+ * Goal:    Kern - Process management.
  *
- *           This module manages the processes.
+ *          This module manages the processes.
  *
- *           Service system calls
- *           --------------------
+ *          Service system calls
+ *          --------------------
  *
- *           void    processes_init(void) *
- *           int32_t kern_createProcess(const spec_t *specification, const void *argument, proc_t **handle) *
- *           int32_t kern_killProcess(proc_t *handle) *
- *           int32_t kern_setPriority(proc_t *handle, priority_t priority) *
- *           int32_t kern_getPriority(proc_t *handle, priority_t *priority) *
- *           int32_t kern_getProcessById(const char_t *identifier, proc_t **handle) *
- *           int32_t kern_getProcessRun(proc_t **handle) *
- *           int32_t kern_installCallBack(void (*code)(uint8_t state)) *
+ *          void    processes_init(void) *
+ *          int32_t kern_createProcess(const spec_t *specification, const void *argument, proc_t **handle) *
+ *          int32_t kern_killProcess(proc_t *handle) *
+ *          int32_t kern_setPriority(proc_t *handle, priority_t priority) *
+ *          int32_t kern_getPriority(proc_t *handle, priority_t *priority) *
+ *          int32_t kern_getProcessById(const char_t *identifier, proc_t **handle) *
+ *          int32_t kern_getProcessRun(proc_t **handle) *
+ *          int32_t kern_installCallBack(void (*code)(uint8_t state)) *
  */
 
 #pragma once
@@ -145,21 +145,21 @@ struct spec {
 
 // Stacks (oStackMode)
 
-enum {
+enum : uint8_t {
             KPROC_STACK_STATIC = 0U,                                                // KPROC_STACK_STATIC = static stack allocation
             KPROC_STACK_DYNAMIC                                                     // KPROC_STACK_DYNAMIC = dynamic stack allocation
 };
 
 // Kind of process (oKind)
 
-enum {
+enum : uint8_t {
             KPROC_NORMAL = 0U,                                                      // KPROC_NORMAL = normal process
             KPROC_DAEMON                                                            // KPROC_DAEMON = daemon process
 };
 
 // Privilege mode (oMode)
 
-enum {
+enum : uint8_t {
             KPROC_USER = 0U,                                                        // KPROC_USER = process running in a user space
             KPROC_PRIVILEGED                                                        // KPROC_PRIVILEGED = process running in a privileged space
 };

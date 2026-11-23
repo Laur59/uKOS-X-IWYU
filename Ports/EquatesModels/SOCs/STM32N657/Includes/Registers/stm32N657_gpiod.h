@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32N657_gpiod equates.
+ * Goal:    stm32N657_gpiod equates.
  */
 
 #pragma once

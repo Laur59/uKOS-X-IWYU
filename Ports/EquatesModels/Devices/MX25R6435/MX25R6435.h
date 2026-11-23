@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     FLASH MX25R6435 equates.
+ * Goal:    FLASH MX25R6435 equates.
  */
 
 #pragma once

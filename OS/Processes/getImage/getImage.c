@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     imager process; continuous acquisition of an image.
+ * Goal:    imager process; continuous acquisition of an image.
  */
 
 #include <stdint.h>

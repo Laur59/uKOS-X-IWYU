@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     wfi0 manager.
+ * Goal:    wfi0 manager.
  */
 
 

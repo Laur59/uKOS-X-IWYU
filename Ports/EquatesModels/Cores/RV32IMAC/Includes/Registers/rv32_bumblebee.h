@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     rv32_bumblebee equates.
+ * Goal:    rv32_bumblebee equates.
  */
 
 #pragma once

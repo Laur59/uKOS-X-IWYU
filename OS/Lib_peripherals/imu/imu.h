@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     imu manager.
+ * Goal:    imu manager.
  */
 
 #pragma once
@@ -67,7 +67,7 @@ struct imuMagnPack {
 
 // Acceleration mode
 
-enum {
+enum : uint8_t {
             KIMU_MAX_2G = 0U,                                   // +/- 2-g
             KIMU_MAX_4G,                                        // +/- 4-g
             KIMU_MAX_8G,                                        // +/- 8-g
@@ -76,7 +76,7 @@ enum {
 
 // Giroscope mode
 
-enum {
+enum : uint8_t {
             KIMU_MAX_245DPS = 0U,                               // +/- 245-dps
             KIMU_MAX_500DPS,                                    // +/- 500-dps
             KIMU_MAX_2000DPS                                    // +/- 2000-dps
@@ -84,7 +84,7 @@ enum {
 
 //  Magnetometer mode
 
-enum {
+enum : uint8_t {
             KIMU_MAX_4GAUSS = 0U,                               // +/- 4-gauss
             KIMU_MAX_8GAUSS,                                    // +/- 8-gauss
             KIMU_MAX_12GAUSS,                                   // +/- 12-gauss

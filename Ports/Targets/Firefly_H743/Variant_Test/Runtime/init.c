@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:        Low level init for the uKOS-X Firefly_H743 module.
+ * Goal:    Low level init for the uKOS-X Firefly_H743 module.
  *
  *          !!! This code HAS not to contain static data.
  *          !!! It is called before to copy and to initialise

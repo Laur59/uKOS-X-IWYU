@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Kern - Scheduler management.
+ * Goal:    Kern - Scheduler management.
  *
- *           This module is responsible for controlling the logic of the uKernel.
+ *          This module is responsible for controlling the logic of the uKernel.
  */
 
 #include "kern/private/private_scheduler.h"

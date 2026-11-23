@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2026 Laurent von Allmen
  *
- * Goal:     Common Linker description for uKOS-X systems.
- *           Privileged / user support
+ * Goal:    Common Linker description for uKOS-X systems.
+ *          Privileged / user support
  *
  *                       CODE
  * linker_stTEXT         +-----------------+

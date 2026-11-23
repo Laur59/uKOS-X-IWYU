@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Model for controlling the "lsm9ds1" device (the IMU part).
+ * Goal:    Model for controlling the "lsm9ds1" device (the IMU part).
  *
  * Composition: this fragment is a template; the including .c must define:
  *   KIMU_INIT KIMU_RELEASE KIMU_RESERVE cb_control cb_readAcceGyro cb_readMagn

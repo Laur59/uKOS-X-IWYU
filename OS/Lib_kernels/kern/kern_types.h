@@ -151,7 +151,7 @@ static_assert(KKERN_NB_PRCS_CHECK(KKERN_NB_PRECISE_SIGNALS), "KKERN_NB_SIGNALS c
 
 // uKernel states
 
-enum {
+enum : uint8_t {
         KKERN_NOT_READY = 0U,                                   // Kernel not ready
         KKERN_INITIALISED,                                      // Kernel Initialised
         KKERN_RUNNING                                           // KernelRunning
@@ -159,21 +159,21 @@ enum {
 
 // Critical sections
 
-enum {
+enum : uint8_t {
         KENTER_CRITICAL = 0U,                                   // Entry into a critical section
         KEXIT_CRITICAL                                          // Exit from a critical section
 };
 
 // Idle states
 
-enum {
+enum : uint8_t {
         KKERN_IDLE_IN = 0U,                                     // Enter in the idle process
         KKERN_IDLE_OUT                                          // Output from the idle process
 };
 
 // uKernel Low power modes (used by the idle process)
 
-enum {
+enum : uint8_t {
         KKERN_CPU_MODE_NORMAL = 0U,                             // CPU in a normal running mode
         KKERN_CPU_MODE_DEEP_SLEEP,                              // CPU in a deep low power mode
         KKERN_CPU_MODE_HIBERNATE,                               // CPU in a hibernate low power mode
@@ -182,7 +182,7 @@ enum {
 
 // Priorities
 
-typedef enum {
+typedef enum : uint8_t {
         KKERN_PRIORITY_HIGH_Reserved = 0U,                      // 00 - High priority (highest priority)
         KKERN_PRIORITY_HIGH_01,                                 //
         KKERN_PRIORITY_HIGH_02,                                 //

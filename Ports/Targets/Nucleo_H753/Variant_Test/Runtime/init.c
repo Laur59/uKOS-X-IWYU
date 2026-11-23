@@ -3,11 +3,11 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Low level init for the uKOS-X Nucleo_H753 module.
+ * Goal:    Low level init for the uKOS-X Nucleo_H753 module.
  *
- *           !!! This code HAS not to contain static data.
+ *          !!! This code HAS not to contain static data.
  *          !!! It is called before to copy and to initialise
- *           !!! the variable into the RAM.
+ *          !!! the variable into the RAM.
  */
 
 #include "init.h"

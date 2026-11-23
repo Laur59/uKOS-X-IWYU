@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Board mapping.
+ * Goal:    Board mapping.
  */
 
 #pragma once
@@ -71,7 +71,7 @@
 #define BOI_W_4             10U                                 // PORT G 10, OI_W_4
 #define BOI_W_5             11U                                 // PORT G 11, OI_W_5
 #define BDBG_COM_REQ        13U                                 // PORT G 13, DBGCOMREQ
-#define BNO_SDCARD          14U                                 // PORT G 14, sdcard inside the slot
+#define BSDCARD_INSERTED    14U                                 // PORT G 14, sdcard inside the slot
 
 #define BEN_CLK             2U                                  // PORT H 2, Enable the Aptina clock
 #define BDEN_AG             3U                                  // PORT H 3, BDEN_AG IMU

@@ -5,9 +5,9 @@
 # Goal:     script for burning the arm flash via the jlinkexe.
 #           !!! It is mandatory to program the CM7 before the CM4
 #
-#           - Usage:
-#             cmake --build build --target burn     (sets SOC)
-#             SOC=STM32H757 ./jlinkexe.sh           (from Variant_*/build)
+# Usage:
+#           cmake --build build --target burn     (sets SOC)
+#           SOC=STM32H757 ./jlinkexe.sh           (from Variant_*/build)
 
 set -e
 

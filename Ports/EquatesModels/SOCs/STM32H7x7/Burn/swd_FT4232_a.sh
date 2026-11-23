@@ -6,8 +6,8 @@
 #           FT4232 channel A
 #           SWD jtag transport
 #
-#           - Usage:
-#             ./swd_FT4232_a.sh
+# Usage:
+#           ./swd_FT4232_a.sh
 
 set -e
 

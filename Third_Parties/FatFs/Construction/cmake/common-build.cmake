@@ -56,6 +56,7 @@ set(TARGET_LIB FatFs_${CORE_NAME})
 add_library(${TARGET_LIB} STATIC
     ${PATH_FATFS}/Construction/System/headerFatFs.c
     ${PATH_FATFS}/Construction/System/diskio.c
+    ${PATH_FATFS}/Construction/System/ffsystem.c
     ${FATFS_SOURCES}
 )
 

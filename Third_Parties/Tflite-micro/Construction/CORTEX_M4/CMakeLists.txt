@@ -4,7 +4,7 @@
 # uKOS-X build system
 # Builds the Tflite-micro library for Cortex-M4
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 include(${CMAKE_CURRENT_LIST_DIR}/../cmake/common-setup.cmake)
 include(${PATH_UKOS}/Ports/cmake/select-arm-toolchain.cmake)

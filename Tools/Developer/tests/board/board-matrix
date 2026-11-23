@@ -21,8 +21,11 @@ every ST-Link in turn, which resets every board they try. A "jlink" board
 (ukos_board.KJLINK) is found by its consoles, and the J-Link attaches while
 `bench` keeps the core awake. It may have several variants, one per core: each
 configuration then builds and flashes them all, in one J-Link connection, and
-tests every console. A board that needs a physical action to be flashed
-(BOOTSEL, DFU, a jumper) gets its own flashing method in KFLASH; none is written
+tests every console. A "ramboot" board (ukos_board.KRAMBOOT, the N657 boards)
+is kept in development boot: its image is loaded into the SRAM through the
+ST-Link and started, never written to its flash, and a board still silent in
+the boot ROM is started first. A board that needs a physical action to be
+flashed (BOOTSEL, DFU) gets its own flashing method in KFLASH; none is written
 yet.
 
 The SoC is the one the board reports when it differs from its variant's
@@ -52,10 +55,11 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 
-from ukos_board import (KHERE, KJLINK, KROOT, Refusal,  # noqa: E402
-                        console_answers, console_ports, find_programmer,
-                        identify, jlink_run, log_mark, log_since, read_variant,
-                        send_json, serial, session_for_port, stlink_ports)
+from ukos_board import (KHERE, KJLINK, KRAMBOOT, KRAMBOOT_PROBE,  # noqa: E402
+                        KROOT, Refusal, console_answers, console_ports,
+                        find_programmer, identify, jlink_run, log_mark,
+                        log_since, ram_boot, read_variant, send_json, serial,
+                        session_for_port, stlink_board_names, stlink_ports)
 
 KCOMPILERS = ("llvm", "gcc")
 KLIBS      = ("newlib", "picolibc", "llvmlibc")
@@ -71,16 +75,19 @@ KMODE = {
     "UY":      ("OFF", "OFF"),
 }
 
-# How each board is flashed. Neither method needs a physical action; a board
-# that does (BOOTSEL, DFU, a jumper) needs a method of its own before it is
-# listed.
+# How each board is flashed. No method needs a physical action; a board that
+# does (BOOTSEL, DFU, a jumper) needs a method of its own before it is listed.
+# "ramboot" is an ST-Link board kept in development boot (ukos_board.KRAMBOOT):
+# its image is loaded into the SRAM, never written to its flash.
 KFLASH = {
     "Asmodee_H747":   "jlink",
+    "Discovery_N657": "ramboot",
     "Discovery_U5G9": "stlink",
     "Firefly_H757":   "jlink",
     "Nucleo_F207":    "stlink",
     "Nucleo_H753":    "stlink",
     "Nucleo_L4R5":    "stlink",
+    "Nucleo_N657":    "ramboot",
 }
 
 KBOOT_TRIES = 10
@@ -149,6 +156,13 @@ def find_stlink_board(board):
     """The one console of an ST-Link board."""
 
     variant = os.path.join(KROOT, "Ports", "Targets", board, "Variant_Test")
+    # A board in development boot is silent until an image is loaded: start
+    # the one its Artefacts hold, through the probe that names this board only.
+    if board in KRAMBOOT:
+        for port, sn in stlink_ports():
+            if stlink_board_names().get(sn) == KRAMBOOT_PROBE[board]:
+                ram_boot(board, sn, os.path.join(variant, "Artefacts"))
+                time.sleep(3)
     for port, sn in stlink_ports():
         name = session_for_port(port)
         started = False
@@ -331,6 +345,9 @@ def build_and_flash(config, ctx, tag):
     first = ctx["consoles"][0]
     if KFLASH[ctx["board"]] == "jlink":
         problem = flash_jlink(first, images, ctx["logs"], tag)
+    elif KFLASH[ctx["board"]] == "ramboot":
+        problem = ram_boot(ctx["board"], first["sn"], images[0],
+                           os.path.join(ctx["logs"], tag + "-flash.log"))
     else:
         problem = flash_stlink(first["sn"], images[0], ctx["logs"], tag)
     ctx["flashed"] = config
@@ -415,7 +432,7 @@ def one(config, ctx):
             for console in ctx["consoles"]:
                 cmd = [os.path.join(bindir, "coredump-test"),
                        "--name", console["name"], "-v"]
-                if KFLASH[ctx["board"]] == "stlink":
+                if KFLASH[ctx["board"]] != "jlink":
                     cmd += ["--sn", console["sn"]]
                 if console.get("dump"):
                     cmd += ["--dump-name", console["dump"]]

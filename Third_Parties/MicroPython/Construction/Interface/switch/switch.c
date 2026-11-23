@@ -2,12 +2,12 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     uKOS switch interface
+ * Goal:    uKOS switch interface
  *
- *           Usage:
- *           import switch
- *           mode = bytearray(1)
- *           status = switch.mode(mode)
+ * Usage:
+ *          import switch
+ *          mode = bytearray(1)
+ *          status = switch.mode(mode)
  */
 
 #include    "types.h"

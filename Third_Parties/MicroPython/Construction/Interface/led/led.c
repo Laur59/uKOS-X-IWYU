@@ -2,11 +2,11 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     uKOS led interface
+ * Goal:    uKOS led interface
  *
- *           Usage:
- *           import led
- *           status = led.led(led_number, led_state)
+ * Usage:
+ *          import led
+ *          status = led.led(led_number, led_state)
  */
 
 #include    "types.h"

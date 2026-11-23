@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     record manager.
+ * Goal:    record manager.
  *
- *           Management of the tracing & log
+ *          Management of the tracing & log
  */
 
 #ifdef CONFIG_MAN_RECORD_S
@@ -52,7 +52,7 @@ MODULE(
 // Library specific
 // ================
 
-typedef enum {
+typedef enum : uint8_t {
             KCUMULATE = 0U,
             KSCANN,
 } recordAction_t;

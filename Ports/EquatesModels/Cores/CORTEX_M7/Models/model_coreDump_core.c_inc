@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Model for the core dump (Core specific).
+ * Goal:    Model for the core dump (Core specific).
  *
  * Composition: included by a board exce.c after model_coreDump_generic.c_inc
  * (local_printFunction) and before model_coredump_soc.c_inc. The includer must

@@ -13,7 +13,7 @@
       ],
       "timeout": 30,
       "unsafe": true,
-      "requires": ["unsafe"],
+      "requires": ["unsafe", "self-boot"],
       "note": "the capture must hold the boot banner of the new start, then the board must still be the same firmware"
     }
   ]

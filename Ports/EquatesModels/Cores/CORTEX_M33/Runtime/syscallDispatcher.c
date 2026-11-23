@@ -3,9 +3,9 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Syscall dispatcher.
- *               - uKernel messages
- *               - manager system calls
+ * Goal:    Syscall dispatcher.
+ *              - uKernel messages
+ *              - manager system calls
  */
 
 #include "syscallDispatcher.h"

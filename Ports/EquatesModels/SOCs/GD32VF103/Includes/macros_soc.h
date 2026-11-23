@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Important macros.
+ * Goal:    Important macros.
  */
 
 #pragma once
@@ -57,7 +57,7 @@
 // ctl = 7 -> LLL = 011, level = 127
 // MTH = 31
 
-enum {
+enum : uint8_t {
 
 // Reserved names: all the possible levels
 // Priorities used to set the ECLIC. levels indicated with _KERNEL_

@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Syscall dispatcher.
- *               - uKernel messages
- *               - manager system calls
+ * Goal:    Syscall dispatcher.
+ *              - uKernel messages
+ *              - manager system calls
 */
 
 #pragma once

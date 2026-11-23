@@ -3,25 +3,25 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2026 Laurent von Allmen
  *
- * Goal:     Bench 05:   Compute a simple loop. 1000000 iterations.
+ * Goal:    Bench 05:   Compute a simple loop. 1000000 iterations.
  *
- *                       The analyser output is pulsed for the duration of
- *                       every pass, so the loop time can also be read on a
- *                       scope. The burst is bounded: the bench gives the
- *                       console back when the passes are done.
+ *                      The analyser output is pulsed for the duration of
+ *                      every pass, so the loop time can also be read on a
+ *                      scope. The burst is bounded: the bench gives the
+ *                      console back when the passes are done.
  *
- *           Target used: Nucleo_H743 @ 480-MHz
- *           Target used: Nucleo_N657 @ 600-MHz
- *           Target used: MAiXDUiNO_K210 @ 400-MHz
- *           Target used: Discovery_U5G9 @ 160-MHz
+ *          Target used: Nucleo_H743 @ 480-MHz
+ *          Target used: Nucleo_N657 @ 600-MHz
+ *          Target used: MAiXDUiNO_K210 @ 400-MHz
+ *          Target used: Discovery_U5G9 @ 160-MHz
  *
- *           Bench results in [us]:
+ *          Bench results in [us]:
  *
- *                                       _loop
- *           Nucleo_H743 @ 480-MHz       10400
- *           Nucleo_N657 @ 600-MHz       13240
- *           MAiXDUiNO_K210 @ 400-MHz    -
- *           Discovery_U5G9 @ 160-MHz    -
+ *                                      _loop
+ *          Nucleo_H743 @ 480-MHz       10400
+ *          Nucleo_N657 @ 600-MHz       13240
+ *          MAiXDUiNO_K210 @ 400-MHz    -
+ *          Discovery_U5G9 @ 160-MHz    -
  */
 
 #include "bench.h"

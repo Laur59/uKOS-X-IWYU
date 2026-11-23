@@ -30,7 +30,7 @@
 # Build outputs:
 #   - Library/Tflite-micro/<CORE>/libTFLite.a
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 project(Tflite_Package
     DESCRIPTION "Tflite-micro libraries for all supported cores"

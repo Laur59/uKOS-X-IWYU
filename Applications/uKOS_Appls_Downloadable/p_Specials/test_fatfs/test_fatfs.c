@@ -97,6 +97,22 @@ MODULE(
 // Important: FATFS and FIL variables have to be static
 // and not local; the size of the variable is huge!!
 
+MKFS_PARM optFat1216 = {
+            .fmt     = FM_FAT,
+            .n_fat   = 1,
+            .align   = 0,
+            .n_root  = 512,
+            .au_size = 4096
+        };
+
+MKFS_PARM optFat32 = {
+            .fmt     = FM_FAT32,
+            .n_fat   = 2,
+            .align   = 0,
+            .n_root  = 0,
+            .au_size = 0
+        };
+
 [[maybe_unused]]
 static          FATFS       fs_sdcard, fs_sdnand, fs_flash;
 [[maybe_unused]]
@@ -127,11 +143,11 @@ static          char_t      buffer_flash_2[128];
 static          char_t      buffer_flash_3[128];
 
 [[maybe_unused]]
-static  const   char_t      aTest_sdcard_1[]        = "F1: The old dreams were good dreams. They didn't work out, but I'm glad I had them.";
+static  const   char_t      aTest_sdcard_1[]    = "F1: The old dreams were good dreams. They didn't work out, but I'm glad I had them.";
 [[maybe_unused]]
-static  const   char_t      aTest_sdcard_2[]        = "F2: The quick brown fox jumps over the lazy dog.";
+static  const   char_t      aTest_sdcard_2[]    = "F2: The quick brown fox jumps over the lazy dog.";
 [[maybe_unused]]
-static  const   char_t      aTest_sdcard_3[]        = "F3: I didn't know he was dead...I thought he was British. (Woody Allen).";
+static  const   char_t      aTest_sdcard_3[]    = "F3: I didn't know he was dead...I thought he was British. (Woody Allen).";
 [[maybe_unused]]
 static  const   char_t      aTest_sdnand_1[]    = "F4: Life is what happens when you're busy making other plans. (John Lennon).";
 [[maybe_unused]]
@@ -168,10 +184,15 @@ static  const   char_t      aTest_flash_3[]     = "F9: When in doubt, print it o
 #define WITH_FORMAT_S
 #endif
 
+#ifdef Discovery_N657_S
+#define WITH_SDCARD_S
+#define WITH_FORMAT_S
+#endif
+
 // Prototype
 
 #ifdef WITH_FORMAT_S
-static  void    test_format(const char_t *device);
+static  void    test_format(const char_t *device, MKFS_PARM *opt);
 #endif
 #if defined WITH_SDCARD_S || defined WITH_SDNAND_S || defined WITH_FLASH_S
 static  void    test_mount(FATFS *fs, const char_t *device);
@@ -238,15 +259,15 @@ static void aProcess_0([[maybe_unused]] const void *argument) {
 
     #ifdef WITH_FORMAT_S
     #ifdef WITH_SDCARD_S
-    test_format(DRIVE_SDCARD);
+    test_format(DRIVE_SDCARD, &optFat32);
     #endif
 
     #ifdef WITH_SDNAND_S
-    test_format(DRIVE_SDNAND);
+    test_format(DRIVE_SDNAND, &optFat32);
     #endif
 
     #ifdef WITH_FLASH_S
-    test_format(DRIVE_FLASH);
+    test_format(DRIVE_FLASH, &optFat1216);
     #endif
     #endif
 
@@ -508,12 +529,12 @@ MAIN_ENTRY(argc, argv[]) {
  * - Format the device
  *
  */
-static  void    test_format(const char_t *device) {
+static  void    test_format(const char_t *device, MKFS_PARM *opt) {
     FRESULT     res;
 
     (void)dprintf(KSYST, "f_mkfs needs some time ...\n");
 
-    res = f_mkfs(device, nullptr, work, sizeof work);
+    res = f_mkfs(device, opt, work, sizeof work);
     if (res != FR_OK) {
         (void)dprintf(KSYST, "f_mkfs erreur %d\n", res);
         while (true) { ; }
@@ -537,7 +558,7 @@ static  void    test_mount(FATFS *fs, const char_t *device) {
         (void)dprintf(KSYST, "f_mount erreur %d\n", res);
         while (true) { ; }
     }
-    (void)dprintf(KSYST, "f_mount passed\n");
+    (void)dprintf(KSYST, "f_mount passed: FAT type: %u, Sectors per cluster: %u\n", fs->fs_type, fs->csize);
 }
 #endif
 

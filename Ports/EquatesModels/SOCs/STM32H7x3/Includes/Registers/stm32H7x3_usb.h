@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     stm32H7x3_usb equates.
+ * Goal:    stm32H7x3_usb equates.
  */
 
 #pragma once

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 # Applications CMake module setup
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/../../../../cmake")
@@ -32,7 +32,7 @@ add_compile_options(
 )
 
 set(PATH_INCLUDES
-    ${PATH_TP_LIBRARY}/FatFs/include/source
+    ${PATH_TP_LIBRARY}/FatFs/include
 )
 
 include(common)

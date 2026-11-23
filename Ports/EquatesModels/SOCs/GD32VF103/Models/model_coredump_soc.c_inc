@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Model for the core dump (SOC specific).
+ * Goal:    Model for the core dump (SOC specific).
  *
  * Composition: included last by a board exce.c, after model_coreDump_generic.c_inc
  * (local_printFunction) and model_coreDump_core.c_inc (vStackBefore/After/CoreDump, vExceptionNb,

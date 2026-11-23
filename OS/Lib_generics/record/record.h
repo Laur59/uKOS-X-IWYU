@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     record manager.
+ * Goal:    record manager.
  */
 
 #pragma once
@@ -44,7 +44,7 @@ typedef struct  recordLogging   recordLogging_t;
 
 // Log categories
 
-typedef enum {
+typedef enum : uint8_t {
             KFATAL_SYSTEM = 0x10u,                              // Fatal
             KFATAL_KERNEL,                                      //
             KFATAL_MANAGER,                                     //

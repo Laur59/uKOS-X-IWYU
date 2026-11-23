@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Clock tree definitions.
+ * Goal:    Clock tree definitions.
  */
 
 #pragma once
@@ -133,6 +133,11 @@
 
 #define KCFG_IC4SEL         KICSEL_PLL4_CK                              // PLL4
 #define KCFG_IC4INT_DIV     2U                                          // IC4 = PLL4 / 2, ~200-MHz
+
+// IC6
+
+#define KCFG_IC6SEL         KICSEL_PLL2_CK                              // PLL2
+#define KCFG_IC6INT_DIV     1U                                          // IC6 = PLL2 / 1, ~800-MHz
 
 // IC9
 

@@ -3,8 +3,8 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     stub for the connection of the "temperature" manager to the stts22h
- *           via the i2c1 device.
+ * Goal:    stub for the connection of the "temperature" manager to the stts22h
+ *          via the i2c1 device.
  */
 
 #include <stdint.h>

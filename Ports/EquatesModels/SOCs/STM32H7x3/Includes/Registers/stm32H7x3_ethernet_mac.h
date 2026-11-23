@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32H7x3_ethernet_mac equates.
+ * Goal:    stm32H7x3_ethernet_mac equates.
  */
 
 #pragma once

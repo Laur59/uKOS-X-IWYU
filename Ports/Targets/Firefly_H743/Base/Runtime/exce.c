@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:        Exceptions for the Firefly_H743 module.
+ * Goal:    Exceptions for the Firefly_H743 module.
  */
 
 #include <stdint.h>

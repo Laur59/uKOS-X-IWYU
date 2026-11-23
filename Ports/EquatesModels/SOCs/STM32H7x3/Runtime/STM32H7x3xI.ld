@@ -2,10 +2,10 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Specs of STM32H743xI and STM32H753xI.
- *           References:
- *           - DS12110 Rev 10, p. 36 * Datasheet
- *           - RM0433 Rev 8, p. 131 * STM32H742, STM32H743/753 and STM32H750 Value line advanced Arm®-based 32-bit MCUs
+ * Goal:    Specs of STM32H743xI and STM32H753xI.
+ *          References:
+ *          - DS12110 Rev 10, p. 36 * Datasheet
+ *          - RM0433 Rev 8, p. 131 * STM32H742, STM32H743/753 and STM32H750 Value line advanced Arm®-based 32-bit MCUs
  */
 
 stm_stINTFLASH          = 0x08000000;                                               /* 0x08000000: starting address of internal flash of SOC    */

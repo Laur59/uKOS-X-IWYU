@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Minimal test of the RAM (hardware).
+ * Goal:    Minimal test of the RAM (hardware).
  */
 
 #include <inttypes.h>
@@ -54,7 +54,7 @@ MODULE(
 // CLI tool specific
 // =================
 
-enum {
+enum : uint8_t {
         KERR_NOT = 0U,
         KERR_PRE,
         KERR_008,

@@ -5,10 +5,10 @@
 # Goal:     Run clang analyser; replace scan-build not working with CMake
 #           and use clang-tidy as linter tool.
 #
-#           Usage:
-#               alias run-analyser='$PATH_UKOS_X_PACKAGE/Tools/UNIX_Tools/clang-analyser/analyser.sh'
-#               cd variant
-#               run-analyser
+# Usage:
+#           alias run-analyser='$PATH_UKOS_X_PACKAGE/Tools/UNIX_Tools/clang-analyser/analyser.sh'
+#           cd variant
+#           run-analyser
 
 emulate -L zsh
 setopt ERR_EXIT NO_UNSET PIPE_FAIL EXTENDED_GLOB

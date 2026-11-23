@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     mpyt library.
- *           uKOS-X interface for MicroPython (www.MicroPython.com).
+ * Goal:    mpyt library.
+ *          uKOS-X interface for MicroPython (www.MicroPython.com).
  */
 
 // Needed to support dprintf

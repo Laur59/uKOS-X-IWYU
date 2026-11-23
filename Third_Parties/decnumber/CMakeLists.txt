@@ -34,7 +34,7 @@
 # Build outputs:
 #   - Library/decnumber/*/libdecnumber.a
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 project(decnumber_Package
     DESCRIPTION "decnumber filesystem package with upstream source fetch"
@@ -81,10 +81,13 @@ FetchContent_Declare(
     SOURCE_DIR     ${CMAKE_CURRENT_SOURCE_DIR}/decnumber-current
     GIT_SHALLOW    OFF  # We need full history to checkout specific commit
     GIT_PROGRESS   TRUE
-    EXCLUDE_FROM_ALL TRUE  # Don't add upstream targets to default build
+    # Fetch only: Construction/<CORE> compiles the sources itself, so upstream's
+    # CMakeLists.txt (cmake_minimum_required 3.9, deprecated in CMake 4) must not
+    # be processed. A SOURCE_SUBDIR without a CMakeLists.txt skips add_subdirectory().
+    SOURCE_SUBDIR  fetch-only
 )
 
-# Make the content available (upstream CMakeLists.txt is processed but targets excluded)
+# Make the content available (download and checkout only, no add_subdirectory)
 FetchContent_MakeAvailable(decnumber_Upstream)
 
 message(STATUS "decnumber source fetched to: ${CMAKE_CURRENT_SOURCE_DIR}/decnumber-current")

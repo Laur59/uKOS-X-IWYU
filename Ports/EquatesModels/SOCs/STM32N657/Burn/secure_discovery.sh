@@ -7,8 +7,8 @@
 #           script mainly generated with chatgpt.
 #           This is for discovery boards.
 #
-#           - Usage:
-#             ./secure_discovery.sh
+# Usage:
+#           ./secure_discovery.sh
 #
 #           The ST-Link used is the one whose firmware reports the board
 #           name STM32N6570-DK, so a Nucleo_N657 may stay attached.
@@ -51,55 +51,9 @@ if [[ ! -x "${STM32_PROGRAMMER_SIG}" ]]; then
     exit 1
 fi
 
-# Select the ST-Link of this board by the board name its firmware reports and
-# set SN. Both N657 boards report the same device, so the device name cannot
-# tell them apart. "-l st" only enumerates the probes: it connects to no
-# target, so no attached board is reset. Only the probe list is parsed: the
-# UART section after it repeats "Board Name" and "ST-LINK SN" for every
-# ST-Link VCOM port, name first.
+# Select the ST-Link of this board by the board name its firmware reports
 
-find_probe() {
-    local listing line sn='' in_list=0
-    local -a probes matches
-
-    listing=$("${STM32_PROGRAMMER_CLI}" -l st 2>&1 | sed $'s/\e\\[[0-9;]*m//g') || true
-
-    for line in "${(@f)listing}"; do
-        if [[ "${line}" == *'ST-LINK Probes List'* ]]; then
-            in_list=1
-        elif (( ! in_list )); then
-            continue
-        elif [[ "${line}" =~ '^(-----|=====)' ]]; then
-            break
-        elif [[ "${line}" =~ 'ST-LINK SN *: *([^[:space:]]+)' ]]; then
-            sn="${match[1]}"
-        elif [[ "${line}" =~ 'Board Name *: *([^[:space:]]+)' ]]; then
-            probes+=("${sn}  ${match[1]}")
-            if [[ "${match[1]}" == "${BOARD_NAME}" ]]; then
-                matches+=("${sn}")
-            fi
-        fi
-    done
-
-    if (( ${#matches} == 1 )); then
-        SN="${matches[1]}"
-        print "ST-Link ${SN} (${BOARD_NAME})"
-        return 0
-    fi
-
-    if (( ${#matches} == 0 )); then
-        print -u2 "Error: no ST-Link reports the board name ${BOARD_NAME}."
-    else
-        print -u2 "Error: several ST-Links report the board name ${BOARD_NAME}: ${matches[*]}"
-    fi
-    if (( ${#probes} == 0 )); then
-        print -u2 "No ST-Link detected."
-    else
-        print -u2 "Connected ST-Links:"
-        printf '  %s\n' "${probes[@]}" >&2
-    fi
-    exit 1
-}
+source "${SCRIPT_PATH}/find_probe.zsh"
 
 find_probe
 
@@ -107,6 +61,15 @@ find_probe
 "${STM32_PROGRAMMER_SIG}" -s -bin "${APPL}.bin" -nk -of 0x80000000 -t fsbl -o "${APPL}-trusted.bin" -hv 2.3 -dump "${APPL}-trusted.bin" -align
 
 chmod +w "${BOOT}-trusted.bin" "${APPL}-trusted.bin"
+
+# Reset through the ST-Link's NRST first. In development boot (BOOT1 = 1)
+# the core then waits in the boot ROM with the debug port open: a running
+# image refuses a hot-plug attach while idle sleeps in WFI, and gets in the
+# external loader's way when awake. The connection under reset reports an
+# error by design (the ROM does not run anything for it); it is ignored.
+
+"${STM32_PROGRAMMER_CLI}" -c port=SWD sn="${SN}" mode=UR reset=HWrst ap=1 > /dev/null 2>&1 || true
+sleep 1
 
 "${STM32_PROGRAMMER_CLI}" -c port=SWD sn="${SN}" mode=HOTPLUG ap=1 -el "${STM32_PROGRAMMER_BIN}/ExternalLoader/MX66UW1G45G_STM32N6570-DK.stldr" -e all
 "${STM32_PROGRAMMER_CLI}" -c port=SWD sn="${SN}" mode=HOTPLUG ap=1 -el "${STM32_PROGRAMMER_BIN}/ExternalLoader/MX66UW1G45G_STM32N6570-DK.stldr" -d "${BOOT}-trusted.bin" 0x70000000 -v

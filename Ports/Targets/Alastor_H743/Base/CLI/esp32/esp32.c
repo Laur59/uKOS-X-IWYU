@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     This tool allows to control the ESP32 Alastor chip.
- *           !!! This tool is Alastor specific.
+ * Goal:    This tool allows to control the ESP32 Alastor chip.
+ *          !!! This tool is Alastor specific.
  */
 
 #include <stdint.h>

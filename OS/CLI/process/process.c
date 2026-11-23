@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     List the installed processes.
+ * Goal:    List the installed processes.
  */
 
 #include <inttypes.h>

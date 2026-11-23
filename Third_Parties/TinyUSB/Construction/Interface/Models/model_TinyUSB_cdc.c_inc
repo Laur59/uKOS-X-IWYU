@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Model for the interface for "TinyUSB cdc" device.
+ * Goal:    Model for the interface for "TinyUSB cdc" device.
  */
 
 #define KCONNECTED      true
@@ -12,7 +12,10 @@
 
 #include    "TinyUSB_interface.h"
 #include    "cdc/cdc_device.h"
+#include    "cdc0/cdc0.h"
+#include    "cdc1/cdc1.h"
 #include    "kern/kern.h"
+#include    "os_errors.h"
 #include    "record/record.h"
 
 #define KPORT0          0

@@ -3,11 +3,11 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Low level init for the uKOS-X Nucleo_N657_Cortex-M55 module.
+ * Goal:    Low level init for the uKOS-X Nucleo_N657_Cortex-M55 module.
  *
- *           !!! This code HAS not to contain static data.
- *           !!! It is called before to copy and to initialise
- *           !!! the variable into the RAM.
+ *          !!! This code HAS not to contain static data.
+ *          !!! It is called before to copy and to initialise
+ *          !!! the variable into the RAM.
  */
 
 #include "init.h"
@@ -102,6 +102,10 @@ void    init_init(void) {
  * - The FSBL load only 64K
  *   - This third stage boot copy the remaining bytes
  *     For the moment, it is copied a fixed length
+ * - Nothing to copy when XSPI2 is not memory-mapped
+ *   - Development boot (BOOT1 = 1): the boot ROM ran no FSBL,
+ *     the debugger loaded the whole image into the SRAM, and a read
+ *     of the unmapped external flash would hang the bus
  *
  *   !!! Mandatory to use MMIO = Memory-Mapped I/O (volatile)
  *   to avoid the usage of memcpy.
@@ -113,6 +117,14 @@ static  void    local_Boot_thirdStageBoot(void) {
                 const   size_t      lnFLASH = (size_t)((uintptr_t)linker_enCODE - (uintptr_t)linker_stCODE);
     volatile    const   uint8_t     *from = (volatile const uint8_t *)(0x70100000U + 0x10000U);
     volatile            uint8_t     *to   = (volatile       uint8_t *)(0x34000000U + 0x10000U);
+
+// Development boot: the image is already complete
+// (the clock is tested first: XSPI2 reads only once it is enabled)
+
+    if (((REG(RCC)->AHB5ENR & RCC_AHB5ENR_XSPI2EN) == 0U)
+     || ((REG(XSPI2)->CR & XSPI_CR_FMODE) != XSPI_CR_FMODE)) {
+        return;
+    }
 
 // Third boot stage (if the lnFLASH > 64K)
 
@@ -199,6 +211,14 @@ static  void    local_PWR_Configuration(void) {
 
     REG(RCC)->AHB4ENR |= RCC_AHB4ENR_PWREN;
     STRONG_BARRIER;
+
+// Supply configuration: VDDCORE from the external SMPS of the board
+// The FSBL writes it in a flash boot; in development boot after a power-on
+// nothing does, and the voltage levels are never reported ready (ACTVOSRDY,
+// then VOSRDY). It survives a system reset, which hid it after a flash boot
+
+    REG(PWR)->CR1 &= ~PWR_CR1_SDEN;
+    while ((REG(PWR)->VOSCR & PWR_VOSCR_ACTVOSRDY) == 0U) { ; }
 
     REG(PWR)->VOSCR |= PWR_VOSCR_VOS;
     while ((REG(PWR)->VOSCR & PWR_VOSCR_VOSRDY) == 0U) { ; }
@@ -330,15 +350,15 @@ static  void    local_GPIO_Configuration(void) {
 // PA10, IN,  50-MHz, Pull-down --------    AF15
 // PA11, IN,  50-MHz, Pull-down --------    AF15
 // PA12, IN,  50-MHz, Pull-down --------    AF15
-// PA13, IN,  50-MHz, Pull-down --------    AF15
-// PA14, IN,  50-MHz, Pull-down --------    AF15
+// PA13, AL,  50-MHz, Pull-up   SWDIO       AF00
+// PA14, AL,  50-MHz, Pull-down SWCLK       AF00
 // PA15, IN,  50-MHz, Pull-down --------    AF15
 
 //             15  14  13  12  11  10   9   8   7   6   5   4   3   2   1   0
-    CNFGPIO(A,KIN,KIN,KIN,KIN,KIN,KAL,KIN,KIN,KOU,KIN,KIN,KIN,KIN,KIN,KIN,KIN,
+    CNFGPIO(A,KIN,KAL,KAL,KIN,KIN,KAL,KIN,KIN,KOU,KIN,KIN,KIN,KIN,KIN,KIN,KIN,
               K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,K50,
-              KPD,KPD,KPD,KPD,KPU,KPU,KPD,KPD,KNO,KPD,KPD,KPD,KPD,KPD,KPD,KPD,
-              A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,
+              KPD,KPD,KPU,KPD,KPU,KPU,KPD,KPD,KNO,KPD,KPD,KPD,KPD,KPD,KPD,KPD,
+              A15,A00,A00,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,A15,
               KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,KPP,
               0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U);
 
@@ -709,6 +729,16 @@ static  void    local_RCC_Configuration(void) {
                       | ((KCFG_IC4INT_DIV - 1U) * RCC_IC4CFGR_IC4INT_0);
     STRONG_BARRIER;                                             //
     REG(RCC)->DIVENR |= RCC_DIVENR_IC4EN;                       //
+    (void)(REG(RCC)->DIVENR);                                   //
+
+// System clock (IC6 mux) (for NPU)
+// SYSSW switches IC2, IC6 and IC11 together: without IC6 the
+// system clock stays on HSI unless the FSBL had enabled it
+
+    REG(RCC)->IC6CFGR = (KCFG_IC6SEL * RCC_IC6CFGR_IC6SEL_0)
+                      | ((KCFG_IC6INT_DIV - 1U) * RCC_IC6CFGR_IC6INT_0);
+    STRONG_BARRIER;                                             //
+    REG(RCC)->DIVENR |= RCC_DIVENR_IC6EN;                       //
     (void)(REG(RCC)->DIVENR);                                   //
 
 // System clock (IC11 mux) (for AXISRAM3..6)

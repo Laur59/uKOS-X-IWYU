@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
 #
-# Goal: script for burning the arm flash via the dfu-util.
+# Goal:     script for burning the arm flash via the dfu-util.
 #
 # Usage:
-#       ./dfu-util.sh
+#           ./dfu-util.sh
 
 set -e
 

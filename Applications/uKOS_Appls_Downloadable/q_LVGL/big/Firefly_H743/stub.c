@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Demo of a C application.
- *           Interface between the lvgl and the hardware.
+ * Goal:    Demo of a C application.
+ *          Interface between the lvgl and the hardware.
  */
 
 #include "stub.h"

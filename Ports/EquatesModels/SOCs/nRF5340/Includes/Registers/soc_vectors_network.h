@@ -2,10 +2,10 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Indirect Exception Vectors for Cortex_M33.
- *           The "reset" exception is not considered. The indirect table
- *           is reserved in the first.c file.
- *           Generated using the .svd description
+ * Goal:    Indirect Exception Vectors for Cortex_M33.
+ *          The "reset" exception is not considered. The indirect table
+ *          is reserved in the first.c file.
+ *          Generated using the .svd description
  */
 
 #pragma once

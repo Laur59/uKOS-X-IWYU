@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2026 Laurent von Allmen
  *
- * Goal:     Picobin file.
+ * Goal:    Picobin file.
  *
  *   (c) 2020 Raspberry Pi (Trading) Ltd
  *   -----------------------------------

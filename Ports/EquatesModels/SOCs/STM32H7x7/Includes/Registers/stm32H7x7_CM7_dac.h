@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32H7x7_CM7_dac equates.
+ * Goal:    stm32H7x7_CM7_dac equates.
  */
 
 #pragma once

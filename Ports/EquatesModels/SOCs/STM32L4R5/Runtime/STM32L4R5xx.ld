@@ -2,10 +2,10 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Specs of STM32L4R5xx.
- *           References:
- *           - DS12023 Rev 4, p. 20 * Datasheet
- *           - RM0432 Rev 6, p. 92 * STM32L4+ Serie advanced Arm®-based 32-bit MCUs
+ * Goal:    Specs of STM32L4R5xx.
+ *          References:
+ *          - DS12023 Rev 4, p. 20 * Datasheet
+ *          - RM0432 Rev 6, p. 92 * STM32L4+ Serie advanced Arm®-based 32-bit MCUs
  */
 
 stm_stINTFLASH          = 0x08000000;                                               /* 0x08000000: starting address of internal flash of SOC    */

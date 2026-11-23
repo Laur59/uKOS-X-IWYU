@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:        startUp process * execute some important initialisations
+ * Goal:    startUp process * execute some important initialisations
  *          before jumping to the selected function.
  */
 

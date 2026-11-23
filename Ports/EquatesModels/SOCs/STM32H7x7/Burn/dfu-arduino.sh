@@ -8,8 +8,8 @@
 #           The CM7 image goes to 0x08040000 (behind the bootloader),
 #           the CM4 image to 0x08100000.
 #
-#           - Usage (from the build or the Artefacts directory of a variant):
-#             ./dfu-arduino.sh
+# Usage (from the build or the Artefacts directory of a variant):
+#           ./dfu-arduino.sh
 
 set -e
 

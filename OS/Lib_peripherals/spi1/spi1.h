@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     spi1 manager.
+ * Goal:    spi1 manager.
  */
 
 #pragma once

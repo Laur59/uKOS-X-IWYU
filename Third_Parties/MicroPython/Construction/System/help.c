@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     uKOS help
+ * Goal:    uKOS help
  */
 
 #include    "py/builtin.h"

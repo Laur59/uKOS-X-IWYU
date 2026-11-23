@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     stub for the connection of the "imu" manager to the lsm9ds1, spi2 device.
+ * Goal:    stub for the connection of the "imu" manager to the lsm9ds1, spi2 device.
  */
 
 #include <stdint.h>
@@ -20,7 +20,7 @@
 #define model_lsM9ds1imu_configure  stub_imu_configure
 #define model_lsM9ds1imu_read       stub_imu_read
 
-enum {
+enum : uint8_t {
         KIMU_INIT = 0U,
         KIMU_RESERVE,
         KIMU_RELEASE,

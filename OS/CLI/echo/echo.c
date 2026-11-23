@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     echo tool; echo from a Serial Communication Manager.
+ * Goal:    echo tool; echo from a Serial Communication Manager.
  */
 
 #include <stdint.h>

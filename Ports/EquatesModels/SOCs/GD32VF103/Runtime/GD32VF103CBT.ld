@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Specs of GD32VF103CBT.
- *           References:
- *           - GD32VF103 RISC-V 32-bit MCU Rev 1.2, p. 28 * User Manual
+ * Goal:    Specs of GD32VF103CBT.
+ *          References:
+ *          - GD32VF103 RISC-V 32-bit MCU Rev 1.2, p. 28 * User Manual
  */
 
 gd_stINTFLASH           = 0x08000000;                                               /* 0x08000000: starting address of internal flash of SOC    */

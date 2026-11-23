@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Image viewer.
- *           This tool allows to send a simulated image via the uvc0 manager.
+ * Goal:    Image viewer.
+ *          This tool allows to send a simulated image via the uvc0 manager.
  */
 
 #pragma once

@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     stub for the connection of the "sdcard" manager with the spi1 device.
+ * Goal:    stub for the connection of the "sdcard" manager with the spi1 device.
  */
 
 #include <stdint.h>
@@ -25,7 +25,7 @@
 #define model_sdcard_write          stub_sdcard_write
 #define model_sdcard_ioctl          stub_sdcard_ioctl
 
-enum {
+enum : uint8_t {
         KSDCARD_INIT = 0U,
         KSDCARD_RELEASE,
         KSDCARD_SELECT,
@@ -103,7 +103,7 @@ static  void    cb_speed(uint32_t speed) {
  */
 static  bool    cb_isPresent(void) {
 
-    return (GPIOG->IDR & (1U<<BNO_SDCARD)) == 0U;
+    return (GPIOG->IDR & (1U << BSDCARD_INSERTED)) == 0U;
 }
 
 /*

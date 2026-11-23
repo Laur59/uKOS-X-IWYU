@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
  *
- * Goal:        Linker description for the uKOS-X system.
+ * Goal:    Linker description for the uKOS-X system.
  *          Privileged only support
  *
  *                       CODE

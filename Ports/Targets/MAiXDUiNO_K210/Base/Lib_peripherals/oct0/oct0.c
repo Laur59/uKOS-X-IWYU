@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Octo SPI manager (for lcd).
+ * Goal:    Octo SPI manager (for lcd).
  */
 
 #include "oct0.h"

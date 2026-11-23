@@ -3,8 +3,8 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     crt0 for the uKOS-X system.
- *           Privileged only support
+ * Goal:    crt0 for the uKOS-X system.
+ *          Privileged only support
  *
  *                       CODE
  * linker_stTEXT         +-----------------+

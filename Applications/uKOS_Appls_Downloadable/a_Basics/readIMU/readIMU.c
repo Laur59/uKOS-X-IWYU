@@ -107,7 +107,7 @@ MODULE(
 );
 #endif
 
-enum {
+enum : uint8_t {
         KX_AXIS = 0U,
         KY_AXIS,
         KZ_AXIS,

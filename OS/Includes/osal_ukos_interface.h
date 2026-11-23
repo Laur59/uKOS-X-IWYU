@@ -2,15 +2,15 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Osal kernel interface for standalone libraries.
+ * Goal:    Osal kernel interface for standalone libraries.
  *
- *           This file export the major kernel components necessary to
- *           build standalone libraries that use the kernel.
+ *          This file export the major kernel components necessary to
+ *          build standalone libraries that use the kernel.
  *
- *           Tipically, the following components are needed:
- *           mbox
- *           sema
- *           mutx
+ *          Tipically, the following components are needed:
+ *          mbox
+ *          sema
+ *          mutx
  */
 
 #pragma once
@@ -19,6 +19,16 @@
 // the real kernel headers.
 #ifndef UKOS_S
 #include "types.h"
+
+// The memo
+// --------
+
+typedef enum {
+            KMEMO_ALIGN_4 = 0u,                                 // Alignment 4-bytes
+            KMEMO_ALIGN_8,                                      // Alignment 8-bytes (default)
+            KMEMO_ALIGN_16,                                     // Alignment 16-bytes
+            KMEMO_ALIGN_32                                      // Alignment 32-bytes
+} memoAlignement_t;
 
 // Some necessary equates
 // ----------------------
@@ -59,7 +69,7 @@ struct  obje {
 
 // Priorities
 
-typedef enum {
+typedef enum : uint8_t {
         KKERN_PRIORITY_HIGH_Reserved = 0U,                      // 00 - High priority (highest priority)
         KKERN_PRIORITY_HIGH_01,                                 //
         KKERN_PRIORITY_HIGH_02,                                 //
@@ -151,21 +161,21 @@ struct spec {
 
 // Stacks (oStackMode)
 
-enum {
+enum : uint8_t {
             KPROC_STACK_STATIC  = 0U,                                                       // KPROC_STACK_STATIC = static stack allocation
             KPROC_STACK_DYNAMIC                                                             // KPROC_STACK_DYNAMIC = dynamic stack allocation
 };
 
 // Kind of process (oKind)
 
-enum {
+enum : uint8_t {
             KPROC_NORMAL = 0U,                                                              // KPROC_NORMAL = normal process
             KPROC_DAEMON                                                                    // KPROC_DAEMON = daemon process
 };
 
 // Privilege mode (oMode)
 
-enum {
+enum : uint8_t {
             KPROC_USER = 0U,                                                                // KPROC_USER = process running in a user space
             KPROC_PRIVILEGED                                                                // KPROC_PRIVILEGED = process running in a privileged space
 };
@@ -316,4 +326,14 @@ extern  int32_t kern_killMailbox(mbox_t *handle);
 extern  int32_t kern_readMailbox(mbox_t *handle, void **message, uint32_t *size, uint32_t timeout);
 extern  int32_t kern_writeMailbox(mbox_t *handle, void *message, uint32_t size, uint32_t timeout);
 extern  int32_t kern_killMailbox(mbox_t *handle);
+
+extern  void    memo_free(void *address);
+
+#if ((uKOS_COMPILER_VERSION > 110200) && (!defined(__clang__)))
+[[gnu::malloc, gnu::malloc(memo_free, 1), gnu::alloc_size(2)]]
+extern  void    *memo_malloc(memoAlignement_t memoAlignement, uint32_t size, const char_t *identifier);
+
+#else
+extern  void    *memo_malloc(memoAlignement_t memoAlignement, uint32_t size, const char_t *identifier);
+#endif
 #endif

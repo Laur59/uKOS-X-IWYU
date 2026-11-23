@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
  *
- * Goal:        Linker description for uKOS-X applications.
+ * Goal:    Linker description for uKOS-X applications.
  *          User only support
  *
  *                   CODE
@@ -36,5 +36,7 @@ MEMORY {
     prgm_code (rx)  : ORIGIN = 0x70800000, LENGTH = 6M
     prgm_data (rwx) : ORIGIN = 0x70E00000, LENGTH = 2M
 }
+
+PROVIDE(aStart = ORIGIN(prgm_code));
 
 INCLUDE     application.ld

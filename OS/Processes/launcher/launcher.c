@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     launcher process; launch all the defined daemon & processes.
+ * Goal:    launcher process; launch all the defined daemon & processes.
  */
 
 #include <stdint.h>

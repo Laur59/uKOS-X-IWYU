@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     battery_common equates.
+ * Goal:    battery_common equates.
  */
 
 #pragma once

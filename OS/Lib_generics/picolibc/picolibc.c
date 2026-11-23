@@ -2,13 +2,13 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2026 Laurent von Allmen
  *
- * Goal:     picolibc interface for modern C compilers (GCC 14+, Clang 21+).
+ * Goal:    picolibc interface for modern C compilers (GCC 14+, Clang 21+).
  *
- *           This module provides the integration layer between picolibc
- *           and uKOS-X kernel services. It implements:
- *           - I/O redirection to serial device managers
- *           - Memory allocation wrapping to uKOS-X memo_malloc
- *           - System call implementations
+ *          This module provides the integration layer between picolibc
+ *          and uKOS-X kernel services. It implements:
+ *          - I/O redirection to serial device managers
+ *          - Memory allocation wrapping to uKOS-X memo_malloc
+ *          - System call implementations
  */
 
 #include "picolibc.h"

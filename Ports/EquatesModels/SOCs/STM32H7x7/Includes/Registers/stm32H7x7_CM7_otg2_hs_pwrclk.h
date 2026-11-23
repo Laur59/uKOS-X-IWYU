@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32H7x7_CM7_otg2_hs_pwrclk equates.
+ * Goal:    stm32H7x7_CM7_otg2_hs_pwrclk equates.
  */
 
 #pragma once

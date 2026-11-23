@@ -4,7 +4,7 @@
 # uKOS-X build system
 # Builds MicroPython library for RV32IMAC
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 # Include common MicroPython RISC-V build setup
 include(${CMAKE_CURRENT_LIST_DIR}/../cmake/common-setup-rv32.cmake)

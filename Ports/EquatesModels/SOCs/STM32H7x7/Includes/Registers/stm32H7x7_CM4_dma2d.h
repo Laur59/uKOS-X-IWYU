@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32H7x7_CM4_dma2d equates.
+ * Goal:    stm32H7x7_CM4_dma2d equates.
  */
 
 #pragma once

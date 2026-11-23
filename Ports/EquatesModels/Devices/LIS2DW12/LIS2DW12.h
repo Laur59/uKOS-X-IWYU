@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     ST LIS2DW12 accelerometer equates.
+ * Goal:    ST LIS2DW12 accelerometer equates.
  */
 
 #pragma once

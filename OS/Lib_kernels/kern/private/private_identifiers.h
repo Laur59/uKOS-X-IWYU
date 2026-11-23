@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Kern - Object string identifiers management.
+ * Goal:    Kern - Object string identifiers management.
  *
- *           Private uKernel variables.
+ *          Private uKernel variables.
  */
 
 #pragma once

@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Give the battery information.
+ * Goal:    Give the battery information.
  */
 
 #include <stdint.h>

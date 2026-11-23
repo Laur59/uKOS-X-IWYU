@@ -3,14 +3,14 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Preliminary test of the ipi.
+ * Goal:    Preliminary test of the ipi.
  *
- *           core 0                  core 1
- *           test_ipi -generate      counter[core 1]++
- *           counter[core 0]++       test_ipi -generate
+ *          core 0                  core 1
+ *          test_ipi -generate      counter[core 1]++
+ *          counter[core 0]++       test_ipi -generate
  *
- *           test_ipi -display       test_ipi -display
- *           counter[core 0]         counter[core 1]
+ *          test_ipi -display       test_ipi -display
+ *          counter[core 0]         counter[core 1]
  */
 
 #define     _POSIX_C_SOURCE     200809L

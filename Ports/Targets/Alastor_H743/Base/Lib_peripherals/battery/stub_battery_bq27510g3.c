@@ -3,8 +3,8 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     stub for the connection of the "bat0" manager to the battery,
- *           bq27510g3 device.
+ * Goal:    stub for the connection of the "bat0" manager to the battery,
+ *          bq27510g3 device.
  */
 
 #include <stdint.h>
@@ -24,7 +24,7 @@
 #define model_bq27510g3_init    stub_battery_init
 #define model_bq27510g3_read    stub_battery_read
 
-enum {
+enum : uint8_t {
         KBAT_VOLTAGE = 0U,
         KBAT_CURRENT,
         KBAT_TEMPERATURE,

@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     mcore process; multi-core layer via mbox & asmp.
- *           For the moment, this layer is limited to 2 cores.
+ * Goal:    mcore process; multi-core layer via mbox & asmp.
+ *          For the moment, this layer is limited to 2 cores.
  */
 
 #include <stdint.h>

@@ -3,8 +3,8 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Demo of a C application.
- *           uKOS-X team image.
+ * Goal:    Demo of a C application.
+ *          uKOS-X team image.
  */
 
 #pragma once

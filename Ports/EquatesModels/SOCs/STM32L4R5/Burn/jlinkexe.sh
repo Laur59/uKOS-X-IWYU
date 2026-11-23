@@ -4,8 +4,8 @@
 #
 # Goal:     script for burning the arm flash via the jlinkexe.
 #
-#           - Usage:
-#             ./jlinkexe.sh
+# Usage:
+#           ./jlinkexe.sh
 
 set -e
 

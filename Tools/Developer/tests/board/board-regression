@@ -382,7 +382,8 @@ def run(args, sessions):
             res = {"id": tid, "cli": test["cli"], "cmd": test["cmd"]}
             results.append(res)
             skip = skip_reason(test, modules, args.have, args.allow_unsafe,
-                               False, args.allow_poison, args.allow_terminal)
+                               False, args.allow_poison, args.allow_terminal,
+                               board=ident.get("Board"))
             if not skip and (args.no_reset or not sn):
                 skip = "needs a reset afterwards: %s" % (
                     "--no-reset" if args.no_reset else "no probe")
@@ -423,7 +424,7 @@ def run(args, sessions):
         results.append(res)
 
         skip = skip_reason(test, modules, args.have, args.allow_unsafe, False,
-                           args.allow_poison)
+                           args.allow_poison, board=ident.get("Board"))
         if skip:
             res.update(result="skip", error=skip)
             continue

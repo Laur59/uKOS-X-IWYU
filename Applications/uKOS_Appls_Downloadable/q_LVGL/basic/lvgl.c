@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Demo of a C application.
- *           Management of the LVGL.
+ * Goal:    Demo of a C application.
+ *          Management of the LVGL.
  */
 
 #include <stdint.h>

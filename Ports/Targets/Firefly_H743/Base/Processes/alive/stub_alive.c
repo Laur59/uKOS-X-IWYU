@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:        alive process * the system is working.
+ * Goal:    alive process * the system is working.
  */
 
 #include "alive/alive.h"

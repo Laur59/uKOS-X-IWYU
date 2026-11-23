@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:        Flash MX66UM1G equates.
+ * Goal:    Flash MX66UM1G equates.
  *
  *          Notes: _xSPI_   usually available for spi, quad spi, octo spi, hexa spi
  *                 _QSPI_   available for quad spi

@@ -35,7 +35,7 @@
 #
 # Supported SoCs and profiles are defined in core.list.
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 project(TinyUSB_Package
     VERSION 0.21.0
@@ -82,7 +82,7 @@ message("")
 
 # Package version and commit hash
 set(TINYUSB_VERSION "0.21.0")
-set(TINYUSB_HASH "db48be6")
+set(TINYUSB_HASH "490eb4e")
 
 message(STATUS "Fetching TinyUSB version ${TINYUSB_VERSION} (commit ${TINYUSB_HASH})")
 
@@ -171,10 +171,11 @@ if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/TinyUSB-current/lib/pico-sdk/README.m
         GIT_SHALLOW    OFF
         GIT_PROGRESS   TRUE
         UPDATE_DISCONNECTED TRUE
-        EXCLUDE_FROM_ALL  # Don't build pico-sdk targets, only fetch sources
+        # Fetch only: pico-sdk's CMakeLists.txt would run project(pico_sdk C CXX ASM)
+        # with the host compiler. A SOURCE_SUBDIR without a CMakeLists.txt skips
+        # add_subdirectory(); the sources are compiled into the TinyUSB libraries.
+        SOURCE_SUBDIR  fetch-only
     )
-    # Use MakeAvailable with EXCLUDE_FROM_ALL - we only need the sources, not to build pico-sdk
-    # The pico-sdk source files are compiled directly into TinyUSB libraries by TinyUSB.cmake
     FetchContent_MakeAvailable(pico_sdk_upstream)
 
     # Initialize pico-sdk submodules (pico-sdk has its own dependencies)

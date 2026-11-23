@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Image viewer.
- *           This tool allows to send an image via the xfer manager.
+ * Goal:    Image viewer.
+ *          This tool allows to send an image via the xfer manager.
  */
 
 #include <stdint.h>

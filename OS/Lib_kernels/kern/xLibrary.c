@@ -2,13 +2,13 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Kern - C library integration for xlib management.
+ * Goal:    Kern - C library integration for xlib management.
  *
- *           This module is responsible for C library integration with uKOS-X.
- *           For newlib: creating and swapping the impure data (_impure_ptr),
- *           and giving back what newlib allocated for a process that ends.
- *           For picolibc and llvmlibc: saving and restoring the global errno
- *           on every switch.
+ *          This module is responsible for C library integration with uKOS-X.
+ *          For newlib: creating and swapping the impure data (_impure_ptr),
+ *          and giving back what newlib allocated for a process that ends.
+ *          For picolibc and llvmlibc: saving and restoring the global errno
+ *          on every switch.
  */
 
 #include "kern/private/private_xLibrary.h"

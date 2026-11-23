@@ -4,7 +4,7 @@
 # uKOS-X build system
 # Builds LVGL library for Cortex-M85
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 # Include common build setup
 include(${CMAKE_CURRENT_LIST_DIR}/../../cmake/common-setup.cmake)

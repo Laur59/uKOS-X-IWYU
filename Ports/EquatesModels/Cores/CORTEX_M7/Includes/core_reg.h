@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     cortex_m7_core equates.
+ * Goal:    cortex_m7_core equates.
  */
 
 #pragma once

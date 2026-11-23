@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2019 Ha Thach
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Board initial set-up.
+ * Goal:    Board initial set-up.
  */
 
 #include    <stdint.h>

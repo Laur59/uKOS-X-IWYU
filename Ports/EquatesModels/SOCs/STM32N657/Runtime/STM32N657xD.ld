@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Specs of STM32N657xx.
- *           References:
- *           - RM0486 Rev 1, p. 162 * STM32N647/657xx Arm®-based 32-bit MCUs
+ * Goal:    Specs of STM32N657xx.
+ *          References:
+ *          - RM0486 Rev 1, p. 162 * STM32N647/657xx Arm®-based 32-bit MCUs
  */
 
 /* Six SRAMs are embedded, each with specific features.     */

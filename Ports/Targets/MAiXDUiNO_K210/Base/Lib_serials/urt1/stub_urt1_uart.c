@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     stub for the connection of the "urt1" manager to the uart3 device.
+ * Goal:    stub for the connection of the "urt1" manager to the uart3 device.
  */
 
 #include <stdint.h>

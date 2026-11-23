@@ -2,10 +2,10 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Specs of STM32H7x7xI.
- *           References:
- *           - DS12930 Rev 2, p. 23; Datasheet
- *           - RM0399 Rev 4, p. 136; STM32H745/755 and STM32H747/757 advanced Arm®-based 32-bit MCUs
+ * Goal:    Specs of STM32H7x7xI.
+ *          References:
+ *          - DS12930 Rev 2, p. 23; Datasheet
+ *          - RM0399 Rev 4, p. 136; STM32H745/755 and STM32H747/757 advanced Arm®-based 32-bit MCUs
  */
 
 stm_stINTFLASH_CM7      = 0x08000000;                                               /* 0x08000000: Starting address of internal flash CM7       */

@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     uKOS diskio interface to the uKOS-X devices
+ * Goal:    uKOS diskio interface to the uKOS-X devices
  */
 
 #include    "types.h"

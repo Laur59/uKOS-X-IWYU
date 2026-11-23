@@ -62,7 +62,7 @@ typedef enum    _spi_transfer_mode {
 // SPI transfer width
 // ------------------
 
-typedef enum    _spi_transfer_width {
+typedef enum    _spi_transfer_width : uint8_t {
     SPI_TRANS_CHAR  = 0x1U,                         //
     SPI_TRANS_SHORT = 0x2U,                         //
     SPI_TRANS_INT   = 0x4U                          //

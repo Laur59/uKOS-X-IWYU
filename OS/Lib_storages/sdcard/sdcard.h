@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     sdcard manager.
+ * Goal:    sdcard manager.
  */
 
 #pragma once
@@ -68,7 +68,7 @@ enum {
 
 // Provider ids
 
-enum {
+enum : uint8_t {
             KSDCARD_PANASONIC   = 0x0001u,                      // Panasonic
             KSDCARD_TOSHIBA     = 0x0002u,                      // Toshiba
             KSDCARD_SANDISK     = 0x0003u,                      // Sandisk
@@ -85,7 +85,7 @@ enum {
 
 // Card versions
 
-enum {
+enum : uint8_t {
             KSDCARD_CT_MMC      = 0x01u,                        // MMC sdcard Ver 3 (not supported)
             KSDCARD_CT_SD1      = 0x02u,                        // SDC sdcard Ver 1 (not supported)
             KSDCARD_CT_SD2      = 0x04u,                        // SDC sdcard Ver 2

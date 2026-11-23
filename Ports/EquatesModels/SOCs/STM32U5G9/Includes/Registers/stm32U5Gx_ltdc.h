@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32U5Gx_ltdc equates.
+ * Goal:    stm32U5Gx_ltdc equates.
  */
 
 #pragma once

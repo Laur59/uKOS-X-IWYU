@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32H7x3_hrtim_timb equates.
+ * Goal:    stm32H7x3_hrtim_timb equates.
  */
 
 #pragma once

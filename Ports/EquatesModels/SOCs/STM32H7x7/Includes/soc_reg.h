@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     stm32H747 and stm32H757 equates (STM32H757_S adds CRYP and HASH).
- *           Generated using the .svd description
+ * Goal:    stm32H747 and stm32H757 equates (STM32H757_S adds CRYP and HASH).
+ *          Generated using the .svd description
  */
 
 #pragma once

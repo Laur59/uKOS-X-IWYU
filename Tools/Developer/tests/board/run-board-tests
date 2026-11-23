@@ -165,7 +165,8 @@ def run(args):
             continue
 
         skip = skip_reason(test, modules, args.have, args.allow_unsafe,
-                           offline, args.allow_poison)
+                           offline, args.allow_poison,
+                           board=ctx["variant"]["board"])
 
         if skip:
             skipped += 1

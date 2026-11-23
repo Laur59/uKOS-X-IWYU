@@ -76,14 +76,14 @@ int32_t model_sdnand_init(void) {
 int32_t model_sdnand_isPresent(void) {
     int32_t     status;
 
-    #if (defined(WITH_SD_INSERTED_S))
+    #ifdef WITH_SD_INSERTED_S
     status = (cb_isPresent() == true) ? (KERR_STORAGE_NOERR) : (KERR_STORAGE_NODEV);
 
     #else
     status = KERR_STORAGE_NOERR;
     #endif
 
-    return (status);
+    return status;
 }
 
 /*
@@ -122,8 +122,8 @@ int32_t model_sdnand_initialise(sdnand_specification_t *specification) {
 // CMD8: Check voltage range and SD version
 
     if (!local_writeCommand(KCMD0_GO_IDLE_STATE, 0U, SDMMC_RESP_NONE))                      { return KERR_STORAGE_CANRE; }
-    if (!local_writeCommand(KCMD8_SEND_IF_COND, 0x000001AAu, SDMMC_RESP_SHORT))             { return KERR_STORAGE_CANRE; }
-    if ((SDMMC->RESP1R & 0xFFFu) != 0x1AAu)                                                 { return KERR_STORAGE_CANRE; }
+    if (!local_writeCommand(KCMD8_SEND_IF_COND, 0x000001AAU, SDMMC_RESP_SHORT))             { return KERR_STORAGE_CANRE; }
+    if ((SDMMC->RESP1R & 0xFFFU) != 0x1AAU)                                                 { return KERR_STORAGE_CANRE; }
 
 // ACMD41: Start device initialization process
 
@@ -158,6 +158,7 @@ int32_t model_sdnand_initialise(sdnand_specification_t *specification) {
     SDMMC->CLKCR &= ~SDMMC_CLKCR_WIDBUS;
     SDMMC->CLKCR |= (1U * SDMMC_CLKCR_WIDBUS_0);
 
+    // NOLINTNEXTLINE(readability-redundant-nested-if): MISRA C:2012 règle 13.5, pas d'effet de bord à droite de &&
     if ((specification->oCapacityStatus & KSDNAND_CT_BLOCK) == 0U) {
         if (!local_writeCommand(KCMD16_SET_BLOCKLEN, KSDNAND_SZ_SECTOR, SDMMC_RESP_SHORT)) { return KERR_STORAGE_CANRE; }
     }
@@ -175,12 +176,12 @@ int32_t model_sdnand_initialise(sdnand_specification_t *specification) {
 // Extract "Device size"
 // Extract "Speed"
 
-    specification->oVoltage = (uint16_t)((ocr>>15) & 0x1FFu);
+    specification->oVoltage = (uint16_t)((ocr>>15U) & 0x1FFU);
     if ((csd[0] & 0xC0U) == 0x40U) {
 
 // CSD v2 : SDHC / SDXC
 
-    cSize = ((uint32_t)(csd[7] & 0x3Fu)<<16U) | ((uint32_t)csd[8]<<8U) | (uint32_t)csd[9];
+    cSize = ((uint32_t)(csd[7] & 0x3FU)<<16U) | ((uint32_t)csd[8]<<8U) | (uint32_t)csd[9];
 
     specification->oSize = ((uint64_t)cSize + 1U) * 512U * 1024U;
     }
@@ -188,7 +189,7 @@ int32_t model_sdnand_initialise(sdnand_specification_t *specification) {
 
 // CSD v1 : SDSC / SD NAND
 
-    readBlLen = csd[5] & 0x0Fu;
+    readBlLen = csd[5] & 0x0FU;
     cSize     = ((uint32_t)(csd[6] & 0x03U)<<10U) | ((uint32_t)csd[7]<<2U) | ((uint32_t)(csd[8] & 0xC0U)>>6U);
     cSizeMult = ((uint32_t)(csd[9] & 0x03U)<<1U)  | ((uint32_t)(csd[10] & 0x80U)>>7U);
 
@@ -212,12 +213,12 @@ int32_t model_sdnand_initialise(sdnand_specification_t *specification) {
         case 0x7U: { speed = speed * 30U / 10U; break; }
         case 0x8U: { speed = speed * 35U / 10U; break; }
         case 0x9U: { speed = speed * 40U / 10U; break; }
-        case 0xAu: { speed = speed * 45U / 10U; break; }
-        case 0xBu: { speed = speed * 50U / 10U; break; }
-        case 0xCu: { speed = speed * 55U / 10U; break; }
-        case 0xDu: { speed = speed * 60U / 10U; break; }
-        case 0xEu: { speed = speed * 70U / 10U; break; }
-        case 0xFu: { speed = speed * 80U / 10U; break; }
+        case 0xAU: { speed = speed * 45U / 10U; break; }
+        case 0xBU: { speed = speed * 50U / 10U; break; }
+        case 0xCU: { speed = speed * 55U / 10U; break; }
+        case 0xDU: { speed = speed * 60U / 10U; break; }
+        case 0xEU: { speed = speed * 70U / 10U; break; }
+        case 0xFU: { speed = speed * 80U / 10U; break; }
         default:   { speed = speed * 10U / 10U; break; }
     }
     specification->oSpeed = speed;
@@ -255,7 +256,7 @@ int32_t model_sdnand_read(const sdnand_specification_t *specification, uint8_t *
         }
     }
 
-    return ((error) ? (KERR_STORAGE_TRANT) : (KERR_STORAGE_NOERR));
+    return (error ? KERR_STORAGE_TRANT : KERR_STORAGE_NOERR);
 }
 
 /*
@@ -279,7 +280,7 @@ int32_t model_sdnand_write(const sdnand_specification_t *specification, const ui
         }
     }
 
-    return ((error) ? (KERR_STORAGE_TRANT) : (KERR_STORAGE_NOERR));
+    return (error ? KERR_STORAGE_TRANT : KERR_STORAGE_NOERR);
 }
 
 /*
@@ -331,13 +332,13 @@ int32_t model_sdnand_ioctl(storageIoctl_t command, void *buffer) {
 static  bool    local_readBlock(uint8_t *destination, uint32_t sector) {
     uint32_t    realSector;
 
-    realSector = ((vSdNand.oCapacityStatus & KSDNAND_CT_BLOCK) != 0U) ? (sector) : (sector * KSDNAND_SZ_SECTOR);
+    realSector = ((vSdNand.oCapacityStatus & KSDNAND_CT_BLOCK) != 0U) ? sector : (sector * KSDNAND_SZ_SECTOR);
 
     if (!local_commandReady()) {
         return false;
     }
 
-    SDMMC->DTIMER = 0xFFFFFFFFu;
+    SDMMC->DTIMER = 0xFFFFFFFFU;
     SDMMC->DLENR  = KSDNAND_SZ_SECTOR;
     SDMMC->DCTRL  = (9U * SDMMC_DCTRL_DBLOCKSIZE_0) | SDMMC_DCTRL_DTDIR | SDMMC_DCTRL_DTEN;
 
@@ -375,29 +376,29 @@ static  bool    local_readSector(uint8_t *destination, uint32_t size) {
         }
 
         if ((SDMMC->STAR & (SDMMC_STAR_DTIMEOUT | SDMMC_STAR_DCRCFAIL | SDMMC_STAR_RXOVERR)) != 0U) {
-            SDMMC->ICR = 0xFFFFFFFFu;
+            SDMMC->ICR = 0xFFFFFFFFU;
             return false;
         }
 
         kern_switchFast();
         kern_readTickCount(&time[1]);
-        if ((time[1] - time[0]) >= SDMMC_TIMEOUT) { SDMMC->ICR = 0xFFFFFFFFu; return false; }
+        if ((time[1] - time[0]) >= SDMMC_TIMEOUT) { SDMMC->ICR = 0xFFFFFFFFU; return false; }
 
     }
 
     kern_readTickCount(&time[0]);
     while ((SDMMC->STAR & SDMMC_STAR_DATAEND) == 0U) {
         if ((SDMMC->STAR & (SDMMC_STAR_DTIMEOUT | SDMMC_STAR_DCRCFAIL | SDMMC_STAR_RXOVERR)) != 0U) {
-            SDMMC->ICR = 0xFFFFFFFFu;
+            SDMMC->ICR = 0xFFFFFFFFU;
             return false;
         }
 
         kern_switchFast();
         kern_readTickCount(&time[1]);
-        if ((time[1] - time[0]) >= SDMMC_TIMEOUT) { SDMMC->ICR = 0xFFFFFFFFu; return false; }
+        if ((time[1] - time[0]) >= SDMMC_TIMEOUT) { SDMMC->ICR = 0xFFFFFFFFU; return false; }
     }
 
-    SDMMC->ICR = 0xFFFFFFFFu;
+    SDMMC->ICR = 0xFFFFFFFFU;
     return true;
 }
 
@@ -410,13 +411,13 @@ static  bool    local_readSector(uint8_t *destination, uint32_t size) {
 static  bool    local_writeBlock(const uint8_t *source, uint32_t sector) {
     uint32_t    realSector;
 
-    realSector = ((vSdNand.oCapacityStatus & KSDNAND_CT_BLOCK) != 0U) ? (sector) : (sector * KSDNAND_SZ_SECTOR);
+    realSector = ((vSdNand.oCapacityStatus & KSDNAND_CT_BLOCK) != 0U) ? sector : (sector * KSDNAND_SZ_SECTOR);
 
     if (!local_commandReady()) {
         return false;
     }
 
-    SDMMC->DTIMER = 0xFFFFFFFFu;
+    SDMMC->DTIMER = 0xFFFFFFFFU;
     SDMMC->DLENR  = KSDNAND_SZ_SECTOR;
     SDMMC->DCTRL  = (9U * SDMMC_DCTRL_DBLOCKSIZE_0) | SDMMC_DCTRL_DTEN;
 
@@ -451,14 +452,14 @@ static  bool    local_writeSector(const uint8_t *source, uint32_t size) {
         }
 
         if ((SDMMC->STAR & (SDMMC_STAR_DTIMEOUT | SDMMC_STAR_DCRCFAIL | SDMMC_STAR_TXUNDERR)) != 0U) {
-            SDMMC->ICR = 0xFFFFFFFFu;
+            SDMMC->ICR = 0xFFFFFFFFU;
             return false;
         }
 
         kern_switchFast();
         kern_readTickCount(&time[1]);
         if ((time[1] - time[0]) >= SDMMC_TIMEOUT) {
-            SDMMC->ICR = 0xFFFFFFFFu;
+            SDMMC->ICR = 0xFFFFFFFFU;
             return false;
         }
 
@@ -467,19 +468,19 @@ static  bool    local_writeSector(const uint8_t *source, uint32_t size) {
     kern_readTickCount(&time[0]);
     while ((SDMMC->STAR & SDMMC_STAR_DATAEND) == 0U) {
         if ((SDMMC->STAR & (SDMMC_STAR_DTIMEOUT | SDMMC_STAR_DCRCFAIL | SDMMC_STAR_TXUNDERR)) != 0U) {
-            SDMMC->ICR = 0xFFFFFFFFu;
+            SDMMC->ICR = 0xFFFFFFFFU;
             return false;
         }
 
         kern_switchFast();
         kern_readTickCount(&time[1]);
         if ((time[1] - time[0]) >= SDMMC_TIMEOUT) {
-            SDMMC->ICR = 0xFFFFFFFFu;
+            SDMMC->ICR = 0xFFFFFFFFU;
             return false;
         }
     }
 
-    SDMMC->ICR = 0xFFFFFFFFu;
+    SDMMC->ICR = 0xFFFFFFFFU;
     return true;
 }
 
@@ -493,7 +494,7 @@ static  void    local_clockSpeed(uint32_t speed) {
     uint32_t    div = (sdmmcKernelClock + ((2U * speed) - 1U)) / (2U * speed);
 
     if (div == 0U)    { div = 1U;     }
-    if (div > 0x3FFu) { div = 0x3FFu; }
+    if (div > 0x3FFU) { div = 0x3FFU; }
 
 // Power-off
 // Set the clock to xxx-MHz
@@ -515,10 +516,10 @@ static bool local_writeCommand(uint32_t command, uint32_t argument, uint32_t res
     uint64_t    time[2];
     uint32_t    status;
 
-    SDMMC->ICR  = 0xFFFFFFFFu;
+    SDMMC->ICR  = 0xFFFFFFFFU;
     SDMMC->ARGR = argument;
 
-    SDMMC->CMDR = (command & 0x3Fu) | (response * SDMMC_CMDR_WAITRESP_0) | SDMMC_CMDR_CPSMEN;
+    SDMMC->CMDR = (command & 0x3FU) | (response * SDMMC_CMDR_WAITRESP_0) | SDMMC_CMDR_CPSMEN;
     kern_readTickCount(&time[0]);
 
     do {
@@ -531,28 +532,28 @@ static bool local_writeCommand(uint32_t command, uint32_t argument, uint32_t res
         kern_readTickCount(&time[1]);
 
         if ((time[1] - time[0]) >= SDMMC_TIMEOUT) {
-            SDMMC->ICR = 0xFFFFFFFFu;
+            SDMMC->ICR = 0xFFFFFFFFU;
             return false;
         }
 
     } while (true);
 
     if ((status & SDMMC_STAR_CTIMEOUT) != 0U) {
-        SDMMC->ICR = 0xFFFFFFFFu;
+        SDMMC->ICR = 0xFFFFFFFFU;
         return false;
     }
 
     if ((response == SDMMC_RESP_NONE) && ((status & SDMMC_STAR_CMDSENT) != 0U)) {
-        SDMMC->ICR = 0xFFFFFFFFu;
+        SDMMC->ICR = 0xFFFFFFFFU;
         return true;
     }
 
     if ((command != KACMD41_SD_SEND_OP_COND) && ((status & SDMMC_STAR_CCRCFAIL) != 0U)) {
-        SDMMC->ICR = 0xFFFFFFFFu;
+        SDMMC->ICR = 0xFFFFFFFFU;
         return false;
     }
 
-    SDMMC->ICR = 0xFFFFFFFFu;
+    SDMMC->ICR = 0xFFFFFFFFU;
     return true;
 }
 
@@ -569,7 +570,7 @@ static  bool    local_commandReady(void) {
         if (!local_writeCommand(KCMD13_SEND_STATUS, vRca, SDMMC_RESP_SHORT)) { return false; }
 
         status = SDMMC->RESP1R;
-        if (((status & 0x00000100U) != 0U) && (((status>>9U) & 0x0Fu) == 4U))        { return true;  }
+        if (((status & 0x00000100U) != 0U) && (((status>>9U) & 0x0FU) == 4U))        { return true;  }
 
         kern_switchFast();
         kern_readTickCount(&time[1]);
@@ -597,7 +598,7 @@ static  bool    local_readCSD(uint8_t csd[16]) {
         csd[(i * 4U) + 0U] = (uint8_t)(r[i]>>24U);
         csd[(i * 4U) + 1U] = (uint8_t)(r[i]>>16U);
         csd[(i * 4U) + 2U] = (uint8_t)(r[i]>>8U);
-        csd[(i * 4U) + 3U] = (uint8_t)(r[i]);
+        csd[(i * 4U) + 3U] = (uint8_t)r[i];
     }
     return true;
 }
@@ -622,7 +623,7 @@ static  bool    local_readCID(uint8_t cid[16]) {
         cid[(i * 4U) + 0U] = (uint8_t)(r[i]>>24U);
         cid[(i * 4U) + 1U] = (uint8_t)(r[i]>>16U);
         cid[(i * 4U) + 2U] = (uint8_t)(r[i]>>8U);
-        cid[(i * 4U) + 3U] = (uint8_t)(r[i]);
+        cid[(i * 4U) + 3U] = (uint8_t)r[i];
     }
     return true;
 }

@@ -3,7 +3,8 @@
 This guide provides comprehensive instructions for building embedded system targets using
 CMake, supporting both LLVM and GCC toolchains with various configuration options.
 
-**CMake 3.31 or newer is required** — the presets use schema version 10.
+**CMake 4.0 or newer is required** — every build (system, applications and third-party
+libraries) declares it, and the presets use schema version 10.
 
 ## Prerequisites
 

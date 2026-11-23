@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     This tool allows to fill a memory with a pattern.
+ * Goal:    This tool allows to fill a memory with a pattern.
  */
 
 #include <stdint.h>

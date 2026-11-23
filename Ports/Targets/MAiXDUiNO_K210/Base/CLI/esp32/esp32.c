@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     This tool allows to control the ESP32 Maixduino chip.
- *           !!! This tool is Maixduino specific.
+ * Goal:    This tool allows to control the ESP32 Maixduino chip.
+ *          !!! This tool is Maixduino specific.
  */
 
 #include <stdint.h>

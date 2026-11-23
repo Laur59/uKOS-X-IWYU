@@ -35,7 +35,7 @@
 #   - Library/FatFs/*/libFatFs.a
 #   - Library/FatFs/include/source/*.h
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 project(FatFs_Package
     VERSION 0.16
@@ -105,6 +105,7 @@ add_custom_target(FatFs_Fetch_Complete
 set(FILES_TO_REMOVE
     "${CMAKE_CURRENT_SOURCE_DIR}/FatFs-current/source/ffconf.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/FatFs-current/source/diskio.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/FatFs-current/source/ffsystem.c"
 )
 
 foreach(FILE_PATH ${FILES_TO_REMOVE})
@@ -222,11 +223,11 @@ foreach(CORE ${SUPPORTED_CORES})
 endforeach()
 
 install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/FatFs-current/source/"
-        DESTINATION "FatFs/include/source"
+        DESTINATION "FatFs/include"
         FILES_MATCHING PATTERN "*.h"
 )
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/Construction/System/ffconf.h"
-        DESTINATION "FatFs/include/source"
+        DESTINATION "FatFs/include"
 )
 
 #------------------------------------------------------------------------

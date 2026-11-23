@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Kern - Identifier management (compare the object IDs)
+ * Goal:    Kern - Identifier management (compare the object IDs)
  *
- *           This module is responsible for manipulating the identifiers of the uKernel.
+ *          This module is responsible for manipulating the identifiers of the uKernel.
  */
 
 #include <stdint.h>

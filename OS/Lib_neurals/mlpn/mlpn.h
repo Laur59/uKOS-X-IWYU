@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     mlpn manager.
+ * Goal:    mlpn manager.
  */
 
 #pragma once
@@ -53,7 +53,7 @@ struct mlpnLayer {
 
 // Non linear (oNonLinear)
 
-enum {
+enum : uint8_t {
             KMLPN_TAN0 = 0U,                                    // libm tanh
             KMLPN_TAN1,                                         // Lambert's tanh approximation
             KMLPN_TAN2,                                         // Ultrafast tanh approximation (~2% precision)

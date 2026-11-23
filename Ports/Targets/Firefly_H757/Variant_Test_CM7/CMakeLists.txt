@@ -3,7 +3,7 @@
 #
 # CMake file to set up the building for uKOS-X system.
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 # uKOS-X CMake module setup
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/../../../cmake")
@@ -231,6 +231,13 @@ target_sources(tool_u PRIVATE
     ${PATH_OSYS}/CLI/wkspi/wkspi.c
 )
 target_link_libraries(tool_u PUBLIC system_compiler_flags)
+# Command line to manage file system
+target_sources(tool_u PRIVATE
+    ${PATH_OSYS}/CLI/fs/fs.c
+)
+target_include_directories(tool_u PUBLIC
+    ${PATH_UKOS}/Third_Parties/Library/FatFs/include
+)
 
 # All library components
 set(UKOS_COMPONENTS rtcb_p kern_p kern_u libx_p libx_u proc_p proc_u tool_u ${TINYUSB})

@@ -40,7 +40,7 @@
 #   Library/LVGL is self-contained: once installed, the cloned repository
 #   (LVGL-current) is only needed to build the archives again.
 
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 4.0...4.5)
 
 project(LVGL_Package
     VERSION 9.6.0

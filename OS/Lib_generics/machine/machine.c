@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     machine manager.
+ * Goal:    machine manager.
  */
 
 #ifdef CONFIG_MAN_MACHINE_S

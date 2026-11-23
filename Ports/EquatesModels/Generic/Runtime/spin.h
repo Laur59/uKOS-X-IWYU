@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Collection of multi-core routines
+ * Goal:    Collection of multi-core routines
  */
 
 #pragma once

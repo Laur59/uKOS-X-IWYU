@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     spi_commun equates.
+ * Goal:    spi_commun equates.
  */
 
 #pragma once
@@ -37,14 +37,14 @@ struct spiCnf {
 
 // Mode (master/slave) (oMode)
 
-enum {
+enum : uint8_t {
             KSPI_MASTER = 0U,                                   // SPI master
             KSPI_SLAVE                                          // SPI slave
 };
 
 // Clock polarity (oClock)
 
-enum {
+enum : uint8_t {
             BSPI_POL = 0U,                                      // Polarity
             BSPI_PHA                                            // Phase
 };

@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:        Some common routines used in many modules.
+ * Goal:    Some common routines used in many modules.
  */
 
 #include "cmns.h"

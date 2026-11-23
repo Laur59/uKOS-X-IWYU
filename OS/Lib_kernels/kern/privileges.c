@@ -2,16 +2,16 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Kern - Privilege management.
+ * Goal:    Kern - Privilege management.
  *
- *           This module implements the software primitives.
+ *          This module implements the software primitives.
  *
- *           Privilege system calls
- *           ---------------------------
+ *          Privilege system calls
+ *          ---------------------------
  *
- *           void    privileges_init(void) *
- *           int32_t kern_setPrivilegeMode(uint8_t mode) *
- *           void    kern_privilegeElevate(void) * !!! Not for user applications
+ *          void    privileges_init(void) *
+ *          int32_t kern_setPrivilegeMode(uint8_t mode) *
+ *          void    kern_privilegeElevate(void) * !!! Not for user applications
  */
 
 #include "privileges.h"
@@ -42,28 +42,8 @@ volatile    bool    vPriv_insideException[KNB_CORES] = MCSET(false);
 // Prototypes
 
 #ifdef PRIVILEGED_USER_S
-static  void    local_elevate(uintptr_t callAddress);
-
-/*
- * \brief local_inHandlerMode
- *
- * - true when executing an exception or an interrupt handler
- * - IPSR is readable by MRS at any privilege level, unlike SCB->ICSR
- *   (IS_EXCEPTION), which faults when read from an unprivileged thread
- *
- */
-[[gnu::always_inline]]
-static  inline  bool    local_inHandlerMode(void) {
-
-    #ifdef __ARM_ARCH
-    const   uint32_t    ipsr = core_getIPSR();
-
-    return ((ipsr & 0x1FFU) != 0U);
-
-    #else
-    return false;
-    #endif
-}
+static          void    local_elevate(uintptr_t callAddress);
+static  inline  bool    local_inHandlerMode(void);
 #endif
 
 /*
@@ -208,6 +188,9 @@ void    kern_privilegeElevate(void) {
     #endif
 }
 
+// Local routines
+// ==============
+
 #ifdef PRIVILEGED_USER_S
 [[gnu::noinline, gnu::used]]
 static  void    local_elevate(uintptr_t callAddress) {
@@ -220,5 +203,26 @@ static  void    local_elevate(uintptr_t callAddress) {
 
     SET_PRIVILEGED_MODE;
     INTERRUPTION_OFF_HARD;
+}
+
+/*
+ * \brief local_inHandlerMode
+ *
+ * - true when executing an exception or an interrupt handler
+ * - IPSR is readable by MRS at any privilege level, unlike SCB->ICSR
+ *   (IS_EXCEPTION), which faults when read from an unprivileged thread
+ *
+ */
+[[gnu::always_inline]]
+static  inline  bool    local_inHandlerMode(void) {
+
+    #ifdef __ARM_ARCH
+    const   uint32_t    ipsr = core_getIPSR();
+
+    return ((ipsr & 0x1FFU) != 0U);
+
+    #else
+    return false;
+    #endif
 }
 #endif

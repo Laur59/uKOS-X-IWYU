@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:        stub for the connection of the "serialFlash" manager device by qspi device.
+ * Goal:    stub for the connection of the "serialFlash" manager device by qspi device.
  */
 
 #include "Registers/stm32H7x3_quadspi.h"  // for QUADSPI

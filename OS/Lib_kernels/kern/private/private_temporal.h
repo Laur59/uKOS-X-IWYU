@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Kern - time management.
+ * Goal:    Kern - time management.
  *
- *           Private uKernel variables.
+ *          Private uKernel variables.
  */
 
 #pragma once

@@ -3,8 +3,8 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     stub for the "TinyUSB" library.
- *           Multiple profiles
+ * Goal:    stub for the "TinyUSB" library.
+ *          Multiple profiles
  */
 
 #include <stdint.h>
@@ -14,12 +14,9 @@
 #include "Registers/nvic.h"
 #include "TinyUSB/TinyUSB.h"
 #include "Registers/soc_vectors.h"
-#include "cdc0/cdc0.h"
-#include "cdc1/cdc1.h"
 #include "clockTree.h"
 #include "macros_core.h"
 #include "macros_soc.h"
-#include "os_errors.h"
 #include "tusb_option.h"
 
 // Save the GCC diagnostic

@@ -5,8 +5,8 @@
 # Goal:     script for burning the arm flash via the stm32programmer.
 #           script mainly generated with chatgpt
 #
-#           - Usage:
-#             ./stm32programmer.sh
+# Usage:
+#           ./stm32programmer.sh
 
 emulate -L zsh
 setopt ERR_EXIT NO_UNSET PIPE_FAIL

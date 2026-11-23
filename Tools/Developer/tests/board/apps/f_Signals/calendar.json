@@ -1,14 +1,13 @@
 {
   "app": "f_Signals/calendar",
-  "note": "Calendar alarms raise signals; the receiver prints the alarms and, every second, the epoch and the local time. It does not set the clock: its own source documents 1970, and a board whose clock survives a reset shows whatever the application before it set (a_Basics/calendar sets 31 March 2025).",
+  "note": "Calendar alarms raise signals; the receiver prints the alarms and, every second, the epoch and the local time. It does not set the clock: its own source documents 1970, and a board whose clock survives a reset shows whatever the application before it set (a_Basics/calendar sets 31 March 2025). KCALENDAR (1) and KALARME (2) are bits of one group, raised from separate places in the same second: whether the receiver sees them together (3) or apart (1, 2) is a race that the Discovery_N657 loses where other boards win, so either is accepted.",
   "tests": [
     {
       "id": "f_Signals/calendar/alarms",
       "expect": [
-        "^Signal: 00000002, Alarme$",
-        "^Signal: 00000003, Alarme$",
+        "^Signal: 0000000[23], Alarme$",
         {
-          "re": "^Signal: 00000003, Epoch = \\d+, Local time: \\w{3} \\w{3} [ \\d]\\d \\d\\d:\\d\\d:\\d\\d \\d{4}$",
+          "re": "^Signal: 0000000[13], Epoch = \\d+, Local time: \\w{3} \\w{3} [ \\d]\\d \\d\\d:\\d\\d:\\d\\d \\d{4}$",
           "min": 3
         }
       ]

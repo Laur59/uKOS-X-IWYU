@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     SYSTICK equates.
+ * Goal:    SYSTICK equates.
  */
 
 #pragma once

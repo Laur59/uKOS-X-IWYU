@@ -77,7 +77,7 @@ enum {
 
 // Provider ids
 
-enum {
+enum : uint8_t {
             KSDNAND_PANASONIC   = 0x0001U,                      // Panasonic
             KSDNAND_TOSHIBA     = 0x0002U,                      // Toshiba
             KSDNAND_SANDISK     = 0x0003U,                      // Sandisk
@@ -94,7 +94,7 @@ enum {
 
 // Card versions
 
-enum {
+enum : uint8_t {
             KSDNAND_CT_MMC      = 0x01U,                        // MMC sdnand Ver 3 (not supported)
             KSDNAND_CT_SD1      = 0x02U,                        // SDC sdnand Ver 1 (not supported)
             KSDNAND_CT_SD2      = 0x04U,                        // SDC sdnand Ver 2

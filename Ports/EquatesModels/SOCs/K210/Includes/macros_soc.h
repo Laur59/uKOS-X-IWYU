@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Important macros.
+ * Goal:    Important macros.
  */
 
 #pragma once
@@ -63,7 +63,7 @@
 // Interruption macros
 // -------------------
 
-enum {
+enum : uint8_t {
 
 // Reserved names: all the possible levels
 // Priorities used to set the PLIC. levels indicated with _KERNEL_

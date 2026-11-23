@@ -3,11 +3,12 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Project:  uKOS-X
- * Goal:     Model for the interface for "TinyUSB msc" device.
- *           !! This is only for tests.
+ * Goal:    Model for the interface for "TinyUSB msc" device.
+ *          !! This is only for tests.
  */
 
 #include    <stddef.h>
+#include    <stdint.h>
 #include    <string.h>
 #include    "TinyUSB_interface.h"
 

@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     header for the uKOS-X applications.
+ * Goal:    header for the uKOS-X applications.
  */
 
 #include <stdint.h>

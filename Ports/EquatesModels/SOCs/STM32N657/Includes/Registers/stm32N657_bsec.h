@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32N657_bsec equates.
+ * Goal:    stm32N657_bsec equates.
  */
 
 #pragma once

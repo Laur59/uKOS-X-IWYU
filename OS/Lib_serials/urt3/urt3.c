@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     urt3 manager.
+ * Goal:    urt3 manager.
  */
 
 #include "urt3.h"

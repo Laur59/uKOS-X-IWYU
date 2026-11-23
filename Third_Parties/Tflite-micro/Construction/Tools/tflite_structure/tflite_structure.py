@@ -8,7 +8,7 @@
 #			Necessary packages:
 #			python3 -m pip install --user numpy flatbuffers tflite
 #
-#			Usage:
+# Usage:
 #			python3 tflite_structure.py mlp_model.tflite -o structure.c
 
 import	argparse

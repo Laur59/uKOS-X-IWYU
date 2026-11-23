@@ -7,8 +7,9 @@
  */
 
 #include    <stdint.h>
+
 #include    "os_errors.h"
-#include    "osal_kern_interface.h"
+#include    "osal_ukos_interface.h"
 
 // Save the GCC diagnostic
 //

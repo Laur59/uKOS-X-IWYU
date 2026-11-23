@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     TI BQ27510G3 equates.
+ * Goal:    TI BQ27510G3 equates.
  */
 
 #pragma once

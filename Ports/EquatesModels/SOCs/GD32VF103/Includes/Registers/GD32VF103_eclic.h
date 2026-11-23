@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     GD32VF103_eclic equates.
+ * Goal:    GD32VF103_eclic equates.
  */
 
 #pragma once

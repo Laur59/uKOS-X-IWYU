@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     nrf5340_application_oscillators equates.
+ * Goal:    nrf5340_application_oscillators equates.
  */
 
 #pragma once

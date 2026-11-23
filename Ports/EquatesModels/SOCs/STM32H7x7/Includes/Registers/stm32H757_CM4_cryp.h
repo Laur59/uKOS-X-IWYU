@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32H757_CM4_cryp equates.
+ * Goal:    stm32H757_CM4_cryp equates.
  */
 
 #pragma once

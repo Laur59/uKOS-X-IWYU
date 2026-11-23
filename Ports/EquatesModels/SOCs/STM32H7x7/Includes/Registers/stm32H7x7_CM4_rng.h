@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     stm32H7x7_CM4_rng equates.
+ * Goal:    stm32H7x7_CM4_rng equates.
  */
 
 #pragma once

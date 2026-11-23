@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Model for controlling the "uart" device for C0.
+ * Goal:    Model for controlling the "uart" device for C0.
  *
  * Composition: this fragment is a template; the including .c must define:
  *   KUART_SEMAPHORE_RX_C0 KUART_SEMAPHORE_TX_C0 KUART_SZ_RX_BUF_C0 KUART_SZ_TX_BUF_C0

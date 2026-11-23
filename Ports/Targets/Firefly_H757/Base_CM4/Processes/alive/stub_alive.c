@@ -10,7 +10,8 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-#include "exit_codes.h"   // for EXIT_OS_SUCCESS#include "kern/kern.h"
+#include "exit_codes.h"   // for EXIT_OS_SUCCESS
+#include "kern/kern.h"
 #include "led/led.h"
 #include "macros_core.h"
 

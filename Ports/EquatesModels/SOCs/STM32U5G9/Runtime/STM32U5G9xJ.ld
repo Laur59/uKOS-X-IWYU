@@ -2,10 +2,10 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Specs of STM32U5G9xJ.
- *           References:
- *           - DS14102 Rev 1, p. 27 * Datasheet
- *           - RM0456 Rev 5, p. 143 * STM32U5 Series Arm®-based 32-bit MCUs
+ * Goal:    Specs of STM32U5G9xJ.
+ *          References:
+ *          - DS14102 Rev 1, p. 27 * Datasheet
+ *          - RM0456 Rev 5, p. 143 * STM32U5 Series Arm®-based 32-bit MCUs
  */
 
 stm_stINTFLASH          = 0x0C000000;                                               /* 0x0C000000: Starting address of internal flash of SOC    */

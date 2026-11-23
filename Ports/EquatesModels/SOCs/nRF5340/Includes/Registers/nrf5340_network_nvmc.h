@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     nrf5340_network_nvmc equates.
+ * Goal:    nrf5340_network_nvmc equates.
  */
 
 #pragma once

@@ -3,8 +3,8 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     stub for the connection of the "temperature" manager to the lsm9ds1
- *           via the spi2 device.
+ * Goal:    stub for the connection of the "temperature" manager to the lsm9ds1
+ *          via the spi2 device.
  */
 
 #include "temperature/temperature.h"
@@ -24,7 +24,7 @@
 #define model_lsM9ds1tmp_read   stub_temperature_read
 #define model_lsM9ds1tmp_write  stub_temperature_write
 
-enum {
+enum : uint8_t {
         KTEMPERATURE_INIT = 0U,
         KTEMPERATURE_RESERVE,
         KTEMPERATURE_RELEASE,

@@ -3,8 +3,8 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     startUp process; execute some important initialisations
- *           before jumping to the selected function.
+ * Goal:    startUp process; execute some important initialisations
+ *          before jumping to the selected function.
  */
 
 #include "startUp/startUp.h"
@@ -15,10 +15,12 @@
 #include "ip.h"
 #include "kern/kern.h"
 #include "macros.h"
+#include "macros_core.h"
 #include "modules.h"
 #include "os_errors.h"
 #include "serial/serial.h"
 #include "serial_common.h"
+#include "soc_reg.h"
 #include "switch/switch.h"
 #include "system/system.h"
 #include "types.h"
@@ -72,6 +74,7 @@ void    stub_startUp_launch(void) {
             uint16_t        index;
             uint32_t        mode;
             bool            error = false;
+            bool            flashMapped;
             urtxCnf_t       configureURTx;
             cdcxCnf_t       configureCDCx;
             proc_t          *process;
@@ -118,8 +121,17 @@ void    stub_startUp_launch(void) {
     (void)dprintf(KSYST, "%ssw = %"PRIu32"\n\n", identifier, mode);
     kern_suspendProcess(500U);
 
+// runDemo reads the external flash, which only the FSBL of a flash boot maps
+// (XSPI2 clocked and memory-mapped): in development boot (BOOT1 = 1) that
+// read would hang the bus. SYSCFG BOOTSR cannot tell: it reads 0 by now.
+
+    PRIVILEGE_ELEVATE;
+    flashMapped = ((REG(RCC)->AHB5ENR & RCC_AHB5ENR_XSPI2EN) != 0U)
+               && ((REG(XSPI2)->CR & XSPI_CR_FMODE) == XSPI_CR_FMODE);
+    PRIVILEGE_RESTORE;
+
     for (i = 0U; i < (uint8_t)KNB_FUNCTIONS; i++) {
-        if ((i == 0) || ((i > 0) && (mode == 0U))) {
+        if ((i == 0) || ((i > 0) && (mode == 0U) && flashMapped)) {
 
 // The communication
 

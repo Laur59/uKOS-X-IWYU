@@ -161,6 +161,7 @@ int32_t model_sdcard_initialise(sdcard_specification_t *specification) {
     SDMMC->CLKCR &= ~SDMMC_CLKCR_WIDBUS;
     SDMMC->CLKCR |=  (1U * SDMMC_CLKCR_WIDBUS_0);
 
+    // NOLINTNEXTLINE(readability-redundant-nested-if): MISRA C:2012 règle 13.5, pas d'effet de bord à droite de &&
     if ((specification->oCapacityStatus & KSDCARD_CT_BLOCK) == 0U) {
         if (!local_writeCommand(KCMD16_SET_BLOCKLEN, KSDCARD_SZ_SECTOR, SDMMC_RESP_SHORT))  { return KERR_STORAGE_CANRE; }
     }
@@ -313,8 +314,8 @@ int32_t model_sdcard_ioctl(storageIoctl_t command, void *buffer) {
             break;
         }
         case KGET_CNTRL_SYNC: {
-            if (local_commandReady() == false) {
-                return (KERR_STORAGE_TRANT);
+            if (!local_commandReady()) {
+                return KERR_STORAGE_TRANT;
             }
             break;
         }
@@ -340,7 +341,7 @@ int32_t model_sdcard_ioctl(storageIoctl_t command, void *buffer) {
 static  bool    local_readBlock(uint8_t *destination, uint32_t sector) {
     uint32_t    realSector;
 
-    realSector = ((vSdCard.oCapacityStatus & KSDCARD_CT_BLOCK) != 0u) ? (sector) : (sector * KSDCARD_SZ_SECTOR);
+    realSector = ((vSdCard.oCapacityStatus & KSDCARD_CT_BLOCK) != 0U) ? sector : (sector * KSDCARD_SZ_SECTOR);
 
     if (!local_commandReady()) {
         return false;
@@ -419,7 +420,7 @@ static  bool    local_readSector(uint8_t *destination, uint32_t size) {
 static  bool    local_writeBlock(const uint8_t *source, uint32_t sector) {
     uint32_t    realSector;
 
-    realSector = ((vSdCard.oCapacityStatus & KSDCARD_CT_BLOCK) != 0u) ? (sector) : (sector * KSDCARD_SZ_SECTOR);
+    realSector = ((vSdCard.oCapacityStatus & KSDCARD_CT_BLOCK) != 0U) ? sector : (sector * KSDCARD_SZ_SECTOR);
 
     if (!local_commandReady()) {
         return false;

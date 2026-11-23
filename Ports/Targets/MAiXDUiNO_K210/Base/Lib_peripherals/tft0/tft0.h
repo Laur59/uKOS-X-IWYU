@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     tft0 manager (for nt35310).
+ * Goal:    tft0 manager (for nt35310).
  */
 
 #pragma once

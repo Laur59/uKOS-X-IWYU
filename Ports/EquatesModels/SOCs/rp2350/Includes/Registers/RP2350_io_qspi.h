@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     RP2350_io_qspi equates.
+ * Goal:    RP2350_io_qspi equates.
  */
 
 #pragma once

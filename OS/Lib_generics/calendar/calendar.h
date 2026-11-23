@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     calendar manager.
+ * Goal:    calendar manager.
  */
 
 #pragma once
@@ -32,7 +32,7 @@
 #define KCALENDAR_WITH_HW_RTC_S     false
 #endif
 
-typedef enum {
+typedef enum : uint8_t {
             KFROM_TIMER = 0U,                                   // Time from the internal timer
             KFROM_RTC                                           // Time from the RTC
 } calendarFromTimer_t;

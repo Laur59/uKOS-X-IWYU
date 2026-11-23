@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Launch a function module.
+ * Goal:    Launch a function module.
  */
 
 #include <stdint.h>
@@ -73,7 +73,7 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
         code = (int32_t (*)(uint32_t, const char_t *[]))(uintptr_t)strtoul(argv[1], nullptr, 16U);
 
         status = (*code)(argc, argv);
-        return (status);
+        return status;
     }
 
     (void)dprintf(KSYST, "Execute the downloaded application.\n");

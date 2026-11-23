@@ -1,0 +1,16 @@
+{
+  "app": "p_Specials/coredump",
+  "note": "Executes UDF #0 on purpose: the UsageFault (UNDEFINSTR) escalates to a HardFault unless UsageFault is enabled separately, and the core dump is the point of the demo. The console is gone until the next reset.",
+  "tests": [
+    {
+      "id": "p_Specials/coredump/dumps-undefined-instruction",
+      "dump": [
+        "^System dead! Core DUMP!!",
+        "^Exception: +(HardFault|UsageFault)",
+        "^CFSR += 0x[0-9A-F]{8} .*UNDEFINSTR",
+        "Triggering UDF #0 -> UsageFault UNDEFINSTR$"
+      ],
+      "console": false
+    }
+  ]
+}

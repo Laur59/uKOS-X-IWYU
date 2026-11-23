@@ -3,8 +3,8 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     stub for the connection of the "wfi0" manager to the "usart1 - esp32" device.
- *           wifi mode in access point
+ * Goal:    stub for the connection of the "wfi0" manager to the "usart1 - esp32" device.
+ *          wifi mode in access point
  */
 
 #include <stdint.h>

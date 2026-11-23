@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     imager_commun equates.
+ * Goal:    imager_commun equates.
  */
 
 #pragma once
@@ -52,7 +52,7 @@ struct imagerCnf {
 
 // Pixel mode (Bits per pixel) (oPixMode)
 
-enum {
+enum : uint8_t {
             KIMAGER_PIX_8_BITS = 0U,                            // 8-bit resolution
             KIMAGER_PIX_10_BITS,                                // 10-bit resolution
             KIMAGER_PIX_12_BITS,                                // 12-bit resolution
@@ -61,14 +61,14 @@ enum {
 
 // Kernel synchro semaphores
 
-enum {
+enum : uint8_t {
             BIMAGER_SEMAPHORE_IM = 0U,                          // IM semaphore
             BIMAGER_SEMAPHORE_VS,                               // Vertical synchro semaphore
 };
 
 // Acquisition modes
 
-enum {
+enum : uint8_t {
             KIMAGER_CONT = 0U,                                  // Continuous mode
             KIMAGER_SNAP,                                       // Snapshot mode
             KIMAGER_SYNC,                                       // Sync mode
@@ -76,7 +76,7 @@ enum {
 
 // Operation modes
 
-enum {
+enum : uint8_t {
             KIMAGER_OPERATE = 0U,                               // Imager in a normal mode (run)
             KIMAGER_STANDBY,                                     // Imager in standby
 };

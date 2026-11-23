@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     rv32_csr equates.
+ * Goal:    rv32_csr equates.
  */
 
 #pragma once

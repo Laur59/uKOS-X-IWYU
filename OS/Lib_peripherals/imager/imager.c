@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     img0 manager.
+ * Goal:    img0 manager.
  */
 
 #include "imager.h"

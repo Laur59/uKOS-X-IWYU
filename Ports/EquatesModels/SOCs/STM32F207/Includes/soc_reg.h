@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     stm32F217 equates.
- *           Generated using the .svd description
+ * Goal:    stm32F217 equates.
+ *          Generated using the .svd description
  */
 
 #pragma once

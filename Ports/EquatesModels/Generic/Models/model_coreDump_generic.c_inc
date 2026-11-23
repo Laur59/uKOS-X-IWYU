@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Model for the core dump (generic).
+ * Goal:    Model for the core dump (generic).
  *
  * Composition: bottom of the coreDump stack, included first by a board exce.c.
  * Provides local_printFunction() to the core and SOC fragments.

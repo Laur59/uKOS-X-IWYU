@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     wkspi tool.
- *           This tool allows to operate with an spi device.
- *           For the moment this tool reserved for STM CPU32 SoCs!!
+ * Goal:    wkspi tool.
+ *          This tool allows to operate with an spi device.
+ *          For the moment this tool reserved for STM CPU32 SoCs!!
  */
 
 #include <inttypes.h>

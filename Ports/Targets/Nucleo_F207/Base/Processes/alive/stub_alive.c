@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     alive process; the system is working.
+ * Goal:    alive process; the system is working.
  */
 
 #include "alive/alive.h"

@@ -2,10 +2,10 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Specs of STM32F207xx.
- *           References:
- *           - DS6329 Rev 17, p. 67 * Datasheet
- *           - RM0433 Rev 8, p. 59 * STM32F205xx, STM32F207x, STM32F215xx and STM32F217xx advanced Arm®-based 32-bit MCUs
+ * Goal:    Specs of STM32F207xx.
+ *          References:
+ *          - DS6329 Rev 17, p. 67 * Datasheet
+ *          - RM0433 Rev 8, p. 59 * STM32F205xx, STM32F207x, STM32F215xx and STM32F217xx advanced Arm®-based 32-bit MCUs
  */
 
 stm_stINTFLASH          = 0x08000000;                                               /* 0x08000000: starting address of internal flash of SOC    */

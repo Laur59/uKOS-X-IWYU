@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     spi3 manager.
+ * Goal:    spi3 manager.
  */
 
 #include "spi3.h"

@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Import the uKOS definition (specially mcu) to provide
+ * Goal:    Import the uKOS definition (specially mcu) to provide
  */
 
 #pragma once

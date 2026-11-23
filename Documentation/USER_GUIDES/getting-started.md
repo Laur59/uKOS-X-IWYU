@@ -11,7 +11,7 @@ To build binaries of **µKOS-X**, a set of development tools is required. Before
 ensure that the following components are available on your system.
 
 Mandatory:
-- cmake, **3.31 or newer** (the build uses preset schema version 10)
+- cmake, **4.0 or newer** (required by every build; the presets use schema version 10)
 - toolchain for Arm processors with newlib
 - toolchain for RISC-V processors with newlib
 
@@ -244,6 +244,36 @@ cmake --build build --target burn
 ```
 
 See **[USAGE_cmake.md](USAGE_cmake.md)** for the full list of presets and build options.
+
+#### STM32N6 boards: load into the SRAM, no BOOT jumper
+
+The **Nucleo_N657** and **Discovery_N657** have no internal flash. Burning their external NOR
+means moving the BOOT1 jumper to development boot, burning, moving it back and pressing reset.
+For day-to-day work, leave the board in **development boot** instead (BOOT1 = 1: **JP2 on 2-3**
+on the Nucleo, **SW1** on the Discovery). The boot ROM then opens the debug port and waits, and
+the **load** target writes the image into the SRAM, where uKOS-X runs anyway, and starts it:
+
+```bash
+cd Ports/Targets/Nucleo_N657/Variant_Test
+cmake --preset llvm
+cmake --build build --target load      # build if needed, reset, load, start
+```
+
+The terminal can stay connected: the ST-LINK serial port survives the reset, and the new boot
+banner appears in it. To try another compiler or option, use a second build directory with its
+own artefacts:
+
+```bash
+cmake --preset gcc -B build-gcc -DARTEFACTS_DIR=$PWD/Artefacts-gcc
+cmake --build build-gcc --target load
+```
+
+- Nothing survives a power-off: after power-up the board stays silent until the next load.
+- A reset the board does by itself (`restart`, the watchdog) also ends in the waiting boot
+  ROM; load again.
+- For an image that starts on its own, **burn** it to the external NOR; this also works in
+  development boot, since the script resets the board first. Then move the jumper to flash boot
+  (BOOT1 = 0) and power-cycle. Check such a real flash boot before a delivery.
 
 #### Working with the target
 

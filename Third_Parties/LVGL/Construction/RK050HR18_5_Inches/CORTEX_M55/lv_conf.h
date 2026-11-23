@@ -2,12 +2,12 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Basic LVGL configuration
- *           Set 16 & 26 pixel fonts.
- *           Internal memory allocator
+ * Goal:    Basic LVGL configuration
+ *          Set 16 & 26 pixel fonts.
+ *          Internal memory allocator
  *
- *           Configuration file for LVGL v9.6.x
- *           (based on lv_conf_template.h v9.6.0)
+ *          Configuration file for LVGL v9.6.x
+ *          (based on lv_conf_template.h v9.6.0)
  */
 
 #if 1

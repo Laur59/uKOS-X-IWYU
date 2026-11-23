@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Display the structure of a uKOS-X object.
+ * Goal:    Display the structure of a uKOS-X object.
  */
 
 #include <inttypes.h>

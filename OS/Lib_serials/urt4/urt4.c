@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     urt4 manager.
+ * Goal:    urt4 manager.
  */
 
 #include "urt4.h"

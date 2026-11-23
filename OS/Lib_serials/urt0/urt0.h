@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     urt0 manager.
+ * Goal:    urt0 manager.
  */
 
 #pragma once

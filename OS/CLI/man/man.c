@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Show the help of the module.
+ * Goal:    Show the help of the module.
  */
 
 #include <stdint.h>

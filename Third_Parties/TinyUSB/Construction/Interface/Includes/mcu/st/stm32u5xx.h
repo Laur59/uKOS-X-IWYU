@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Import the uKOS definition (specially mcu) to provide
- *           the file stm32u5xx.h.
+ * Goal:    Import the uKOS definition (specially mcu) to provide
+ *          the file stm32u5xx.h.
  */
 
 #pragma once

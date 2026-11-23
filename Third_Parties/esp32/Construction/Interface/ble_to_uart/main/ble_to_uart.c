@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Bridge between uart1 and BLE (transparent mode).
+ * Goal:    Bridge between uart1 and BLE (transparent mode).
  */
 
 #include    <stdio.h>

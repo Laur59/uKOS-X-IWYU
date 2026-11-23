@@ -280,7 +280,7 @@ int32_t sdnand_read(uint8_t *buffer, uint32_t size, uint32_t sector) {
 // Read the last sector's data, which may not fill it fully
 
     if (nbBytesLastSector > 0U) {
-        if (local_sdnand_read(&sdnand, lastSectorBuffer, 1u, wkSector) != KERR_STORAGE_NOERR) {
+        if (local_sdnand_read(&sdnand, lastSectorBuffer, 1U, wkSector) != KERR_STORAGE_NOERR) {
             PRIVILEGE_RESTORE;
             return KERR_STORAGE_TRANT;
         }
@@ -378,7 +378,7 @@ int32_t sdnand_write(const uint8_t *buffer, uint32_t size, uint32_t sector) {
             lastSectorBuffer[i] = *memory;
             memory++;
         }
-        if (local_sdnand_write(&sdnand, lastSectorBuffer, 1u, wkSector) != KERR_STORAGE_NOERR) {
+        if (local_sdnand_write(&sdnand, lastSectorBuffer, 1U, wkSector) != KERR_STORAGE_NOERR) {
             PRIVILEGE_RESTORE;
             return KERR_STORAGE_TRANT;
         }

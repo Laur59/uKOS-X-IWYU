@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Make a restart.
+ * Goal:    Make a restart.
  */
 
 #include <stdint.h>

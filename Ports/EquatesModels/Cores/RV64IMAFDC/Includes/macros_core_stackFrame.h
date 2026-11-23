@@ -3,9 +3,9 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Stack frame management macros.
- *           This file conains the most sensitive macros
- *           for the uKernel management
+ * Goal:    Stack frame management macros.
+ *          This file conains the most sensitive macros
+ *          for the uKernel management
  */
 
 #pragma once

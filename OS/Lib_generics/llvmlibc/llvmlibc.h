@@ -2,38 +2,38 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2026 Laurent von Allmen
  *
- * Goal:     LLVM libc interface for the Arm Toolchain for Embedded (ATfE >= 22.1.0).
+ * Goal:    LLVM libc interface for the Arm Toolchain for Embedded (ATfE >= 22.1.0).
  *
- *           This module provides the integration layer between LLVM libc and
- *           uKOS-X kernel services. Unlike newlib/picolibc, baremetal LLVM libc
- *           does not use the POSIX _open/_read/_write syscall layer and does not
- *           provide FILE* (so no fprintf/dprintf). The integration therefore
- *           implements only:
+ *          This module provides the integration layer between LLVM libc and
+ *          uKOS-X kernel services. Unlike newlib/picolibc, baremetal LLVM libc
+ *          does not use the POSIX _open/_read/_write syscall layer and does not
+ *          provide FILE* (so no fprintf/dprintf). The integration therefore
+ *          implements only:
  *
- *           I/O retargeting hooks (see libc/src/__support/OSUtil/baremetal/io.h)
- *           __llvm_libc_stdio_read
- *           __llvm_libc_stdio_write
- *           __llvm_libc_stdin_cookie / __llvm_libc_stdout_cookie / __llvm_libc_stderr_cookie
+ *          I/O retargeting hooks (see libc/src/__support/OSUtil/baremetal/io.h)
+ *          __llvm_libc_stdio_read
+ *          __llvm_libc_stdio_write
+ *          __llvm_libc_stdin_cookie / __llvm_libc_stdout_cookie / __llvm_libc_stderr_cookie
  *
- *           dprintf / vdprintf shim (LLVM libc has no FILE*-based dprintf)
+ *          dprintf / vdprintf shim (LLVM libc has no FILE*-based dprintf)
  *
- *           Allocator functions (wrapped via linker --wrap onto memo_malloc)
- *           __wrap_malloc / __wrap_free / __wrap_realloc / __wrap_calloc
+ *          Allocator functions (wrapped via linker --wrap onto memo_malloc)
+ *          __wrap_malloc / __wrap_free / __wrap_realloc / __wrap_calloc
  *
- *           Finalisation and heap boundary symbols
- *           __llvm_libc_exit
- *           __llvm_libc_heap_limit
+ *          Finalisation and heap boundary symbols
+ *          __llvm_libc_exit
+ *          __llvm_libc_heap_limit
  *
- *           The POSIX environment and timezone functions LLVM libc declares
- *           but does not implement (setenv, getenv, unsetenv, tzset), together
- *           with the localtime_r / localtime / mktime overrides that make local
- *           time honour TZ, live in the companion file llvmlibc_tz.c.
+ *          The POSIX environment and timezone functions LLVM libc declares
+ *          but does not implement (setenv, getenv, unsetenv, tzset), together
+ *          with the localtime_r / localtime / mktime overrides that make local
+ *          time honour TZ, live in the companion file llvmlibc_tz.c.
  *
- *           Note: errno storage belongs to LLVM libc (one global reached both
- *           by __llvm_libc_errno() and by the library's own Errno operators).
- *           uKOS-X does not redirect it - it cannot - but the kernel does give
- *           it per-process semantics by swapping it at every context switch in
- *           xLibrary_update(); see OS/Lib_kernels/kern/xLibrary.c.
+ *          Note: errno storage belongs to LLVM libc (one global reached both
+ *          by __llvm_libc_errno() and by the library's own Errno operators).
+ *          uKOS-X does not redirect it - it cannot - but the kernel does give
+ *          it per-process semantics by swapping it at every context switch in
+ *          xLibrary_update(); see OS/Lib_kernels/kern/xLibrary.c.
  */
 
 #ifndef LLVMLIBC_H_

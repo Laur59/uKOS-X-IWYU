@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Give a random (eventually pseudo-random) number.
+ * Goal:    Give a random (eventually pseudo-random) number.
  */
 
 #include <inttypes.h>

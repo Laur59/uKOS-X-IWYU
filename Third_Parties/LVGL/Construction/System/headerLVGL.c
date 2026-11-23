@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     header for LVGL library.
- *           uKOS-X interface for LVGL (www.lvgl.io).
+ * Goal:    header for LVGL library.
+ *          uKOS-X interface for LVGL (www.lvgl.io).
  */
 
 #include    "macros.h"

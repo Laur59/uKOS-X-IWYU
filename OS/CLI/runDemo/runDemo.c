@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:        Launch an N6 demo.
+ * Goal:    Launch an N6 demo.
  *          The code located in the Octo Flash is copien inside the
  *          APSRam and executed.
  */

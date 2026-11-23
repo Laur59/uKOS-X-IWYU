@@ -123,13 +123,13 @@ linker_ST_RAM_INT_1         = stm_stAXISRAM1;                                   
 linker_EN_RAM_INT_1         = stm_stAXISRAM1 + stm_lnAXISRAM1 - 1;                          /* 0x340FFFFF: 1800-K                                       */
 
 linker_ST_RAM_INT_2         = linker_lowStackFirst_C0;                                      /* 0x341C2000: Privileged/User RAM                          */
-linker_EN_RAM_INT_2         = stm_stAXISRAM2 + 256K + 256K - 1;                             /* 0x3417FFFF: 512-K                                        */
+linker_EN_RAM_INT_2         = linker_stHeap + linker_lnHeap - 1;                             /* 0x34241FFF: 512-K                                        */
 
 linker_ST_RAM_INT_3         = linker_stLCD_F_BUFFER;                                        /* 0x34242000: Privileged/User RAM                          */
 linker_EN_RAM_INT_3         = linker_stLCD_F_BUFFER + 1500K - 1;                            /* 0x343B8FFF: 2816-K                                       */
 
 linker_ST_APSRAM            = linker_stUMemo;                                               /* 0x90000000: Privileged/User RAM                          */
-linker_EN_APSRAM            = linker_stUMemo + linker_lnUMemo - 1;                          /* 0x9007FFFF: 512-K, the application memory                */
+linker_EN_APSRAM            = linker_stUMemo + linker_lnUMemo - 1;                          /* 0x90FFFFFF: 512-K, the user memory                       */
 
 linker_ST_OCTOFLASH         = linker_stExtFlash;                                            /* 0x70000000: Privileged/User RAM                          */
 linker_EN_OCTOFLASH         = linker_stExtFlash + linker_lnExtFlash - 1;                    /* 0x77FFFFFF: 128-M                                        */

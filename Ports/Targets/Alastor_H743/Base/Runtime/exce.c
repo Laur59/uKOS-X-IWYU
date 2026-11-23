@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Exceptions for the Alastor_H743 module.
+ * Goal:    Exceptions for the Alastor_H743 module.
  */
 
 #include <stdint.h>

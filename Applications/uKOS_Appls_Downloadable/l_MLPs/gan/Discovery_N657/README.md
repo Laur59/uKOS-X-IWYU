@@ -11,7 +11,7 @@ make -j USER_MODE=1
 
 # The APP gan
 cd ${PATH_UKOS_X_PACKAGE}/Applications/uKOS_Appls_Downloadable/l_MLPs/gan/Discovery_N657
-make -j USER_MODE=1
+cmake --preset llvm
 
 # The NPU library
 cd ${PATH_UKOS_X_PACKAGE}/Third_Parties/STM32/STM32N6/Library/AI/gan
@@ -25,7 +25,7 @@ cd ${PATH_UKOS_X_PACKAGE}/Third_Parties/STM32/STM32N6/Library/AI/gan
 
 # Burn the OS
 cd ${PATH_UKOS_X_PACKAGE}/Ports/Targets/Discovery_N657/Variant_Test/System
-make burn
+cmake --build build --target burn
 
 # Burn the APP gan
 cd ${PATH_UKOS_X_PACKAGE}/Applications/uKOS_Appls_Downloadable/l_MLPs/gan/Discovery_N657

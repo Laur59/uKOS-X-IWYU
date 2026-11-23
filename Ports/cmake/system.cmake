@@ -545,6 +545,21 @@ add_custom_target(burn
     VERBATIM
 )
 
+# Load the image into the SRAM of a board kept in development boot and start
+# it, with no jumper to move (only the variants that set RAMLOAD to the board
+# name their ST-Link reports, today the two STM32N657 boards)
+if(DEFINED RAMLOAD)
+    set(RAMLOAD_SCRIPT ${PATH_UKOS}/Ports/EquatesModels/SOCs/${SOC}/Burn/ram_load.sh)
+    if(NOT EXISTS ${RAMLOAD_SCRIPT})
+        set(RAMLOAD_SCRIPT ${PATH_UKOS}/Ports/EquatesModels/SOCs/${SOC_BASE}/Burn/ram_load.sh)
+    endif()
+    add_custom_target(load
+        DEPENDS ${TARGET_ELF}
+        COMMAND ${RAMLOAD_SCRIPT} ${RAMLOAD} ${ARTEFACTS_DIR}
+        VERBATIM
+    )
+endif()
+
 # CTags generation
 if(NOT DEFINED ENV{CTAGS})
     set(PROJ_CTAGS ctags)

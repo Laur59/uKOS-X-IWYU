@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:        startUp process header.
+ * Goal:    startUp process header.
  */
 
 #pragma once

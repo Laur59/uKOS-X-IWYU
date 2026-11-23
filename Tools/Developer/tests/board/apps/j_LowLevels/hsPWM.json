@@ -1,0 +1,26 @@
+{
+  "app": "j_LowLevels/hsPWM",
+  "note": "Sets up a timer for a high-speed PWM and toggles LED 1 every second; it prints nothing, so the row checks that its process runs. Built with ALLOW_HARDWARE_ACCESS_S, so it logs 'Direct hardware access permitted' on purpose. The PWM output itself is not observed.",
+  "tests": [
+    {
+      "id": "j_LowLevels/hsPWM/runs",
+      "timeout": 3,
+      "settle": 3,
+      "log_allow": [
+        "Direct hardware access permitted"
+      ],
+      "log_expect": [
+        "Info user .* Application launched$",
+        "Warning user .* Direct hardware access permitted$"
+      ],
+      "after": [
+        {
+          "send": "process",
+          "expect": [
+            "Process user\\."
+          ]
+        }
+      ]
+    }
+  ]
+}

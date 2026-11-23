@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     switch manager.
+ * Goal:    switch manager.
  */
 
 #ifdef CONFIG_MAN_SWITCH_S

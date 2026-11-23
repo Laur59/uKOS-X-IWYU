@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Commun Linker description for uKOS-X applications.
- *           Privileged only support
+ * Goal:    Commun Linker description for uKOS-X applications.
+ *          Privileged only support
  *
  *                       CODE
  * linker_stTEXT     +-----------------+

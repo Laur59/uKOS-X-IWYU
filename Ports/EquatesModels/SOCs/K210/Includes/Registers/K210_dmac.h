@@ -14,7 +14,7 @@
 // DMA device number
 // -----------------
 
-typedef enum    _dmac_channel_number {
+typedef enum    _dmac_channel_number : uint8_t {
     DMAC_CHANNEL0 = 0U,                                             //
     DMAC_CHANNEL1 = 1U,                                             //
     DMAC_CHANNEL2 = 2U,                                             //
@@ -24,17 +24,17 @@ typedef enum    _dmac_channel_number {
     DMAC_CHANNEL_MAX                                                //
 } dmac_channel_number_t;
 
-typedef enum    _dmac_master_number {
+typedef enum    _dmac_master_number : uint8_t {
     DMAC_MASTER1 = 0x0U,                                            //
     DMAC_MASTER2 = 0x1U                                             //
 } dmac_master_number_t;
 
-typedef enum    _dmac_address_increment {
+typedef enum    _dmac_address_increment : uint8_t {
     DMAC_ADDR_INCREMENT = 0x0U,                                     //
     DMAC_ADDR_NOCHANGE  = 0x1U                                      //
 } dmac_address_increment_t;
 
-typedef enum    _dmac_transfer_width {
+typedef enum    _dmac_transfer_width : uint8_t {
     DMAC_TRANS_WIDTH_8   = 0x0U,                                    //
     DMAC_TRANS_WIDTH_16  = 0x1U,                                    //
     DMAC_TRANS_WIDTH_32  = 0x2U,                                    //
@@ -43,7 +43,7 @@ typedef enum    _dmac_transfer_width {
     DMAC_TRANS_WIDTH_256 = 0x5U                                     //
 } dmac_transfer_width_t;
 
-typedef enum    _dmac_transfer_flow {
+typedef enum    _dmac_transfer_flow : uint8_t {
     DMAC_MEM2MEM_DMA    = 0x0U,                                     //
     DMAC_MEM2PRF_DMA    = 0x1U,                                     //
     DMAC_PRF2MEM_DMA    = 0x2U,                                     //
@@ -54,12 +54,12 @@ typedef enum    _dmac_transfer_flow {
     DMAC_PRF2PRF_DSTPRF = 0x7U                                      //
 } dmac_transfer_flow_t;
 
-typedef enum    _dmac_sw_hw_hs_select {
+typedef enum    _dmac_sw_hw_hs_select : uint8_t {
     DMAC_HS_HARDWARE = 0x0U,                                        //
     DMAC_HS_SOFTWARE = 0x1U                                         //
 } dmac_sw_hw_hs_select_t;
 
-typedef enum    _dmac_burst_trans_length {
+typedef enum    _dmac_burst_trans_length : uint8_t {
     DMAC_MSIZE_1   = 0x0U,                                          //
     DMAC_MSIZE_4   = 0x1U,                                          //
     DMAC_MSIZE_8   = 0x2U,                                          //

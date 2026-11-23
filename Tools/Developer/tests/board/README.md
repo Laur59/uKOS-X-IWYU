@@ -101,13 +101,94 @@ scripts and `coredump-test` find a probe by connecting under reset to each in
 turn, which reboots every board they try. The reset mode is per board
 (`KRESET` in `ukos_board.py`): `mode=UR` by default, `mode=HOTPLUG ap=1` on the
 N657, where the programmer reports "Unable to run MCU" and the board reboots
-anyway — so success is judged only by the console answering again. **The N657
-can be reached over SWD only while it is faulted** ("Cannot connect to access
-port 1" while it runs normally), so it recovers from a CRASH but a HANG ends as
-BOARD LOST. To get a fresh N657 boot without touching the board, fault it
-first (`dump F0000000 F0000010` raises a BusFault) and then reset it. Boards
-without an ST-Link console (Firefly_H743, K210, Pico2) run, but a crash ends
-them; `Firefly_H757` recovers through its J-Link.
+anyway — so success is judged only by the console answering again. An N657 in
+**flash boot** can be reached over SWD only while it is faulted ("Cannot connect
+to access port 1" while it runs normally), so it recovers from a CRASH but a
+HANG ends as BOARD LOST; to get a fresh boot, fault it first (`dump F0000000
+F0000010` raises a BusFault) and then reset it. Kept in **development boot**,
+it is reachable at any time and every reset loads the image again: see
+*Boards in development boot*. Boards without an ST-Link console (Firefly_H743,
+K210, Pico2) run, but a crash ends them; `Firefly_H757` recovers through its
+J-Link.
+
+### Boards in development boot
+
+The STM32N6 has no internal flash. In **flash boot** (BOOT1 = 0) its boot ROM
+loads a signed FSBL from the external NOR, keeps the debug port closed, and the
+FSBL copies the image into the SRAM; flashing therefore means moving the BOOT1
+jumper to development boot and back, with a RESET each time. In **development
+boot** (BOOT1 = 1, BOOT0 ignored: UM3417 Table 10, UM3300 Table 7) the boot ROM
+opens the debug port and waits, and loads nothing. uKOS-X runs entirely from the
+SRAM anyway (code at `0x34000400`), so a board left there is driven like any
+ST-Link board, with nothing pressed:
+
+| Board | BOOT1 to 1 | Probe board name (`-l st`) |
+|---|---|---|
+| `Nucleo_N657` | JP2 on 2-3 | `NUCLEO-N657X0-Q` |
+| `Discovery_N657` | SW1 | `STM32N6570-DK` |
+
+The load is `Ports/EquatesModels/SOCs/STM32N657/Burn/ram_load.sh`, which a
+developer reaches as `cmake --build build --target load` (the variant sets
+`RAMLOAD` to the probe's board name). It resets the board through the
+ST-Link's NRST, leaving the core in the waiting ROM, then in one hot-plug
+connection writes `Artefacts/FLASH.bin` at `0x34000400`, verifies it, sets
+VTOR, MSP and PC from the image's own vector table, and runs it. The new
+banner comes out on the ST-LINK VCOM, which stays enumerated across the
+reset, so an open console session or terminal needs no reconnect. Another
+compiler or option is another build directory with its own artefacts,
+loaded the same way:
+
+```sh
+cmake --build build --target load
+cmake --preset gcc -B build-gcc -DARTEFACTS_DIR=$PWD/Artefacts-gcc
+cmake --build build-gcc --target load
+```
+
+`KRAMBOOT` in `ukos_board.py` lists the boards with that script, and
+`ram_boot()` runs it. `reset_board()`, `coredump-test`, `app-regression` and
+`board-matrix` (`KFLASH` method `ramboot`) all go through it, so every reset
+is followed by a load: the image on the board is always the one in
+`Artefacts/`. `board-matrix` and `app-regression` first start a board that is
+still silent in the ROM, through the probe whose firmware names that board
+only, so no image ever reaches another one.
+
+- **`FLASH.hex` cannot serve**: it is made from `FLASH.bin` at the SRAM base,
+  `0x400` below the link address, for the signed flash-boot images. Loaded as it
+  is, every word lands `0x400` too low.
+- **A wrong jump hangs the bus until a reset.** Starting at a bad PC in the
+  external-memory window (nothing is mapped there without the FSBL) left the
+  core unable to fetch anything, from any address, while the debugger still
+  read and wrote registers and RAM normally. A `-rst` cleared it.
+- **The image depended on the FSBL** in several ways, all fixed:
+  - it copied its tail from the external flash, which only the FSBL maps; the
+    copy, and on the Discovery the start-up's `runDemo`, now run only when
+    XSPI2 is clocked and memory-mapped. A read of the unmapped flash hangs the
+    bus, the console with it, and leaves access port 1 unreachable, which is
+    why `ram_boot()` resets through NRST (`mode=UR reset=HWrst`);
+  - the Nucleo turned PA13/PA14 into inputs and cut SWD (now AF0);
+  - the Nucleo never set IC6, so the system bus clock switch never completed
+    and every baud rate was wrong (`CFGR1` SYSSWS read 0);
+  - both boards waited forever for VOSRDY: nothing had written the supply
+    configuration, which `init.c` now does as the FSBL does (`PWR CR1`
+    SDEN = 0, then ACTVOSRDY). The setting survives a reset, so the Nucleo
+    showed it only after a power-on;
+  - the Discovery never chose the PSRAM's kernel clock: development boot left
+    `hclk5` (about 50 MHz) instead of the flash boot's `per_ck` (32 MHz), and
+    `test_ram` failed every run until `per_ck` was selected explicitly.
+- **`SYSCFG BOOTSR` cannot tell a development boot at run time**: it reads the
+  boot pins in the ROM, but `0` once `init` has run, with BOOT1 still at 1.
+- **A running Discovery refuses SWD** once the idle process enters WFI, so a hot
+  attach fails; the NRST reset still gets through.
+- **A reset the board does by itself stops in the ROM.** Rows that wait for the
+  boot banner afterwards (`restart/reboots`, `i_MoreKernels/watchdog`) require
+  `self-boot` and are skipped there with that reason. Rows that read the
+  external flash (`runDemo/no-demo-installed`) require `mapped-flash`, for the
+  same reason.
+- **The board no longer starts on its own at power-up**, and a real flash boot
+  (FSBL, signed images, `secure_*.sh`) is not exercised: that still needs the
+  jumper, once, before a delivery. Writing the NOR does not: `--target burn`
+  resets through NRST first and burns from the waiting ROM, because a loaded
+  image refuses a hot-plug attach while idle sleeps in WFI.
 
 ### Boards behind a J-Link
 
@@ -429,14 +510,15 @@ skipped. The check compares the revision only, so an image of the same commit
 built with another compiler or C library would pass it with wrong addresses -
 another reason the image there has to be the flashed one.
 
-`KFLASH` lists the boards that need no physical action, by method: `stlink`, or
-`jlink` for `Firefly_H757` and `Asmodee_H747`. A J-Link board may have one variant per core: each
+`KFLASH` lists the boards that need no physical action, by method: `stlink`,
+`jlink` for `Firefly_H757` and `Asmodee_H747`, or `ramboot` for the N657 boards
+kept in development boot (see *Boards in development boot*). A J-Link board may have one variant per core: each
 configuration builds them all, writes them in one connection, so the board
 resets once, and runs both tools on each console, about 4 minutes per
 configuration. Its consoles must answer before the first flash, as the board is
 found by them. A board that needs a physical action before it can be flashed -
-Pico2_rp2350 (BOOTSEL), Firefly_H743 (DFU), the N657 boards (a jumper) - needs a
-flashing method of its own there.
+Pico2_rp2350 (BOOTSEL), Firefly_H743 (DFU) - needs a flashing method of its own
+there.
 
 ## The core dump test
 

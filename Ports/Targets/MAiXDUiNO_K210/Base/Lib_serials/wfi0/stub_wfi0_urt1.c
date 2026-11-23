@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     stub for the connection of the "wfi0" manager to the "urt1" manager.
+ * Goal:    stub for the connection of the "wfi0" manager to the "urt1" manager.
  */
 
 #include "urt1/urt1.h"       // IWYU pragma: keep for urt1

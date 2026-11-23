@@ -6,8 +6,8 @@
 #           FT4232 channel B
 #           Full jtag transport
 #
-#           - Usage:
-#             ./jtag_FT4232_b.sh
+# Usage:
+#           ./jtag_FT4232_b.sh
 
 set -e
 

@@ -3,8 +3,8 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Commun Linker description for uKOS-X systems.
- *           Privileged only support
+ * Goal:    Commun Linker description for uKOS-X systems.
+ *          Privileged only support
  *
  *                       CODE
  * linker_stTEXT         +-----------------+

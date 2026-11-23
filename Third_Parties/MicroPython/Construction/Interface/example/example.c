@@ -2,12 +2,12 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     uKOS example interface
+ * Goal:    uKOS example interface
  *
- *           Usage:
- *           import example
- *           example.add_ints(1, 3)
- *               should return 4
+ * Usage:
+ *          import example
+ *          example.add_ints(1, 3)
+ *              should return 4
  */
 
 #include    "py/obj.h"

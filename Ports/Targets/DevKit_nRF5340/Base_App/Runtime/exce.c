@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     Exceptions for the DevKit_nRF5340 module.
+ * Goal:    Exceptions for the DevKit_nRF5340 module.
  */
 
 #include <stdint.h>

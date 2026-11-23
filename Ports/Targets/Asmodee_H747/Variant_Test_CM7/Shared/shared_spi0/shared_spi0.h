@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:     For the shared_spi0 manager module.
+ * Goal:    For the shared_spi0 manager module.
  */
 
 #pragma once
@@ -15,7 +15,7 @@
 // Served managers
 // ---------------
 
-enum {
+enum : uint8_t {
         KNOMANAGER = 0U,                        // No manager
         KIMU,                                   // imu manager
         KIMUA,                                  // Accelerometer imu manager

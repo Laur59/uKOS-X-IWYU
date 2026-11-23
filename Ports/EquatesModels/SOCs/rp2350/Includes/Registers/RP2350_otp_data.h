@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
  * Generated using the .svd description
- * Goal:     RP2350_otp_data equates.
+ * Goal:    RP2350_otp_data equates.
  */
 
 #pragma once

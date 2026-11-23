@@ -11,7 +11,10 @@
         "^Elapsed 10-s!$",
         "^uKOS-X, \\(c\\) "
       ],
-      "timeout": 75
+      "timeout": 75,
+      "requires": [
+        "self-boot"
+      ]
     }
   ]
 }

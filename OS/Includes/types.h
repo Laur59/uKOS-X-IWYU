@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  *
- * Goal:     Basic predefined types (normally machine independent).
+ * Goal:    Basic predefined types (normally machine independent).
  */
 
 #pragma once
@@ -22,7 +22,7 @@ typedef struct timeval      timeval_t;
 #endif
 
 #ifndef reserveMode_t
-typedef enum {
+typedef enum : uint8_t {
             KMODE_READ = 0U,
             KMODE_WRITE,
             KMODE_READ_WRITE,
