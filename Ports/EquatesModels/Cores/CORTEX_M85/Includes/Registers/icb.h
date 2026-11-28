@@ -18,7 +18,7 @@ typedef struct {
     volatile    uint32_t    CPPWR;
 } ICB_TypeDef;
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 #define ICB_S   reinterpret_cast<ICB_TypeDef *>(0xE000E004U)
 #define ICB_NS  reinterpret_cast<ICB_TypeDef *>(0xE000E004U)
 

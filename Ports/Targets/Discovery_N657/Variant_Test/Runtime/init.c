@@ -39,15 +39,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Init\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    Init,                           // Module name (the first letter has to be upper case)
-    KID_FAM_STARTUPS,               // Family (defined in the module.h)
-    KNUM_INIT,                      // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    nullptr,                        // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                               // Execution cores
+    // Module name (the first letter has to be upper case)
+    Init,
+    // Family (defined in the module.h)
+    KID_FAM_STARTUPS,
+    // Module identifier (defined in the module.h)
+    KNUM_INIT,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Runtime specific
@@ -396,8 +405,10 @@ static  void    local_Protection_Configuration(void) {
 // RISUP 102/103/104: LTDC_CMN, LTDC_L1, LTDC_L2
 // RISUP 106: NPU
 
-    REG(RIFSC)->RISC_SECCFGR3  |= RIFSC_RISC_SECCFGR3_SEC102   | RIFSC_RISC_SECCFGR3_SEC103   | RIFSC_RISC_SECCFGR3_SEC104;
-    REG(RIFSC)->RISC_PRIVCFGR3 |= RIFSC_RISC_PRIVCFGR3_PRIV102 | RIFSC_RISC_PRIVCFGR3_PRIV103 | RIFSC_RISC_PRIVCFGR3_PRIV104;
+    REG(RIFSC)->RISC_SECCFGR3  |= RIFSC_RISC_SECCFGR3_SEC102   | RIFSC_RISC_SECCFGR3_SEC103
+                                | RIFSC_RISC_SECCFGR3_SEC104;
+    REG(RIFSC)->RISC_PRIVCFGR3 |= RIFSC_RISC_PRIVCFGR3_PRIV102 | RIFSC_RISC_PRIVCFGR3_PRIV103
+                                | RIFSC_RISC_PRIVCFGR3_PRIV104;
     REG(RIFSC)->RISC_SECCFGR3  |= RIFSC_RISC_SECCFGR3_SEC106;
     REG(RIFSC)->RISC_PRIVCFGR3 |= RIFSC_RISC_PRIVCFGR3_PRIV106;
 
@@ -1081,21 +1092,21 @@ static  void    local_MPU_Configuration(void) {
     SET_MPU8_INDEX(KMPU_FLASH_ATTR, KMPU_RAM_CACHE_ATTR, KMPU_RAM_NOT_CACHE_ATTR, KMPU_PERIPH_ATTR, 0U, 0U, 0U, 0U, 0U);
 
     #ifdef PRIVILEGED_USER_S
-    SET_MPU8_REGION(0U, ST_RAM_INT_1,       EN_RAM_INT_1,       KMPU_EXECUTABLE,        KMPU_R_ALL,  0U, KMPU_NOT_SHAREABLE);
-    SET_MPU8_REGION(1U, ST_RAM_INT_2_OS,    EN_RAM_INT_2_OS,    KMPU_EXECUTABLE,        KMPU_RW_PRI, 1U, KMPU_NOT_SHAREABLE);
-    SET_MPU8_REGION(2U, ST_RAM_INT_2,       EN_RAM_INT_2,       KMPU_EXECUTABLE,        KMPU_RW_ALL, 1U, KMPU_NOT_SHAREABLE);
-    SET_MPU8_REGION(3U, ST_RAM_INT_3,       EN_RAM_INT_3,       KMPU_NOT_EXECUTABLE,    KMPU_RW_ALL, 2U, KMPU_INNER_SHAREABLE);
-    SET_MPU8_REGION(4U, ST_APSRAM,          EN_APSRAM,          KMPU_EXECUTABLE,        KMPU_RW_ALL, 1U, KMPU_NOT_SHAREABLE);
-    SET_MPU8_REGION(5U, ST_OCTOFLASH,       EN_OCTOFLASH,       KMPU_NOT_EXECUTABLE,    KMPU_RW_ALL, 2U, KMPU_INNER_SHAREABLE);
-    SET_MPU8_REGION(6U, ST_PERIPH_SOC,      EN_PERIPH_SOC,      KMPU_NOT_EXECUTABLE,    KMPU_RW_PRI, 3U, KMPU_NOT_SHAREABLE);
-    SET_MPU8_REGION(7U, ST_PERIPH_CORE,     EN_PERIPH_CORE,     KMPU_NOT_EXECUTABLE,    KMPU_RW_PRI, 3U, KMPU_NOT_SHAREABLE);
+    SET_MPU8_REGION(0U, ST_RAM_INT_1,    EN_RAM_INT_1,    KMPU_EXECUTABLE,     KMPU_R_ALL,  0U, KMPU_NOT_SHAREABLE);
+    SET_MPU8_REGION(1U, ST_RAM_INT_2_OS, EN_RAM_INT_2_OS, KMPU_EXECUTABLE,     KMPU_RW_PRI, 1U, KMPU_NOT_SHAREABLE);
+    SET_MPU8_REGION(2U, ST_RAM_INT_2,    EN_RAM_INT_2,    KMPU_EXECUTABLE,     KMPU_RW_ALL, 1U, KMPU_NOT_SHAREABLE);
+    SET_MPU8_REGION(3U, ST_RAM_INT_3,    EN_RAM_INT_3,    KMPU_NOT_EXECUTABLE, KMPU_RW_ALL, 2U, KMPU_INNER_SHAREABLE);
+    SET_MPU8_REGION(4U, ST_APSRAM,       EN_APSRAM,       KMPU_EXECUTABLE,     KMPU_RW_ALL, 1U, KMPU_NOT_SHAREABLE);
+    SET_MPU8_REGION(5U, ST_OCTOFLASH,    EN_OCTOFLASH,    KMPU_NOT_EXECUTABLE, KMPU_RW_ALL, 2U, KMPU_INNER_SHAREABLE);
+    SET_MPU8_REGION(6U, ST_PERIPH_SOC,   EN_PERIPH_SOC,   KMPU_NOT_EXECUTABLE, KMPU_RW_PRI, 3U, KMPU_NOT_SHAREABLE);
+    SET_MPU8_REGION(7U, ST_PERIPH_CORE,  EN_PERIPH_CORE,  KMPU_NOT_EXECUTABLE, KMPU_RW_PRI, 3U, KMPU_NOT_SHAREABLE);
 
     #else
-    SET_MPU8_REGION(0U, ST_RAM_INT_1,       EN_RAM_INT_1,       KMPU_EXECUTABLE,        KMPU_R_ALL,  0U, KMPU_NOT_SHAREABLE);
-    SET_MPU8_REGION(1U, ST_RAM_INT_2,       EN_RAM_INT_2,       KMPU_EXECUTABLE,        KMPU_RW_ALL, 1U, KMPU_NOT_SHAREABLE);
-    SET_MPU8_REGION(2U, ST_RAM_INT_3,       EN_RAM_INT_3,       KMPU_NOT_EXECUTABLE,    KMPU_RW_ALL, 2U, KMPU_INNER_SHAREABLE);
-    SET_MPU8_REGION(3U, ST_APSRAM,          EN_APSRAM,          KMPU_EXECUTABLE,        KMPU_RW_ALL, 1U, KMPU_NOT_SHAREABLE);
-    SET_MPU8_REGION(4U, ST_OCTOFLASH,       EN_OCTOFLASH,       KMPU_NOT_EXECUTABLE,    KMPU_RW_ALL, 2U, KMPU_INNER_SHAREABLE);
+    SET_MPU8_REGION(0U, ST_RAM_INT_1,    EN_RAM_INT_1,    KMPU_EXECUTABLE,     KMPU_R_ALL,  0U, KMPU_NOT_SHAREABLE);
+    SET_MPU8_REGION(1U, ST_RAM_INT_2,    EN_RAM_INT_2,    KMPU_EXECUTABLE,     KMPU_RW_ALL, 1U, KMPU_NOT_SHAREABLE);
+    SET_MPU8_REGION(2U, ST_RAM_INT_3,    EN_RAM_INT_3,    KMPU_NOT_EXECUTABLE, KMPU_RW_ALL, 2U, KMPU_INNER_SHAREABLE);
+    SET_MPU8_REGION(3U, ST_APSRAM,       EN_APSRAM,       KMPU_EXECUTABLE,     KMPU_RW_ALL, 1U, KMPU_NOT_SHAREABLE);
+    SET_MPU8_REGION(4U, ST_OCTOFLASH,    EN_OCTOFLASH,    KMPU_NOT_EXECUTABLE, KMPU_RW_ALL, 2U, KMPU_INNER_SHAREABLE);
     #endif
 
 }

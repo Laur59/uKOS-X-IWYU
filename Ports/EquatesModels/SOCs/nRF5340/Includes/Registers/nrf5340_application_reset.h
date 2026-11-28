@@ -43,6 +43,7 @@ typedef struct {
 #define RESET_RESETREAS_CTRLAP                  (0x1U<<2U)
 #define RESET_RESETREAS_DOG0                    (0x1U<<1U)
 #define RESET_RESETREAS_RESETPIN                (0x1U<<0U)
+
 #define RESET_RESETREAS_VBUS_NOTDETECTED        (0x0U<<26U)
 #define RESET_RESETREAS_VBUS_DETECTED           (0x1U<<26U)
 #define RESET_RESETREAS_DOG1_NOTDETECTED        (0x0U<<25U)
@@ -69,5 +70,6 @@ typedef struct {
 // FORCEOFF Configuration
 
 #define RESET_NETWORK_FORCEOFF_FORCEOFF         (0x1U<<0U)
+
 #define RESET_NETWORK_FORCEOFF_FORCEOFF_RELEASE (0x0U<<0U)
 #define RESET_NETWORK_FORCEOFF_FORCEOFF_HOLD    (0x1U<<0U)

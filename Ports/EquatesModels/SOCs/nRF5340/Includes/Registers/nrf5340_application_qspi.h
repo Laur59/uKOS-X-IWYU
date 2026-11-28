@@ -97,26 +97,31 @@ typedef struct {
 // TASKS_ACTIVATE Configuration
 
 #define QSPI_TASKS_ACTIVATE_TASKS_ACTIVATE                      (0x1U<<0U)
+
 #define QSPI_TASKS_ACTIVATE_TASKS_ACTIVATE_TRIGGER              (0x1U<<0U)
 
 // TASKS_READSTART Configuration
 
 #define QSPI_TASKS_READSTART_TASKS_READSTART                    (0x1U<<0U)
+
 #define QSPI_TASKS_READSTART_TASKS_READSTART_TRIGGER            (0x1U<<0U)
 
 // TASKS_WRITESTART Configuration
 
 #define QSPI_TASKS_WRITESTART_TASKS_WRITESTART                  (0x1U<<0U)
+
 #define QSPI_TASKS_WRITESTART_TASKS_WRITESTART_TRIGGER          (0x1U<<0U)
 
 // TASKS_ERASESTART Configuration
 
 #define QSPI_TASKS_ERASESTART_TASKS_ERASESTART                  (0x1U<<0U)
+
 #define QSPI_TASKS_ERASESTART_TASKS_ERASESTART_TRIGGER          (0x1U<<0U)
 
 // TASKS_DEACTIVATE Configuration
 
 #define QSPI_TASKS_DEACTIVATE_TASKS_DEACTIVATE                  (0x1U<<0U)
+
 #define QSPI_TASKS_DEACTIVATE_TASKS_DEACTIVATE_TRIGGER          (0x1U<<0U)
 
 // SUBSCRIBE_ACTIVATE Configuration
@@ -124,6 +129,7 @@ typedef struct {
 #define QSPI_SUBSCRIBE_ACTIVATE_EN                              (0x1U<<31U)
 #define QSPI_SUBSCRIBE_ACTIVATE_CHIDX                           (0xFFU<<0U)
 #define QSPI_SUBSCRIBE_ACTIVATE_CHIDX_0                         (0x1U<<0U)
+
 #define QSPI_SUBSCRIBE_ACTIVATE_EN_DISABLED                     (0x0U<<31U)
 #define QSPI_SUBSCRIBE_ACTIVATE_EN_ENABLED                      (0x1U<<31U)
 
@@ -132,6 +138,7 @@ typedef struct {
 #define QSPI_SUBSCRIBE_READSTART_EN                             (0x1U<<31U)
 #define QSPI_SUBSCRIBE_READSTART_CHIDX                          (0xFFU<<0U)
 #define QSPI_SUBSCRIBE_READSTART_CHIDX_0                        (0x1U<<0U)
+
 #define QSPI_SUBSCRIBE_READSTART_EN_DISABLED                    (0x0U<<31U)
 #define QSPI_SUBSCRIBE_READSTART_EN_ENABLED                     (0x1U<<31U)
 
@@ -140,6 +147,7 @@ typedef struct {
 #define QSPI_SUBSCRIBE_WRITESTART_EN                            (0x1U<<31U)
 #define QSPI_SUBSCRIBE_WRITESTART_CHIDX                         (0xFFU<<0U)
 #define QSPI_SUBSCRIBE_WRITESTART_CHIDX_0                       (0x1U<<0U)
+
 #define QSPI_SUBSCRIBE_WRITESTART_EN_DISABLED                   (0x0U<<31U)
 #define QSPI_SUBSCRIBE_WRITESTART_EN_ENABLED                    (0x1U<<31U)
 
@@ -148,6 +156,7 @@ typedef struct {
 #define QSPI_SUBSCRIBE_ERASESTART_EN                            (0x1U<<31U)
 #define QSPI_SUBSCRIBE_ERASESTART_CHIDX                         (0xFFU<<0U)
 #define QSPI_SUBSCRIBE_ERASESTART_CHIDX_0                       (0x1U<<0U)
+
 #define QSPI_SUBSCRIBE_ERASESTART_EN_DISABLED                   (0x0U<<31U)
 #define QSPI_SUBSCRIBE_ERASESTART_EN_ENABLED                    (0x1U<<31U)
 
@@ -156,12 +165,14 @@ typedef struct {
 #define QSPI_SUBSCRIBE_DEACTIVATE_EN                            (0x1U<<31U)
 #define QSPI_SUBSCRIBE_DEACTIVATE_CHIDX                         (0xFFU<<0U)
 #define QSPI_SUBSCRIBE_DEACTIVATE_CHIDX_0                       (0x1U<<0U)
+
 #define QSPI_SUBSCRIBE_DEACTIVATE_EN_DISABLED                   (0x0U<<31U)
 #define QSPI_SUBSCRIBE_DEACTIVATE_EN_ENABLED                    (0x1U<<31U)
 
 // EVENTS_READY Configuration
 
 #define QSPI_EVENTS_READY_EVENTS_READY                          (0x1U<<0U)
+
 #define QSPI_EVENTS_READY_EVENTS_READY_NOTGENERATED             (0x0U<<0U)
 #define QSPI_EVENTS_READY_EVENTS_READY_GENERATED                (0x1U<<0U)
 
@@ -170,18 +181,21 @@ typedef struct {
 #define QSPI_PUBLISH_READY_EN                                   (0x1U<<31U)
 #define QSPI_PUBLISH_READY_CHIDX                                (0xFFU<<0U)
 #define QSPI_PUBLISH_READY_CHIDX_0                              (0x1U<<0U)
+
 #define QSPI_PUBLISH_READY_EN_DISABLED                          (0x0U<<31U)
 #define QSPI_PUBLISH_READY_EN_ENABLED                           (0x1U<<31U)
 
 // INTEN Configuration
 
 #define QSPI_INTEN_READY                                        (0x1U<<0U)
+
 #define QSPI_INTEN_READY_DISABLED                               (0x0U<<0U)
 #define QSPI_INTEN_READY_ENABLED                                (0x1U<<0U)
 
 // INTENSET Configuration
 
 #define QSPI_INTENSET_READY                                     (0x1U<<0U)
+
 #define QSPI_INTENSET_READY_DISABLED                            (0x0U<<0U)
 #define QSPI_INTENSET_READY_ENABLED                             (0x1U<<0U)
 #define QSPI_INTENSET_READY_SET                                 (0x1U<<0U)
@@ -189,6 +203,7 @@ typedef struct {
 // INTENCLR Configuration
 
 #define QSPI_INTENCLR_READY                                     (0x1U<<0U)
+
 #define QSPI_INTENCLR_READY_DISABLED                            (0x0U<<0U)
 #define QSPI_INTENCLR_READY_ENABLED                             (0x1U<<0U)
 #define QSPI_INTENCLR_READY_CLEAR                               (0x1U<<0U)
@@ -196,6 +211,7 @@ typedef struct {
 // ENABLE Configuration
 
 #define QSPI_ENABLE_ENABLE                                      (0x1U<<0U)
+
 #define QSPI_ENABLE_ENABLE_DISABLED                             (0x0U<<0U)
 #define QSPI_ENABLE_ENABLE_ENABLED                              (0x1U<<0U)
 
@@ -238,6 +254,7 @@ typedef struct {
 
 #define QSPI_ERASE_LEN_LEN                                      (0x3U<<0U)
 #define QSPI_ERASE_LEN_LEN_0                                    (0x1U<<0U)
+
 #define QSPI_ERASE_LEN_LEN_4KB                                  (0x0U<<0U)
 #define QSPI_ERASE_LEN_LEN_64KB                                 (0x1U<<0U)
 #define QSPI_ERASE_LEN_LEN_ALL                                  (0x2U<<0U)
@@ -248,6 +265,7 @@ typedef struct {
 #define QSPI_PSEL_SCK_PORT                                      (0x1U<<5U)
 #define QSPI_PSEL_SCK_PIN                                       (0x1FU<<0U)
 #define QSPI_PSEL_SCK_PIN_0                                     (0x1U<<0U)
+
 #define QSPI_PSEL_SCK_CONNECT_DISCONNECTED                      (0x1U<<31U)
 #define QSPI_PSEL_SCK_CONNECT_CONNECTED                         (0x0U<<31U)
 
@@ -257,6 +275,7 @@ typedef struct {
 #define QSPI_PSEL_CSN_PORT                                      (0x1U<<5U)
 #define QSPI_PSEL_CSN_PIN                                       (0x1FU<<0U)
 #define QSPI_PSEL_CSN_PIN_0                                     (0x1U<<0U)
+
 #define QSPI_PSEL_CSN_CONNECT_DISCONNECTED                      (0x1U<<31U)
 #define QSPI_PSEL_CSN_CONNECT_CONNECTED                         (0x0U<<31U)
 
@@ -266,6 +285,7 @@ typedef struct {
 #define QSPI_PSEL_IO0_PORT                                      (0x1U<<5U)
 #define QSPI_PSEL_IO0_PIN                                       (0x1FU<<0U)
 #define QSPI_PSEL_IO0_PIN_0                                     (0x1U<<0U)
+
 #define QSPI_PSEL_IO0_CONNECT_DISCONNECTED                      (0x1U<<31U)
 #define QSPI_PSEL_IO0_CONNECT_CONNECTED                         (0x0U<<31U)
 
@@ -275,6 +295,7 @@ typedef struct {
 #define QSPI_PSEL_IO1_PORT                                      (0x1U<<5U)
 #define QSPI_PSEL_IO1_PIN                                       (0x1FU<<0U)
 #define QSPI_PSEL_IO1_PIN_0                                     (0x1U<<0U)
+
 #define QSPI_PSEL_IO1_CONNECT_DISCONNECTED                      (0x1U<<31U)
 #define QSPI_PSEL_IO1_CONNECT_CONNECTED                         (0x0U<<31U)
 
@@ -284,6 +305,7 @@ typedef struct {
 #define QSPI_PSEL_IO2_PORT                                      (0x1U<<5U)
 #define QSPI_PSEL_IO2_PIN                                       (0x1FU<<0U)
 #define QSPI_PSEL_IO2_PIN_0                                     (0x1U<<0U)
+
 #define QSPI_PSEL_IO2_CONNECT_DISCONNECTED                      (0x1U<<31U)
 #define QSPI_PSEL_IO2_CONNECT_CONNECTED                         (0x0U<<31U)
 
@@ -293,6 +315,7 @@ typedef struct {
 #define QSPI_PSEL_IO3_PORT                                      (0x1U<<5U)
 #define QSPI_PSEL_IO3_PIN                                       (0x1FU<<0U)
 #define QSPI_PSEL_IO3_PIN_0                                     (0x1U<<0U)
+
 #define QSPI_PSEL_IO3_CONNECT_DISCONNECTED                      (0x1U<<31U)
 #define QSPI_PSEL_IO3_CONNECT_CONNECTED                         (0x0U<<31U)
 
@@ -310,6 +333,7 @@ typedef struct {
 #define QSPI_IFCONFIG0_WRITEOC_0                                (0x1U<<3U)
 #define QSPI_IFCONFIG0_READOC                                   (0x7U<<0U)
 #define QSPI_IFCONFIG0_READOC_0                                 (0x1U<<0U)
+
 #define QSPI_IFCONFIG0_PPSIZE_256BYTES                          (0x0U<<12U)
 #define QSPI_IFCONFIG0_PPSIZE_512BYTES                          (0x1U<<12U)
 #define QSPI_IFCONFIG0_DPMENABLE_DISABLE                        (0x0U<<7U)
@@ -329,6 +353,7 @@ typedef struct {
 // XIPEN Configuration
 
 #define QSPI_XIPEN_XIPEN                                        (0x1U<<0U)
+
 #define QSPI_XIPEN_XIPEN_DISABLE                                (0x0U<<0U)
 #define QSPI_XIPEN_XIPEN_ENABLE                                 (0x1U<<0U)
 
@@ -370,6 +395,7 @@ typedef struct {
 // ENABLE Configuration
 
 #define QSPI_XIP_ENC_ENABLE_ENABLE                              (0x1U<<0U)
+
 #define QSPI_XIP_ENC_ENABLE_ENABLE_DISABLED                     (0x0U<<0U)
 #define QSPI_XIP_ENC_ENABLE_ENABLE_ENABLED                      (0x1U<<0U)
 
@@ -411,6 +437,7 @@ typedef struct {
 // ENABLE Configuration
 
 #define QSPI_DMA_ENC_ENABLE_ENABLE                              (0x1U<<0U)
+
 #define QSPI_DMA_ENC_ENABLE_ENABLE_DISABLED                     (0x0U<<0U)
 #define QSPI_DMA_ENC_ENABLE_ENABLE_ENABLED                      (0x1U<<0U)
 
@@ -422,6 +449,7 @@ typedef struct {
 #define QSPI_IFCONFIG1_DPMEN                                    (0x1U<<24U)
 #define QSPI_IFCONFIG1_SCKDELAY                                 (0xFFU<<0U)
 #define QSPI_IFCONFIG1_SCKDELAY_0                               (0x1U<<0U)
+
 #define QSPI_IFCONFIG1_SPIMODE_MODE0                            (0x0U<<25U)
 #define QSPI_IFCONFIG1_SPIMODE_MODE3                            (0x1U<<25U)
 #define QSPI_IFCONFIG1_DPMEN_EXIT                               (0x0U<<24U)
@@ -433,6 +461,7 @@ typedef struct {
 #define QSPI_STATUS_SREG_0                                      (0x1U<<24U)
 #define QSPI_STATUS_READY                                       (0x1U<<3U)
 #define QSPI_STATUS_DPM                                         (0x1U<<2U)
+
 #define QSPI_STATUS_READY_READY                                 (0x1U<<3U)
 #define QSPI_STATUS_READY_BUSY                                  (0x0U<<3U)
 #define QSPI_STATUS_DPM_DISABLED                                (0x0U<<2U)
@@ -457,6 +486,7 @@ typedef struct {
 #define QSPI_ADDRCONF_BYTE0_0                                   (0x1U<<8U)
 #define QSPI_ADDRCONF_OPCODE                                    (0xFFU<<0U)
 #define QSPI_ADDRCONF_OPCODE_0                                  (0x1U<<0U)
+
 #define QSPI_ADDRCONF_WREN_DISABLE                              (0x0U<<27U)
 #define QSPI_ADDRCONF_WREN_ENABLE                               (0x1U<<27U)
 #define QSPI_ADDRCONF_WIPWAIT_DISABLE                           (0x0U<<26U)
@@ -478,6 +508,7 @@ typedef struct {
 #define QSPI_CINSTRCONF_LENGTH_0                                (0x1U<<8U)
 #define QSPI_CINSTRCONF_OPCODE                                  (0xFFU<<0U)
 #define QSPI_CINSTRCONF_OPCODE_0                                (0x1U<<0U)
+
 #define QSPI_CINSTRCONF_LFSTOP_STOP                             (0x1U<<17U)
 #define QSPI_CINSTRCONF_LFEN_DISABLE                            (0x0U<<16U)
 #define QSPI_CINSTRCONF_LFEN_ENABLE                             (0x1U<<16U)

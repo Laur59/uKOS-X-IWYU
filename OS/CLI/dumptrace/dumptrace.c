@@ -40,15 +40,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Dump the circular trace buffer\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Dumptrace,                                  // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_DUMP_TRACE,                            // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Dumptrace,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_DUMP_TRACE,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -103,7 +112,9 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 
 // Reserve the necessary memory
 
-    traceFifo = (recordTracing_t *)memo_malloc(KMEMO_ALIGN_8, (KRECORD_SZ_TRACE_FIFO * sizeof(recordTracing_t)), "dumptrace");
+    traceFifo = (recordTracing_t *)memo_malloc(KMEMO_ALIGN_8,
+                                               (KRECORD_SZ_TRACE_FIFO * sizeof(recordTracing_t)),
+                                               "dumptrace");
     if (traceFifo == nullptr) {
         (void)dprintf(KSYST, "Not enough memory.\n");
         PRIVILEGE_RESTORE;
@@ -119,7 +130,8 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     src = vRecord_traceFifo[core];
     memcpy(dst, src, KRECORD_SZ_TRACE_FIFO * sizeof(*dst));
 
-    rTraceFifo    = (recordTracing_t *)(((uintptr_t)vRecord_RTraceFifo[core] - (uintptr_t)&vRecord_traceFifo[core][0]) + (uintptr_t)traceFifo);
+    rTraceFifo    = (recordTracing_t *)(((uintptr_t)vRecord_RTraceFifo[core] - (uintptr_t)&vRecord_traceFifo[core][0])
+                  + (uintptr_t)traceFifo);
     nbTraceWrites = vRecord_NbTraceWrites[core];
     kern_criticalSection(KEXIT_CRITICAL);
 
@@ -129,7 +141,8 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     for (i = 0; i < nbTraceWrites; i++) {
         identifier = (rTraceFifo->oProcess == nullptr) ? "From ISR" : rTraceFifo->oProcess->oSpecification.oIdentifier;
         local_compose(identifier, &idSpacer);
-        (void)dprintf(KSYST, "%12"PRIu64"-us   0x%016"PRIXPTR"   %s%s  %s\n", rTraceFifo->oTimeStamp, rTraceFifo->oParameter, identifier, idSpacer, rTraceFifo->oMessage);
+        (void)dprintf(KSYST, "%12"PRIu64"-us   0x%016"PRIXPTR"   %s%s  %s\n",
+                      rTraceFifo->oTimeStamp, rTraceFifo->oParameter, identifier, idSpacer, rTraceFifo->oMessage);
 
 // Advance, then wrap at one past the end, as the writer (record.c) and
 // recordDump.c do. Testing before advancing stepped onto the element past the

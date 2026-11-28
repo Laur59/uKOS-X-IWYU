@@ -9,11 +9,12 @@
  *          Precise signal system calls
  *          ---------------------------
  *
- *          void    preciseSignals_init(void) *
- *          int32_t kern_createPreciseSignal(const char_t *identifier, prcs_t **handle) *
- *          int32_t kern_setPreciseSignal(prcs_t *handle, sign_t **sigGroup, proc_t *toProcess, uint64_t period, uint8_t mode, uint32_t signal) *
- *          int32_t kern_killPreciseSignal(prcs_t *handle) *
- *          int32_t kern_getPreciseSignalById(const char_t *identifier, prcs_t **handle) *
+ *          void    preciseSignals_init(void);
+ *          int32_t kern_createPreciseSignal(const char_t *identifier, prcs_t **handle);
+ *          int32_t kern_setPreciseSignal(prcs_t *handle, sign_t **sigGroup, proc_t *toProcess,
+ *                                        uint64_t period, uint8_t mode, uint32_t signal);
+ *          int32_t kern_killPreciseSignal(prcs_t *handle);
+ *          int32_t kern_getPreciseSignalById(const char_t *identifier, prcs_t **handle);
  */
 
 #include "preciseSignals.h"
@@ -62,7 +63,9 @@ void    preciseSignals_init(void) {
 
 // Create and configure the precise signal signal group
 
-    if (kern_createSignalGroup(KPRCS_DEFAULT_SIGNAL_GROUP, &vDefaultSignalGroup[core]) != KERR_KERN_NOERR) { LOG(KFATAL_KERNEL, "prcs: create prcs"); exit(EXIT_OS_FAILURE); }
+    if (kern_createSignalGroup(KPRCS_DEFAULT_SIGNAL_GROUP, &vDefaultSignalGroup[core]) != KERR_KERN_NOERR) {
+        LOG(KFATAL_KERNEL, "prcs: create prcs"); exit(EXIT_OS_FAILURE);
+    }
 
     for (i = 0U; i < KKERN_NB_PRECISE_SIGNALS; i++) {
         vKern_prcs[core][i].oIdentifier  = nullptr;
@@ -142,7 +145,8 @@ int32_t kern_createPreciseSignal(const char_t *identifier, prcs_t **handle) {
             *handle = &vKern_prcs[core][i];
 
             vKern_nbPrcs[core]    = (uint16_t)(vKern_nbPrcs[core] + 1U);
-            vKern_nbMaxPrcs[core] = (vKern_nbPrcs[core] > vKern_nbMaxPrcs[core]) ? vKern_nbPrcs[core] : vKern_nbMaxPrcs[core];
+            vKern_nbMaxPrcs[core] = (vKern_nbPrcs[core] > vKern_nbMaxPrcs[core]) ? vKern_nbPrcs[core] :
+                                                                                   vKern_nbMaxPrcs[core];
             DEBUG_KERN_TRACE("exit: OK");
             INTERRUPTION_RESTORE;
             PRIVILEGE_RESTORE;
@@ -174,9 +178,10 @@ int32_t kern_createPreciseSignal(const char_t *identifier, prcs_t **handle) {
  *        // system call kern_createBitSignal to automatically obtain a signal.
  *        //
  *        // Create and initialise a precise signal "Test_prcs"
- *        //     Continuous run, period = 200-us, generate the signals (1U<<0) | (1U<<28) on the default signal group, selectively to the process 23
+ *        //     Continuous run, period = 200-us, generate the signals (1U<<0) | (1U<<28)
+ *        //     on the default signal group, selectively to the process 23
  *
- *        if (kern_createPreciseSignal("Test_prcs", &preciseSignal)                                         != KERR_KERN_NOERR) { exit(EXIT_OS_FAILURE); }
+ *        if (kern_createPreciseSignal("Test_prcs", &preciseSignal) != KERR_KERN_NOERR) { exit(EXIT_OS_FAILURE); }
  *        if (kern_setPreciseSignal(preciseSignal, &signalGroup, process23, 200, KPRCS_CONTINUOUS, KTOPACQ) != KERR_KERN_NOERR) { exit(EXIT_OS_FAILURE); }
  *
  *        while (true) {
@@ -203,7 +208,12 @@ int32_t kern_createPreciseSignal(const char_t *identifier, prcs_t **handle) {
  * \return          KERR_KERN_NOPRC The precise signal does not exist
  *
  */
-int32_t kern_setPreciseSignal(prcs_t *handle, sign_t **sigGroup, proc_t *toProcess, uint64_t period, uint8_t mode, uint32_t signal) {
+int32_t kern_setPreciseSignal(prcs_t *handle,
+                              sign_t **sigGroup,
+                              proc_t *toProcess,
+                              uint64_t period,
+                              uint8_t mode,
+                              uint32_t signal) {
     uint32_t    core;
     prcs_t      *preciseSignal;
 
@@ -214,8 +224,20 @@ int32_t kern_setPreciseSignal(prcs_t *handle, sign_t **sigGroup, proc_t *toProce
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
     preciseSignal = handle;
-    if (preciseSignal == nullptr)                              { *sigGroup = nullptr; DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRC; }
-    if ((preciseSignal->oState & (1U<<BPRCS_INSTALLED)) == 0U) { *sigGroup = nullptr; DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRC; }
+    if (preciseSignal == nullptr) {
+        *sigGroup = nullptr;
+        DEBUG_KERN_TRACE("exit: KO 1");
+        INTERRUPTION_RESTORE;
+        PRIVILEGE_RESTORE;
+        return KERR_KERN_NOPRC;
+    }
+    if ((preciseSignal->oState & (1U<<BPRCS_INSTALLED)) == 0U) {
+        *sigGroup = nullptr;
+        DEBUG_KERN_TRACE("exit: KO 2");
+        INTERRUPTION_RESTORE;
+        PRIVILEGE_RESTORE;
+        return KERR_KERN_NOPRC;
+    }
 
     preciseSignal->oMode        = mode;
     preciseSignal->oSignalGroup = (*sigGroup == nullptr) ? vDefaultSignalGroup[core] : (*sigGroup);
@@ -260,8 +282,12 @@ int32_t kern_killPreciseSignal(prcs_t *handle) {
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
     preciseSignal = handle;
-    if (preciseSignal == nullptr)                              { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRC; }
-    if ((preciseSignal->oState & (1U<<BPRCS_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRC; }
+    if (preciseSignal == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRC;
+    }
+    if ((preciseSignal->oState & (1U<<BPRCS_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRC;
+    }
 
     preciseSignal->oIdentifier  = nullptr;
     preciseSignal->oState       = 0U;

@@ -103,6 +103,7 @@ typedef struct {
 #define HSPI_CR_DMAEN               (0x1U<<2U)
 #define HSPI_CR_ABORT               (0x1U<<1U)
 #define HSPI_CR_EN                  (0x1U<<0U)
+
 #define HSPI_CR_MSEL_B_0X0          (0x0U<<30U)
 #define HSPI_CR_MSEL_B_0X1          (0x1U<<30U)
 #define HSPI_CR_MSEL_B_0X2          (0x2U<<30U)
@@ -150,6 +151,7 @@ typedef struct {
 #define HSPI_DCR1_DLYBYP            (0x1U<<3U)
 #define HSPI_DCR1_FRCK              (0x1U<<1U)
 #define HSPI_DCR1_CKMODE            (0x1U<<0U)
+
 #define HSPI_DCR1_MTYP_B_0X0        (0x0U<<24U)
 #define HSPI_DCR1_MTYP_B_0X1        (0x1U<<24U)
 #define HSPI_DCR1_MTYP_B_0X2        (0x2U<<24U)
@@ -171,6 +173,7 @@ typedef struct {
 #define HSPI_DCR2_WRAPSIZE_0        (0x1U<<16U)
 #define HSPI_DCR2_PRESCALER         (0xFFU<<0U)
 #define HSPI_DCR2_PRESCALER_0       (0x1U<<0U)
+
 #define HSPI_DCR2_WRAPSIZE_B_0X0    (0x0U<<16U)
 #define HSPI_DCR2_WRAPSIZE_B_0X2    (0x2U<<16U)
 #define HSPI_DCR2_WRAPSIZE_B_0X3    (0x3U<<16U)
@@ -185,6 +188,7 @@ typedef struct {
 #define HSPI_DCR3_CSBOUND_0         (0x1U<<16U)
 #define HSPI_DCR3_MAXTRAN           (0xFFU<<0U)
 #define HSPI_DCR3_MAXTRAN_0         (0x1U<<0U)
+
 #define HSPI_DCR3_CSBOUND_B_0X0     (0x0U<<16U)
 #define HSPI_DCR3_MAXTRAN_B_0X0     (0x0U<<0U)
 
@@ -192,6 +196,7 @@ typedef struct {
 
 #define HSPI_DCR4_REFRESH           (0xFFFFFFFFU<<0U)
 #define HSPI_DCR4_REFRESH_0         (0x1U<<0U)
+
 #define HSPI_DCR4_REFRESH_B_0X0     (0x0U<<0U)
 
 // SR Configuration
@@ -231,6 +236,7 @@ typedef struct {
 
 #define HSPI_PSMKR_MASK             (0xFFFFFFFFU<<0U)
 #define HSPI_PSMKR_MASK_0           (0x1U<<0U)
+
 #define HSPI_PSMKR_MASK_B_0X0       (0x0U<<0U)
 #define HSPI_PSMKR_MASK_B_0X1       (0x1U<<0U)
 
@@ -266,6 +272,7 @@ typedef struct {
 #define HSPI_CCR_IDTR               (0x1U<<3U)
 #define HSPI_CCR_IMODE              (0x7U<<0U)
 #define HSPI_CCR_IMODE_0            (0x1U<<0U)
+
 #define HSPI_CCR_SIOO_B_0X0         (0x0U<<31U)
 #define HSPI_CCR_SIOO_B_0X1         (0x1U<<31U)
 #define HSPI_CCR_DQSE_B_0X0         (0x0U<<29U)
@@ -317,6 +324,7 @@ typedef struct {
 #define HSPI_TCR_DHQC               (0x1U<<28U)
 #define HSPI_TCR_DCYC               (0x1FU<<0U)
 #define HSPI_TCR_DCYC_0             (0x1U<<0U)
+
 #define HSPI_TCR_SSHIFT_B_0X0       (0x0U<<30U)
 #define HSPI_TCR_SSHIFT_B_0X1       (0x1U<<30U)
 #define HSPI_TCR_DHQC_B_0X0         (0x0U<<28U)
@@ -358,6 +366,7 @@ typedef struct {
 #define HSPI_WPCCR_IDTR             (0x1U<<3U)
 #define HSPI_WPCCR_IMODE            (0x7U<<0U)
 #define HSPI_WPCCR_IMODE_0          (0x1U<<0U)
+
 #define HSPI_WPCCR_DQSE_B_0X0       (0x0U<<29U)
 #define HSPI_WPCCR_DQSE_B_0X1       (0x1U<<29U)
 #define HSPI_WPCCR_DDTR_B_0X0       (0x0U<<27U)
@@ -408,6 +417,7 @@ typedef struct {
 #define HSPI_WPTCR_DHQC             (0x1U<<28U)
 #define HSPI_WPTCR_DCYC             (0x1FU<<0U)
 #define HSPI_WPTCR_DCYC_0           (0x1U<<0U)
+
 #define HSPI_WPTCR_SSHIFT_B_0X0     (0x0U<<30U)
 #define HSPI_WPTCR_SSHIFT_B_0X1     (0x1U<<30U)
 #define HSPI_WPTCR_DHQC_B_0X0       (0x0U<<28U)
@@ -444,6 +454,7 @@ typedef struct {
 #define HSPI_WCCR_IDTR              (0x1U<<3U)
 #define HSPI_WCCR_IMODE             (0x7U<<0U)
 #define HSPI_WCCR_IMODE_0           (0x1U<<0U)
+
 #define HSPI_WCCR_DQSE_B_0X0        (0x0U<<29U)
 #define HSPI_WCCR_DQSE_B_0X1        (0x1U<<29U)
 #define HSPI_WCCR_DDTR_B_0X0        (0x0U<<27U)
@@ -511,6 +522,7 @@ typedef struct {
 #define HSPI_HLCR_TACC_0            (0x1U<<8U)
 #define HSPI_HLCR_WZL               (0x1U<<1U)
 #define HSPI_HLCR_LM                (0x1U<<0U)
+
 #define HSPI_HLCR_WZL_B_0X0         (0x0U<<1U)
 #define HSPI_HLCR_WZL_B_0X1         (0x1U<<1U)
 #define HSPI_HLCR_LM_B_0X0          (0x0U<<0U)

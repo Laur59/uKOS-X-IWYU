@@ -60,11 +60,13 @@ typedef struct {
 // TASKS_START Configuration
 
 #define WDT_TASKS_START_TASKS_START                     (0x1U<<0U)
+
 #define WDT_TASKS_START_TASKS_START_TRIGGER             (0x1U<<0U)
 
 // TASKS_STOP Configuration
 
 #define WDT_TASKS_STOP_TASKS_STOP                       (0x1U<<0U)
+
 #define WDT_TASKS_STOP_TASKS_STOP_TRIGGER               (0x1U<<0U)
 
 // SUBSCRIBE_START Configuration
@@ -72,6 +74,7 @@ typedef struct {
 #define WDT_SUBSCRIBE_START_EN                          (0x1U<<31U)
 #define WDT_SUBSCRIBE_START_CHIDX                       (0xFFU<<0U)
 #define WDT_SUBSCRIBE_START_CHIDX_0                     (0x1U<<0U)
+
 #define WDT_SUBSCRIBE_START_EN_DISABLED                 (0x0U<<31U)
 #define WDT_SUBSCRIBE_START_EN_ENABLED                  (0x1U<<31U)
 
@@ -80,18 +83,21 @@ typedef struct {
 #define WDT_SUBSCRIBE_STOP_EN                           (0x1U<<31U)
 #define WDT_SUBSCRIBE_STOP_CHIDX                        (0xFFU<<0U)
 #define WDT_SUBSCRIBE_STOP_CHIDX_0                      (0x1U<<0U)
+
 #define WDT_SUBSCRIBE_STOP_EN_DISABLED                  (0x0U<<31U)
 #define WDT_SUBSCRIBE_STOP_EN_ENABLED                   (0x1U<<31U)
 
 // EVENTS_TIMEOUT Configuration
 
 #define WDT_EVENTS_TIMEOUT_EVENTS_TIMEOUT               (0x1U<<0U)
+
 #define WDT_EVENTS_TIMEOUT_EVENTS_TIMEOUT_NOTGENERATED  (0x0U<<0U)
 #define WDT_EVENTS_TIMEOUT_EVENTS_TIMEOUT_GENERATED     (0x1U<<0U)
 
 // EVENTS_STOPPED Configuration
 
 #define WDT_EVENTS_STOPPED_EVENTS_STOPPED               (0x1U<<0U)
+
 #define WDT_EVENTS_STOPPED_EVENTS_STOPPED_NOTGENERATED  (0x0U<<0U)
 #define WDT_EVENTS_STOPPED_EVENTS_STOPPED_GENERATED     (0x1U<<0U)
 
@@ -100,6 +106,7 @@ typedef struct {
 #define WDT_PUBLISH_TIMEOUT_EN                          (0x1U<<31U)
 #define WDT_PUBLISH_TIMEOUT_CHIDX                       (0xFFU<<0U)
 #define WDT_PUBLISH_TIMEOUT_CHIDX_0                     (0x1U<<0U)
+
 #define WDT_PUBLISH_TIMEOUT_EN_DISABLED                 (0x0U<<31U)
 #define WDT_PUBLISH_TIMEOUT_EN_ENABLED                  (0x1U<<31U)
 
@@ -108,6 +115,7 @@ typedef struct {
 #define WDT_PUBLISH_STOPPED_EN                          (0x1U<<31U)
 #define WDT_PUBLISH_STOPPED_CHIDX                       (0xFFU<<0U)
 #define WDT_PUBLISH_STOPPED_CHIDX_0                     (0x1U<<0U)
+
 #define WDT_PUBLISH_STOPPED_EN_DISABLED                 (0x0U<<31U)
 #define WDT_PUBLISH_STOPPED_EN_ENABLED                  (0x1U<<31U)
 
@@ -115,6 +123,7 @@ typedef struct {
 
 #define WDT_INTENSET_STOPPED                            (0x1U<<1U)
 #define WDT_INTENSET_TIMEOUT                            (0x1U<<0U)
+
 #define WDT_INTENSET_STOPPED_DISABLED                   (0x0U<<1U)
 #define WDT_INTENSET_STOPPED_ENABLED                    (0x1U<<1U)
 #define WDT_INTENSET_STOPPED_SET                        (0x1U<<1U)
@@ -126,6 +135,7 @@ typedef struct {
 
 #define WDT_INTENCLR_STOPPED                            (0x1U<<1U)
 #define WDT_INTENCLR_TIMEOUT                            (0x1U<<0U)
+
 #define WDT_INTENCLR_STOPPED_DISABLED                   (0x0U<<1U)
 #define WDT_INTENCLR_STOPPED_ENABLED                    (0x1U<<1U)
 #define WDT_INTENCLR_STOPPED_CLEAR                      (0x1U<<1U)
@@ -137,6 +147,7 @@ typedef struct {
 
 #define WDT_NMIENSET_STOPPED                            (0x1U<<1U)
 #define WDT_NMIENSET_TIMEOUT                            (0x1U<<0U)
+
 #define WDT_NMIENSET_STOPPED_DISABLED                   (0x0U<<1U)
 #define WDT_NMIENSET_STOPPED_ENABLED                    (0x1U<<1U)
 #define WDT_NMIENSET_STOPPED_SET                        (0x1U<<1U)
@@ -148,6 +159,7 @@ typedef struct {
 
 #define WDT_NMIENCLR_STOPPED                            (0x1U<<1U)
 #define WDT_NMIENCLR_TIMEOUT                            (0x1U<<0U)
+
 #define WDT_NMIENCLR_STOPPED_DISABLED                   (0x0U<<1U)
 #define WDT_NMIENCLR_STOPPED_ENABLED                    (0x1U<<1U)
 #define WDT_NMIENCLR_STOPPED_CLEAR                      (0x1U<<1U)
@@ -158,6 +170,7 @@ typedef struct {
 // RUNSTATUS Configuration
 
 #define WDT_RUNSTATUS_RUNSTATUSWDT                      (0x1U<<0U)
+
 #define WDT_RUNSTATUS_RUNSTATUSWDT_NOTRUNNING           (0x0U<<0U)
 #define WDT_RUNSTATUS_RUNSTATUSWDT_RUNNING              (0x1U<<0U)
 
@@ -171,6 +184,7 @@ typedef struct {
 #define WDT_REQSTATUS_RR2                               (0x1U<<2U)
 #define WDT_REQSTATUS_RR1                               (0x1U<<1U)
 #define WDT_REQSTATUS_RR0                               (0x1U<<0U)
+
 #define WDT_REQSTATUS_RR7_DISABLEDORREQUESTED           (0x0U<<7U)
 #define WDT_REQSTATUS_RR7_ENABLEDANDUNREQUESTED         (0x1U<<7U)
 #define WDT_REQSTATUS_RR6_DISABLEDORREQUESTED           (0x0U<<6U)
@@ -203,6 +217,7 @@ typedef struct {
 #define WDT_RREN_RR2                                    (0x1U<<2U)
 #define WDT_RREN_RR1                                    (0x1U<<1U)
 #define WDT_RREN_RR0                                    (0x1U<<0U)
+
 #define WDT_RREN_RR7_DISABLED                           (0x0U<<7U)
 #define WDT_RREN_RR7_ENABLED                            (0x1U<<7U)
 #define WDT_RREN_RR6_DISABLED                           (0x0U<<6U)
@@ -225,6 +240,7 @@ typedef struct {
 #define WDT_CONFIG_STOPEN                               (0x1U<<6U)
 #define WDT_CONFIG_HALT                                 (0x1U<<3U)
 #define WDT_CONFIG_SLEEP                                (0x1U<<0U)
+
 #define WDT_CONFIG_STOPEN_DISABLE                       (0x0U<<6U)
 #define WDT_CONFIG_STOPEN_ENABLE                        (0x1U<<6U)
 #define WDT_CONFIG_HALT_PAUSE                           (0x0U<<3U)
@@ -236,10 +252,12 @@ typedef struct {
 
 #define WDT_TSEN_TSEN                                   (0xFFFFFFFFU<<0U)
 #define WDT_TSEN_TSEN_0                                 (0x1U<<0U)
+
 #define WDT_TSEN_TSEN_ENABLE                            (0x6E524635U<<0U)
 
 // RR Configuration
 
 #define WDT_RR_RR                                       (0xFFFFFFFFU<<0U)
 #define WDT_RR_RR_0                                     (0x1U<<0U)
+
 #define WDT_RR_RR_RELOAD                                (0x6E524635U<<0U)

@@ -54,15 +54,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Read/write on the i2c x device\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Wki2c,                                      // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_WK_I2C,                                // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Wki2c,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_WK_I2C,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -181,19 +190,39 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     }
 
     switch (error) {
-        case KOKWRITE: { (void)dprintf(KSYST, "i2c%d address %02X written", unit, address);
-                         for (i = 0U; i < number; i++) { (void)dprintf(KSYST, " %02X", buffer8[i]); }
-                         (void)dprintf(KSYST, "\n\n");                                                  status = EXIT_OS_SUCCESS_CLI; break; }
+        case KOKWRITE: {
+            (void)dprintf(KSYST, "i2c%d address %02X written", unit, address);
+            for (i = 0U; i < number; i++) { (void)dprintf(KSYST, " %02X", buffer8[i]); }
+            (void)dprintf(KSYST, "\n\n");
+            status = EXIT_OS_SUCCESS_CLI; break;
+        }
 
-        case KOKREAD:  { (void)dprintf(KSYST, "i2c%d address %02X read", unit, address);
-                         for (i = 0U; i < number; i++) { (void)dprintf(KSYST, " %02X", buffer8[i]); }
-                         (void)dprintf(KSYST, "\n\n");                                                  status = EXIT_OS_SUCCESS_CLI; break; }
+        case KOKREAD:  {
+            (void)dprintf(KSYST, "i2c%d address %02X read", unit, address);
+            for (i = 0U; i < number; i++) { (void)dprintf(KSYST, " %02X", buffer8[i]); }
+            (void)dprintf(KSYST, "\n\n");
+            status = EXIT_OS_SUCCESS_CLI; break;
+        }
 
-        case KERRINA:  { (void)dprintf(KSYST, "Incorrect arguments.\n\n");                              status = EXIT_OS_FAILURE;     break; }
-        case KERRGEN:  { (void)dprintf(KSYST, "i2c%d general problem.\n\n", unit);                      status = EXIT_OS_FAILURE;     break; }
-        case KERRBUSY: { (void)dprintf(KSYST, "i2c%d busy or not existent\n\n", unit);                  status = EXIT_OS_FAILURE;     break; }
-        case KERRUNI:  { (void)dprintf(KSYST, "i2c%s does not exist.\n\n", argv[1]);                    status = EXIT_OS_FAILURE;     break; }
-        default:       {                                                                                status = EXIT_OS_FAILURE;     break; }
+        case KERRINA:  {
+            (void)dprintf(KSYST, "Incorrect arguments.\n\n");
+            status = EXIT_OS_FAILURE; break;
+        }
+        case KERRGEN:  {
+            (void)dprintf(KSYST, "i2c%d general problem.\n\n", unit);
+            status = EXIT_OS_FAILURE; break;
+        }
+        case KERRBUSY: {
+            (void)dprintf(KSYST, "i2c%d busy or not existent\n\n", unit);
+            status = EXIT_OS_FAILURE; break;
+        }
+        case KERRUNI: {
+            (void)dprintf(KSYST, "i2c%s does not exist.\n\n", argv[1]);
+            status = EXIT_OS_FAILURE; break;
+        }
+        default: {
+            status = EXIT_OS_FAILURE; break;
+        }
     }
     return status;
 }

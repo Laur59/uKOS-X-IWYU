@@ -68,15 +68,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Motorola S1-9, S2-8, S3-7 loader\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Sloader,                                    // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_S_LOADER,                              // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Sloader,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_S_LOADER,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -359,8 +368,8 @@ static  int32_t local_getHexValue(uint8_t *value) {
     else                                                                             { return KERR_S_LOADER_HEX; }
 
     status = local_getByte(&byte);  if (status != KERR_S_LOADER_NOT) { return status; }
-    if       ((byte >= '0') && (byte <= '9'))                                      { *value = *value + (uint8_t)aTabAB[byte - (uint8_t)'0'];                       }
-    else if (((byte >= 'A') && (byte <= 'F')) || ((byte >= 'a') && (byte <= 'f'))) { *value = *value + (uint8_t)aTabAB[(byte & (uint8_t)(~0x20U)) - (uint8_t)'0']; }
+    if       ((byte >= '0') && (byte <= '9'))                                      { *value = *value + aTabAB[byte - (uint8_t)'0'];                       }
+    else if (((byte >= 'A') && (byte <= 'F')) || ((byte >= 'a') && (byte <= 'f'))) { *value = *value + aTabAB[(byte & (uint8_t)(~0x20U)) - (uint8_t)'0']; }
     else                                                                             { return KERR_S_LOADER_HEX; }
 
     return KERR_S_LOADER_NOT;

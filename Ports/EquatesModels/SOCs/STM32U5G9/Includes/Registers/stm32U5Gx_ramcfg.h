@@ -330,6 +330,7 @@ typedef struct {
 #define RAMCFG_M6ISR_SRAMBUSY           (0x1U<<8U)
 #define RAMCFG_M6ISR_DED                (0x1U<<1U)
 #define RAMCFG_M6ISR_SEDC               (0x1U<<0U)
+
 #define RAMCFG_M6ISR_SRAMBUSY_B_0X0     (0x0U<<8U)
 #define RAMCFG_M6ISR_SRAMBUSY_B_0X1     (0x1U<<8U)
 #define RAMCFG_M6ISR_DED_B_0X0          (0x0U<<1U)

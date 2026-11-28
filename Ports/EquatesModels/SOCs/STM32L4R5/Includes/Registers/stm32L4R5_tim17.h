@@ -67,6 +67,7 @@ typedef struct {
 #define TIM17_CR1_URS                       (0x1U<<2U)
 #define TIM17_CR1_UDIS                      (0x1U<<1U)
 #define TIM17_CR1_CEN                       (0x1U<<0U)
+
 #define TIM17_CR1_UIFREMAP_B_0X0            (0x0U<<11U)
 #define TIM17_CR1_UIFREMAP_B_0X1            (0x1U<<11U)
 #define TIM17_CR1_CKD_B_0X0                 (0x0U<<8U)
@@ -91,6 +92,7 @@ typedef struct {
 #define TIM17_CR2_CCDS                      (0x1U<<3U)
 #define TIM17_CR2_CCUS                      (0x1U<<2U)
 #define TIM17_CR2_CCPC                      (0x1U<<0U)
+
 #define TIM17_CR2_OIS1N_B_0X0               (0x0U<<9U)
 #define TIM17_CR2_OIS1N_B_0X1               (0x1U<<9U)
 #define TIM17_CR2_OIS1_B_0X0                (0x0U<<8U)
@@ -110,6 +112,7 @@ typedef struct {
 #define TIM17_DIER_COMIE                    (0x1U<<5U)
 #define TIM17_DIER_CC1IE                    (0x1U<<1U)
 #define TIM17_DIER_UIE                      (0x1U<<0U)
+
 #define TIM17_DIER_CC1DE_B_0X0              (0x0U<<9U)
 #define TIM17_DIER_CC1DE_B_0X1              (0x1U<<9U)
 #define TIM17_DIER_UDE_B_0X0                (0x0U<<8U)
@@ -130,6 +133,7 @@ typedef struct {
 #define TIM17_SR_COMIF                      (0x1U<<5U)
 #define TIM17_SR_CC1IF                      (0x1U<<1U)
 #define TIM17_SR_UIF                        (0x1U<<0U)
+
 #define TIM17_SR_CC1OF_B_0X0                (0x0U<<9U)
 #define TIM17_SR_CC1OF_B_0X1                (0x1U<<9U)
 #define TIM17_SR_BIF_B_0X0                  (0x0U<<7U)
@@ -147,6 +151,7 @@ typedef struct {
 #define TIM17_EGR_COMG                      (0x1U<<5U)
 #define TIM17_EGR_CC1G                      (0x1U<<1U)
 #define TIM17_EGR_UG                        (0x1U<<0U)
+
 #define TIM17_EGR_BG_B_0X0                  (0x0U<<7U)
 #define TIM17_EGR_BG_B_0X1                  (0x1U<<7U)
 #define TIM17_EGR_COMG_B_0X0                (0x0U<<5U)
@@ -164,6 +169,7 @@ typedef struct {
 #define TIM17_CCMR1_IC1PSC_0                (0x1U<<2U)
 #define TIM17_CCMR1_CC1S                    (0x3U<<0U)
 #define TIM17_CCMR1_CC1S_0                  (0x1U<<0U)
+
 #define TIM17_CCMR1_IC1F_B_0X0              (0x0U<<4U)
 #define TIM17_CCMR1_IC1F_B_0X1              (0x1U<<4U)
 #define TIM17_CCMR1_IC1F_B_0X2              (0x2U<<4U)
@@ -196,6 +202,7 @@ typedef struct {
 #define TIM17_CCMR1_ALTERNATE_OC1FE         (0x1U<<2U)
 #define TIM17_CCMR1_ALTERNATE_CC1S          (0x3U<<0U)
 #define TIM17_CCMR1_ALTERNATE_CC1S_0        (0x1U<<0U)
+
 #define TIM17_CCMR1_ALTERNATE_OC1M_B_0X0    (0x0U<<4U)
 #define TIM17_CCMR1_ALTERNATE_OC1M_B_0X1    (0x1U<<4U)
 #define TIM17_CCMR1_ALTERNATE_OC1M_B_0X2    (0x2U<<4U)
@@ -217,6 +224,7 @@ typedef struct {
 #define TIM17_CCER_CC1NE                    (0x1U<<2U)
 #define TIM17_CCER_CC1P                     (0x1U<<1U)
 #define TIM17_CCER_CC1E                     (0x1U<<0U)
+
 #define TIM17_CCER_CC1NP_B_0X0              (0x0U<<3U)
 #define TIM17_CCER_CC1NP_B_0X1              (0x1U<<3U)
 #define TIM17_CCER_CC1NE_B_0X0              (0x0U<<2U)
@@ -266,6 +274,7 @@ typedef struct {
 #define TIM17_BDTR_LOCK_0                   (0x1U<<8U)
 #define TIM17_BDTR_DTG                      (0xFFU<<0U)
 #define TIM17_BDTR_DTG_0                    (0x1U<<0U)
+
 #define TIM17_BDTR_BKF_B_0X0                (0x0U<<16U)
 #define TIM17_BDTR_BKF_B_0X1                (0x1U<<16U)
 #define TIM17_BDTR_BKF_B_0X2                (0x2U<<16U)
@@ -304,6 +313,7 @@ typedef struct {
 #define TIM17_DCR_DBL_0                     (0x1U<<8U)
 #define TIM17_DCR_DBA                       (0x1FU<<0U)
 #define TIM17_DCR_DBA_0                     (0x1U<<0U)
+
 #define TIM17_DCR_DBL_B_0X0                 (0x0U<<8U)
 #define TIM17_DCR_DBL_B_0X1                 (0x1U<<8U)
 #define TIM17_DCR_DBL_B_0X2                 (0x2U<<8U)
@@ -326,6 +336,7 @@ typedef struct {
 #define TIM17_AF1_BKCMP2E                   (0x1U<<2U)
 #define TIM17_AF1_BKCMP1E                   (0x1U<<1U)
 #define TIM17_AF1_BKINE                     (0x1U<<0U)
+
 #define TIM17_AF1_BKCMP2P_B_0X0             (0x0U<<11U)
 #define TIM17_AF1_BKCMP2P_B_0X1             (0x1U<<11U)
 #define TIM17_AF1_BKCMP1P_B_0X0             (0x0U<<10U)
@@ -345,6 +356,7 @@ typedef struct {
 
 #define TIM17_TISEL_TI1SEL                  (0xFU<<0U)
 #define TIM17_TISEL_TI1SEL_0                (0x1U<<0U)
+
 #define TIM17_TISEL_TI1SEL_B_0X0            (0x0U<<0U)
 #define TIM17_TISEL_TI1SEL_B_0X1            (0x1U<<0U)
 #define TIM17_TISEL_TI1SEL_B_0X2            (0x2U<<0U)

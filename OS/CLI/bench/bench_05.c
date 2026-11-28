@@ -82,7 +82,8 @@ bool    bench_05(void) {
                          "          analyser output over every pass.\n"
                          "          Iterations per pass                          n = %8d [-]\n"
                          "          Number of passes                             n = %8d [-]\n"
-                         "          Loop (mean per pass)                         t = %8lld [us]\n\n", KNB_TESTS, KNB_PASSES, (sumTime / KNB_PASSES));
+                         "          Loop (mean per pass)                         t = %8lld [us]\n\n",
+                         KNB_TESTS, KNB_PASSES, (sumTime / KNB_PASSES));
     return true;
 }
 

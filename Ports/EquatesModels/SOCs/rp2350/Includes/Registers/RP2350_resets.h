@@ -22,6 +22,7 @@ typedef struct {
 #ifdef __cplusplus
 #define RESETS_NS   reinterpret_cast<RESETS_TypeDef *>(0x40020000U)
 #define RESETS_S    reinterpret_cast<RESETS_TypeDef *>(0x40020000U)
+
 #else
 #define RESETS_NS   ((RESETS_TypeDef *)0x40020000U)
 #define RESETS_S    ((RESETS_TypeDef *)0x40020000U)

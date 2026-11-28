@@ -143,8 +143,8 @@ int32_t model_usart_configure(const urtxCnf_t *configure) {
         default:                       { USART->BRR = BAUDRATE(USART_FREQUENCY, KSERIAL_DEFAULT_BAUDRATE); break; }
     }
 
-    vWithSemaphore_RX = (configure->oKernSync & ((uint32_t)1U<<(uint32_t)BSERIAL_SEMAPHORE_RX)) != 0U;
-    vWithSemaphore_TX = (configure->oKernSync & ((uint32_t)1U<<(uint32_t)BSERIAL_SEMAPHORE_TX)) != 0U;
+    vWithSemaphore_RX = (configure->oKernSync & (1U<<BSERIAL_SEMAPHORE_RX)) != 0U;
+    vWithSemaphore_TX = (configure->oKernSync & (1U<<BSERIAL_SEMAPHORE_TX)) != 0U;
     USART->CR1 |= USART_CR1_UE;
     RETURN_INT_RESTORE(KERR_SERIAL_NOERR);
 }

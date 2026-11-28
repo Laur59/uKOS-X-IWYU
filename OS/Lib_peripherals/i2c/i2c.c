@@ -43,15 +43,24 @@ STRG_LOC_CONST(aStrHelp[])        = "i2c manager\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    I2c,                            // Module name (the first letter has to be upper case)
-    KID_FAM_PERIPHERALS,            // Family (defined in the module.h)
-    KNUM_I2C,                       // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    nullptr,                        // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                               // Execution cores
+    // Module name (the first letter has to be upper case)
+    I2c,
+    // Family (defined in the module.h)
+    KID_FAM_PERIPHERALS,
+    // Module identifier (defined in the module.h)
+    KNUM_I2C,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 /*

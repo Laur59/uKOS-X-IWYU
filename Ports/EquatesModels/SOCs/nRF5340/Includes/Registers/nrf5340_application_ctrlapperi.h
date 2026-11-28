@@ -49,6 +49,7 @@ typedef struct {
 // RXSTATUS Configuration
 
 #define CTRLAPPERI_MAILBOX_RXSTATUS_RXSTATUS                    (0x1U<<0U)
+
 #define CTRLAPPERI_MAILBOX_RXSTATUS_RXSTATUS_NODATAPENDING      (0x0U<<0U)
 #define CTRLAPPERI_MAILBOX_RXSTATUS_RXSTATUS_DATAPENDING        (0x1U<<0U)
 
@@ -60,12 +61,14 @@ typedef struct {
 // TXSTATUS Configuration
 
 #define CTRLAPPERI_MAILBOX_TXSTATUS_TXSTATUS                    (0x1U<<0U)
+
 #define CTRLAPPERI_MAILBOX_TXSTATUS_TXSTATUS_NODATAPENDING      (0x0U<<0U)
 #define CTRLAPPERI_MAILBOX_TXSTATUS_TXSTATUS_DATAPENDING        (0x1U<<0U)
 
 // LOCK Configuration
 
 #define CTRLAPPERI_ERASEPROTECT_LOCK_LOCK                       (0x1U<<0U)
+
 #define CTRLAPPERI_ERASEPROTECT_LOCK_LOCK_UNLOCKED              (0x0U<<0U)
 #define CTRLAPPERI_ERASEPROTECT_LOCK_LOCK_LOCKED                (0x1U<<0U)
 
@@ -77,6 +80,7 @@ typedef struct {
 // LOCK Configuration
 
 #define CTRLAPPERI_APPROTECT_LOCK_LOCK                          (0x1U<<0U)
+
 #define CTRLAPPERI_APPROTECT_LOCK_LOCK_UNLOCKED                 (0x0U<<0U)
 #define CTRLAPPERI_APPROTECT_LOCK_LOCK_LOCKED                   (0x1U<<0U)
 
@@ -88,6 +92,7 @@ typedef struct {
 // LOCK Configuration
 
 #define CTRLAPPERI_SECUREAPPROTECT_LOCK_LOCK                    (0x1U<<0U)
+
 #define CTRLAPPERI_SECUREAPPROTECT_LOCK_LOCK_UNLOCKED           (0x0U<<0U)
 #define CTRLAPPERI_SECUREAPPROTECT_LOCK_LOCK_LOCKED             (0x1U<<0U)
 
@@ -101,6 +106,7 @@ typedef struct {
 #define CTRLAPPERI_STATUS_DBGIFACEMODE                          (0x1U<<2U)
 #define CTRLAPPERI_STATUS_UICRSECUREAPPROTECT                   (0x1U<<1U)
 #define CTRLAPPERI_STATUS_UICRAPPROTECT                         (0x1U<<0U)
+
 #define CTRLAPPERI_STATUS_DBGIFACEMODE_DISABLED                 (0x0U<<2U)
 #define CTRLAPPERI_STATUS_DBGIFACEMODE_ENABLED                  (0x1U<<2U)
 #define CTRLAPPERI_STATUS_UICRSECUREAPPROTECT_ENABLED           (0x0U<<1U)

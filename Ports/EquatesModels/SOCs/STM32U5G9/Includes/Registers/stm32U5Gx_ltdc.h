@@ -116,6 +116,7 @@ typedef struct {
 #define LTDC_GCR_DBW            (0x7U<<4U)
 #define LTDC_GCR_DBW_0          (0x1U<<4U)
 #define LTDC_GCR_LTDCEN         (0x1U<<0U)
+
 #define LTDC_GCR_HSPOL_B_0X0    (0x0U<<31U)
 #define LTDC_GCR_HSPOL_B_0X1    (0x1U<<31U)
 #define LTDC_GCR_VSPOL_B_0X0    (0x0U<<30U)
@@ -133,6 +134,7 @@ typedef struct {
 
 #define LTDC_SRCR_VBR           (0x1U<<1U)
 #define LTDC_SRCR_IMR           (0x1U<<0U)
+
 #define LTDC_SRCR_VBR_B_0X0     (0x0U<<1U)
 #define LTDC_SRCR_VBR_B_0X1     (0x1U<<1U)
 #define LTDC_SRCR_IMR_B_0X0     (0x0U<<0U)
@@ -153,6 +155,7 @@ typedef struct {
 #define LTDC_IER_TERRIE         (0x1U<<2U)
 #define LTDC_IER_FUIE           (0x1U<<1U)
 #define LTDC_IER_LIE            (0x1U<<0U)
+
 #define LTDC_IER_RRIE_B_0X0     (0x0U<<3U)
 #define LTDC_IER_RRIE_B_0X1     (0x1U<<3U)
 #define LTDC_IER_TERRIE_B_0X0   (0x0U<<2U)
@@ -168,6 +171,7 @@ typedef struct {
 #define LTDC_ISR_TERRIF         (0x1U<<2U)
 #define LTDC_ISR_FUIF           (0x1U<<1U)
 #define LTDC_ISR_LIF            (0x1U<<0U)
+
 #define LTDC_ISR_RRIF_B_0X0     (0x0U<<3U)
 #define LTDC_ISR_RRIF_B_0X1     (0x1U<<3U)
 #define LTDC_ISR_TERRIF_B_0X0   (0x0U<<2U)
@@ -183,6 +187,7 @@ typedef struct {
 #define LTDC_ICR_CTERRIF        (0x1U<<2U)
 #define LTDC_ICR_CFUIF          (0x1U<<1U)
 #define LTDC_ICR_CLIF           (0x1U<<0U)
+
 #define LTDC_ICR_CRRIF_B_0X0    (0x0U<<3U)
 #define LTDC_ICR_CRRIF_B_0X1    (0x1U<<3U)
 #define LTDC_ICR_CTERRIF_B_0X0  (0x0U<<2U)
@@ -210,6 +215,7 @@ typedef struct {
 #define LTDC_CDSR_VSYNCS        (0x1U<<2U)
 #define LTDC_CDSR_HDES          (0x1U<<1U)
 #define LTDC_CDSR_VDES          (0x1U<<0U)
+
 #define LTDC_CDSR_HSYNCS_B_0X0  (0x0U<<3U)
 #define LTDC_CDSR_HSYNCS_B_0X1  (0x1U<<3U)
 #define LTDC_CDSR_VSYNCS_B_0X0  (0x0U<<2U)
@@ -224,6 +230,7 @@ typedef struct {
 #define LTDC_L1CR_CLUTEN        (0x1U<<4U)
 #define LTDC_L1CR_COLKEN        (0x1U<<1U)
 #define LTDC_L1CR_LEN           (0x1U<<0U)
+
 #define LTDC_L1CR_CLUTEN_B_0X0  (0x0U<<4U)
 #define LTDC_L1CR_CLUTEN_B_0X1  (0x1U<<4U)
 #define LTDC_L1CR_COLKEN_B_0X0  (0x0U<<1U)
@@ -258,6 +265,7 @@ typedef struct {
 
 #define LTDC_L1PFCR_PF          (0x7U<<0U)
 #define LTDC_L1PFCR_PF_0        (0x1U<<0U)
+
 #define LTDC_L1PFCR_PF_B_0X0    (0x0U<<0U)
 #define LTDC_L1PFCR_PF_B_0X1    (0x1U<<0U)
 #define LTDC_L1PFCR_PF_B_0X2    (0x2U<<0U)
@@ -289,6 +297,7 @@ typedef struct {
 #define LTDC_L1BFCR_BF1_0       (0x1U<<8U)
 #define LTDC_L1BFCR_BF2         (0x7U<<0U)
 #define LTDC_L1BFCR_BF2_0       (0x1U<<0U)
+
 #define LTDC_L1BFCR_BF1_B_0X4   (0x4U<<8U)
 #define LTDC_L1BFCR_BF1_B_0X6   (0x6U<<8U)
 #define LTDC_L1BFCR_BF2_B_0X5   (0x5U<<0U)
@@ -327,6 +336,7 @@ typedef struct {
 #define LTDC_L2CR_CLUTEN        (0x1U<<4U)
 #define LTDC_L2CR_COLKEN        (0x1U<<1U)
 #define LTDC_L2CR_LEN           (0x1U<<0U)
+
 #define LTDC_L2CR_CLUTEN_B_0X0  (0x0U<<4U)
 #define LTDC_L2CR_CLUTEN_B_0X1  (0x1U<<4U)
 #define LTDC_L2CR_COLKEN_B_0X0  (0x0U<<1U)
@@ -361,6 +371,7 @@ typedef struct {
 
 #define LTDC_L2PFCR_PF          (0x7U<<0U)
 #define LTDC_L2PFCR_PF_0        (0x1U<<0U)
+
 #define LTDC_L2PFCR_PF_B_0X0    (0x0U<<0U)
 #define LTDC_L2PFCR_PF_B_0X1    (0x1U<<0U)
 #define LTDC_L2PFCR_PF_B_0X2    (0x2U<<0U)
@@ -392,6 +403,7 @@ typedef struct {
 #define LTDC_L2BFCR_BF1_0       (0x1U<<8U)
 #define LTDC_L2BFCR_BF2         (0x7U<<0U)
 #define LTDC_L2BFCR_BF2_0       (0x1U<<0U)
+
 #define LTDC_L2BFCR_BF1_B_0X4   (0x4U<<8U)
 #define LTDC_L2BFCR_BF1_B_0X6   (0x6U<<8U)
 #define LTDC_L2BFCR_BF2_B_0X5   (0x5U<<0U)

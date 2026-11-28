@@ -51,15 +51,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Console\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Console,                                                // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                            // Family (defined in the module.h)
-    KNUM_CONSOLE,                                           // Module identifier (defined in the module.h)
-    nullptr,                                                // Address of the initialisation code (early pre-init)
-    prgm,                                                   // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                                // Address of the clean code (clean the module)
-    " 1.0",                                                 // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),                     // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                                       // Execution cores
+    // Module name (the first letter has to be upper case)
+    Console,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_CONSOLE,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -176,29 +185,48 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
         #endif
 
         PROCESS_STACKMALLOC(
-            0,                                  // Index
-            specification,                      // Specifications (just use specification_x)
-            aTabConsole[index].oText,           // Info string (nullptr if anonymous)
-            KLOCAL_SZ_STACK_CONSOLE,            // KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
-            local_process,                      // Code of the process
-            aTabConsole[index].oIdentifier,     // Identifier (nullptr if anonymous)
-            serialManager,                      // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
-            KKERN_PRIORITY_NORMAL_01            // KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14. KKERN_PRIORITY_LOW_15 is reserved for the idle process
+            // Index
+            0,
+            // Specifications (just use specification_x)
+            specification,
+            // Info string (nullptr if anonymous)
+            aTabConsole[index].oText,
+            /* KKERN_SZ_STACK_xx Stack size (number of words (machine size).
+               _XL Extra large, _LL Large, _MM Medium, _SS Small) */
+            KLOCAL_SZ_STACK_CONSOLE,
+            // Code of the process
+            local_process,
+            // Identifier (nullptr if anonymous)
+            aTabConsole[index].oIdentifier,
+            // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
+            serialManager,
+            /* KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14.
+               KKERN_PRIORITY_LOW_15 is reserved for the idle process */
+            KKERN_PRIORITY_NORMAL_01
         );
         #undef KLOCAL_SZ_STACK_CONSOLE
 
 // kern_createProcess() does not release a stack it refuses: give it back here,
 // otherwise every refused console ("already active") leaks one console stack
 
-        if (kern_createProcess(&specification, &pack, &process) != KERR_KERN_NOERR) { memo_free(vStack_0); error  = KERR_PRO; }
+        if (kern_createProcess(&specification, &pack, &process) != KERR_KERN_NOERR) {
+            memo_free(vStack_0); error  = KERR_PRO;
+        }
     }
 
     switch (error) {
-        case KERR_NOT: {                                                                                    status = EXIT_OS_SUCCESS_CLI; break; }
-        case KERR_PRO: { (void)dprintf(KSYST, "Console already active for this communication device.\n\n"); status = EXIT_OS_FAILURE;     break; }
-        case KERR_INA: { (void)dprintf(KSYST, "Incorrect arguments.\n\n");                                  status = EXIT_OS_FAILURE;     break; }
-        case KERR_LNG: { (void)dprintf(KSYST, "Command line too long.\n\n");                                status = EXIT_OS_FAILURE;     break; }
-        default:       {                                                                                    status = EXIT_OS_FAILURE;     break; }
+        case KERR_NOT: {
+            status = EXIT_OS_SUCCESS_CLI; break; }
+        case KERR_PRO: {
+            (void)dprintf(KSYST, "Console already active for this communication device.\n\n");
+            status = EXIT_OS_FAILURE; break; }
+        case KERR_INA: {
+            (void)dprintf(KSYST, "Incorrect arguments.\n\n");
+            status = EXIT_OS_FAILURE; break; }
+        case KERR_LNG: {
+            (void)dprintf(KSYST, "Command line too long.\n\n");
+            status = EXIT_OS_FAILURE; break; }
+        default: { status = EXIT_OS_FAILURE; break; }
     }
 
 // Let the time to the process "local_process" to run

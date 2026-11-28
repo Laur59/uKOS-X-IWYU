@@ -43,6 +43,7 @@ typedef struct {
 #define RESET_RESETREAS_CTRLAP                  (0x1U<<2U)
 #define RESET_RESETREAS_DOG0                    (0x1U<<1U)
 #define RESET_RESETREAS_RESETPIN                (0x1U<<0U)
+
 #define RESET_RESETREAS_LCTRLAP_NOTDETECTED     (0x0U<<27U)
 #define RESET_RESETREAS_LCTRLAP_DETECTED        (0x1U<<27U)
 #define RESET_RESETREAS_VBUS_NOTDETECTED        (0x0U<<26U)

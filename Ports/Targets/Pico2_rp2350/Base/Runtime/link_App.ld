@@ -32,10 +32,11 @@
  */
 
 ENTRY(aStart)
+EXTERN(aStart)                                  /* Lets PROVIDE define it for data-only apps */
 
 MEMORY {
-    prgm_code (rx)  : ORIGIN = 0x20050000, LENGTH = 116K
-    prgm_data (rwx) : ORIGIN = 0x2006D000, LENGTH = 20K
+    prgm_code (rx)  : ORIGIN = 0x20050000, LENGTH = 124K
+    prgm_data (rwx) : ORIGIN = 0x2006F000, LENGTH = 12K
 }
 
 PROVIDE(aStart = ORIGIN(prgm_code));

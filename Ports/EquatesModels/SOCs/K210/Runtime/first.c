@@ -8,14 +8,13 @@
 
 #include <stdint.h>
 
+#include "cmns.h"
 #include "core.h"
 #include "core_reg.h"
 #include "crt0.h"
 #include "macros_soc.h"
 
 // Prototypes
-
-extern  void        cmns_wait(uint32_t us);
 
 static  void        local_interruptions(uint32_t core, uint64_t number);
 static  void        local_exception(uint32_t core, uint64_t number, uint64_t message);

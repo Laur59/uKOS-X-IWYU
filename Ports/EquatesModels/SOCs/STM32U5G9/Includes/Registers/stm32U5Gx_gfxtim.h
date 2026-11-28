@@ -67,6 +67,7 @@ typedef struct {
 #define GFXTIM_CR_TEPOL                 (0x1U<<4U)
 #define GFXTIM_CR_TES                   (0x3U<<0U)
 #define GFXTIM_CR_TES_0                 (0x1U<<0U)
+
 #define GFXTIM_CR_LCCOE_B_0X0           (0x0U<<17U)
 #define GFXTIM_CR_LCCOE_B_0X1           (0x1U<<17U)
 #define GFXTIM_CR_FCCOE_B_0X0           (0x0U<<16U)
@@ -97,6 +98,7 @@ typedef struct {
 #define GFXTIM_CGCR_LCCCS               (0x1U<<4U)
 #define GFXTIM_CGCR_LCS                 (0x7U<<0U)
 #define GFXTIM_CGCR_LCS_0               (0x1U<<0U)
+
 #define GFXTIM_CGCR_FCCHRS_B_0X0        (0x0U<<28U)
 #define GFXTIM_CGCR_FCCHRS_B_0X1        (0x1U<<28U)
 #define GFXTIM_CGCR_FCCHRS_B_0X2        (0x2U<<28U)
@@ -156,6 +158,7 @@ typedef struct {
 #define GFXTIM_TCR_ALCEN                (0x1U<<4U)
 #define GFXTIM_TCR_FAFCR                (0x1U<<1U)
 #define GFXTIM_TCR_AFCEN                (0x1U<<0U)
+
 #define GFXTIM_TCR_FRFC2R_B_0X0         (0x0U<<22U)
 #define GFXTIM_TCR_FRFC2R_B_0X1         (0x1U<<22U)
 #define GFXTIM_TCR_RFC2CM_B_0X0         (0x0U<<21U)
@@ -183,6 +186,7 @@ typedef struct {
 #define GFXTIM_TDR_RFC1DIS              (0x1U<<16U)
 #define GFXTIM_TDR_ALCDIS               (0x1U<<4U)
 #define GFXTIM_TDR_AFCDIS               (0x1U<<0U)
+
 #define GFXTIM_TDR_RFC2DIS_B_0X0        (0x0U<<20U)
 #define GFXTIM_TDR_RFC2DIS_B_0X1        (0x1U<<20U)
 #define GFXTIM_TDR_RFC1DIS_B_0X0        (0x0U<<16U)
@@ -198,6 +202,7 @@ typedef struct {
 #define GFXTIM_EVCR_EV3EN               (0x1U<<2U)
 #define GFXTIM_EVCR_EV2EN               (0x1U<<1U)
 #define GFXTIM_EVCR_EV1EN               (0x1U<<0U)
+
 #define GFXTIM_EVCR_EV4EN_B_0X0         (0x0U<<3U)
 #define GFXTIM_EVCR_EV4EN_B_0X1         (0x1U<<3U)
 #define GFXTIM_EVCR_EV3EN_B_0X0         (0x0U<<2U)
@@ -225,6 +230,7 @@ typedef struct {
 #define GFXTIM_EVSR_FES1_0              (0x1U<<4U)
 #define GFXTIM_EVSR_LES1                (0x7U<<0U)
 #define GFXTIM_EVSR_LES1_0              (0x1U<<0U)
+
 #define GFXTIM_EVSR_FES4_B_0X0          (0x0U<<28U)
 #define GFXTIM_EVSR_FES4_B_0X1          (0x1U<<28U)
 #define GFXTIM_EVSR_FES4_B_0X2          (0x2U<<28U)
@@ -276,6 +282,7 @@ typedef struct {
 #define GFXTIM_WDGTCR_WDGS              (0x1U<<2U)
 #define GFXTIM_WDGTCR_WDGDIS            (0x1U<<1U)
 #define GFXTIM_WDGTCR_WDGEN             (0x1U<<0U)
+
 #define GFXTIM_WDGTCR_FWDGR_B_0X0       (0x0U<<16U)
 #define GFXTIM_WDGTCR_FWDGR_B_0X1       (0x1U<<16U)
 #define GFXTIM_WDGTCR_WDGCS_B_0X0       (0x0U<<8U)
@@ -317,6 +324,7 @@ typedef struct {
 #define GFXTIM_ISR_TEF                  (0x1U<<2U)
 #define GFXTIM_ISR_ALCOF                (0x1U<<1U)
 #define GFXTIM_ISR_AFCOF                (0x1U<<0U)
+
 #define GFXTIM_ISR_WDGPF_B_0X0          (0x0U<<25U)
 #define GFXTIM_ISR_WDGPF_B_0X1          (0x1U<<25U)
 #define GFXTIM_ISR_WDGAF_B_0X0          (0x0U<<24U)
@@ -362,6 +370,7 @@ typedef struct {
 #define GFXTIM_ICR_CTEF                 (0x1U<<2U)
 #define GFXTIM_ICR_CALCOF               (0x1U<<1U)
 #define GFXTIM_ICR_CAFCOF               (0x1U<<0U)
+
 #define GFXTIM_ICR_CWDGPF_B_0X0         (0x0U<<25U)
 #define GFXTIM_ICR_CWDGPF_B_0X1         (0x1U<<25U)
 #define GFXTIM_ICR_CWDGAF_B_0X0         (0x0U<<24U)
@@ -407,6 +416,7 @@ typedef struct {
 #define GFXTIM_IER_TEIE                 (0x1U<<2U)
 #define GFXTIM_IER_ALCOIE               (0x1U<<1U)
 #define GFXTIM_IER_AFCOIE               (0x1U<<0U)
+
 #define GFXTIM_IER_WDGPIE_B_0X0         (0x0U<<25U)
 #define GFXTIM_IER_WDGPIE_B_0X1         (0x1U<<25U)
 #define GFXTIM_IER_WDGAIE_B_0X0         (0x0U<<24U)
@@ -442,6 +452,7 @@ typedef struct {
 #define GFXTIM_TSR_RFC1S                (0x1U<<16U)
 #define GFXTIM_TSR_ALCS                 (0x1U<<4U)
 #define GFXTIM_TSR_AFCS                 (0x1U<<0U)
+
 #define GFXTIM_TSR_RFC2S_B_0X0          (0x0U<<20U)
 #define GFXTIM_TSR_RFC2S_B_0X1          (0x1U<<20U)
 #define GFXTIM_TSR_RFC1S_B_0X0          (0x0U<<16U)

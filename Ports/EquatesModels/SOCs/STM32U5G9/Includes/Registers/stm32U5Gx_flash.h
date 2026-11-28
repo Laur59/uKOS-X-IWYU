@@ -100,6 +100,7 @@ typedef struct {
 #define FLASH_ACR_PRFTEN                    (0x1U<<8U)
 #define FLASH_ACR_LATENCY                   (0xFU<<0U)
 #define FLASH_ACR_LATENCY_0                 (0x1U<<0U)
+
 #define FLASH_ACR_SLEEP_PD_B_0X0            (0x0U<<14U)
 #define FLASH_ACR_SLEEP_PD_B_0X1            (0x1U<<14U)
 #define FLASH_ACR_PDREQ2_B_0X0              (0x0U<<13U)
@@ -187,6 +188,7 @@ typedef struct {
 #define FLASH_NSCR_MER1                     (0x1U<<2U)
 #define FLASH_NSCR_PER                      (0x1U<<1U)
 #define FLASH_NSCR_PG                       (0x1U<<0U)
+
 #define FLASH_NSCR_OBL_LAUNCH_B_0X0         (0x0U<<27U)
 #define FLASH_NSCR_OBL_LAUNCH_B_0X1         (0x1U<<27U)
 #define FLASH_NSCR_ERRIE_B_0X0              (0x0U<<25U)
@@ -220,6 +222,7 @@ typedef struct {
 #define FLASH_SECCR_MER1                    (0x1U<<2U)
 #define FLASH_SECCR_PER                     (0x1U<<1U)
 #define FLASH_SECCR_PG                      (0x1U<<0U)
+
 #define FLASH_SECCR_RDERRIE_B_0X0           (0x0U<<26U)
 #define FLASH_SECCR_RDERRIE_B_0X1           (0x1U<<26U)
 #define FLASH_SECCR_ERRIE_B_0X0             (0x0U<<25U)
@@ -246,6 +249,7 @@ typedef struct {
 #define FLASH_ECCR_BK_ECC                   (0x1U<<21U)
 #define FLASH_ECCR_ADDR_ECC                 (0x1FFFFFU<<0U)
 #define FLASH_ECCR_ADDR_ECC_0               (0x1U<<0U)
+
 #define FLASH_ECCR_ECCIE_B_0X0              (0x0U<<24U)
 #define FLASH_ECCR_ECCIE_B_0X1              (0x1U<<24U)
 #define FLASH_ECCR_BK_ECC_B_0X0             (0x0U<<21U)
@@ -259,6 +263,7 @@ typedef struct {
 #define FLASH_OPSR_BK_OP                    (0x1U<<21U)
 #define FLASH_OPSR_ADDR_OP                  (0x1FFFFFU<<0U)
 #define FLASH_OPSR_ADDR_OP_0                (0x1U<<0U)
+
 #define FLASH_OPSR_CODE_OP_B_0X0            (0x0U<<29U)
 #define FLASH_OPSR_CODE_OP_B_0X1            (0x1U<<29U)
 #define FLASH_OPSR_CODE_OP_B_0X2            (0x2U<<29U)
@@ -295,6 +300,7 @@ typedef struct {
 #define FLASH_OPTR_BOR_LEV_0                (0x1U<<8U)
 #define FLASH_OPTR_RDP                      (0xFFU<<0U)
 #define FLASH_OPTR_RDP_0                    (0x1U<<0U)
+
 #define FLASH_OPTR_TZEN_B_0X0               (0x0U<<31U)
 #define FLASH_OPTR_TZEN_B_0X1               (0x1U<<31U)
 #define FLASH_OPTR_IO_VDDIO2_HSLV_B_0X0     (0x0U<<30U)
@@ -375,6 +381,7 @@ typedef struct {
 #define FLASH_SECWM1R2_PCROP1EN             (0x1U<<15U)
 #define FLASH_SECWM1R2_PCROP1_PSTRT         (0xFFU<<0U)
 #define FLASH_SECWM1R2_PCROP1_PSTRT_0       (0x1U<<0U)
+
 #define FLASH_SECWM1R2_HDP1EN_B_0X0         (0x0U<<31U)
 #define FLASH_SECWM1R2_HDP1EN_B_0X1         (0x1U<<31U)
 #define FLASH_SECWM1R2_PCROP1EN_B_0X0       (0x0U<<15U)
@@ -387,6 +394,7 @@ typedef struct {
 #define FLASH_WRP1AR_WRP1A_PEND_0           (0x1U<<16U)
 #define FLASH_WRP1AR_WRP1A_PSTRT            (0xFFU<<0U)
 #define FLASH_WRP1AR_WRP1A_PSTRT_0          (0x1U<<0U)
+
 #define FLASH_WRP1AR_UNLOCK_B_0X0           (0x0U<<31U)
 #define FLASH_WRP1AR_UNLOCK_B_0X1           (0x1U<<31U)
 
@@ -397,6 +405,7 @@ typedef struct {
 #define FLASH_WRP1BR_WRP1B_PEND_0           (0x1U<<16U)
 #define FLASH_WRP1BR_WRP1B_PSTRT            (0xFFU<<0U)
 #define FLASH_WRP1BR_WRP1B_PSTRT_0          (0x1U<<0U)
+
 #define FLASH_WRP1BR_UNLOCK_B_0X0           (0x0U<<31U)
 #define FLASH_WRP1BR_UNLOCK_B_0X1           (0x1U<<31U)
 
@@ -415,6 +424,7 @@ typedef struct {
 #define FLASH_SECWM2R2_PCROP2EN             (0x1U<<15U)
 #define FLASH_SECWM2R2_PCROP2_PSTRT         (0xFFU<<0U)
 #define FLASH_SECWM2R2_PCROP2_PSTRT_0       (0x1U<<0U)
+
 #define FLASH_SECWM2R2_HDP2EN_B_0X0         (0x0U<<31U)
 #define FLASH_SECWM2R2_HDP2EN_B_0X1         (0x1U<<31U)
 #define FLASH_SECWM2R2_PCROP2EN_B_0X0       (0x0U<<15U)
@@ -427,6 +437,7 @@ typedef struct {
 #define FLASH_WRP2AR_WRP2A_PEND_0           (0x1U<<16U)
 #define FLASH_WRP2AR_WRP2A_PSTRT            (0xFFU<<0U)
 #define FLASH_WRP2AR_WRP2A_PSTRT_0          (0x1U<<0U)
+
 #define FLASH_WRP2AR_UNLOCK_B_0X0           (0x0U<<31U)
 #define FLASH_WRP2AR_UNLOCK_B_0X1           (0x1U<<31U)
 
@@ -437,6 +448,7 @@ typedef struct {
 #define FLASH_WRP2BR_WRP2B_PEND_0           (0x1U<<16U)
 #define FLASH_WRP2BR_WRP2B_PSTRT            (0xFFU<<0U)
 #define FLASH_WRP2BR_WRP2B_PSTRT_0          (0x1U<<0U)
+
 #define FLASH_WRP2BR_UNLOCK_B_0X0           (0x0U<<31U)
 #define FLASH_WRP2BR_UNLOCK_B_0X1           (0x1U<<31U)
 
@@ -1024,6 +1036,7 @@ typedef struct {
 
 #define FLASH_SECHDPCR_HDP2_ACCDIS          (0x1U<<1U)
 #define FLASH_SECHDPCR_HDP1_ACCDIS          (0x1U<<0U)
+
 #define FLASH_SECHDPCR_HDP2_ACCDIS_B_0X0    (0x0U<<1U)
 #define FLASH_SECHDPCR_HDP2_ACCDIS_B_0X1    (0x1U<<1U)
 #define FLASH_SECHDPCR_HDP1_ACCDIS_B_0X0    (0x0U<<0U)

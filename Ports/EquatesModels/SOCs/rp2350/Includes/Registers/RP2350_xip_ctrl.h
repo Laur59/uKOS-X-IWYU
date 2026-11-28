@@ -27,6 +27,7 @@ typedef struct {
 #ifdef __cplusplus
 #define XIP_CTRL_NS reinterpret_cast<XIP_CTRL_TypeDef *>(0x400C8000U)
 #define XIP_CTRL_S  reinterpret_cast<XIP_CTRL_TypeDef *>(0x400C8000U)
+
 #else
 #define XIP_CTRL_NS ((XIP_CTRL_TypeDef *)0x400C8000U)
 #define XIP_CTRL_S  ((XIP_CTRL_TypeDef *)0x400C8000U)

@@ -77,8 +77,12 @@ void    softwareTimers_init(void) {
     configure.oNbMaxPacks    = KNB_MAX_STIM_IN_QUEUE;
     configure.oDataEntrySize = 0U;
 
-    if (kern_createMailbox(KMBOX_SOFTWARE_TIMER, &mailBox) != KERR_KERN_NOERR) { LOG(KFATAL_KERNEL, "stim: create mailbox"); exit(EXIT_OS_PANIC); }
-    if (kern_setMailbox(mailBox, &configure)               != KERR_KERN_NOERR) { LOG(KFATAL_KERNEL, "stim: set mailbox");    exit(EXIT_OS_PANIC); }
+    if (kern_createMailbox(KMBOX_SOFTWARE_TIMER, &mailBox) != KERR_KERN_NOERR) {
+        LOG(KFATAL_KERNEL, "stim: create mailbox"); exit(EXIT_OS_PANIC);
+    }
+    if (kern_setMailbox(mailBox, &configure) != KERR_KERN_NOERR) {
+        LOG(KFATAL_KERNEL, "stim: set mailbox"); exit(EXIT_OS_PANIC);
+    }
 
     vKern_nbStim[core]    = 0U;
     vKern_nbMaxStim[core] = 0U;
@@ -148,7 +152,8 @@ int32_t kern_createSoftwareTimer(const char_t *identifier, stim_t **handle) {
             *handle = &vKern_stim[core][i];
 
             vKern_nbStim[core]    = (uint16_t)(vKern_nbStim[core] + 1);
-            vKern_nbMaxStim[core] = (vKern_nbStim[core] > vKern_nbMaxStim[core]) ? vKern_nbStim[core] : vKern_nbMaxStim[core];
+            vKern_nbMaxStim[core] = (vKern_nbStim[core] > vKern_nbMaxStim[core]) ? vKern_nbStim[core] :
+                                                                                   vKern_nbMaxStim[core];
             DEBUG_KERN_TRACE("exit: OK");
             INTERRUPTION_RESTORE;
             PRIVILEGE_RESTORE;
@@ -212,8 +217,12 @@ int32_t kern_setSoftwareTimer(stim_t *handle, const tspc_t *configure) {
     i = vI[core];
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
     vSoftTimer[core][i] = handle;
-    if (vSoftTimer[core][i] == nullptr)                              { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOSTI; }
-    if ((vSoftTimer[core][i]->oState & (1U<<BSTIM_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOSTI; }
+    if (vSoftTimer[core][i] == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOSTI;
+    }
+    if ((vSoftTimer[core][i]->oState & (1U<<BSTIM_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOSTI;
+    }
 
     vSoftTimer[core][i]->oInitCounter            = configure->oInitialTime / KKERN_TIC_TIME;
     vSoftTimer[core][i]->oCounter                = configure->oTime / KKERN_TIC_TIME;
@@ -278,8 +287,12 @@ int32_t kern_killSoftwareTimer(stim_t *handle) {
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
     softwareTimer = handle;
-    if (softwareTimer == nullptr)                                  { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOSTI; }
-    if ((softwareTimer->oState & (1U<<BSTIM_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOSTI; }
+    if (softwareTimer == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOSTI;
+    }
+    if ((softwareTimer->oState & (1U<<BSTIM_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOSTI;
+    }
 
     softwareTimer->oIdentifier             = nullptr;
     softwareTimer->oState                  = 0U;

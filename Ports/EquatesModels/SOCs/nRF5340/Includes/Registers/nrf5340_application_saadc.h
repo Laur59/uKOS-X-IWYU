@@ -132,21 +132,25 @@ typedef struct {
 // TASKS_START Configuration
 
 #define SAADC_TASKS_START_TASKS_START                                   (0x1U<<0U)
+
 #define SAADC_TASKS_START_TASKS_START_TRIGGER                           (0x1U<<0U)
 
 // TASKS_SAMPLE Configuration
 
 #define SAADC_TASKS_SAMPLE_TASKS_SAMPLE                                 (0x1U<<0U)
+
 #define SAADC_TASKS_SAMPLE_TASKS_SAMPLE_TRIGGER                         (0x1U<<0U)
 
 // TASKS_STOP Configuration
 
 #define SAADC_TASKS_STOP_TASKS_STOP                                     (0x1U<<0U)
+
 #define SAADC_TASKS_STOP_TASKS_STOP_TRIGGER                             (0x1U<<0U)
 
 // TASKS_CALIBRATEOFFSET Configuration
 
 #define SAADC_TASKS_CALIBRATEOFFSET_TASKS_CALIBRATEOFFSET               (0x1U<<0U)
+
 #define SAADC_TASKS_CALIBRATEOFFSET_TASKS_CALIBRATEOFFSET_TRIGGER       (0x1U<<0U)
 
 // SUBSCRIBE_START Configuration
@@ -154,6 +158,7 @@ typedef struct {
 #define SAADC_SUBSCRIBE_START_EN                                        (0x1U<<31U)
 #define SAADC_SUBSCRIBE_START_CHIDX                                     (0xFFU<<0U)
 #define SAADC_SUBSCRIBE_START_CHIDX_0                                   (0x1U<<0U)
+
 #define SAADC_SUBSCRIBE_START_EN_DISABLED                               (0x0U<<31U)
 #define SAADC_SUBSCRIBE_START_EN_ENABLED                                (0x1U<<31U)
 
@@ -162,6 +167,7 @@ typedef struct {
 #define SAADC_SUBSCRIBE_SAMPLE_EN                                       (0x1U<<31U)
 #define SAADC_SUBSCRIBE_SAMPLE_CHIDX                                    (0xFFU<<0U)
 #define SAADC_SUBSCRIBE_SAMPLE_CHIDX_0                                  (0x1U<<0U)
+
 #define SAADC_SUBSCRIBE_SAMPLE_EN_DISABLED                              (0x0U<<31U)
 #define SAADC_SUBSCRIBE_SAMPLE_EN_ENABLED                               (0x1U<<31U)
 
@@ -170,6 +176,7 @@ typedef struct {
 #define SAADC_SUBSCRIBE_STOP_EN                                         (0x1U<<31U)
 #define SAADC_SUBSCRIBE_STOP_CHIDX                                      (0xFFU<<0U)
 #define SAADC_SUBSCRIBE_STOP_CHIDX_0                                    (0x1U<<0U)
+
 #define SAADC_SUBSCRIBE_STOP_EN_DISABLED                                (0x0U<<31U)
 #define SAADC_SUBSCRIBE_STOP_EN_ENABLED                                 (0x1U<<31U)
 
@@ -178,54 +185,63 @@ typedef struct {
 #define SAADC_SUBSCRIBE_CALIBRATEOFFSET_EN                              (0x1U<<31U)
 #define SAADC_SUBSCRIBE_CALIBRATEOFFSET_CHIDX                           (0xFFU<<0U)
 #define SAADC_SUBSCRIBE_CALIBRATEOFFSET_CHIDX_0                         (0x1U<<0U)
+
 #define SAADC_SUBSCRIBE_CALIBRATEOFFSET_EN_DISABLED                     (0x0U<<31U)
 #define SAADC_SUBSCRIBE_CALIBRATEOFFSET_EN_ENABLED                      (0x1U<<31U)
 
 // EVENTS_STARTED Configuration
 
 #define SAADC_EVENTS_STARTED_EVENTS_STARTED                             (0x1U<<0U)
+
 #define SAADC_EVENTS_STARTED_EVENTS_STARTED_NOTGENERATED                (0x0U<<0U)
 #define SAADC_EVENTS_STARTED_EVENTS_STARTED_GENERATED                   (0x1U<<0U)
 
 // EVENTS_END Configuration
 
 #define SAADC_EVENTS_END_EVENTS_END                                     (0x1U<<0U)
+
 #define SAADC_EVENTS_END_EVENTS_END_NOTGENERATED                        (0x0U<<0U)
 #define SAADC_EVENTS_END_EVENTS_END_GENERATED                           (0x1U<<0U)
 
 // EVENTS_DONE Configuration
 
 #define SAADC_EVENTS_DONE_EVENTS_DONE                                   (0x1U<<0U)
+
 #define SAADC_EVENTS_DONE_EVENTS_DONE_NOTGENERATED                      (0x0U<<0U)
 #define SAADC_EVENTS_DONE_EVENTS_DONE_GENERATED                         (0x1U<<0U)
 
 // EVENTS_RESULTDONE Configuration
 
 #define SAADC_EVENTS_RESULTDONE_EVENTS_RESULTDONE                       (0x1U<<0U)
+
 #define SAADC_EVENTS_RESULTDONE_EVENTS_RESULTDONE_NOTGENERATED          (0x0U<<0U)
 #define SAADC_EVENTS_RESULTDONE_EVENTS_RESULTDONE_GENERATED             (0x1U<<0U)
 
 // EVENTS_CALIBRATEDONE Configuration
 
 #define SAADC_EVENTS_CALIBRATEDONE_EVENTS_CALIBRATEDONE                 (0x1U<<0U)
+
 #define SAADC_EVENTS_CALIBRATEDONE_EVENTS_CALIBRATEDONE_NOTGENERATED    (0x0U<<0U)
 #define SAADC_EVENTS_CALIBRATEDONE_EVENTS_CALIBRATEDONE_GENERATED       (0x1U<<0U)
 
 // EVENTS_STOPPED Configuration
 
 #define SAADC_EVENTS_STOPPED_EVENTS_STOPPED                             (0x1U<<0U)
+
 #define SAADC_EVENTS_STOPPED_EVENTS_STOPPED_NOTGENERATED                (0x0U<<0U)
 #define SAADC_EVENTS_STOPPED_EVENTS_STOPPED_GENERATED                   (0x1U<<0U)
 
 // LIMITH Configuration
 
 #define SAADC_EVENTS_CH_LIMITH_LIMITH                                   (0x1U<<0U)
+
 #define SAADC_EVENTS_CH_LIMITH_LIMITH_NOTGENERATED                      (0x0U<<0U)
 #define SAADC_EVENTS_CH_LIMITH_LIMITH_GENERATED                         (0x1U<<0U)
 
 // LIMITL Configuration
 
 #define SAADC_EVENTS_CH_LIMITL_LIMITL                                   (0x1U<<0U)
+
 #define SAADC_EVENTS_CH_LIMITL_LIMITL_NOTGENERATED                      (0x0U<<0U)
 #define SAADC_EVENTS_CH_LIMITL_LIMITL_GENERATED                         (0x1U<<0U)
 
@@ -234,6 +250,7 @@ typedef struct {
 #define SAADC_PUBLISH_STARTED_EN                                        (0x1U<<31U)
 #define SAADC_PUBLISH_STARTED_CHIDX                                     (0xFFU<<0U)
 #define SAADC_PUBLISH_STARTED_CHIDX_0                                   (0x1U<<0U)
+
 #define SAADC_PUBLISH_STARTED_EN_DISABLED                               (0x0U<<31U)
 #define SAADC_PUBLISH_STARTED_EN_ENABLED                                (0x1U<<31U)
 
@@ -242,6 +259,7 @@ typedef struct {
 #define SAADC_PUBLISH_END_EN                                            (0x1U<<31U)
 #define SAADC_PUBLISH_END_CHIDX                                         (0xFFU<<0U)
 #define SAADC_PUBLISH_END_CHIDX_0                                       (0x1U<<0U)
+
 #define SAADC_PUBLISH_END_EN_DISABLED                                   (0x0U<<31U)
 #define SAADC_PUBLISH_END_EN_ENABLED                                    (0x1U<<31U)
 
@@ -250,6 +268,7 @@ typedef struct {
 #define SAADC_PUBLISH_DONE_EN                                           (0x1U<<31U)
 #define SAADC_PUBLISH_DONE_CHIDX                                        (0xFFU<<0U)
 #define SAADC_PUBLISH_DONE_CHIDX_0                                      (0x1U<<0U)
+
 #define SAADC_PUBLISH_DONE_EN_DISABLED                                  (0x0U<<31U)
 #define SAADC_PUBLISH_DONE_EN_ENABLED                                   (0x1U<<31U)
 
@@ -258,6 +277,7 @@ typedef struct {
 #define SAADC_PUBLISH_RESULTDONE_EN                                     (0x1U<<31U)
 #define SAADC_PUBLISH_RESULTDONE_CHIDX                                  (0xFFU<<0U)
 #define SAADC_PUBLISH_RESULTDONE_CHIDX_0                                (0x1U<<0U)
+
 #define SAADC_PUBLISH_RESULTDONE_EN_DISABLED                            (0x0U<<31U)
 #define SAADC_PUBLISH_RESULTDONE_EN_ENABLED                             (0x1U<<31U)
 
@@ -266,6 +286,7 @@ typedef struct {
 #define SAADC_PUBLISH_CALIBRATEDONE_EN                                  (0x1U<<31U)
 #define SAADC_PUBLISH_CALIBRATEDONE_CHIDX                               (0xFFU<<0U)
 #define SAADC_PUBLISH_CALIBRATEDONE_CHIDX_0                             (0x1U<<0U)
+
 #define SAADC_PUBLISH_CALIBRATEDONE_EN_DISABLED                         (0x0U<<31U)
 #define SAADC_PUBLISH_CALIBRATEDONE_EN_ENABLED                          (0x1U<<31U)
 
@@ -274,6 +295,7 @@ typedef struct {
 #define SAADC_PUBLISH_STOPPED_EN                                        (0x1U<<31U)
 #define SAADC_PUBLISH_STOPPED_CHIDX                                     (0xFFU<<0U)
 #define SAADC_PUBLISH_STOPPED_CHIDX_0                                   (0x1U<<0U)
+
 #define SAADC_PUBLISH_STOPPED_EN_DISABLED                               (0x0U<<31U)
 #define SAADC_PUBLISH_STOPPED_EN_ENABLED                                (0x1U<<31U)
 
@@ -282,6 +304,7 @@ typedef struct {
 #define SAADC_PUBLISH_CH_LIMITH_EN                                      (0x1U<<31U)
 #define SAADC_PUBLISH_CH_LIMITH_CHIDX                                   (0xFFU<<0U)
 #define SAADC_PUBLISH_CH_LIMITH_CHIDX_0                                 (0x1U<<0U)
+
 #define SAADC_PUBLISH_CH_LIMITH_EN_DISABLED                             (0x0U<<31U)
 #define SAADC_PUBLISH_CH_LIMITH_EN_ENABLED                              (0x1U<<31U)
 
@@ -290,6 +313,7 @@ typedef struct {
 #define SAADC_PUBLISH_CH_LIMITL_EN                                      (0x1U<<31U)
 #define SAADC_PUBLISH_CH_LIMITL_CHIDX                                   (0xFFU<<0U)
 #define SAADC_PUBLISH_CH_LIMITL_CHIDX_0                                 (0x1U<<0U)
+
 #define SAADC_PUBLISH_CH_LIMITL_EN_DISABLED                             (0x0U<<31U)
 #define SAADC_PUBLISH_CH_LIMITL_EN_ENABLED                              (0x1U<<31U)
 
@@ -317,6 +341,7 @@ typedef struct {
 #define SAADC_INTEN_DONE                                                (0x1U<<2U)
 #define SAADC_INTEN_END                                                 (0x1U<<1U)
 #define SAADC_INTEN_STARTED                                             (0x1U<<0U)
+
 #define SAADC_INTEN_CH7LIMITL_DISABLED                                  (0x0U<<21U)
 #define SAADC_INTEN_CH7LIMITL_ENABLED                                   (0x1U<<21U)
 #define SAADC_INTEN_CH7LIMITH_DISABLED                                  (0x0U<<20U)
@@ -386,6 +411,7 @@ typedef struct {
 #define SAADC_INTENSET_DONE                                             (0x1U<<2U)
 #define SAADC_INTENSET_END                                              (0x1U<<1U)
 #define SAADC_INTENSET_STARTED                                          (0x1U<<0U)
+
 #define SAADC_INTENSET_CH7LIMITL_DISABLED                               (0x0U<<21U)
 #define SAADC_INTENSET_CH7LIMITL_ENABLED                                (0x1U<<21U)
 #define SAADC_INTENSET_CH7LIMITL_SET                                    (0x1U<<21U)
@@ -477,6 +503,7 @@ typedef struct {
 #define SAADC_INTENCLR_DONE                                             (0x1U<<2U)
 #define SAADC_INTENCLR_END                                              (0x1U<<1U)
 #define SAADC_INTENCLR_STARTED                                          (0x1U<<0U)
+
 #define SAADC_INTENCLR_CH7LIMITL_DISABLED                               (0x0U<<21U)
 #define SAADC_INTENCLR_CH7LIMITL_ENABLED                                (0x1U<<21U)
 #define SAADC_INTENCLR_CH7LIMITL_CLEAR                                  (0x1U<<21U)
@@ -547,12 +574,14 @@ typedef struct {
 // STATUS Configuration
 
 #define SAADC_STATUS_STATUS                                             (0x1U<<0U)
+
 #define SAADC_STATUS_STATUS_READY                                       (0x0U<<0U)
 #define SAADC_STATUS_STATUS_BUSY                                        (0x1U<<0U)
 
 // ENABLE Configuration
 
 #define SAADC_ENABLE_ENABLE                                             (0x1U<<0U)
+
 #define SAADC_ENABLE_ENABLE_DISABLED                                    (0x0U<<0U)
 #define SAADC_ENABLE_ENABLE_ENABLED                                     (0x1U<<0U)
 
@@ -560,6 +589,7 @@ typedef struct {
 
 #define SAADC_CH_PSELP_PSELP                                            (0x1FU<<0U)
 #define SAADC_CH_PSELP_PSELP_0                                          (0x1U<<0U)
+
 #define SAADC_CH_PSELP_PSELP_NC                                         (0x0U<<0U)
 #define SAADC_CH_PSELP_PSELP_ANALOGINPUT0                               (0x1U<<0U)
 #define SAADC_CH_PSELP_PSELP_ANALOGINPUT1                               (0x2U<<0U)
@@ -576,6 +606,7 @@ typedef struct {
 
 #define SAADC_CH_PSELN_PSELN                                            (0x1FU<<0U)
 #define SAADC_CH_PSELN_PSELN_0                                          (0x1U<<0U)
+
 #define SAADC_CH_PSELN_PSELN_NC                                         (0x0U<<0U)
 #define SAADC_CH_PSELN_PSELN_ANALOGINPUT0                               (0x1U<<0U)
 #define SAADC_CH_PSELN_PSELN_ANALOGINPUT1                               (0x2U<<0U)
@@ -601,6 +632,7 @@ typedef struct {
 #define SAADC_CH_CONFIG_RESN_0                                          (0x1U<<4U)
 #define SAADC_CH_CONFIG_RESP                                            (0x3U<<0U)
 #define SAADC_CH_CONFIG_RESP_0                                          (0x1U<<0U)
+
 #define SAADC_CH_CONFIG_BURST_DISABLED                                  (0x0U<<24U)
 #define SAADC_CH_CONFIG_BURST_ENABLED                                   (0x1U<<24U)
 #define SAADC_CH_CONFIG_MODE_SE                                         (0x0U<<20U)
@@ -641,6 +673,7 @@ typedef struct {
 
 #define SAADC_RESOLUTION_VAL                                            (0x7U<<0U)
 #define SAADC_RESOLUTION_VAL_0                                          (0x1U<<0U)
+
 #define SAADC_RESOLUTION_VAL_8BIT                                       (0x0U<<0U)
 #define SAADC_RESOLUTION_VAL_10BIT                                      (0x1U<<0U)
 #define SAADC_RESOLUTION_VAL_12BIT                                      (0x2U<<0U)
@@ -650,6 +683,7 @@ typedef struct {
 
 #define SAADC_OVERSAMPLE_OVERSAMPLE                                     (0xFU<<0U)
 #define SAADC_OVERSAMPLE_OVERSAMPLE_0                                   (0x1U<<0U)
+
 #define SAADC_OVERSAMPLE_OVERSAMPLE_BYPASS                              (0x0U<<0U)
 #define SAADC_OVERSAMPLE_OVERSAMPLE_OVER2X                              (0x1U<<0U)
 #define SAADC_OVERSAMPLE_OVERSAMPLE_OVER4X                              (0x2U<<0U)
@@ -665,6 +699,7 @@ typedef struct {
 #define SAADC_SAMPLERATE_MODE                                           (0x1U<<12U)
 #define SAADC_SAMPLERATE_CC                                             (0x7FFU<<0U)
 #define SAADC_SAMPLERATE_CC_0                                           (0x1U<<0U)
+
 #define SAADC_SAMPLERATE_MODE_TASK                                      (0x0U<<12U)
 #define SAADC_SAMPLERATE_MODE_TIMERS                                    (0x1U<<12U)
 

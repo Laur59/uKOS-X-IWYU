@@ -42,15 +42,24 @@ STRG_LOC_CONST(aStrHelp[])        = "List the installed processes\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Process,                                    // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_PROCESS,                               // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Process,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_PROCESS,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -141,7 +150,9 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 
 // Collect the process information usable for the statistics
 
-            bufSysProcess = (uint8_t *)memo_malloc(KMEMO_ALIGN_8, ((size_t)KNB_CORES * (size_t)KKERN_NB_PROCESSES * sizeof(process_t)), "process");
+            bufSysProcess = (uint8_t *)memo_malloc(KMEMO_ALIGN_8,
+                                                   ((size_t)KNB_CORES * (size_t)KKERN_NB_PROCESSES * sizeof(process_t)),
+                                                   "process");
             if (bufSysProcess != nullptr) {
 
                 SPIN_LOCK(vProcess);
@@ -149,7 +160,9 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
                 for (j = 0U; j < KNB_CORES; j++) {
                     vTotalTimeCPU[j] = 0U;
                     for (i = 0U; i < KKERN_NB_PROCESSES; i++) {
-                        sysProcess = (process_t *)((uintptr_t)bufSysProcess + ((uintptr_t)j * KKERN_NB_PROCESSES * sizeof(process_t)) + ((uintptr_t)i * sizeof(process_t)));
+                        sysProcess = (process_t *)((uintptr_t)bufSysProcess +
+                                                   ((uintptr_t)j * KKERN_NB_PROCESSES * sizeof(process_t)) +
+                                                   ((uintptr_t)i * sizeof(process_t)));
                         sysProcess->oValid = false;
                         if (local_getProcessByNb(j, i, &process)) {
                             sysProcess->oValid = true;
@@ -190,9 +203,10 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
                             }
 
                             #if (KKERN_WITH_STATISTICS_S == true)
-                            vTotalTimeCPU[j] += ((uint64_t)sysProcess->oStatistic.oTimePAvg + \
-                                                 (uint64_t)sysProcess->oStatistic.oTimeKAvg + \
-                                                 (uint64_t)sysProcess->oStatistic.oTimeEAvg) * sysProcess->oStatistic.oNbExecutions;
+                            vTotalTimeCPU[j] += (  (uint64_t)sysProcess->oStatistic.oTimePAvg +
+                                                   (uint64_t)sysProcess->oStatistic.oTimeKAvg +
+                                                   (uint64_t)sysProcess->oStatistic.oTimeEAvg
+                                                ) * sysProcess->oStatistic.oNbExecutions;
                             #endif
 
                         }
@@ -209,11 +223,17 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 
                         #if (KKERN_WITH_STATISTICS_S == true)
                         if (j >= 1U) { (void)dprintf(KSYST, "\n"); }
-                        (void)dprintf(KSYST, " #  Process information of the core %d                        State        Used CPU in %%         PC\n\n", j);
+                        (void)dprintf(KSYST,
+                                      " #  Process information of the core %d                        "
+                                      "State        Used CPU in %%         PC\n\n",
+                                      j);
 
                         #else
                         if (j >= 1U) { (void)dprintf(KSYST, "\n"); }
-                        (void)dprintf(KSYST, " #  Process information of the core %d                        State        PC\n\n", j);
+                        (void)dprintf(KSYST,
+                                      " #  Process information of the core %d                        "
+                                      "State        PC\n\n",
+                                      j);
                         #endif
 
                     }
@@ -222,7 +242,9 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
                     }
 
                     for (i = 0U; i < KKERN_NB_PROCESSES; i++) {
-                        sysProcess = (process_t *)((uintptr_t)bufSysProcess + ((uintptr_t)j * KKERN_NB_PROCESSES * sizeof(process_t)) + ((uintptr_t)i * sizeof(process_t)));
+                        sysProcess = (process_t *)((uintptr_t)bufSysProcess
+                                   + ((uintptr_t)j * KKERN_NB_PROCESSES * sizeof(process_t))
+                                   + ((uintptr_t)i * sizeof(process_t)));
                         if (sysProcess->oValid) {
                             if (all == KALL_NOT) {
 
@@ -230,8 +252,13 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 
                                 if (sysProcess->oPC != 0U) {
                                     machine_readFunctionName(sysProcess->oPC, &functionName);
-                                    if (functionName == nullptr) { (void)dprintf(KSYST, " - PC = 0x%016"PRIXPTR"\n",    sysProcess->oPC);            }
-                                    else {                      (void)dprintf(KSYST, " - PC = 0x%016"PRIXPTR" %s\n", sysProcess->oPC, functionName); }
+                                    if (functionName == nullptr) {
+                                        (void)dprintf(KSYST, " - PC = 0x%016"PRIXPTR"\n",    sysProcess->oPC);
+                                    }
+                                    else {
+                                        (void)dprintf(KSYST, " - PC = 0x%016"PRIXPTR" %s\n",
+                                                      sysProcess->oPC, functionName);
+                                    }
                                 }
                                 else {
                                     (void)dprintf(KSYST, "\n");
@@ -299,8 +326,14 @@ static  bool    local_getProcessByNb(uint8_t core, uint16_t number, proc_t **han
     kern_criticalSection(KENTER_CRITICAL);
     *handle = nullptr;
 
-    if (number >= KKERN_NB_PROCESSES)                                              { kern_criticalSection(KEXIT_CRITICAL); return false; }
-    if ((vKern_proc[core][number].oInternal.oState & (1U<<BPROC_INSTALLED)) == 0U) { kern_criticalSection(KEXIT_CRITICAL); return false; }
+    if (number >= KKERN_NB_PROCESSES) {
+        kern_criticalSection(KEXIT_CRITICAL);
+        return false;
+    }
+    if ((vKern_proc[core][number].oInternal.oState & (1U<<BPROC_INSTALLED)) == 0U) {
+        kern_criticalSection(KEXIT_CRITICAL);
+        return false;
+    }
 
     *handle = &vKern_proc[core][number];
     kern_criticalSection(KEXIT_CRITICAL);
@@ -336,7 +369,8 @@ static  void    local_printParameter_P0([[maybe_unused]] uint8_t core, uint16_t 
 
     local_compose(handle->oSpecification.oText, &idSpacer);
 
-    if (((handle->oInternal.oState & (1U<<BPROC_SUSP_TIME)) != 0U) && ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) == 0U)) {
+    if (((handle->oInternal.oState & (1U<<BPROC_SUSP_TIME)) != 0U) &&
+        ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) == 0U)) {
         (void)dprintf(KSYST, "%2d  %s%s - Susp. time", number, handle->oSpecification.oText, idSpacer);
 
         #if (KKERN_WITH_STATISTICS_S == true)
@@ -346,7 +380,8 @@ static  void    local_printParameter_P0([[maybe_unused]] uint8_t core, uint16_t 
         return;
     }
 
-    if (((handle->oInternal.oState & (1U<<BPROC_SUSP_SIGN)) != 0U) && ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) == 0U)) {
+    if (((handle->oInternal.oState & (1U<<BPROC_SUSP_SIGN)) != 0U) &&
+        ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) == 0U)) {
         (void)dprintf(KSYST, "%2d  %s%s - Susp. sign", number, handle->oSpecification.oText, idSpacer);
 
         #if (KKERN_WITH_STATISTICS_S == true)
@@ -356,7 +391,8 @@ static  void    local_printParameter_P0([[maybe_unused]] uint8_t core, uint16_t 
         return;
     }
 
-    if (((handle->oInternal.oState & (1U<<BPROC_SUSP_SEMA)) != 0U) && ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) == 0U)) {
+    if (((handle->oInternal.oState & (1U<<BPROC_SUSP_SEMA)) != 0U) &&
+        ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) == 0U)) {
         (void)dprintf(KSYST, "%2d  %s%s - Susp. sema", number, handle->oSpecification.oText, idSpacer);
 
         #if (KKERN_WITH_STATISTICS_S == true)
@@ -366,7 +402,8 @@ static  void    local_printParameter_P0([[maybe_unused]] uint8_t core, uint16_t 
         return;
     }
 
-    if (((handle->oInternal.oState & (1U<<BPROC_SUSP_MBOX_E)) != 0U) && ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) == 0U)) {
+    if (((handle->oInternal.oState & (1U<<BPROC_SUSP_MBOX_E)) != 0U) &&
+        ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) == 0U)) {
         (void)dprintf(KSYST, "%2d  %s%s - Susp. mboE", number, handle->oSpecification.oText, idSpacer);
 
         #if (KKERN_WITH_STATISTICS_S == true)
@@ -376,7 +413,8 @@ static  void    local_printParameter_P0([[maybe_unused]] uint8_t core, uint16_t 
         return;
     }
 
-    if (((handle->oInternal.oState & (1U<<BPROC_SUSP_MBOX_F)) != 0U) && ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) == 0U)) {
+    if (((handle->oInternal.oState & (1U<<BPROC_SUSP_MBOX_F)) != 0U) &&
+        ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) == 0U)) {
         (void)dprintf(KSYST, "%2d  %s%s - Susp. mboF", number, handle->oSpecification.oText, idSpacer);
 
         #if (KKERN_WITH_STATISTICS_S == true)
@@ -416,7 +454,8 @@ static  void    local_printParameter_P0([[maybe_unused]] uint8_t core, uint16_t 
 static  void    local_printParameter_P1([[maybe_unused]] uint8_t core, uint16_t number, process_t *handle) {
     const   char_t  *space, *father;
 
-    father = (handle->oInternal.oProcFather == nullptr)   ? "Orphan" : handle->oInternal.oProcFather->oSpecification.oIdentifier;
+    father = (handle->oInternal.oProcFather == nullptr)   ?
+             "Orphan" : handle->oInternal.oProcFather->oSpecification.oIdentifier;
     space  = (handle->oSpecification.oMode == KPROC_USER) ? "User"   : "Privileged";
 
     (void)dprintf(KSYST, "Process identifier: %d %s\n", number, handle->oSpecification.oIdentifier);
@@ -435,7 +474,8 @@ static  void    local_printParameter_T1(uint8_t core, [[maybe_unused]] uint16_t 
     ratioF = (float64_t)ratio / (float64_t)vTotalTimeCPU[core];
 
     (void)dprintf(KSYST, "CPU time used by the process,    min: %5d [us] max: %5d [us] avg: %5d [us] %7.3f [%%]\n",
-                         handle->oStatistic.oTimePMin, handle->oStatistic.oTimePMax, handle->oStatistic.oTimePAvg, ratioF);
+                         handle->oStatistic.oTimePMin, handle->oStatistic.oTimePMax,
+                         handle->oStatistic.oTimePAvg, ratioF);
 }
 
 static  void    local_printParameter_T2(uint8_t core, [[maybe_unused]] uint16_t number, process_t *handle) {
@@ -446,7 +486,8 @@ static  void    local_printParameter_T2(uint8_t core, [[maybe_unused]] uint16_t 
     ratioF = (float64_t)ratio / (float64_t)vTotalTimeCPU[core];
 
     (void)dprintf(KSYST, "CPU time used by the uKernel,    min: %5d [us] max: %5d [us] avg: %5d [us] %7.3f [%%]\n",
-                         handle->oStatistic.oTimeKMin, handle->oStatistic.oTimeKMax, handle->oStatistic.oTimeKAvg, ratioF);
+                         handle->oStatistic.oTimeKMin, handle->oStatistic.oTimeKMax,
+                         handle->oStatistic.oTimeKAvg, ratioF);
 }
 
 static  void    local_printParameter_T3(uint8_t core, [[maybe_unused]] uint16_t number, process_t *handle) {
@@ -457,14 +498,19 @@ static  void    local_printParameter_T3(uint8_t core, [[maybe_unused]] uint16_t 
     ratioF = (float64_t)ratio / (float64_t)vTotalTimeCPU[core];
 
     (void)dprintf(KSYST, "CPU time used by the exceptions, min: %5d [us] max: %5d [us] avg: %5d [us] %7.3f [%%]\n",
-                         handle->oStatistic.oTimeEMin, handle->oStatistic.oTimeEMax, handle->oStatistic.oTimeEAvg, ratioF);
+                         handle->oStatistic.oTimeEMin, handle->oStatistic.oTimeEMax,
+                         handle->oStatistic.oTimeEAvg, ratioF);
 }
 
 #if (KDAEMONS_WITH_STACK_INT_S == true)
-static  void    local_printParameter_S0([[maybe_unused]] uint8_t core, [[maybe_unused]] uint16_t number, process_t *handle) {
+static void local_printParameter_S0(
+            [[maybe_unused]] uint8_t core,
+            [[maybe_unused]] uint16_t number,
+            process_t *handle) {
 
     if (handle->oStatistic.oAvStack != 0xFFFFFFFFU) {
-        (void)dprintf(KSYST, "Available stack size:                        %-"PRIu32" [Bytes]\n", handle->oStatistic.oAvStack);
+        (void)dprintf(KSYST, "Available stack size:                        %-"PRIu32" [Bytes]\n",
+                      handle->oStatistic.oAvStack);
     }
     else {
         (void)dprintf(KSYST, "Available stack size not updated yet!\n");
@@ -473,12 +519,18 @@ static  void    local_printParameter_S0([[maybe_unused]] uint8_t core, [[maybe_u
 #endif
 #endif
 
-static  void    local_printParameter_N1([[maybe_unused]] uint8_t core, [[maybe_unused]] uint16_t number, process_t *handle) {
+static void local_printParameter_N1(
+            [[maybe_unused]] uint8_t core,
+            [[maybe_unused]] uint16_t number,
+            process_t *handle) {
 
     (void)dprintf(KSYST, "Nb of time that the process was scheduled:   %-lld\n", handle->oStatistic.oNbExecutions);
 }
 
-static  void    local_printParameter_S2([[maybe_unused]] uint8_t core, [[maybe_unused]] uint16_t number, process_t *handle) {
+static void local_printParameter_S2(
+            [[maybe_unused]] uint8_t core,
+            [[maybe_unused]] uint16_t number,
+            process_t *handle) {
 
     (void)dprintf(KSYST, "Nb of system calls to the uKernel functions: %-lld\n\n", handle->oStatistic.oNbKernCalls);
 }

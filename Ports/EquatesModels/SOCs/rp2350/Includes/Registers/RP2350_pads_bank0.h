@@ -70,6 +70,7 @@ typedef struct {
 #ifdef __cplusplus
 #define PADS_BANK0_NS   reinterpret_cast<PADS_BANK0_TypeDef *>(0x40038000U)
 #define PADS_BANK0_S    reinterpret_cast<PADS_BANK0_TypeDef *>(0x40038000U)
+
 #else
 #define PADS_BANK0_NS   ((PADS_BANK0_TypeDef *)0x40038000U)
 #define PADS_BANK0_S    ((PADS_BANK0_TypeDef *)0x40038000U)
@@ -78,6 +79,7 @@ typedef struct {
 // VOLTAGE_SELECT Configuration
 
 #define PADS_BANK0_VOLTAGE_SELECT_VOLTAGE_SELECT        (0x1U<<0U)
+
 #define PADS_BANK0_VOLTAGE_SELECT_VOLTAGE_SELECT_3V3    (0x0U<<0U)
 #define PADS_BANK0_VOLTAGE_SELECT_VOLTAGE_SELECT_1V8    (0x1U<<0U)
 
@@ -92,6 +94,7 @@ typedef struct {
 #define PADS_BANK0_GPIO0_IE                             (0x1U<<6U)
 #define PADS_BANK0_GPIO0_OD                             (0x1U<<7U)
 #define PADS_BANK0_GPIO0_ISO                            (0x1U<<8U)
+
 #define PADS_BANK0_GPIO0_DRIVE_2MA                      (0x0U<<4U)
 #define PADS_BANK0_GPIO0_DRIVE_4MA                      (0x1U<<4U)
 #define PADS_BANK0_GPIO0_DRIVE_8MA                      (0x2U<<4U)
@@ -108,6 +111,7 @@ typedef struct {
 #define PADS_BANK0_GPIO1_IE                             (0x1U<<6U)
 #define PADS_BANK0_GPIO1_OD                             (0x1U<<7U)
 #define PADS_BANK0_GPIO1_ISO                            (0x1U<<8U)
+
 #define PADS_BANK0_GPIO1_DRIVE_2MA                      (0x0U<<4U)
 #define PADS_BANK0_GPIO1_DRIVE_4MA                      (0x1U<<4U)
 #define PADS_BANK0_GPIO1_DRIVE_8MA                      (0x2U<<4U)
@@ -124,6 +128,7 @@ typedef struct {
 #define PADS_BANK0_GPIO2_IE                             (0x1U<<6U)
 #define PADS_BANK0_GPIO2_OD                             (0x1U<<7U)
 #define PADS_BANK0_GPIO2_ISO                            (0x1U<<8U)
+
 #define PADS_BANK0_GPIO2_DRIVE_2MA                      (0x0U<<4U)
 #define PADS_BANK0_GPIO2_DRIVE_4MA                      (0x1U<<4U)
 #define PADS_BANK0_GPIO2_DRIVE_8MA                      (0x2U<<4U)
@@ -140,6 +145,7 @@ typedef struct {
 #define PADS_BANK0_GPIO3_IE                             (0x1U<<6U)
 #define PADS_BANK0_GPIO3_OD                             (0x1U<<7U)
 #define PADS_BANK0_GPIO3_ISO                            (0x1U<<8U)
+
 #define PADS_BANK0_GPIO3_DRIVE_2MA                      (0x0U<<4U)
 #define PADS_BANK0_GPIO3_DRIVE_4MA                      (0x1U<<4U)
 #define PADS_BANK0_GPIO3_DRIVE_8MA                      (0x2U<<4U)
@@ -156,6 +162,7 @@ typedef struct {
 #define PADS_BANK0_GPIO4_IE                             (0x1U<<6U)
 #define PADS_BANK0_GPIO4_OD                             (0x1U<<7U)
 #define PADS_BANK0_GPIO4_ISO                            (0x1U<<8U)
+
 #define PADS_BANK0_GPIO4_DRIVE_2MA                      (0x0U<<4U)
 #define PADS_BANK0_GPIO4_DRIVE_4MA                      (0x1U<<4U)
 #define PADS_BANK0_GPIO4_DRIVE_8MA                      (0x2U<<4U)
@@ -172,6 +179,7 @@ typedef struct {
 #define PADS_BANK0_GPIO5_IE                             (0x1U<<6U)
 #define PADS_BANK0_GPIO5_OD                             (0x1U<<7U)
 #define PADS_BANK0_GPIO5_ISO                            (0x1U<<8U)
+
 #define PADS_BANK0_GPIO5_DRIVE_2MA                      (0x0U<<4U)
 #define PADS_BANK0_GPIO5_DRIVE_4MA                      (0x1U<<4U)
 #define PADS_BANK0_GPIO5_DRIVE_8MA                      (0x2U<<4U)
@@ -188,6 +196,7 @@ typedef struct {
 #define PADS_BANK0_GPIO6_IE                             (0x1U<<6U)
 #define PADS_BANK0_GPIO6_OD                             (0x1U<<7U)
 #define PADS_BANK0_GPIO6_ISO                            (0x1U<<8U)
+
 #define PADS_BANK0_GPIO6_DRIVE_2MA                      (0x0U<<4U)
 #define PADS_BANK0_GPIO6_DRIVE_4MA                      (0x1U<<4U)
 #define PADS_BANK0_GPIO6_DRIVE_8MA                      (0x2U<<4U)
@@ -204,6 +213,7 @@ typedef struct {
 #define PADS_BANK0_GPIO7_IE                             (0x1U<<6U)
 #define PADS_BANK0_GPIO7_OD                             (0x1U<<7U)
 #define PADS_BANK0_GPIO7_ISO                            (0x1U<<8U)
+
 #define PADS_BANK0_GPIO7_DRIVE_2MA                      (0x0U<<4U)
 #define PADS_BANK0_GPIO7_DRIVE_4MA                      (0x1U<<4U)
 #define PADS_BANK0_GPIO7_DRIVE_8MA                      (0x2U<<4U)
@@ -220,6 +230,7 @@ typedef struct {
 #define PADS_BANK0_GPIO8_IE                             (0x1U<<6U)
 #define PADS_BANK0_GPIO8_OD                             (0x1U<<7U)
 #define PADS_BANK0_GPIO8_ISO                            (0x1U<<8U)
+
 #define PADS_BANK0_GPIO8_DRIVE_2MA                      (0x0U<<4U)
 #define PADS_BANK0_GPIO8_DRIVE_4MA                      (0x1U<<4U)
 #define PADS_BANK0_GPIO8_DRIVE_8MA                      (0x2U<<4U)
@@ -236,6 +247,7 @@ typedef struct {
 #define PADS_BANK0_GPIO9_IE                             (0x1U<<6U)
 #define PADS_BANK0_GPIO9_OD                             (0x1U<<7U)
 #define PADS_BANK0_GPIO9_ISO                            (0x1U<<8U)
+
 #define PADS_BANK0_GPIO9_DRIVE_2MA                      (0x0U<<4U)
 #define PADS_BANK0_GPIO9_DRIVE_4MA                      (0x1U<<4U)
 #define PADS_BANK0_GPIO9_DRIVE_8MA                      (0x2U<<4U)
@@ -252,6 +264,7 @@ typedef struct {
 #define PADS_BANK0_GPIO10_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO10_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO10_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO10_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO10_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO10_DRIVE_8MA                     (0x2U<<4U)
@@ -268,6 +281,7 @@ typedef struct {
 #define PADS_BANK0_GPIO11_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO11_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO11_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO11_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO11_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO11_DRIVE_8MA                     (0x2U<<4U)
@@ -284,6 +298,7 @@ typedef struct {
 #define PADS_BANK0_GPIO12_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO12_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO12_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO12_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO12_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO12_DRIVE_8MA                     (0x2U<<4U)
@@ -300,6 +315,7 @@ typedef struct {
 #define PADS_BANK0_GPIO13_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO13_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO13_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO13_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO13_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO13_DRIVE_8MA                     (0x2U<<4U)
@@ -316,6 +332,7 @@ typedef struct {
 #define PADS_BANK0_GPIO14_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO14_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO14_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO14_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO14_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO14_DRIVE_8MA                     (0x2U<<4U)
@@ -332,6 +349,7 @@ typedef struct {
 #define PADS_BANK0_GPIO15_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO15_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO15_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO15_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO15_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO15_DRIVE_8MA                     (0x2U<<4U)
@@ -348,6 +366,7 @@ typedef struct {
 #define PADS_BANK0_GPIO16_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO16_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO16_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO16_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO16_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO16_DRIVE_8MA                     (0x2U<<4U)
@@ -364,6 +383,7 @@ typedef struct {
 #define PADS_BANK0_GPIO17_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO17_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO17_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO17_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO17_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO17_DRIVE_8MA                     (0x2U<<4U)
@@ -380,6 +400,7 @@ typedef struct {
 #define PADS_BANK0_GPIO18_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO18_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO18_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO18_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO18_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO18_DRIVE_8MA                     (0x2U<<4U)
@@ -396,6 +417,7 @@ typedef struct {
 #define PADS_BANK0_GPIO19_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO19_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO19_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO19_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO19_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO19_DRIVE_8MA                     (0x2U<<4U)
@@ -412,6 +434,7 @@ typedef struct {
 #define PADS_BANK0_GPIO20_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO20_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO20_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO20_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO20_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO20_DRIVE_8MA                     (0x2U<<4U)
@@ -428,6 +451,7 @@ typedef struct {
 #define PADS_BANK0_GPIO21_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO21_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO21_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO21_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO21_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO21_DRIVE_8MA                     (0x2U<<4U)
@@ -444,6 +468,7 @@ typedef struct {
 #define PADS_BANK0_GPIO22_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO22_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO22_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO22_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO22_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO22_DRIVE_8MA                     (0x2U<<4U)
@@ -460,6 +485,7 @@ typedef struct {
 #define PADS_BANK0_GPIO23_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO23_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO23_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO23_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO23_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO23_DRIVE_8MA                     (0x2U<<4U)
@@ -476,6 +502,7 @@ typedef struct {
 #define PADS_BANK0_GPIO24_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO24_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO24_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO24_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO24_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO24_DRIVE_8MA                     (0x2U<<4U)
@@ -492,6 +519,7 @@ typedef struct {
 #define PADS_BANK0_GPIO25_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO25_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO25_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO25_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO25_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO25_DRIVE_8MA                     (0x2U<<4U)
@@ -508,6 +536,7 @@ typedef struct {
 #define PADS_BANK0_GPIO26_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO26_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO26_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO26_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO26_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO26_DRIVE_8MA                     (0x2U<<4U)
@@ -524,6 +553,7 @@ typedef struct {
 #define PADS_BANK0_GPIO27_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO27_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO27_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO27_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO27_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO27_DRIVE_8MA                     (0x2U<<4U)
@@ -540,6 +570,7 @@ typedef struct {
 #define PADS_BANK0_GPIO28_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO28_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO28_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO28_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO28_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO28_DRIVE_8MA                     (0x2U<<4U)
@@ -556,6 +587,7 @@ typedef struct {
 #define PADS_BANK0_GPIO29_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO29_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO29_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO29_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO29_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO29_DRIVE_8MA                     (0x2U<<4U)
@@ -572,6 +604,7 @@ typedef struct {
 #define PADS_BANK0_GPIO30_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO30_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO30_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO30_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO30_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO30_DRIVE_8MA                     (0x2U<<4U)
@@ -588,6 +621,7 @@ typedef struct {
 #define PADS_BANK0_GPIO31_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO31_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO31_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO31_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO31_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO31_DRIVE_8MA                     (0x2U<<4U)
@@ -604,6 +638,7 @@ typedef struct {
 #define PADS_BANK0_GPIO32_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO32_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO32_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO32_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO32_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO32_DRIVE_8MA                     (0x2U<<4U)
@@ -620,6 +655,7 @@ typedef struct {
 #define PADS_BANK0_GPIO33_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO33_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO33_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO33_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO33_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO33_DRIVE_8MA                     (0x2U<<4U)
@@ -636,6 +672,7 @@ typedef struct {
 #define PADS_BANK0_GPIO34_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO34_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO34_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO34_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO34_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO34_DRIVE_8MA                     (0x2U<<4U)
@@ -652,6 +689,7 @@ typedef struct {
 #define PADS_BANK0_GPIO35_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO35_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO35_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO35_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO35_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO35_DRIVE_8MA                     (0x2U<<4U)
@@ -668,6 +706,7 @@ typedef struct {
 #define PADS_BANK0_GPIO36_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO36_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO36_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO36_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO36_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO36_DRIVE_8MA                     (0x2U<<4U)
@@ -684,6 +723,7 @@ typedef struct {
 #define PADS_BANK0_GPIO37_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO37_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO37_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO37_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO37_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO37_DRIVE_8MA                     (0x2U<<4U)
@@ -700,6 +740,7 @@ typedef struct {
 #define PADS_BANK0_GPIO38_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO38_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO38_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO38_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO38_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO38_DRIVE_8MA                     (0x2U<<4U)
@@ -716,6 +757,7 @@ typedef struct {
 #define PADS_BANK0_GPIO39_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO39_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO39_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO39_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO39_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO39_DRIVE_8MA                     (0x2U<<4U)
@@ -732,6 +774,7 @@ typedef struct {
 #define PADS_BANK0_GPIO40_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO40_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO40_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO40_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO40_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO40_DRIVE_8MA                     (0x2U<<4U)
@@ -748,6 +791,7 @@ typedef struct {
 #define PADS_BANK0_GPIO41_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO41_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO41_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO41_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO41_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO41_DRIVE_8MA                     (0x2U<<4U)
@@ -764,6 +808,7 @@ typedef struct {
 #define PADS_BANK0_GPIO42_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO42_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO42_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO42_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO42_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO42_DRIVE_8MA                     (0x2U<<4U)
@@ -780,6 +825,7 @@ typedef struct {
 #define PADS_BANK0_GPIO43_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO43_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO43_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO43_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO43_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO43_DRIVE_8MA                     (0x2U<<4U)
@@ -796,6 +842,7 @@ typedef struct {
 #define PADS_BANK0_GPIO44_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO44_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO44_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO44_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO44_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO44_DRIVE_8MA                     (0x2U<<4U)
@@ -812,6 +859,7 @@ typedef struct {
 #define PADS_BANK0_GPIO45_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO45_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO45_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO45_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO45_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO45_DRIVE_8MA                     (0x2U<<4U)
@@ -828,6 +876,7 @@ typedef struct {
 #define PADS_BANK0_GPIO46_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO46_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO46_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO46_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO46_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO46_DRIVE_8MA                     (0x2U<<4U)
@@ -844,6 +893,7 @@ typedef struct {
 #define PADS_BANK0_GPIO47_IE                            (0x1U<<6U)
 #define PADS_BANK0_GPIO47_OD                            (0x1U<<7U)
 #define PADS_BANK0_GPIO47_ISO                           (0x1U<<8U)
+
 #define PADS_BANK0_GPIO47_DRIVE_2MA                     (0x0U<<4U)
 #define PADS_BANK0_GPIO47_DRIVE_4MA                     (0x1U<<4U)
 #define PADS_BANK0_GPIO47_DRIVE_8MA                     (0x2U<<4U)
@@ -860,6 +910,7 @@ typedef struct {
 #define PADS_BANK0_SWCLK_IE                             (0x1U<<6U)
 #define PADS_BANK0_SWCLK_OD                             (0x1U<<7U)
 #define PADS_BANK0_SWCLK_ISO                            (0x1U<<8U)
+
 #define PADS_BANK0_SWCLK_DRIVE_2MA                      (0x0U<<4U)
 #define PADS_BANK0_SWCLK_DRIVE_4MA                      (0x1U<<4U)
 #define PADS_BANK0_SWCLK_DRIVE_8MA                      (0x2U<<4U)
@@ -876,6 +927,7 @@ typedef struct {
 #define PADS_BANK0_SWD_IE                               (0x1U<<6U)
 #define PADS_BANK0_SWD_OD                               (0x1U<<7U)
 #define PADS_BANK0_SWD_ISO                              (0x1U<<8U)
+
 #define PADS_BANK0_SWD_DRIVE_2MA                        (0x0U<<4U)
 #define PADS_BANK0_SWD_DRIVE_4MA                        (0x1U<<4U)
 #define PADS_BANK0_SWD_DRIVE_8MA                        (0x2U<<4U)

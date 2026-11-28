@@ -29,6 +29,7 @@ typedef struct {
 #define PLL_SYS_S   reinterpret_cast<PLL_SYS_TypeDef *>(0x40050000U)
 #define PLL_USB_NS  reinterpret_cast<PLL_SYS_TypeDef *>(0x40058000U)
 #define PLL_USB_S   reinterpret_cast<PLL_SYS_TypeDef *>(0x40058000U)
+
 #else
 #define PLL_SYS_NS  ((PLL_SYS_TypeDef *)0x40050000U)
 #define PLL_SYS_S   ((PLL_SYS_TypeDef *)0x40050000U)

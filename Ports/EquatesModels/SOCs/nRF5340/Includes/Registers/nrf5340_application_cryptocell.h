@@ -28,5 +28,6 @@ typedef struct {
 // ENABLE Configuration
 
 #define CRYPTOCELL_ENABLE_ENABLE            (0x1U<<0U)
+
 #define CRYPTOCELL_ENABLE_ENABLE_DISABLED   (0x0U<<0U)
 #define CRYPTOCELL_ENABLE_ENABLE_ENABLED    (0x1U<<0U)

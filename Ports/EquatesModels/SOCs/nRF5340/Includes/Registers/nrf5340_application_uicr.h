@@ -422,6 +422,7 @@ typedef struct {
 
 #define UICR_APPROTECT_PALL                         (0xFFFFFFFFU<<0U)
 #define UICR_APPROTECT_PALL_0                       (0x1U<<0U)
+
 #define UICR_APPROTECT_PALL_UNPROTECTED             (0x50FA50FAU<<0U)
 #define UICR_APPROTECT_PALL_PROTECTED               (0x0U<<0U)
 
@@ -429,6 +430,7 @@ typedef struct {
 
 #define UICR_VREGHVOUT_VREGHVOUT                    (0x7U<<0U)
 #define UICR_VREGHVOUT_VREGHVOUT_0                  (0x1U<<0U)
+
 #define UICR_VREGHVOUT_VREGHVOUT_1V8                (0x0U<<0U)
 #define UICR_VREGHVOUT_VREGHVOUT_2V1                (0x1U<<0U)
 #define UICR_VREGHVOUT_VREGHVOUT_2V4                (0x2U<<0U)
@@ -441,6 +443,7 @@ typedef struct {
 
 #define UICR_HFXOCNT_HFXOCNT                        (0xFFU<<0U)
 #define UICR_HFXOCNT_HFXOCNT_0                      (0x1U<<0U)
+
 #define UICR_HFXOCNT_HFXOCNT_MINDEBOUNCETIME        (0x0U<<0U)
 #define UICR_HFXOCNT_HFXOCNT_MAXDEBOUNCETIME        (0xFEU<<0U)
 #define UICR_HFXOCNT_HFXOCNT_DEFAULTDEBOUNCETIME    (0xFFU<<0U)
@@ -449,6 +452,7 @@ typedef struct {
 
 #define UICR_SECUREAPPROTECT_PALL                   (0xFFFFFFFFU<<0U)
 #define UICR_SECUREAPPROTECT_PALL_0                 (0x1U<<0U)
+
 #define UICR_SECUREAPPROTECT_PALL_UNPROTECTED       (0x50FA50FAU<<0U)
 #define UICR_SECUREAPPROTECT_PALL_PROTECTED         (0x0U<<0U)
 
@@ -456,6 +460,7 @@ typedef struct {
 
 #define UICR_ERASEPROTECT_PALL                      (0xFFFFFFFFU<<0U)
 #define UICR_ERASEPROTECT_PALL_0                    (0x1U<<0U)
+
 #define UICR_ERASEPROTECT_PALL_UNPROTECTED          (0xFFFFFFFFU<<0U)
 #define UICR_ERASEPROTECT_PALL_PROTECTED            (0x0U<<0U)
 
@@ -467,6 +472,7 @@ typedef struct {
 // NFCPINS Configuration
 
 #define UICR_NFCPINS_PROTECT                        (0x1U<<0U)
+
 #define UICR_NFCPINS_PROTECT_DISABLED               (0x0U<<0U)
 #define UICR_NFCPINS_PROTECT_NFC                    (0x1U<<0U)
 
@@ -488,6 +494,7 @@ typedef struct {
 #define UICR_KEYSLOT_CONFIG_PERM_PUSH               (0x1U<<2U)
 #define UICR_KEYSLOT_CONFIG_PERM_READ               (0x1U<<1U)
 #define UICR_KEYSLOT_CONFIG_PERM_WRITE              (0x1U<<0U)
+
 #define UICR_KEYSLOT_CONFIG_PERM_STATE_REVOKED      (0x0U<<16U)
 #define UICR_KEYSLOT_CONFIG_PERM_STATE_ACTIVE       (0x1U<<16U)
 #define UICR_KEYSLOT_CONFIG_PERM_PUSH_DISABLED      (0x0U<<2U)

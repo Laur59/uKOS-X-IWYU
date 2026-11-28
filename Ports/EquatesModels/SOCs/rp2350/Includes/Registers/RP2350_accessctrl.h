@@ -78,6 +78,7 @@ typedef struct {
 #ifdef __cplusplus
 #define ACCESSCTRL_NS   reinterpret_cast<ACCESSCTRL_TypeDef *>(0x40060000U)
 #define ACCESSCTRL_S    reinterpret_cast<ACCESSCTRL_TypeDef *>(0x40060000U)
+
 #else
 #define ACCESSCTRL_NS   ((ACCESSCTRL_TypeDef *)0x40060000U)
 #define ACCESSCTRL_S    ((ACCESSCTRL_TypeDef *)0x40060000U)

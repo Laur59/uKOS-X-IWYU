@@ -603,6 +603,7 @@ void    vector_table_C0(void) {
 #include "first.h"
 
 #include "Registers/soc_vectors.h"
+#include "cmns.h"
 #include "crt0.h"
 #include "kern/private/private_temporal.h"   // IWYU pragma: keep (for vKern_TimeException)
 #include "linker.h"
@@ -612,8 +613,8 @@ void    vector_table_C0(void) {
 // However rather than start at zero the vector table starts at address 0x00000004,
 // the first four bytes are used to store the starting address of the stack pointer.
 
-        void        Reset_C0_Handler(void);  // NOLINT(misc-use-internal-linkage): called by hardware reset vector
-extern  void        cmns_wait(uint32_t time);
+// NOLINTNEXTLINE(misc-use-internal-linkage): called by hardware reset vector
+void    Reset_C0_Handler(void);
 
 [[gnu::used, gnu::section(".isr_vector")]]
 const   uintptr_t   g_pfnVectors_C0[] = {

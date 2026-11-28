@@ -21,6 +21,7 @@ typedef struct {
 #ifdef __cplusplus
 #define CORESIGHT_TRACE_NS  reinterpret_cast<CORESIGHT_TRACE_TypeDef *>(0x50700000U)
 #define CORESIGHT_TRACE_S   reinterpret_cast<CORESIGHT_TRACE_TypeDef *>(0x50700000U)
+
 #else
 #define CORESIGHT_TRACE_NS  ((CORESIGHT_TRACE_TypeDef *)0x50700000U)
 #define CORESIGHT_TRACE_S   ((CORESIGHT_TRACE_TypeDef *)0x50700000U)

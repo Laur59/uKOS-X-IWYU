@@ -24,6 +24,7 @@ typedef struct {
 #ifdef __cplusplus
 #define SYSINFO_NS  reinterpret_cast<SYSINFO_TypeDef *>(0x40000000U)
 #define SYSINFO_S   reinterpret_cast<SYSINFO_TypeDef *>(0x40000000U)
+
 #else
 #define SYSINFO_NS  ((SYSINFO_TypeDef *)0x40000000U)
 #define SYSINFO_S   ((SYSINFO_TypeDef *)0x40000000U)

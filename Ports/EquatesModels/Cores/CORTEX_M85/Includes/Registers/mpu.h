@@ -28,7 +28,7 @@ typedef struct {
     volatile            uint32_t    MAIR1;
 } MPU_TypeDef;
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 #define MPU_S   reinterpret_cast<MPU_TypeDef *>(0xE000ED90U)
 #define MPU_NS  reinterpret_cast<MPU_TypeDef *>(0xE002ED90U)
 

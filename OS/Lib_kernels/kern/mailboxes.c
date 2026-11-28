@@ -46,8 +46,18 @@ uint16_t    vKern_nbMaxMbox[KNB_CORES];
 
 // Prototypes
 
-static  int32_t local_writeMailbox(uint32_t core, mbox_t *handle, void *message, uint32_t size, uint32_t timeout, bool *preemption);
-static  int32_t local_readMailbox(uint32_t core, mbox_t *handle, void **message, uint32_t *size, uint32_t timeout, bool *preemption);
+static  int32_t local_writeMailbox(uint32_t core,
+                                   mbox_t *handle,
+                                   void *message,
+                                   uint32_t size,
+                                   uint32_t timeout,
+                                   bool *preemption);
+static  int32_t local_readMailbox(uint32_t core,
+                                  mbox_t *handle,
+                                  void **message,
+                                  uint32_t *size,
+                                  uint32_t timeout,
+                                  bool *preemption);
 static  void    local_write(uint32_t core, mbox_t *handle, void *message, uint32_t size, bool *preemption);
 static  void    local_read(uint32_t core, mbox_t *handle, void **message, uint32_t *size, bool *preemption);
 
@@ -146,7 +156,8 @@ int32_t kern_createMailbox(const char_t *identifier, mbox_t **handle) {
             *handle = &vKern_mbox[core][i];
 
             vKern_nbMbox[core]    = (uint16_t)(vKern_nbMbox[core] + 1U);
-            vKern_nbMaxMbox[core] = (vKern_nbMbox[core] > vKern_nbMaxMbox[core]) ? vKern_nbMbox[core] : vKern_nbMaxMbox[core];
+            vKern_nbMaxMbox[core] = (vKern_nbMbox[core] > vKern_nbMaxMbox[core]) ? vKern_nbMbox[core] :
+                                                                                   vKern_nbMaxMbox[core];
             DEBUG_KERN_TRACE("exit: OK");
             INTERRUPTION_RESTORE;
             PRIVILEGE_RESTORE;
@@ -200,10 +211,18 @@ int32_t kern_setMailbox(mbox_t *handle, const mcnf_t *configure) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                               { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMBO; }
-    if ((handle->oState & (1U<<BMBOX_INSTALLED)) == 0U)  { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMBO; }
-    if ((handle->oState & (1U<<BMBOX_CONFIGURED)) != 0U) { DEBUG_KERN_TRACE("exit: KO 3"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_MBCNF; }
-    if (configure->oNbMaxPacks == 0U)                    { DEBUG_KERN_TRACE("exit: KO 4"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_MBCNF; }
+    if (handle == nullptr)                               {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMBO;
+    }
+    if ((handle->oState & (1U<<BMBOX_INSTALLED)) == 0U)  {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMBO;
+    }
+    if ((handle->oState & (1U<<BMBOX_CONFIGURED)) != 0U) {
+        DEBUG_KERN_TRACE("exit: KO 3"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_MBCNF;
+    }
+    if (configure->oNbMaxPacks == 0U)                    {
+        DEBUG_KERN_TRACE("exit: KO 4"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_MBCNF;
+    }
 
 // Reserve the mailbox memory
 
@@ -216,7 +235,9 @@ int32_t kern_setMailbox(mbox_t *handle, const mcnf_t *configure) {
     }
 
     if (configure->oDataEntrySize > 0U) {
-        handle->oDataBuffer = (uint8_t *)memo_malloc(KMEMO_ALIGN_8, (configure->oNbMaxPacks * configure->oDataEntrySize), "mbox data");
+        handle->oDataBuffer = (uint8_t *)memo_malloc(KMEMO_ALIGN_8,
+                                                     (configure->oNbMaxPacks * configure->oDataEntrySize),
+                                                     "mbox data");
         if (handle->oDataBuffer == nullptr) {
             memo_free(fifoArray);
             DEBUG_KERN_TRACE("exit: KO 6");
@@ -237,7 +258,7 @@ int32_t kern_setMailbox(mbox_t *handle, const mcnf_t *configure) {
     handle->oRead           = fifoArray;
 
     for (i = 0U; i < configure->oNbMaxPacks; i++) {
-        handle->oFIFO[i].oBuff = 0U;
+        handle->oFIFO[i].oBuff = nullptr;
         handle->oFIFO[i].oSize = 0U;
 
         #if (KKERN_WITH_STATISTICS_S == true)
@@ -471,8 +492,12 @@ int32_t kern_killMailbox(mbox_t *handle) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                               { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMBO; }
-    if ((handle->oState & (1U<<BMBOX_INSTALLED)) == 0U)  { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMBO; }
+    if (handle == nullptr)                               {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMBO;
+    }
+    if ((handle->oState & (1U<<BMBOX_INSTALLED)) == 0U)  {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMBO;
+    }
     if ((handle->oState & (1U<<BMBOX_CONFIGURED)) != 0U) {
 
 // Disconnect the waiting processes from the mailbox empty list
@@ -600,15 +625,30 @@ int32_t kern_getMailboxById(const char_t *identifier, mbox_t **handle) {
  * \return      KERR_KERN_TIMEO Timeout
  *
  */
-static  int32_t local_writeMailbox(uint32_t core, mbox_t *handle, void *message, uint32_t size, uint32_t timeout,  bool *preemption) {
+static  int32_t local_writeMailbox(uint32_t core,
+                                   mbox_t *handle,
+                                   void *message,
+                                   uint32_t size,
+                                   uint32_t timeout,
+                                   bool *preemption) {
     uint32_t    i, synchro, wkTimeout;
 
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if ((IS_EXCEPTION) && (timeout != 0U))                                                 { DEBUG_KERN_TRACE("exit: KO 1"); return KERR_KERN_FRISR; }
-    if (handle == nullptr)                                                                 { DEBUG_KERN_TRACE("exit: KO 2"); return KERR_KERN_NOMBO; }
-    if ((handle->oState  & (1U<<BMBOX_INSTALLED)) == 0U)                                   { DEBUG_KERN_TRACE("exit: KO 3"); return KERR_KERN_NOMBO; }
-    if ((handle->oState  & (1U<<BMBOX_CONFIGURED)) == 0U)                                  { DEBUG_KERN_TRACE("exit: KO 4"); return KERR_KERN_MBNCF; }
-    if (((handle->oState & (1U<<BMBOX_BY_COPY)) != 0U) && (size > handle->oDataEntrySize)) { DEBUG_KERN_TRACE("exit: KO 5"); return KERR_KERN_MBSIZ; }
+    if ((IS_EXCEPTION) && (timeout != 0U)) {
+        DEBUG_KERN_TRACE("exit: KO 1"); return KERR_KERN_FRISR;
+    }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 2"); return KERR_KERN_NOMBO;
+    }
+    if ((handle->oState  & (1U<<BMBOX_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 3"); return KERR_KERN_NOMBO;
+    }
+    if ((handle->oState  & (1U<<BMBOX_CONFIGURED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 4"); return KERR_KERN_MBNCF;
+    }
+    if (((handle->oState & (1U<<BMBOX_BY_COPY)) != 0U) && (size > handle->oDataEntrySize)) {
+        DEBUG_KERN_TRACE("exit: KO 5"); return KERR_KERN_MBSIZ;
+    }
 
 // -------------------------- inputs --------------------------     -------------------------------------- output ---------------------------------------
 //
@@ -618,7 +658,7 @@ static  int32_t local_writeMailbox(uint32_t core, mbox_t *handle, void *message,
 //                   == KWAIT_REMAINING_TIMEOUT                     = vKern_runProc[core]->oInternal.oTimeout               = vKern_runProc[core]->oInternal.oTimeout
 //                                              == timeout value    = (timeout value / unit)                                = (timeout value / unit)
 
-    wkTimeout = (timeout == KWAIT_INFINITY)          ? KWAIT_INFINITY                          : (timeout / KKERN_TIC_TIME);
+    wkTimeout = (timeout == KWAIT_INFINITY) ? KWAIT_INFINITY : (timeout / KKERN_TIC_TIME);
     wkTimeout = (timeout == KWAIT_REMAINING_TIMEOUT) ? vKern_runProc[core]->oInternal.oTimeout : wkTimeout;
     if (!(IS_EXCEPTION)) {
         vKern_runProc[core]->oInternal.oTimeout = wkTimeout;
@@ -662,7 +702,9 @@ static  void    local_write(uint32_t core, mbox_t *handle, void *message, uint32
     if (handle->oDataBuffer != nullptr) {
         memcpy((void *)(unsigned char *)handle->oDataWrite, (const void *)(const unsigned char *)message, (size_t)size);
         handle->oWrite->oBuff = handle->oDataWrite;
-        handle->oDataWrite = (&handle->oDataWrite[handle->oDataEntrySize] >= &handle->oDataBuffer[(size_t)handle->oDataEntrySize * (size_t)handle->oNbMaxPacks]) ? handle->oDataBuffer : &handle->oDataWrite[handle->oDataEntrySize];
+        handle->oDataWrite = (&handle->oDataWrite[handle->oDataEntrySize]
+                              >= &handle->oDataBuffer[(size_t)handle->oDataEntrySize * (size_t)handle->oNbMaxPacks]) ?
+                             handle->oDataBuffer : &handle->oDataWrite[handle->oDataEntrySize];
     }
     else {
         handle->oWrite->oBuff = (uint8_t *)message;
@@ -679,11 +721,12 @@ static  void    local_write(uint32_t core, mbox_t *handle, void *message, uint32
 
     handle->oWrite++;
     handle->oNbUsedPacks++;
-    handle->oNbMaxUsedPacks = (handle->oNbUsedPacks > handle->oNbMaxUsedPacks) ? handle->oNbUsedPacks : handle->oNbMaxUsedPacks;
+    handle->oNbMaxUsedPacks = (handle->oNbUsedPacks > handle->oNbMaxUsedPacks) ? handle->oNbUsedPacks :
+                                                                                 handle->oNbMaxUsedPacks;
     handle->oState &= (uint16_t)~(1U<<BMBOX_EMPTY);
 
-    handle->oWrite = (handle->oWrite == &handle->oFIFO[nbMaxPacks]) ? (&handle->oFIFO[0])                  : handle->oWrite;
-                     (handle->oWrite == handle->oRead)              ? (handle->oState |= (1U<<BMBOX_FULL)) : (handle->oState |= 0U);
+    handle->oWrite = (handle->oWrite == &handle->oFIFO[nbMaxPacks]) ? (&handle->oFIFO[0]) : handle->oWrite;
+                     (handle->oWrite == handle->oRead) ? (handle->oState |= (1U<<BMBOX_FULL)) : (handle->oState |= 0U);
 
     if (handle->oListEmpty.oNbElements > 0U) {
 
@@ -723,7 +766,12 @@ static  void    local_write(uint32_t core, mbox_t *handle, void *message, uint32
  * \return      KERR_KERN_TIMEO Timeout
  *
  */
-static  int32_t local_readMailbox(uint32_t core, mbox_t *handle, void **message, uint32_t *size, uint32_t timeout,  bool *preemption) {
+static  int32_t local_readMailbox(uint32_t core,
+                                  mbox_t *handle,
+                                  void **message,
+                                  uint32_t *size,
+                                  uint32_t timeout,
+                                  bool *preemption) {
     uint32_t    i, synchro, wkTimeout;
 
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
@@ -745,7 +793,7 @@ static  int32_t local_readMailbox(uint32_t core, mbox_t *handle, void **message,
 //                   == KWAIT_REMAINING_TIMEOUT                     = vKern_runProc[core]->oInternal.oTimeout               = vKern_runProc[core]->oInternal.oTimeout
 //                                              == timeout value    = (timeout value / unit)                                = (timeout value / unit)
 
-    wkTimeout = (timeout == KWAIT_INFINITY)          ? KWAIT_INFINITY                          : (timeout / KKERN_TIC_TIME);
+    wkTimeout = (timeout == KWAIT_INFINITY) ? KWAIT_INFINITY : (timeout / KKERN_TIC_TIME);
     wkTimeout = (timeout == KWAIT_REMAINING_TIMEOUT) ? vKern_runProc[core]->oInternal.oTimeout : wkTimeout;
     if (!(IS_EXCEPTION)) {
         vKern_runProc[core]->oInternal.oTimeout = wkTimeout;
@@ -788,7 +836,8 @@ static  void    local_read(uint32_t core, mbox_t *handle, void **message, uint32
     if (handle->oDataBuffer != nullptr) {
         copySize = (((*size) > handle->oRead->oSize) || (*size == 0U)) ? handle->oRead->oSize : (*size);
         if ((copySize > 0U) && (*message != nullptr)) {
-            memcpy((void *)(unsigned char *)(*message), (const void *)(const unsigned char *)handle->oRead->oBuff, (size_t)copySize);
+            memcpy((void *)(unsigned char *)(*message),
+                   (const void *)(const unsigned char *)handle->oRead->oBuff, (size_t)copySize);
         }
         *size = copySize;
     }
@@ -808,8 +857,10 @@ static  void    local_read(uint32_t core, mbox_t *handle, void **message, uint32
     handle->oNbUsedPacks--;
     handle->oState &= (uint16_t)~(1U<<BMBOX_FULL);
 
-    handle->oRead = (handle->oRead == &handle->oFIFO[nbMaxPacks]) ? (&handle->oFIFO[0])                   : handle->oRead;
-                    (handle->oRead == handle->oWrite)             ? (handle->oState |= (1U<<BMBOX_EMPTY)) : (handle->oState |= 0U);
+    handle->oRead = (handle->oRead == &handle->oFIFO[nbMaxPacks]) ? (&handle->oFIFO[0])                   :
+                                                                    handle->oRead;
+                    (handle->oRead == handle->oWrite)             ? (handle->oState |= (1U<<BMBOX_EMPTY)) :
+                                                                    (handle->oState |= 0U);
 
     if (handle->oListFull.oNbElements > 0U) {
 

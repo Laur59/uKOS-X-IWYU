@@ -9,7 +9,8 @@ setopt ERR_EXIT NO_UNSET PIPE_FAIL EXTENDED_GLOB
 
 # Determine script directory (works if executed via ./script.sh or zsh script.sh)
 
-readonly PATH_PRG=${0:a:h}
+readonly PATH_CPPCHECK=${0:P:h:h:h}
+readonly PATH_UKOS_X_PACKAGE=${PATH_CPPCHECK:h:h}
 
 # Colours for messages
 
@@ -59,6 +60,13 @@ then
     exit 1
 fi
 
+# check that Python environment is available
+if [[ ! -f "${PATH_CPPCHECK}/Cppcheck_Pyenv/bin/activate" ]]
+then
+    print 'Python virtual environment not installed'
+    exit 1
+fi
+
 printf '%bBuilding list of files to check%b\n' "${YELLOW}" "${NC}"
 mkdir -p Static_Analysis
 cd Static_Analysis
@@ -76,7 +84,7 @@ cppcheck \
     -D__GNUC__ \
     -UEXCLUDE_CPPCHECK \
     --max-configs=1 \
-    --suppressions-list="${PATH_UKOS_X_PACKAGE}/Third_Parties/Cppcheck/Construction/Rules/uKOS_misra_rules.suppress" -rp="${PATH_UKOS_X_PACKAGE}/Third_Parties/Cppcheck/Construction/Rules" \
+    --suppressions-list="${PATH_CPPCHECK}/Construction/Rules/uKOS_misra_rules.suppress" -rp="${PATH_CPPCHECK}/Construction/Rules" \
     --suppress=asctimeCalled \
     --suppress=missingInclude \
     --suppress=missingIncludeSystem \
@@ -107,17 +115,13 @@ cppcheck \
     --xml \
     --output-file=ukos-analysis.xml
 
-if [[ -d "${PATH_PRG}/Construction/Pyenv/Cppcheck_Pyenv" ]]
-then
-    source "${PATH_PRG}/Construction/Pyenv/Cppcheck_Pyenv/bin/activate"
-fi
-cppcheck-htmlreport --file=ukos-analysis.xml --report-dir=html &> /dev/null
-if [[ -d "${PATH_PRG}/Construction/Pyenv/Cppcheck_Pyenv" ]]
-then
-    deactivate
-fi
+source "${PATH_CPPCHECK}/Cppcheck_Pyenv/bin/activate"
 
-if [ -f html/index.html ]
+cppcheck-htmlreport --file=ukos-analysis.xml --report-dir=html &> /dev/null
+
+deactivate
+
+if [[ -f html/index.html ]]
 then
     case "$(uname)" in
         'Darwin')

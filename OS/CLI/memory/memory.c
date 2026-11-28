@@ -71,15 +71,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Give the memory information\n"
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 
 MODULE(
-    Memory,                                     // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_MEMORY,                                // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Memory,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_MEMORY,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -164,13 +173,31 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
                     + (uint32_t)((uintptr_t)linker_enBSS_u  - (uintptr_t)linker_stBSS_u);
 
     usedPrgmCodep = local_usedPercent(usedPrgmCode, (uintptr_t)linker_lnPrgmCode);
-    (void)dprintf(KSYST, "uKOS code:         addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes], used: %2"PRIu32".%02"PRIu32" [%%]\n", (uintptr_t)linker_stPrgmCode,        (uintptr_t)linker_lnPrgmCode,   usedPrgmCodep / 100U, usedPrgmCodep % 100U);
+    (void)dprintf(KSYST,
+                  "uKOS code:         addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes],"
+                  " used: %2"PRIu32".%02"PRIu32" [%%]\n",
+                  (uintptr_t)linker_stPrgmCode,
+                  (uintptr_t)linker_lnPrgmCode,
+                  usedPrgmCodep / 100U,
+                  usedPrgmCodep % 100U);
 
     usedPrgmData_pp = local_usedPercent(usedPrgmData_p, (uintptr_t)linker_lnPrgmData_p);
-    (void)dprintf(KSYST, "uKOS data_p:       addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes], used: %2"PRIu32".%02"PRIu32" [%%]\n", (uintptr_t)linker_stPrgmData_p,      (uintptr_t)linker_lnPrgmData_p, usedPrgmData_pp / 100U, usedPrgmData_pp % 100U);
+    (void)dprintf(KSYST,
+                  "uKOS data_p:       addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes],"
+                  " used: %2"PRIu32".%02"PRIu32" [%%]\n",
+                  (uintptr_t)linker_stPrgmData_p,
+                  (uintptr_t)linker_lnPrgmData_p,
+                  usedPrgmData_pp / 100U,
+                  usedPrgmData_pp % 100U);
 
     usedPrgmData_up = local_usedPercent(usedPrgmData_u, (uintptr_t)linker_lnPrgmData_u);
-    (void)dprintf(KSYST, "uKOS data_u:       addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes], used: %2"PRIu32".%02"PRIu32" [%%]\n", (uintptr_t)linker_stPrgmData_u,      (uintptr_t)linker_lnPrgmData_u, usedPrgmData_up / 100U, usedPrgmData_up % 100U);
+    (void)dprintf(KSYST,
+                  "uKOS data_u:       addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes],"
+                  " used: %2"PRIu32".%02"PRIu32" [%%]\n",
+                  (uintptr_t)linker_stPrgmData_u,
+                  (uintptr_t)linker_lnPrgmData_u,
+                  usedPrgmData_up / 100U,
+                  usedPrgmData_up % 100U);
 
     #else
     uint32_t    usedPrgmCode, usedPrgmData;
@@ -184,39 +211,67 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
                   + (uint32_t)((uintptr_t)linker_enBSS    - (uintptr_t)linker_stBSS);
 
     usedPrgmCodep = local_usedPercent(usedPrgmCode, (uintptr_t)linker_lnPrgmCode);
-    (void)dprintf(KSYST, "uKOS code:         addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes], used: %2"PRIu32".%02"PRIu32" [%%]\n", (uintptr_t)linker_stPrgmCode, (uintptr_t)linker_lnPrgmCode, usedPrgmCodep / 100U, usedPrgmCodep % 100U);
+    (void)dprintf(KSYST,
+                  "uKOS code:         addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes],"
+                  " used: %2"PRIu32".%02"PRIu32" [%%]\n",
+                  (uintptr_t)linker_stPrgmCode,
+                  (uintptr_t)linker_lnPrgmCode,
+                  usedPrgmCodep / 100U,
+                  usedPrgmCodep % 100U);
 
     usedPrgmDatap = local_usedPercent(usedPrgmData, (uintptr_t)linker_lnPrgmData);
-    (void)dprintf(KSYST, "uKOS data:         addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes], used: %2"PRIu32".%02"PRIu32" [%%]\n", (uintptr_t)linker_stPrgmData, (uintptr_t)linker_lnPrgmData, usedPrgmDatap / 100U, usedPrgmDatap % 100U);
+    (void)dprintf(KSYST,
+                  "uKOS data:         addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes],"
+                  " used: %2"PRIu32".%02"PRIu32" [%%]\n",
+                  (uintptr_t)linker_stPrgmData,
+                  (uintptr_t)linker_lnPrgmData,
+                  usedPrgmDatap / 100U,
+                  usedPrgmDatap % 100U);
     #endif
 
     #if (KNB_CORES == 1)
-    (void)dprintf(KSYST, "Stack first:       addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes]\n",   (uintptr_t)linker_lowStackFirst_C0,  size_first);
-    (void)dprintf(KSYST, "Stack system:      addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes]\n\n", (uintptr_t)linker_lowStackSystem_C0, size_system);
+    (void)dprintf(KSYST, "Stack first:       addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes]\n",
+                  (uintptr_t)linker_lowStackFirst_C0,  size_first);
+    (void)dprintf(KSYST, "Stack system:      addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes]\n\n",
+                  (uintptr_t)linker_lowStackSystem_C0, size_system);
 
     #elif (KNB_CORES == 2)
-    (void)dprintf(KSYST, "C0 Stack first:    addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes]\n",   (uintptr_t)linker_lowStackFirst_C0,  size_first_C0);
-    (void)dprintf(KSYST, "C0 Stack system:   addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes]\n",   (uintptr_t)linker_lowStackSystem_C0, size_system_C0);
-    (void)dprintf(KSYST, "C1 Stack first:    addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes]\n",   (uintptr_t)linker_lowStackFirst_C1,  size_first_C1);
-    (void)dprintf(KSYST, "C1 Stack system:   addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes]\n\n", (uintptr_t)linker_lowStackSystem_C1, size_system_C1);
+    (void)dprintf(KSYST, "C0 Stack first:    addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes]\n",
+                  (uintptr_t)linker_lowStackFirst_C0,  size_first_C0);
+    (void)dprintf(KSYST, "C0 Stack system:   addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes]\n",
+                  (uintptr_t)linker_lowStackSystem_C0, size_system_C0);
+    (void)dprintf(KSYST, "C1 Stack first:    addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes]\n",
+                  (uintptr_t)linker_lowStackFirst_C1,  size_first_C1);
+    (void)dprintf(KSYST, "C1 Stack system:   addr = 0x%016"PRIXPTR", size = 0x%016"PRIXPTR" [Bytes]\n\n",
+                  (uintptr_t)linker_lowStackSystem_C1, size_system_C1);
 
     #else
     #error  "*** The number of cores (KNB_CORES) exceed 4"
     #endif
 
     #ifdef PRIVILEGED_USER_S
-    (void)dprintf(KSYST, "Section text:      addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",   (uintptr_t)linker_stTEXT,   ((uintptr_t)linker_enTEXT   - (uintptr_t)linker_stTEXT));
-    (void)dprintf(KSYST, "Section rodata:    addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",   (uintptr_t)linker_stRODATA, ((uintptr_t)linker_enRODATA - (uintptr_t)linker_stRODATA));
-    (void)dprintf(KSYST, "Section data_p:    addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",   (uintptr_t)linker_stDATA_p, ((uintptr_t)linker_enDATA_p - (uintptr_t)linker_stDATA_p));
-    (void)dprintf(KSYST, "Section data_u:    addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",   (uintptr_t)linker_stDATA_u, ((uintptr_t)linker_enDATA_u - (uintptr_t)linker_stDATA_u));
-    (void)dprintf(KSYST, "Section bss_p:     addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",   (uintptr_t)linker_stBSS_p,  ((uintptr_t)linker_enBSS_p  - (uintptr_t)linker_stBSS_p));
-    (void)dprintf(KSYST, "Section bss_u:     addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n\n", (uintptr_t)linker_stBSS_u,  ((uintptr_t)linker_enBSS_u  - (uintptr_t)linker_stBSS_u));
+    (void)dprintf(KSYST, "Section text:      addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",
+                  (uintptr_t)linker_stTEXT,   ((uintptr_t)linker_enTEXT   - (uintptr_t)linker_stTEXT));
+    (void)dprintf(KSYST, "Section rodata:    addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",
+                  (uintptr_t)linker_stRODATA, ((uintptr_t)linker_enRODATA - (uintptr_t)linker_stRODATA));
+    (void)dprintf(KSYST, "Section data_p:    addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",
+                  (uintptr_t)linker_stDATA_p, ((uintptr_t)linker_enDATA_p - (uintptr_t)linker_stDATA_p));
+    (void)dprintf(KSYST, "Section data_u:    addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",
+                  (uintptr_t)linker_stDATA_u, ((uintptr_t)linker_enDATA_u - (uintptr_t)linker_stDATA_u));
+    (void)dprintf(KSYST, "Section bss_p:     addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",
+                  (uintptr_t)linker_stBSS_p,  ((uintptr_t)linker_enBSS_p  - (uintptr_t)linker_stBSS_p));
+    (void)dprintf(KSYST, "Section bss_u:     addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n\n",
+                  (uintptr_t)linker_stBSS_u,  ((uintptr_t)linker_enBSS_u  - (uintptr_t)linker_stBSS_u));
 
     #else
-    (void)dprintf(KSYST, "Section text:      addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",   (uintptr_t)linker_stTEXT,   ((uintptr_t)linker_enTEXT   - (uintptr_t)linker_stTEXT));
-    (void)dprintf(KSYST, "Section rodata:    addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",   (uintptr_t)linker_stRODATA, ((uintptr_t)linker_enRODATA - (uintptr_t)linker_stRODATA));
-    (void)dprintf(KSYST, "Section data:      addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",   (uintptr_t)linker_stDATA,   ((uintptr_t)linker_enDATA   - (uintptr_t)linker_stDATA));
-    (void)dprintf(KSYST, "Section bss:       addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n\n", (uintptr_t)linker_stBSS,    ((uintptr_t)linker_enBSS    - (uintptr_t)linker_stBSS));
+    (void)dprintf(KSYST, "Section text:      addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",
+                  (uintptr_t)linker_stTEXT,   ((uintptr_t)linker_enTEXT   - (uintptr_t)linker_stTEXT));
+    (void)dprintf(KSYST, "Section rodata:    addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",
+                  (uintptr_t)linker_stRODATA, ((uintptr_t)linker_enRODATA - (uintptr_t)linker_stRODATA));
+    (void)dprintf(KSYST, "Section data:      addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n",
+                  (uintptr_t)linker_stDATA,   ((uintptr_t)linker_enDATA   - (uintptr_t)linker_stDATA));
+    (void)dprintf(KSYST, "Section bss:       addr = 0x%016"PRIXPTR", used = 0x%016"PRIXPTR" [Bytes]\n\n",
+                  (uintptr_t)linker_stBSS,    ((uintptr_t)linker_enBSS    - (uintptr_t)linker_stBSS));
     #endif
 
     local_displayHeap(linker_stHeap, nbBlocks, usdMemory, length);

@@ -128,6 +128,7 @@ typedef struct {
 
 #define FICR_INFO_PART_PART                                 (0xFFFFFFFFU<<0U)
 #define FICR_INFO_PART_PART_0                               (0x1U<<0U)
+
 #define FICR_INFO_PART_PART_N5340                           (0x5340U<<0U)
 #define FICR_INFO_PART_PART_UNSPECIFIED                     (0xFFFFFFFFU<<0U)
 
@@ -135,6 +136,7 @@ typedef struct {
 
 #define FICR_INFO_VARIANT_VARIANT                           (0xFFFFFFFFU<<0U)
 #define FICR_INFO_VARIANT_VARIANT_0                         (0x1U<<0U)
+
 #define FICR_INFO_VARIANT_VARIANT_QKAA                      (0x514B4141U<<0U)
 #define FICR_INFO_VARIANT_VARIANT_CLAA                      (0x434C4141U<<0U)
 #define FICR_INFO_VARIANT_VARIANT_UNSPECIFIED               (0xFFFFFFFFU<<0U)
@@ -143,6 +145,7 @@ typedef struct {
 
 #define FICR_INFO_PACKAGE_PACKAGE                           (0xFFFFFFFFU<<0U)
 #define FICR_INFO_PACKAGE_PACKAGE_0                         (0x1U<<0U)
+
 #define FICR_INFO_PACKAGE_PACKAGE_QK                        (0x2000U<<0U)
 #define FICR_INFO_PACKAGE_PACKAGE_CL                        (0x2005U<<0U)
 #define FICR_INFO_PACKAGE_PACKAGE_UNSPECIFIED               (0xFFFFFFFFU<<0U)
@@ -151,6 +154,7 @@ typedef struct {
 
 #define FICR_INFO_RAM_RAM                                   (0xFFFFFFFFU<<0U)
 #define FICR_INFO_RAM_RAM_0                                 (0x1U<<0U)
+
 #define FICR_INFO_RAM_RAM_K16                               (0x10U<<0U)
 #define FICR_INFO_RAM_RAM_K32                               (0x20U<<0U)
 #define FICR_INFO_RAM_RAM_K64                               (0x40U<<0U)
@@ -163,6 +167,7 @@ typedef struct {
 
 #define FICR_INFO_FLASH_FLASH                               (0xFFFFFFFFU<<0U)
 #define FICR_INFO_FLASH_FLASH_0                             (0x1U<<0U)
+
 #define FICR_INFO_FLASH_FLASH_K128                          (0x80U<<0U)
 #define FICR_INFO_FLASH_FLASH_K256                          (0x100U<<0U)
 #define FICR_INFO_FLASH_FLASH_K512                          (0x200U<<0U)
@@ -174,18 +179,21 @@ typedef struct {
 
 #define FICR_INFO_CODEPAGESIZE_CODEPAGESIZE                 (0xFFFFFFFFU<<0U)
 #define FICR_INFO_CODEPAGESIZE_CODEPAGESIZE_0               (0x1U<<0U)
+
 #define FICR_INFO_CODEPAGESIZE_CODEPAGESIZE_K4096           (0x1000U<<0U)
 
 // CODESIZE Configuration
 
 #define FICR_INFO_CODESIZE_CODESIZE                         (0xFFFFFFFFU<<0U)
 #define FICR_INFO_CODESIZE_CODESIZE_0                       (0x1U<<0U)
+
 #define FICR_INFO_CODESIZE_CODESIZE_P256                    (0x100U<<0U)
 
 // DEVICETYPE Configuration
 
 #define FICR_INFO_DEVICETYPE_DEVICETYPE                     (0xFFFFFFFFU<<0U)
 #define FICR_INFO_DEVICETYPE_DEVICETYPE_0                   (0x1U<<0U)
+
 #define FICR_INFO_DEVICETYPE_DEVICETYPE_DIE                 (0x0U<<0U)
 #define FICR_INFO_DEVICETYPE_DEVICETYPE_FPGA                (0xFFFFFFFFU<<0U)
 

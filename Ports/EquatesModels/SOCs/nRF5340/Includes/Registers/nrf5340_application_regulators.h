@@ -41,12 +41,14 @@ typedef struct {
 // MAINREGSTATUS Configuration
 
 #define REGULATORS_MAINREGSTATUS_VREGH                  (0x1U<<0U)
+
 #define REGULATORS_MAINREGSTATUS_VREGH_INACTIVE         (0x0U<<0U)
 #define REGULATORS_MAINREGSTATUS_VREGH_ACTIVE           (0x1U<<0U)
 
 // SYSTEMOFF Configuration
 
 #define REGULATORS_SYSTEMOFF_SYSTEMOFF                  (0x1U<<0U)
+
 #define REGULATORS_SYSTEMOFF_SYSTEMOFF_ENTER            (0x1U<<0U)
 
 // POFCON Configuration
@@ -56,6 +58,7 @@ typedef struct {
 #define REGULATORS_POFCON_THRESHOLD                     (0xFU<<1U)
 #define REGULATORS_POFCON_THRESHOLD_0                   (0x1U<<1U)
 #define REGULATORS_POFCON_POF                           (0x1U<<0U)
+
 #define REGULATORS_POFCON_THRESHOLDVDDH_V27             (0x0U<<8U)
 #define REGULATORS_POFCON_THRESHOLDVDDH_V28             (0x1U<<8U)
 #define REGULATORS_POFCON_THRESHOLDVDDH_V29             (0x2U<<8U)
@@ -88,17 +91,20 @@ typedef struct {
 // DCDCEN Configuration
 
 #define REGULATORS_VREGMAIN_DCDCEN_DCDCEN               (0x1U<<0U)
+
 #define REGULATORS_VREGMAIN_DCDCEN_DCDCEN_DISABLED      (0x0U<<0U)
 #define REGULATORS_VREGMAIN_DCDCEN_DCDCEN_ENABLED       (0x1U<<0U)
 
 // DCDCEN Configuration
 
 #define REGULATORS_VREGRADIO_DCDCEN_DCDCEN              (0x1U<<0U)
+
 #define REGULATORS_VREGRADIO_DCDCEN_DCDCEN_DISABLED     (0x0U<<0U)
 #define REGULATORS_VREGRADIO_DCDCEN_DCDCEN_ENABLED      (0x1U<<0U)
 
 // DCDCEN Configuration
 
 #define REGULATORS_VREGH_DCDCEN_DCDCEN                  (0x1U<<0U)
+
 #define REGULATORS_VREGH_DCDCEN_DCDCEN_DISABLED         (0x0U<<0U)
 #define REGULATORS_VREGH_DCDCEN_DCDCEN_ENABLED          (0x1U<<0U)

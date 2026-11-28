@@ -121,36 +121,43 @@ typedef struct {
 // TASKS_ACTIVATE Configuration
 
 #define NFCT_TASKS_ACTIVATE_TASKS_ACTIVATE                                              (0x1U<<0U)
+
 #define NFCT_TASKS_ACTIVATE_TASKS_ACTIVATE_TRIGGER                                      (0x1U<<0U)
 
 // TASKS_DISABLE Configuration
 
 #define NFCT_TASKS_DISABLE_TASKS_DISABLE                                                (0x1U<<0U)
+
 #define NFCT_TASKS_DISABLE_TASKS_DISABLE_TRIGGER                                        (0x1U<<0U)
 
 // TASKS_SENSE Configuration
 
 #define NFCT_TASKS_SENSE_TASKS_SENSE                                                    (0x1U<<0U)
+
 #define NFCT_TASKS_SENSE_TASKS_SENSE_TRIGGER                                            (0x1U<<0U)
 
 // TASKS_STARTTX Configuration
 
 #define NFCT_TASKS_STARTTX_TASKS_STARTTX                                                (0x1U<<0U)
+
 #define NFCT_TASKS_STARTTX_TASKS_STARTTX_TRIGGER                                        (0x1U<<0U)
 
 // TASKS_ENABLERXDATA Configuration
 
 #define NFCT_TASKS_ENABLERXDATA_TASKS_ENABLERXDATA                                      (0x1U<<0U)
+
 #define NFCT_TASKS_ENABLERXDATA_TASKS_ENABLERXDATA_TRIGGER                              (0x1U<<0U)
 
 // TASKS_GOIDLE Configuration
 
 #define NFCT_TASKS_GOIDLE_TASKS_GOIDLE                                                  (0x1U<<0U)
+
 #define NFCT_TASKS_GOIDLE_TASKS_GOIDLE_TRIGGER                                          (0x1U<<0U)
 
 // TASKS_GOSLEEP Configuration
 
 #define NFCT_TASKS_GOSLEEP_TASKS_GOSLEEP                                                (0x1U<<0U)
+
 #define NFCT_TASKS_GOSLEEP_TASKS_GOSLEEP_TRIGGER                                        (0x1U<<0U)
 
 // SUBSCRIBE_ACTIVATE Configuration
@@ -158,6 +165,7 @@ typedef struct {
 #define NFCT_SUBSCRIBE_ACTIVATE_EN                                                      (0x1U<<31U)
 #define NFCT_SUBSCRIBE_ACTIVATE_CHIDX                                                   (0xFFU<<0U)
 #define NFCT_SUBSCRIBE_ACTIVATE_CHIDX_0                                                 (0x1U<<0U)
+
 #define NFCT_SUBSCRIBE_ACTIVATE_EN_DISABLED                                             (0x0U<<31U)
 #define NFCT_SUBSCRIBE_ACTIVATE_EN_ENABLED                                              (0x1U<<31U)
 
@@ -166,6 +174,7 @@ typedef struct {
 #define NFCT_SUBSCRIBE_DISABLE_EN                                                       (0x1U<<31U)
 #define NFCT_SUBSCRIBE_DISABLE_CHIDX                                                    (0xFFU<<0U)
 #define NFCT_SUBSCRIBE_DISABLE_CHIDX_0                                                  (0x1U<<0U)
+
 #define NFCT_SUBSCRIBE_DISABLE_EN_DISABLED                                              (0x0U<<31U)
 #define NFCT_SUBSCRIBE_DISABLE_EN_ENABLED                                               (0x1U<<31U)
 
@@ -174,6 +183,7 @@ typedef struct {
 #define NFCT_SUBSCRIBE_SENSE_EN                                                         (0x1U<<31U)
 #define NFCT_SUBSCRIBE_SENSE_CHIDX                                                      (0xFFU<<0U)
 #define NFCT_SUBSCRIBE_SENSE_CHIDX_0                                                    (0x1U<<0U)
+
 #define NFCT_SUBSCRIBE_SENSE_EN_DISABLED                                                (0x0U<<31U)
 #define NFCT_SUBSCRIBE_SENSE_EN_ENABLED                                                 (0x1U<<31U)
 
@@ -182,6 +192,7 @@ typedef struct {
 #define NFCT_SUBSCRIBE_STARTTX_EN                                                       (0x1U<<31U)
 #define NFCT_SUBSCRIBE_STARTTX_CHIDX                                                    (0xFFU<<0U)
 #define NFCT_SUBSCRIBE_STARTTX_CHIDX_0                                                  (0x1U<<0U)
+
 #define NFCT_SUBSCRIBE_STARTTX_EN_DISABLED                                              (0x0U<<31U)
 #define NFCT_SUBSCRIBE_STARTTX_EN_ENABLED                                               (0x1U<<31U)
 
@@ -190,6 +201,7 @@ typedef struct {
 #define NFCT_SUBSCRIBE_ENABLERXDATA_EN                                                  (0x1U<<31U)
 #define NFCT_SUBSCRIBE_ENABLERXDATA_CHIDX                                               (0xFFU<<0U)
 #define NFCT_SUBSCRIBE_ENABLERXDATA_CHIDX_0                                             (0x1U<<0U)
+
 #define NFCT_SUBSCRIBE_ENABLERXDATA_EN_DISABLED                                         (0x0U<<31U)
 #define NFCT_SUBSCRIBE_ENABLERXDATA_EN_ENABLED                                          (0x1U<<31U)
 
@@ -198,6 +210,7 @@ typedef struct {
 #define NFCT_SUBSCRIBE_GOIDLE_EN                                                        (0x1U<<31U)
 #define NFCT_SUBSCRIBE_GOIDLE_CHIDX                                                     (0xFFU<<0U)
 #define NFCT_SUBSCRIBE_GOIDLE_CHIDX_0                                                   (0x1U<<0U)
+
 #define NFCT_SUBSCRIBE_GOIDLE_EN_DISABLED                                               (0x0U<<31U)
 #define NFCT_SUBSCRIBE_GOIDLE_EN_ENABLED                                                (0x1U<<31U)
 
@@ -206,96 +219,112 @@ typedef struct {
 #define NFCT_SUBSCRIBE_GOSLEEP_EN                                                       (0x1U<<31U)
 #define NFCT_SUBSCRIBE_GOSLEEP_CHIDX                                                    (0xFFU<<0U)
 #define NFCT_SUBSCRIBE_GOSLEEP_CHIDX_0                                                  (0x1U<<0U)
+
 #define NFCT_SUBSCRIBE_GOSLEEP_EN_DISABLED                                              (0x0U<<31U)
 #define NFCT_SUBSCRIBE_GOSLEEP_EN_ENABLED                                               (0x1U<<31U)
 
 // EVENTS_READY Configuration
 
 #define NFCT_EVENTS_READY_EVENTS_READY                                                  (0x1U<<0U)
+
 #define NFCT_EVENTS_READY_EVENTS_READY_NOTGENERATED                                     (0x0U<<0U)
 #define NFCT_EVENTS_READY_EVENTS_READY_GENERATED                                        (0x1U<<0U)
 
 // EVENTS_FIELDDETECTED Configuration
 
 #define NFCT_EVENTS_FIELDDETECTED_EVENTS_FIELDDETECTED                                  (0x1U<<0U)
+
 #define NFCT_EVENTS_FIELDDETECTED_EVENTS_FIELDDETECTED_NOTGENERATED                     (0x0U<<0U)
 #define NFCT_EVENTS_FIELDDETECTED_EVENTS_FIELDDETECTED_GENERATED                        (0x1U<<0U)
 
 // EVENTS_FIELDLOST Configuration
 
 #define NFCT_EVENTS_FIELDLOST_EVENTS_FIELDLOST                                          (0x1U<<0U)
+
 #define NFCT_EVENTS_FIELDLOST_EVENTS_FIELDLOST_NOTGENERATED                             (0x0U<<0U)
 #define NFCT_EVENTS_FIELDLOST_EVENTS_FIELDLOST_GENERATED                                (0x1U<<0U)
 
 // EVENTS_TXFRAMESTART Configuration
 
 #define NFCT_EVENTS_TXFRAMESTART_EVENTS_TXFRAMESTART                                    (0x1U<<0U)
+
 #define NFCT_EVENTS_TXFRAMESTART_EVENTS_TXFRAMESTART_NOTGENERATED                       (0x0U<<0U)
 #define NFCT_EVENTS_TXFRAMESTART_EVENTS_TXFRAMESTART_GENERATED                          (0x1U<<0U)
 
 // EVENTS_TXFRAMEEND Configuration
 
 #define NFCT_EVENTS_TXFRAMEEND_EVENTS_TXFRAMEEND                                        (0x1U<<0U)
+
 #define NFCT_EVENTS_TXFRAMEEND_EVENTS_TXFRAMEEND_NOTGENERATED                           (0x0U<<0U)
 #define NFCT_EVENTS_TXFRAMEEND_EVENTS_TXFRAMEEND_GENERATED                              (0x1U<<0U)
 
 // EVENTS_RXFRAMESTART Configuration
 
 #define NFCT_EVENTS_RXFRAMESTART_EVENTS_RXFRAMESTART                                    (0x1U<<0U)
+
 #define NFCT_EVENTS_RXFRAMESTART_EVENTS_RXFRAMESTART_NOTGENERATED                       (0x0U<<0U)
 #define NFCT_EVENTS_RXFRAMESTART_EVENTS_RXFRAMESTART_GENERATED                          (0x1U<<0U)
 
 // EVENTS_RXFRAMEEND Configuration
 
 #define NFCT_EVENTS_RXFRAMEEND_EVENTS_RXFRAMEEND                                        (0x1U<<0U)
+
 #define NFCT_EVENTS_RXFRAMEEND_EVENTS_RXFRAMEEND_NOTGENERATED                           (0x0U<<0U)
 #define NFCT_EVENTS_RXFRAMEEND_EVENTS_RXFRAMEEND_GENERATED                              (0x1U<<0U)
 
 // EVENTS_ERROR Configuration
 
 #define NFCT_EVENTS_ERROR_EVENTS_ERROR                                                  (0x1U<<0U)
+
 #define NFCT_EVENTS_ERROR_EVENTS_ERROR_NOTGENERATED                                     (0x0U<<0U)
 #define NFCT_EVENTS_ERROR_EVENTS_ERROR_GENERATED                                        (0x1U<<0U)
 
 // EVENTS_RXERROR Configuration
 
 #define NFCT_EVENTS_RXERROR_EVENTS_RXERROR                                              (0x1U<<0U)
+
 #define NFCT_EVENTS_RXERROR_EVENTS_RXERROR_NOTGENERATED                                 (0x0U<<0U)
 #define NFCT_EVENTS_RXERROR_EVENTS_RXERROR_GENERATED                                    (0x1U<<0U)
 
 // EVENTS_ENDRX Configuration
 
 #define NFCT_EVENTS_ENDRX_EVENTS_ENDRX                                                  (0x1U<<0U)
+
 #define NFCT_EVENTS_ENDRX_EVENTS_ENDRX_NOTGENERATED                                     (0x0U<<0U)
 #define NFCT_EVENTS_ENDRX_EVENTS_ENDRX_GENERATED                                        (0x1U<<0U)
 
 // EVENTS_ENDTX Configuration
 
 #define NFCT_EVENTS_ENDTX_EVENTS_ENDTX                                                  (0x1U<<0U)
+
 #define NFCT_EVENTS_ENDTX_EVENTS_ENDTX_NOTGENERATED                                     (0x0U<<0U)
 #define NFCT_EVENTS_ENDTX_EVENTS_ENDTX_GENERATED                                        (0x1U<<0U)
 
 // EVENTS_AUTOCOLRESSTARTED Configuration
 
 #define NFCT_EVENTS_AUTOCOLRESSTARTED_EVENTS_AUTOCOLRESSTARTED                          (0x1U<<0U)
+
 #define NFCT_EVENTS_AUTOCOLRESSTARTED_EVENTS_AUTOCOLRESSTARTED_NOTGENERATED             (0x0U<<0U)
 #define NFCT_EVENTS_AUTOCOLRESSTARTED_EVENTS_AUTOCOLRESSTARTED_GENERATED                (0x1U<<0U)
 
 // EVENTS_COLLISION Configuration
 
 #define NFCT_EVENTS_COLLISION_EVENTS_COLLISION                                          (0x1U<<0U)
+
 #define NFCT_EVENTS_COLLISION_EVENTS_COLLISION_NOTGENERATED                             (0x0U<<0U)
 #define NFCT_EVENTS_COLLISION_EVENTS_COLLISION_GENERATED                                (0x1U<<0U)
 
 // EVENTS_SELECTED Configuration
 
 #define NFCT_EVENTS_SELECTED_EVENTS_SELECTED                                            (0x1U<<0U)
+
 #define NFCT_EVENTS_SELECTED_EVENTS_SELECTED_NOTGENERATED                               (0x0U<<0U)
 #define NFCT_EVENTS_SELECTED_EVENTS_SELECTED_GENERATED                                  (0x1U<<0U)
 
 // EVENTS_STARTED Configuration
 
 #define NFCT_EVENTS_STARTED_EVENTS_STARTED                                              (0x1U<<0U)
+
 #define NFCT_EVENTS_STARTED_EVENTS_STARTED_NOTGENERATED                                 (0x0U<<0U)
 #define NFCT_EVENTS_STARTED_EVENTS_STARTED_GENERATED                                    (0x1U<<0U)
 
@@ -304,6 +333,7 @@ typedef struct {
 #define NFCT_PUBLISH_READY_EN                                                           (0x1U<<31U)
 #define NFCT_PUBLISH_READY_CHIDX                                                        (0xFFU<<0U)
 #define NFCT_PUBLISH_READY_CHIDX_0                                                      (0x1U<<0U)
+
 #define NFCT_PUBLISH_READY_EN_DISABLED                                                  (0x0U<<31U)
 #define NFCT_PUBLISH_READY_EN_ENABLED                                                   (0x1U<<31U)
 
@@ -312,6 +342,7 @@ typedef struct {
 #define NFCT_PUBLISH_FIELDDETECTED_EN                                                   (0x1U<<31U)
 #define NFCT_PUBLISH_FIELDDETECTED_CHIDX                                                (0xFFU<<0U)
 #define NFCT_PUBLISH_FIELDDETECTED_CHIDX_0                                              (0x1U<<0U)
+
 #define NFCT_PUBLISH_FIELDDETECTED_EN_DISABLED                                          (0x0U<<31U)
 #define NFCT_PUBLISH_FIELDDETECTED_EN_ENABLED                                           (0x1U<<31U)
 
@@ -320,6 +351,7 @@ typedef struct {
 #define NFCT_PUBLISH_FIELDLOST_EN                                                       (0x1U<<31U)
 #define NFCT_PUBLISH_FIELDLOST_CHIDX                                                    (0xFFU<<0U)
 #define NFCT_PUBLISH_FIELDLOST_CHIDX_0                                                  (0x1U<<0U)
+
 #define NFCT_PUBLISH_FIELDLOST_EN_DISABLED                                              (0x0U<<31U)
 #define NFCT_PUBLISH_FIELDLOST_EN_ENABLED                                               (0x1U<<31U)
 
@@ -328,6 +360,7 @@ typedef struct {
 #define NFCT_PUBLISH_TXFRAMESTART_EN                                                    (0x1U<<31U)
 #define NFCT_PUBLISH_TXFRAMESTART_CHIDX                                                 (0xFFU<<0U)
 #define NFCT_PUBLISH_TXFRAMESTART_CHIDX_0                                               (0x1U<<0U)
+
 #define NFCT_PUBLISH_TXFRAMESTART_EN_DISABLED                                           (0x0U<<31U)
 #define NFCT_PUBLISH_TXFRAMESTART_EN_ENABLED                                            (0x1U<<31U)
 
@@ -336,6 +369,7 @@ typedef struct {
 #define NFCT_PUBLISH_TXFRAMEEND_EN                                                      (0x1U<<31U)
 #define NFCT_PUBLISH_TXFRAMEEND_CHIDX                                                   (0xFFU<<0U)
 #define NFCT_PUBLISH_TXFRAMEEND_CHIDX_0                                                 (0x1U<<0U)
+
 #define NFCT_PUBLISH_TXFRAMEEND_EN_DISABLED                                             (0x0U<<31U)
 #define NFCT_PUBLISH_TXFRAMEEND_EN_ENABLED                                              (0x1U<<31U)
 
@@ -344,6 +378,7 @@ typedef struct {
 #define NFCT_PUBLISH_RXFRAMESTART_EN                                                    (0x1U<<31U)
 #define NFCT_PUBLISH_RXFRAMESTART_CHIDX                                                 (0xFFU<<0U)
 #define NFCT_PUBLISH_RXFRAMESTART_CHIDX_0                                               (0x1U<<0U)
+
 #define NFCT_PUBLISH_RXFRAMESTART_EN_DISABLED                                           (0x0U<<31U)
 #define NFCT_PUBLISH_RXFRAMESTART_EN_ENABLED                                            (0x1U<<31U)
 
@@ -352,6 +387,7 @@ typedef struct {
 #define NFCT_PUBLISH_RXFRAMEEND_EN                                                      (0x1U<<31U)
 #define NFCT_PUBLISH_RXFRAMEEND_CHIDX                                                   (0xFFU<<0U)
 #define NFCT_PUBLISH_RXFRAMEEND_CHIDX_0                                                 (0x1U<<0U)
+
 #define NFCT_PUBLISH_RXFRAMEEND_EN_DISABLED                                             (0x0U<<31U)
 #define NFCT_PUBLISH_RXFRAMEEND_EN_ENABLED                                              (0x1U<<31U)
 
@@ -360,6 +396,7 @@ typedef struct {
 #define NFCT_PUBLISH_ERROR_EN                                                           (0x1U<<31U)
 #define NFCT_PUBLISH_ERROR_CHIDX                                                        (0xFFU<<0U)
 #define NFCT_PUBLISH_ERROR_CHIDX_0                                                      (0x1U<<0U)
+
 #define NFCT_PUBLISH_ERROR_EN_DISABLED                                                  (0x0U<<31U)
 #define NFCT_PUBLISH_ERROR_EN_ENABLED                                                   (0x1U<<31U)
 
@@ -368,6 +405,7 @@ typedef struct {
 #define NFCT_PUBLISH_RXERROR_EN                                                         (0x1U<<31U)
 #define NFCT_PUBLISH_RXERROR_CHIDX                                                      (0xFFU<<0U)
 #define NFCT_PUBLISH_RXERROR_CHIDX_0                                                    (0x1U<<0U)
+
 #define NFCT_PUBLISH_RXERROR_EN_DISABLED                                                (0x0U<<31U)
 #define NFCT_PUBLISH_RXERROR_EN_ENABLED                                                 (0x1U<<31U)
 
@@ -376,6 +414,7 @@ typedef struct {
 #define NFCT_PUBLISH_ENDRX_EN                                                           (0x1U<<31U)
 #define NFCT_PUBLISH_ENDRX_CHIDX                                                        (0xFFU<<0U)
 #define NFCT_PUBLISH_ENDRX_CHIDX_0                                                      (0x1U<<0U)
+
 #define NFCT_PUBLISH_ENDRX_EN_DISABLED                                                  (0x0U<<31U)
 #define NFCT_PUBLISH_ENDRX_EN_ENABLED                                                   (0x1U<<31U)
 
@@ -384,6 +423,7 @@ typedef struct {
 #define NFCT_PUBLISH_ENDTX_EN                                                           (0x1U<<31U)
 #define NFCT_PUBLISH_ENDTX_CHIDX                                                        (0xFFU<<0U)
 #define NFCT_PUBLISH_ENDTX_CHIDX_0                                                      (0x1U<<0U)
+
 #define NFCT_PUBLISH_ENDTX_EN_DISABLED                                                  (0x0U<<31U)
 #define NFCT_PUBLISH_ENDTX_EN_ENABLED                                                   (0x1U<<31U)
 
@@ -392,6 +432,7 @@ typedef struct {
 #define NFCT_PUBLISH_AUTOCOLRESSTARTED_EN                                               (0x1U<<31U)
 #define NFCT_PUBLISH_AUTOCOLRESSTARTED_CHIDX                                            (0xFFU<<0U)
 #define NFCT_PUBLISH_AUTOCOLRESSTARTED_CHIDX_0                                          (0x1U<<0U)
+
 #define NFCT_PUBLISH_AUTOCOLRESSTARTED_EN_DISABLED                                      (0x0U<<31U)
 #define NFCT_PUBLISH_AUTOCOLRESSTARTED_EN_ENABLED                                       (0x1U<<31U)
 
@@ -400,6 +441,7 @@ typedef struct {
 #define NFCT_PUBLISH_COLLISION_EN                                                       (0x1U<<31U)
 #define NFCT_PUBLISH_COLLISION_CHIDX                                                    (0xFFU<<0U)
 #define NFCT_PUBLISH_COLLISION_CHIDX_0                                                  (0x1U<<0U)
+
 #define NFCT_PUBLISH_COLLISION_EN_DISABLED                                              (0x0U<<31U)
 #define NFCT_PUBLISH_COLLISION_EN_ENABLED                                               (0x1U<<31U)
 
@@ -408,6 +450,7 @@ typedef struct {
 #define NFCT_PUBLISH_SELECTED_EN                                                        (0x1U<<31U)
 #define NFCT_PUBLISH_SELECTED_CHIDX                                                     (0xFFU<<0U)
 #define NFCT_PUBLISH_SELECTED_CHIDX_0                                                   (0x1U<<0U)
+
 #define NFCT_PUBLISH_SELECTED_EN_DISABLED                                               (0x0U<<31U)
 #define NFCT_PUBLISH_SELECTED_EN_ENABLED                                                (0x1U<<31U)
 
@@ -416,6 +459,7 @@ typedef struct {
 #define NFCT_PUBLISH_STARTED_EN                                                         (0x1U<<31U)
 #define NFCT_PUBLISH_STARTED_CHIDX                                                      (0xFFU<<0U)
 #define NFCT_PUBLISH_STARTED_CHIDX_0                                                    (0x1U<<0U)
+
 #define NFCT_PUBLISH_STARTED_EN_DISABLED                                                (0x0U<<31U)
 #define NFCT_PUBLISH_STARTED_EN_ENABLED                                                 (0x1U<<31U)
 
@@ -424,6 +468,7 @@ typedef struct {
 #define NFCT_SHORTS_TXFRAMEEND_ENABLERXDATA                                             (0x1U<<5U)
 #define NFCT_SHORTS_FIELDLOST_SENSE                                                     (0x1U<<1U)
 #define NFCT_SHORTS_FIELDDETECTED_ACTIVATE                                              (0x1U<<0U)
+
 #define NFCT_SHORTS_TXFRAMEEND_ENABLERXDATA_DISABLED                                    (0x0U<<5U)
 #define NFCT_SHORTS_TXFRAMEEND_ENABLERXDATA_ENABLED                                     (0x1U<<5U)
 #define NFCT_SHORTS_FIELDLOST_SENSE_DISABLED                                            (0x0U<<1U)
@@ -448,6 +493,7 @@ typedef struct {
 #define NFCT_INTEN_FIELDLOST                                                            (0x1U<<2U)
 #define NFCT_INTEN_FIELDDETECTED                                                        (0x1U<<1U)
 #define NFCT_INTEN_READY                                                                (0x1U<<0U)
+
 #define NFCT_INTEN_STARTED_DISABLED                                                     (0x0U<<20U)
 #define NFCT_INTEN_STARTED_ENABLED                                                      (0x1U<<20U)
 #define NFCT_INTEN_SELECTED_DISABLED                                                    (0x0U<<19U)
@@ -496,6 +542,7 @@ typedef struct {
 #define NFCT_INTENSET_FIELDLOST                                                         (0x1U<<2U)
 #define NFCT_INTENSET_FIELDDETECTED                                                     (0x1U<<1U)
 #define NFCT_INTENSET_READY                                                             (0x1U<<0U)
+
 #define NFCT_INTENSET_STARTED_DISABLED                                                  (0x0U<<20U)
 #define NFCT_INTENSET_STARTED_ENABLED                                                   (0x1U<<20U)
 #define NFCT_INTENSET_STARTED_SET                                                       (0x1U<<20U)
@@ -559,6 +606,7 @@ typedef struct {
 #define NFCT_INTENCLR_FIELDLOST                                                         (0x1U<<2U)
 #define NFCT_INTENCLR_FIELDDETECTED                                                     (0x1U<<1U)
 #define NFCT_INTENCLR_READY                                                             (0x1U<<0U)
+
 #define NFCT_INTENCLR_STARTED_DISABLED                                                  (0x0U<<20U)
 #define NFCT_INTENCLR_STARTED_ENABLED                                                   (0x1U<<20U)
 #define NFCT_INTENCLR_STARTED_CLEAR                                                     (0x1U<<20U)
@@ -614,6 +662,7 @@ typedef struct {
 #define NFCT_FRAMESTATUS_RX_OVERRUN                                                     (0x1U<<3U)
 #define NFCT_FRAMESTATUS_RX_PARITYSTATUS                                                (0x1U<<2U)
 #define NFCT_FRAMESTATUS_RX_CRCERROR                                                    (0x1U<<0U)
+
 #define NFCT_FRAMESTATUS_RX_OVERRUN_NOOVERRUN                                           (0x0U<<3U)
 #define NFCT_FRAMESTATUS_RX_OVERRUN_OVERRUN                                             (0x1U<<3U)
 #define NFCT_FRAMESTATUS_RX_PARITYSTATUS_PARITYOK                                       (0x0U<<2U)
@@ -625,6 +674,7 @@ typedef struct {
 
 #define NFCT_NFCTAGSTATE_NFCTAGSTATE                                                    (0x7U<<0U)
 #define NFCT_NFCTAGSTATE_NFCTAGSTATE_0                                                  (0x1U<<0U)
+
 #define NFCT_NFCTAGSTATE_NFCTAGSTATE_DISABLED                                           (0x0U<<0U)
 #define NFCT_NFCTAGSTATE_NFCTAGSTATE_RAMPUP                                             (0x2U<<0U)
 #define NFCT_NFCTAGSTATE_NFCTAGSTATE_IDLE                                               (0x3U<<0U)
@@ -635,6 +685,7 @@ typedef struct {
 // SLEEPSTATE Configuration
 
 #define NFCT_SLEEPSTATE_SLEEPSTATE                                                      (0x1U<<0U)
+
 #define NFCT_SLEEPSTATE_SLEEPSTATE_IDLE                                                 (0x0U<<0U)
 #define NFCT_SLEEPSTATE_SLEEPSTATE_SLEEPA                                               (0x1U<<0U)
 
@@ -642,6 +693,7 @@ typedef struct {
 
 #define NFCT_FIELDPRESENT_LOCKDETECT                                                    (0x1U<<1U)
 #define NFCT_FIELDPRESENT_FIELDPRESENT                                                  (0x1U<<0U)
+
 #define NFCT_FIELDPRESENT_LOCKDETECT_NOTLOCKED                                          (0x0U<<1U)
 #define NFCT_FIELDPRESENT_LOCKDETECT_LOCKED                                             (0x1U<<1U)
 #define NFCT_FIELDPRESENT_FIELDPRESENT_NOFIELD                                          (0x0U<<0U)
@@ -661,6 +713,7 @@ typedef struct {
 
 #define NFCT_FRAMEDELAYMODE_FRAMEDELAYMODE                                              (0x3U<<0U)
 #define NFCT_FRAMEDELAYMODE_FRAMEDELAYMODE_0                                            (0x1U<<0U)
+
 #define NFCT_FRAMEDELAYMODE_FRAMEDELAYMODE_FREERUN                                      (0x0U<<0U)
 #define NFCT_FRAMEDELAYMODE_FRAMEDELAYMODE_WINDOW                                       (0x1U<<0U)
 #define NFCT_FRAMEDELAYMODE_FRAMEDELAYMODE_EXACTVAL                                     (0x2U<<0U)
@@ -682,6 +735,7 @@ typedef struct {
 #define NFCT_TXD_FRAMECONFIG_SOF                                                        (0x1U<<2U)
 #define NFCT_TXD_FRAMECONFIG_DISCARDMODE                                                (0x1U<<1U)
 #define NFCT_TXD_FRAMECONFIG_PARITY                                                     (0x1U<<0U)
+
 #define NFCT_TXD_FRAMECONFIG_CRCMODETX_NOCRCTX                                          (0x0U<<4U)
 #define NFCT_TXD_FRAMECONFIG_CRCMODETX_CRC16TX                                          (0x1U<<4U)
 #define NFCT_TXD_FRAMECONFIG_SOF_NOSOF                                                  (0x0U<<2U)
@@ -703,6 +757,7 @@ typedef struct {
 #define NFCT_RXD_FRAMECONFIG_CRCMODERX                                                  (0x1U<<4U)
 #define NFCT_RXD_FRAMECONFIG_SOF                                                        (0x1U<<2U)
 #define NFCT_RXD_FRAMECONFIG_PARITY                                                     (0x1U<<0U)
+
 #define NFCT_RXD_FRAMECONFIG_CRCMODERX_NOCRCRX                                          (0x0U<<4U)
 #define NFCT_RXD_FRAMECONFIG_CRCMODERX_CRC16RX                                          (0x1U<<4U)
 #define NFCT_RXD_FRAMECONFIG_SOF_NOSOF                                                  (0x0U<<2U)
@@ -721,6 +776,7 @@ typedef struct {
 
 #define NFCT_MODULATIONCTRL_MODULATIONCTRL                                              (0x3U<<0U)
 #define NFCT_MODULATIONCTRL_MODULATIONCTRL_0                                            (0x1U<<0U)
+
 #define NFCT_MODULATIONCTRL_MODULATIONCTRL_INVALID                                      (0x0U<<0U)
 #define NFCT_MODULATIONCTRL_MODULATIONCTRL_INTERNAL                                     (0x1U<<0U)
 #define NFCT_MODULATIONCTRL_MODULATIONCTRL_MODTOGPIO                                    (0x2U<<0U)
@@ -732,6 +788,7 @@ typedef struct {
 #define NFCT_MODULATIONPSEL_PORT                                                        (0x1U<<5U)
 #define NFCT_MODULATIONPSEL_PIN                                                         (0x1FU<<0U)
 #define NFCT_MODULATIONPSEL_PIN_0                                                       (0x1U<<0U)
+
 #define NFCT_MODULATIONPSEL_CONNECT_DISCONNECTED                                        (0x1U<<31U)
 #define NFCT_MODULATIONPSEL_CONNECT_CONNECTED                                           (0x0U<<31U)
 
@@ -767,6 +824,7 @@ typedef struct {
 // AUTOCOLRESCONFIG Configuration
 
 #define NFCT_AUTOCOLRESCONFIG_MODE                                                      (0x1U<<0U)
+
 #define NFCT_AUTOCOLRESCONFIG_MODE_ENABLED                                              (0x0U<<0U)
 #define NFCT_AUTOCOLRESCONFIG_MODE_DISABLED                                             (0x1U<<0U)
 
@@ -781,6 +839,7 @@ typedef struct {
 #define NFCT_SENSRES_RFU5                                                               (0x1U<<5U)
 #define NFCT_SENSRES_BITFRAMESDD                                                        (0x1FU<<0U)
 #define NFCT_SENSRES_BITFRAMESDD_0                                                      (0x1U<<0U)
+
 #define NFCT_SENSRES_NFCIDSIZE_NFCID1SINGLE                                             (0x0U<<6U)
 #define NFCT_SENSRES_NFCIDSIZE_NFCID1DOUBLE                                             (0x1U<<6U)
 #define NFCT_SENSRES_NFCIDSIZE_NFCID1TRIPLE                                             (0x2U<<6U)

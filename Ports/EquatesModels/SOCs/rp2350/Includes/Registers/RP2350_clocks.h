@@ -72,6 +72,7 @@ typedef struct {
 #ifdef __cplusplus
 #define CLOCKS_NS   reinterpret_cast<CLOCKS_TypeDef *>(0x40010000U)
 #define CLOCKS_S    reinterpret_cast<CLOCKS_TypeDef *>(0x40010000U)
+
 #else
 #define CLOCKS_NS   ((CLOCKS_TypeDef *)0x40010000U)
 #define CLOCKS_S    ((CLOCKS_TypeDef *)0x40010000U)
@@ -88,6 +89,7 @@ typedef struct {
 #define CLOCKS_CLK_GPOUT0_CTRL_PHASE_0                                  (0x1U<<16U)
 #define CLOCKS_CLK_GPOUT0_CTRL_NUDGE                                    (0x1U<<20U)
 #define CLOCKS_CLK_GPOUT0_CTRL_ENABLED                                  (0x1U<<28U)
+
 #define CLOCKS_CLK_GPOUT0_CTRL_AUXSRC_CLKSRC_PLL_SYS                    (0x0U<<5U)
 #define CLOCKS_CLK_GPOUT0_CTRL_AUXSRC_CLKSRC_GPIN0                      (0x1U<<5U)
 #define CLOCKS_CLK_GPOUT0_CTRL_AUXSRC_CLKSRC_GPIN1                      (0x2U<<5U)
@@ -126,6 +128,7 @@ typedef struct {
 #define CLOCKS_CLK_GPOUT1_CTRL_PHASE_0                                  (0x1U<<16U)
 #define CLOCKS_CLK_GPOUT1_CTRL_NUDGE                                    (0x1U<<20U)
 #define CLOCKS_CLK_GPOUT1_CTRL_ENABLED                                  (0x1U<<28U)
+
 #define CLOCKS_CLK_GPOUT1_CTRL_AUXSRC_CLKSRC_PLL_SYS                    (0x0U<<5U)
 #define CLOCKS_CLK_GPOUT1_CTRL_AUXSRC_CLKSRC_GPIN0                      (0x1U<<5U)
 #define CLOCKS_CLK_GPOUT1_CTRL_AUXSRC_CLKSRC_GPIN1                      (0x2U<<5U)
@@ -164,6 +167,7 @@ typedef struct {
 #define CLOCKS_CLK_GPOUT2_CTRL_PHASE_0                                  (0x1U<<16U)
 #define CLOCKS_CLK_GPOUT2_CTRL_NUDGE                                    (0x1U<<20U)
 #define CLOCKS_CLK_GPOUT2_CTRL_ENABLED                                  (0x1U<<28U)
+
 #define CLOCKS_CLK_GPOUT2_CTRL_AUXSRC_CLKSRC_PLL_SYS                    (0x0U<<5U)
 #define CLOCKS_CLK_GPOUT2_CTRL_AUXSRC_CLKSRC_GPIN0                      (0x1U<<5U)
 #define CLOCKS_CLK_GPOUT2_CTRL_AUXSRC_CLKSRC_GPIN1                      (0x2U<<5U)
@@ -202,6 +206,7 @@ typedef struct {
 #define CLOCKS_CLK_GPOUT3_CTRL_PHASE_0                                  (0x1U<<16U)
 #define CLOCKS_CLK_GPOUT3_CTRL_NUDGE                                    (0x1U<<20U)
 #define CLOCKS_CLK_GPOUT3_CTRL_ENABLED                                  (0x1U<<28U)
+
 #define CLOCKS_CLK_GPOUT3_CTRL_AUXSRC_CLKSRC_PLL_SYS                    (0x0U<<5U)
 #define CLOCKS_CLK_GPOUT3_CTRL_AUXSRC_CLKSRC_GPIN0                      (0x1U<<5U)
 #define CLOCKS_CLK_GPOUT3_CTRL_AUXSRC_CLKSRC_GPIN1                      (0x2U<<5U)
@@ -235,6 +240,7 @@ typedef struct {
 #define CLOCKS_CLK_REF_CTRL_SRC_0                                       (0x1U<<0U)
 #define CLOCKS_CLK_REF_CTRL_AUXSRC                                      (0x3U<<5U)
 #define CLOCKS_CLK_REF_CTRL_AUXSRC_0                                    (0x1U<<5U)
+
 #define CLOCKS_CLK_REF_CTRL_SRC_ROSC_CLKSRC_PH                          (0x0U<<0U)
 #define CLOCKS_CLK_REF_CTRL_SRC_CLKSRC_CLK_REF_AUX                      (0x1U<<0U)
 #define CLOCKS_CLK_REF_CTRL_SRC_XOSC_CLKSRC                             (0x2U<<0U)
@@ -259,6 +265,7 @@ typedef struct {
 #define CLOCKS_CLK_SYS_CTRL_SRC                                         (0x1U<<0U)
 #define CLOCKS_CLK_SYS_CTRL_AUXSRC                                      (0x7U<<5U)
 #define CLOCKS_CLK_SYS_CTRL_AUXSRC_0                                    (0x1U<<5U)
+
 #define CLOCKS_CLK_SYS_CTRL_SRC_CLK_REF                                 (0x0U<<0U)
 #define CLOCKS_CLK_SYS_CTRL_SRC_CLKSRC_CLK_SYS_AUX                      (0x1U<<0U)
 #define CLOCKS_CLK_SYS_CTRL_AUXSRC_CLKSRC_PLL_SYS                       (0x0U<<5U)
@@ -287,6 +294,7 @@ typedef struct {
 #define CLOCKS_CLK_PERI_CTRL_KILL                                       (0x1U<<10U)
 #define CLOCKS_CLK_PERI_CTRL_ENABLE                                     (0x1U<<11U)
 #define CLOCKS_CLK_PERI_CTRL_ENABLED                                    (0x1U<<28U)
+
 #define CLOCKS_CLK_PERI_CTRL_AUXSRC_CLK_SYS                             (0x0U<<5U)
 #define CLOCKS_CLK_PERI_CTRL_AUXSRC_CLKSRC_PLL_SYS                      (0x1U<<5U)
 #define CLOCKS_CLK_PERI_CTRL_AUXSRC_CLKSRC_PLL_USB                      (0x2U<<5U)
@@ -314,6 +322,7 @@ typedef struct {
 #define CLOCKS_CLK_HSTX_CTRL_PHASE_0                                    (0x1U<<16U)
 #define CLOCKS_CLK_HSTX_CTRL_NUDGE                                      (0x1U<<20U)
 #define CLOCKS_CLK_HSTX_CTRL_ENABLED                                    (0x1U<<28U)
+
 #define CLOCKS_CLK_HSTX_CTRL_AUXSRC_CLK_SYS                             (0x0U<<5U)
 #define CLOCKS_CLK_HSTX_CTRL_AUXSRC_CLKSRC_PLL_SYS                      (0x1U<<5U)
 #define CLOCKS_CLK_HSTX_CTRL_AUXSRC_CLKSRC_PLL_USB                      (0x2U<<5U)
@@ -339,6 +348,7 @@ typedef struct {
 #define CLOCKS_CLK_USB_CTRL_PHASE_0                                     (0x1U<<16U)
 #define CLOCKS_CLK_USB_CTRL_NUDGE                                       (0x1U<<20U)
 #define CLOCKS_CLK_USB_CTRL_ENABLED                                     (0x1U<<28U)
+
 #define CLOCKS_CLK_USB_CTRL_AUXSRC_CLKSRC_PLL_USB                       (0x0U<<5U)
 #define CLOCKS_CLK_USB_CTRL_AUXSRC_CLKSRC_PLL_SYS                       (0x1U<<5U)
 #define CLOCKS_CLK_USB_CTRL_AUXSRC_ROSC_CLKSRC_PH                       (0x2U<<5U)
@@ -365,6 +375,7 @@ typedef struct {
 #define CLOCKS_CLK_ADC_CTRL_PHASE_0                                     (0x1U<<16U)
 #define CLOCKS_CLK_ADC_CTRL_NUDGE                                       (0x1U<<20U)
 #define CLOCKS_CLK_ADC_CTRL_ENABLED                                     (0x1U<<28U)
+
 #define CLOCKS_CLK_ADC_CTRL_AUXSRC_CLKSRC_PLL_USB                       (0x0U<<5U)
 #define CLOCKS_CLK_ADC_CTRL_AUXSRC_CLKSRC_PLL_SYS                       (0x1U<<5U)
 #define CLOCKS_CLK_ADC_CTRL_AUXSRC_ROSC_CLKSRC_PH                       (0x2U<<5U)
@@ -385,6 +396,7 @@ typedef struct {
 
 #define CLOCKS_DFTCLK_XOSC_CTRL_SRC                                     (0x3U<<0U)
 #define CLOCKS_DFTCLK_XOSC_CTRL_SRC_0                                   (0x1U<<0U)
+
 #define CLOCKS_DFTCLK_XOSC_CTRL_SRC_NULL                                (0x0U<<0U)
 #define CLOCKS_DFTCLK_XOSC_CTRL_SRC_CLKSRC_PLL_USB_PRIMARY              (0x1U<<0U)
 #define CLOCKS_DFTCLK_XOSC_CTRL_SRC_CLKSRC_GPIN0                        (0x2U<<0U)
@@ -393,6 +405,7 @@ typedef struct {
 
 #define CLOCKS_DFTCLK_ROSC_CTRL_SRC                                     (0x3U<<0U)
 #define CLOCKS_DFTCLK_ROSC_CTRL_SRC_0                                   (0x1U<<0U)
+
 #define CLOCKS_DFTCLK_ROSC_CTRL_SRC_NULL                                (0x0U<<0U)
 #define CLOCKS_DFTCLK_ROSC_CTRL_SRC_CLKSRC_PLL_SYS_PRIMARY_ROSC         (0x1U<<0U)
 #define CLOCKS_DFTCLK_ROSC_CTRL_SRC_CLKSRC_GPIN1                        (0x2U<<0U)
@@ -401,6 +414,7 @@ typedef struct {
 
 #define CLOCKS_DFTCLK_LPOSC_CTRL_SRC                                    (0x3U<<0U)
 #define CLOCKS_DFTCLK_LPOSC_CTRL_SRC_0                                  (0x1U<<0U)
+
 #define CLOCKS_DFTCLK_LPOSC_CTRL_SRC_NULL                               (0x0U<<0U)
 #define CLOCKS_DFTCLK_LPOSC_CTRL_SRC_CLKSRC_PLL_USB_PRIMARY_LPOSC       (0x1U<<0U)
 #define CLOCKS_DFTCLK_LPOSC_CTRL_SRC_CLKSRC_GPIN1                       (0x2U<<0U)
@@ -446,6 +460,7 @@ typedef struct {
 
 #define CLOCKS_FC0_SRC_FC0_SRC                                          (0xFFU<<0U)
 #define CLOCKS_FC0_SRC_FC0_SRC_0                                        (0x1U<<0U)
+
 #define CLOCKS_FC0_SRC_FC0_SRC_NULL                                     (0x0U<<0U)
 #define CLOCKS_FC0_SRC_FC0_SRC_PLL_SYS_CLKSRC_PRIMARY                   (0x1U<<0U)
 #define CLOCKS_FC0_SRC_FC0_SRC_PLL_USB_CLKSRC_PRIMARY                   (0x2U<<0U)

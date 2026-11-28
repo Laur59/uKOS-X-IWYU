@@ -22,7 +22,7 @@ typedef struct {
 } COMP1_TypeDef;
 
 #ifdef __cplusplus
-#define COMP1s  reinterpret_cast<COMP1_TypeDef *>(0x58003800U)
+#define COMP1  reinterpret_cast<COMP1_TypeDef *>(0x58003800U)
 
 #else
 #define COMP1s  ((COMP1_TypeDef *)0x58003800U)

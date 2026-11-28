@@ -79,6 +79,7 @@ typedef struct {
 #ifdef __cplusplus
 #define POWMAN_NS   reinterpret_cast<POWMAN_TypeDef *>(0x40100000U)
 #define POWMAN_S    reinterpret_cast<POWMAN_TypeDef *>(0x40100000U)
+
 #else
 #define POWMAN_NS   ((POWMAN_TypeDef *)0x40100000U)
 #define POWMAN_S    ((POWMAN_TypeDef *)0x40100000U)
@@ -337,6 +338,7 @@ typedef struct {
 #define POWMAN_PWRUP0_MODE                                  (0x1U<<8U)
 #define POWMAN_PWRUP0_STATUS                                (0x1U<<9U)
 #define POWMAN_PWRUP0_RAW_STATUS                            (0x1U<<10U)
+
 #define POWMAN_PWRUP0_DIRECTION_LOW_FALLING                 (0x0U<<7U)
 #define POWMAN_PWRUP0_DIRECTION_HIGH_RISING                 (0x1U<<7U)
 #define POWMAN_PWRUP0_MODE_LEVEL                            (0x0U<<8U)
@@ -351,6 +353,7 @@ typedef struct {
 #define POWMAN_PWRUP1_MODE                                  (0x1U<<8U)
 #define POWMAN_PWRUP1_STATUS                                (0x1U<<9U)
 #define POWMAN_PWRUP1_RAW_STATUS                            (0x1U<<10U)
+
 #define POWMAN_PWRUP1_DIRECTION_LOW_FALLING                 (0x0U<<7U)
 #define POWMAN_PWRUP1_DIRECTION_HIGH_RISING                 (0x1U<<7U)
 #define POWMAN_PWRUP1_MODE_LEVEL                            (0x0U<<8U)
@@ -365,6 +368,7 @@ typedef struct {
 #define POWMAN_PWRUP2_MODE                                  (0x1U<<8U)
 #define POWMAN_PWRUP2_STATUS                                (0x1U<<9U)
 #define POWMAN_PWRUP2_RAW_STATUS                            (0x1U<<10U)
+
 #define POWMAN_PWRUP2_DIRECTION_LOW_FALLING                 (0x0U<<7U)
 #define POWMAN_PWRUP2_DIRECTION_HIGH_RISING                 (0x1U<<7U)
 #define POWMAN_PWRUP2_MODE_LEVEL                            (0x0U<<8U)
@@ -379,6 +383,7 @@ typedef struct {
 #define POWMAN_PWRUP3_MODE                                  (0x1U<<8U)
 #define POWMAN_PWRUP3_STATUS                                (0x1U<<9U)
 #define POWMAN_PWRUP3_RAW_STATUS                            (0x1U<<10U)
+
 #define POWMAN_PWRUP3_DIRECTION_LOW_FALLING                 (0x0U<<7U)
 #define POWMAN_PWRUP3_DIRECTION_HIGH_RISING                 (0x1U<<7U)
 #define POWMAN_PWRUP3_MODE_LEVEL                            (0x0U<<8U)

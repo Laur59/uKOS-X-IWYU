@@ -21,7 +21,7 @@ typedef struct {
     volatile    uint32_t    DSCSR;
 } CoreDebug_TypeDef;
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 #define CoreDebug_S     reinterpret_cast<CoreDebug_TypeDef *>(0xE000EDF0U)
 #define CoreDebug_NS    reinterpret_cast<CoreDebug_TypeDef *>(0xE002EDF0U)
 

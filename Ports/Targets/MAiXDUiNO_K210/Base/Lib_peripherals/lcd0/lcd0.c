@@ -37,15 +37,24 @@ STRG_LOC_CONST(aStrHelp[])        = "lcd0 manager\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    Lcd0,                           // Module name (the first letter has to be upper case)
-    KID_FAM_PERIPHERALS,            // Family (defined in the module.h)
-    KLCD0_NUM,                      // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    nullptr,                        // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                               // Execution cores
+    // Module name (the first letter has to be upper case)
+    Lcd0,
+    // Family (defined in the module.h)
+    KID_FAM_PERIPHERALS,
+    // Module identifier (defined in the module.h)
+    KLCD0_NUM,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Library specific
@@ -147,7 +156,9 @@ int32_t lcd0_release([[maybe_unused]] reserveMode_t reserveMode) {
  * \return      KERR_LCD0_GEERR General error
  *
  */
-int32_t lcd0_setDirection(uint8_t direction) {  // NOLINT(misc-no-recursion): intentional bounded recursion for first-call init (max depth: 2)
+// Intentional bounded recursion for first-call init (max depth: 2)
+// NOLINTNEXTLINE(misc-no-recursion)
+int32_t lcd0_setDirection(uint8_t direction) {
     int32_t     status;
 
     status = local_init();
@@ -385,7 +396,9 @@ int32_t lcd0_drawPicture(uint16_t x, uint16_t y, uint16_t width, uint16_t height
  *   has to be called at least once
  *
  */
-static  int32_t local_init(void) {  // NOLINT(misc-no-recursion): intentional bounded recursion for first-call init (max depth: 2)
+// Intentional bounded recursion for first-call init (max depth: 2)
+// NOLINTNEXTLINE(misc-no-recursion)
+static  int32_t local_init(void) {
             uint8_t     data;
     static  bool        vInit = false;
 

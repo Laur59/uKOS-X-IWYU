@@ -91,26 +91,31 @@ typedef struct {
 // TASKS_STOP Configuration
 
 #define TWIS_TASKS_STOP_TASKS_STOP                          (0x1U<<0U)
+
 #define TWIS_TASKS_STOP_TASKS_STOP_TRIGGER                  (0x1U<<0U)
 
 // TASKS_SUSPEND Configuration
 
 #define TWIS_TASKS_SUSPEND_TASKS_SUSPEND                    (0x1U<<0U)
+
 #define TWIS_TASKS_SUSPEND_TASKS_SUSPEND_TRIGGER            (0x1U<<0U)
 
 // TASKS_RESUME Configuration
 
 #define TWIS_TASKS_RESUME_TASKS_RESUME                      (0x1U<<0U)
+
 #define TWIS_TASKS_RESUME_TASKS_RESUME_TRIGGER              (0x1U<<0U)
 
 // TASKS_PREPARERX Configuration
 
 #define TWIS_TASKS_PREPARERX_TASKS_PREPARERX                (0x1U<<0U)
+
 #define TWIS_TASKS_PREPARERX_TASKS_PREPARERX_TRIGGER        (0x1U<<0U)
 
 // TASKS_PREPARETX Configuration
 
 #define TWIS_TASKS_PREPARETX_TASKS_PREPARETX                (0x1U<<0U)
+
 #define TWIS_TASKS_PREPARETX_TASKS_PREPARETX_TRIGGER        (0x1U<<0U)
 
 // SUBSCRIBE_STOP Configuration
@@ -118,6 +123,7 @@ typedef struct {
 #define TWIS_SUBSCRIBE_STOP_EN                              (0x1U<<31U)
 #define TWIS_SUBSCRIBE_STOP_CHIDX                           (0xFFU<<0U)
 #define TWIS_SUBSCRIBE_STOP_CHIDX_0                         (0x1U<<0U)
+
 #define TWIS_SUBSCRIBE_STOP_EN_DISABLED                     (0x0U<<31U)
 #define TWIS_SUBSCRIBE_STOP_EN_ENABLED                      (0x1U<<31U)
 
@@ -126,6 +132,7 @@ typedef struct {
 #define TWIS_SUBSCRIBE_SUSPEND_EN                           (0x1U<<31U)
 #define TWIS_SUBSCRIBE_SUSPEND_CHIDX                        (0xFFU<<0U)
 #define TWIS_SUBSCRIBE_SUSPEND_CHIDX_0                      (0x1U<<0U)
+
 #define TWIS_SUBSCRIBE_SUSPEND_EN_DISABLED                  (0x0U<<31U)
 #define TWIS_SUBSCRIBE_SUSPEND_EN_ENABLED                   (0x1U<<31U)
 
@@ -134,6 +141,7 @@ typedef struct {
 #define TWIS_SUBSCRIBE_RESUME_EN                            (0x1U<<31U)
 #define TWIS_SUBSCRIBE_RESUME_CHIDX                         (0xFFU<<0U)
 #define TWIS_SUBSCRIBE_RESUME_CHIDX_0                       (0x1U<<0U)
+
 #define TWIS_SUBSCRIBE_RESUME_EN_DISABLED                   (0x0U<<31U)
 #define TWIS_SUBSCRIBE_RESUME_EN_ENABLED                    (0x1U<<31U)
 
@@ -142,6 +150,7 @@ typedef struct {
 #define TWIS_SUBSCRIBE_PREPARERX_EN                         (0x1U<<31U)
 #define TWIS_SUBSCRIBE_PREPARERX_CHIDX                      (0xFFU<<0U)
 #define TWIS_SUBSCRIBE_PREPARERX_CHIDX_0                    (0x1U<<0U)
+
 #define TWIS_SUBSCRIBE_PREPARERX_EN_DISABLED                (0x0U<<31U)
 #define TWIS_SUBSCRIBE_PREPARERX_EN_ENABLED                 (0x1U<<31U)
 
@@ -150,42 +159,49 @@ typedef struct {
 #define TWIS_SUBSCRIBE_PREPARETX_EN                         (0x1U<<31U)
 #define TWIS_SUBSCRIBE_PREPARETX_CHIDX                      (0xFFU<<0U)
 #define TWIS_SUBSCRIBE_PREPARETX_CHIDX_0                    (0x1U<<0U)
+
 #define TWIS_SUBSCRIBE_PREPARETX_EN_DISABLED                (0x0U<<31U)
 #define TWIS_SUBSCRIBE_PREPARETX_EN_ENABLED                 (0x1U<<31U)
 
 // EVENTS_STOPPED Configuration
 
 #define TWIS_EVENTS_STOPPED_EVENTS_STOPPED                  (0x1U<<0U)
+
 #define TWIS_EVENTS_STOPPED_EVENTS_STOPPED_NOTGENERATED     (0x0U<<0U)
 #define TWIS_EVENTS_STOPPED_EVENTS_STOPPED_GENERATED        (0x1U<<0U)
 
 // EVENTS_ERROR Configuration
 
 #define TWIS_EVENTS_ERROR_EVENTS_ERROR                      (0x1U<<0U)
+
 #define TWIS_EVENTS_ERROR_EVENTS_ERROR_NOTGENERATED         (0x0U<<0U)
 #define TWIS_EVENTS_ERROR_EVENTS_ERROR_GENERATED            (0x1U<<0U)
 
 // EVENTS_RXSTARTED Configuration
 
 #define TWIS_EVENTS_RXSTARTED_EVENTS_RXSTARTED              (0x1U<<0U)
+
 #define TWIS_EVENTS_RXSTARTED_EVENTS_RXSTARTED_NOTGENERATED (0x0U<<0U)
 #define TWIS_EVENTS_RXSTARTED_EVENTS_RXSTARTED_GENERATED    (0x1U<<0U)
 
 // EVENTS_TXSTARTED Configuration
 
 #define TWIS_EVENTS_TXSTARTED_EVENTS_TXSTARTED              (0x1U<<0U)
+
 #define TWIS_EVENTS_TXSTARTED_EVENTS_TXSTARTED_NOTGENERATED (0x0U<<0U)
 #define TWIS_EVENTS_TXSTARTED_EVENTS_TXSTARTED_GENERATED    (0x1U<<0U)
 
 // EVENTS_WRITE Configuration
 
 #define TWIS_EVENTS_WRITE_EVENTS_WRITE                      (0x1U<<0U)
+
 #define TWIS_EVENTS_WRITE_EVENTS_WRITE_NOTGENERATED         (0x0U<<0U)
 #define TWIS_EVENTS_WRITE_EVENTS_WRITE_GENERATED            (0x1U<<0U)
 
 // EVENTS_READ Configuration
 
 #define TWIS_EVENTS_READ_EVENTS_READ                        (0x1U<<0U)
+
 #define TWIS_EVENTS_READ_EVENTS_READ_NOTGENERATED           (0x0U<<0U)
 #define TWIS_EVENTS_READ_EVENTS_READ_GENERATED              (0x1U<<0U)
 
@@ -194,6 +210,7 @@ typedef struct {
 #define TWIS_PUBLISH_STOPPED_EN                             (0x1U<<31U)
 #define TWIS_PUBLISH_STOPPED_CHIDX                          (0xFFU<<0U)
 #define TWIS_PUBLISH_STOPPED_CHIDX_0                        (0x1U<<0U)
+
 #define TWIS_PUBLISH_STOPPED_EN_DISABLED                    (0x0U<<31U)
 #define TWIS_PUBLISH_STOPPED_EN_ENABLED                     (0x1U<<31U)
 
@@ -202,6 +219,7 @@ typedef struct {
 #define TWIS_PUBLISH_ERROR_EN                               (0x1U<<31U)
 #define TWIS_PUBLISH_ERROR_CHIDX                            (0xFFU<<0U)
 #define TWIS_PUBLISH_ERROR_CHIDX_0                          (0x1U<<0U)
+
 #define TWIS_PUBLISH_ERROR_EN_DISABLED                      (0x0U<<31U)
 #define TWIS_PUBLISH_ERROR_EN_ENABLED                       (0x1U<<31U)
 
@@ -210,6 +228,7 @@ typedef struct {
 #define TWIS_PUBLISH_RXSTARTED_EN                           (0x1U<<31U)
 #define TWIS_PUBLISH_RXSTARTED_CHIDX                        (0xFFU<<0U)
 #define TWIS_PUBLISH_RXSTARTED_CHIDX_0                      (0x1U<<0U)
+
 #define TWIS_PUBLISH_RXSTARTED_EN_DISABLED                  (0x0U<<31U)
 #define TWIS_PUBLISH_RXSTARTED_EN_ENABLED                   (0x1U<<31U)
 
@@ -218,6 +237,7 @@ typedef struct {
 #define TWIS_PUBLISH_TXSTARTED_EN                           (0x1U<<31U)
 #define TWIS_PUBLISH_TXSTARTED_CHIDX                        (0xFFU<<0U)
 #define TWIS_PUBLISH_TXSTARTED_CHIDX_0                      (0x1U<<0U)
+
 #define TWIS_PUBLISH_TXSTARTED_EN_DISABLED                  (0x0U<<31U)
 #define TWIS_PUBLISH_TXSTARTED_EN_ENABLED                   (0x1U<<31U)
 
@@ -226,6 +246,7 @@ typedef struct {
 #define TWIS_PUBLISH_WRITE_EN                               (0x1U<<31U)
 #define TWIS_PUBLISH_WRITE_CHIDX                            (0xFFU<<0U)
 #define TWIS_PUBLISH_WRITE_CHIDX_0                          (0x1U<<0U)
+
 #define TWIS_PUBLISH_WRITE_EN_DISABLED                      (0x0U<<31U)
 #define TWIS_PUBLISH_WRITE_EN_ENABLED                       (0x1U<<31U)
 
@@ -234,6 +255,7 @@ typedef struct {
 #define TWIS_PUBLISH_READ_EN                                (0x1U<<31U)
 #define TWIS_PUBLISH_READ_CHIDX                             (0xFFU<<0U)
 #define TWIS_PUBLISH_READ_CHIDX_0                           (0x1U<<0U)
+
 #define TWIS_PUBLISH_READ_EN_DISABLED                       (0x0U<<31U)
 #define TWIS_PUBLISH_READ_EN_ENABLED                        (0x1U<<31U)
 
@@ -241,6 +263,7 @@ typedef struct {
 
 #define TWIS_SHORTS_READ_SUSPEND                            (0x1U<<14U)
 #define TWIS_SHORTS_WRITE_SUSPEND                           (0x1U<<13U)
+
 #define TWIS_SHORTS_READ_SUSPEND_DISABLED                   (0x0U<<14U)
 #define TWIS_SHORTS_READ_SUSPEND_ENABLED                    (0x1U<<14U)
 #define TWIS_SHORTS_WRITE_SUSPEND_DISABLED                  (0x0U<<13U)
@@ -254,6 +277,7 @@ typedef struct {
 #define TWIS_INTEN_RXSTARTED                                (0x1U<<19U)
 #define TWIS_INTEN_ERROR                                    (0x1U<<9U)
 #define TWIS_INTEN_STOPPED                                  (0x1U<<1U)
+
 #define TWIS_INTEN_READ_DISABLED                            (0x0U<<26U)
 #define TWIS_INTEN_READ_ENABLED                             (0x1U<<26U)
 #define TWIS_INTEN_WRITE_DISABLED                           (0x0U<<25U)
@@ -275,6 +299,7 @@ typedef struct {
 #define TWIS_INTENSET_RXSTARTED                             (0x1U<<19U)
 #define TWIS_INTENSET_ERROR                                 (0x1U<<9U)
 #define TWIS_INTENSET_STOPPED                               (0x1U<<1U)
+
 #define TWIS_INTENSET_READ_DISABLED                         (0x0U<<26U)
 #define TWIS_INTENSET_READ_ENABLED                          (0x1U<<26U)
 #define TWIS_INTENSET_READ_SET                              (0x1U<<26U)
@@ -302,6 +327,7 @@ typedef struct {
 #define TWIS_INTENCLR_RXSTARTED                             (0x1U<<19U)
 #define TWIS_INTENCLR_ERROR                                 (0x1U<<9U)
 #define TWIS_INTENCLR_STOPPED                               (0x1U<<1U)
+
 #define TWIS_INTENCLR_READ_DISABLED                         (0x0U<<26U)
 #define TWIS_INTENCLR_READ_ENABLED                          (0x1U<<26U)
 #define TWIS_INTENCLR_READ_CLEAR                            (0x1U<<26U)
@@ -326,6 +352,7 @@ typedef struct {
 #define TWIS_ERRORSRC_OVERREAD                              (0x1U<<3U)
 #define TWIS_ERRORSRC_DNACK                                 (0x1U<<2U)
 #define TWIS_ERRORSRC_OVERFLOW                              (0x1U<<0U)
+
 #define TWIS_ERRORSRC_OVERREAD_NOTDETECTED                  (0x0U<<3U)
 #define TWIS_ERRORSRC_OVERREAD_DETECTED                     (0x1U<<3U)
 #define TWIS_ERRORSRC_DNACK_NOTRECEIVED                     (0x0U<<2U)
@@ -341,6 +368,7 @@ typedef struct {
 
 #define TWIS_ENABLE_ENABLE                                  (0xFU<<0U)
 #define TWIS_ENABLE_ENABLE_0                                (0x1U<<0U)
+
 #define TWIS_ENABLE_ENABLE_DISABLED                         (0x0U<<0U)
 #define TWIS_ENABLE_ENABLE_ENABLED                          (0x9U<<0U)
 
@@ -350,6 +378,7 @@ typedef struct {
 #define TWIS_PSEL_SCL_PORT                                  (0x1U<<5U)
 #define TWIS_PSEL_SCL_PIN                                   (0x1FU<<0U)
 #define TWIS_PSEL_SCL_PIN_0                                 (0x1U<<0U)
+
 #define TWIS_PSEL_SCL_CONNECT_DISCONNECTED                  (0x1U<<31U)
 #define TWIS_PSEL_SCL_CONNECT_CONNECTED                     (0x0U<<31U)
 
@@ -359,6 +388,7 @@ typedef struct {
 #define TWIS_PSEL_SDA_PORT                                  (0x1U<<5U)
 #define TWIS_PSEL_SDA_PIN                                   (0x1FU<<0U)
 #define TWIS_PSEL_SDA_PIN_0                                 (0x1U<<0U)
+
 #define TWIS_PSEL_SDA_CONNECT_DISCONNECTED                  (0x1U<<31U)
 #define TWIS_PSEL_SDA_CONNECT_CONNECTED                     (0x0U<<31U)
 
@@ -381,6 +411,7 @@ typedef struct {
 
 #define TWIS_RXD_LIST_LIST                                  (0x3U<<0U)
 #define TWIS_RXD_LIST_LIST_0                                (0x1U<<0U)
+
 #define TWIS_RXD_LIST_LIST_DISABLED                         (0x0U<<0U)
 #define TWIS_RXD_LIST_LIST_ARRAYLIST                        (0x1U<<0U)
 
@@ -403,6 +434,7 @@ typedef struct {
 
 #define TWIS_TXD_LIST_LIST                                  (0x3U<<0U)
 #define TWIS_TXD_LIST_LIST_0                                (0x1U<<0U)
+
 #define TWIS_TXD_LIST_LIST_DISABLED                         (0x0U<<0U)
 #define TWIS_TXD_LIST_LIST_ARRAYLIST                        (0x1U<<0U)
 
@@ -415,6 +447,7 @@ typedef struct {
 
 #define TWIS_CONFIG_ADDRESS1                                (0x1U<<1U)
 #define TWIS_CONFIG_ADDRESS0                                (0x1U<<0U)
+
 #define TWIS_CONFIG_ADDRESS1_DISABLED                       (0x0U<<1U)
 #define TWIS_CONFIG_ADDRESS1_ENABLED                        (0x1U<<1U)
 #define TWIS_CONFIG_ADDRESS0_DISABLED                       (0x0U<<0U)

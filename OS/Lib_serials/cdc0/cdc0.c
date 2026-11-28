@@ -38,15 +38,24 @@ STRG_LOC_CONST(aStrHelp[])        = "cdc0 manager\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    Cdc0,                           // Module name (the first letter has to be upper case)
-    KID_FAM_SERIALS,                // Family (defined in the module.h)
-    KNUM_CDC0,                      // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    nullptr,                        // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                               // Execution cores
+    // Module name (the first letter has to be upper case)
+    Cdc0,
+    // Family (defined in the module.h)
+    KID_FAM_SERIALS,
+    // Module identifier (defined in the module.h)
+    KNUM_CDC0,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Library specific
@@ -344,8 +353,8 @@ int32_t cdc0_read(uint8_t *buffer, uint32_t *size) {
  * int32_t    status;
  * char_t     *identifier[2];
  *
- *    status = cdc0_getIdSemaphore(BSERIAL_SEMAPHORE_RX, &identifier[0];
- *    status = cdc0_getIdSemaphore(BSERIAL_SEMAPHORE_TX, &identifier[1];
+ *    status = cdc0_getIdSemaphore(BSERIAL_SEMAPHORE_RX, &identifier[0]);
+ *    status = cdc0_getIdSemaphore(BSERIAL_SEMAPHORE_TX, &identifier[1]);
  *
  *    (void)dprintf(KSYST, "Semaphore ids: %s, ...%s\n", identifier[0], identifier[1]);
  * \endcode
@@ -468,8 +477,8 @@ static  int32_t local_configure(const cdcxCnf_t *configure) {
     core = GET_RUNNING_CORE;
 
     INTERRUPTION_OFF;
-    vWithSemaphore_RX[core] = ((configure->oKernSync & (uint8_t)(1U<<BSERIAL_SEMAPHORE_RX)) != 0U);
-    vWithSemaphore_TX[core] = ((configure->oKernSync & (uint8_t)(1U<<BSERIAL_SEMAPHORE_TX)) != 0U);
+    vWithSemaphore_RX[core] = ((configure->oKernSync & (1U<<BSERIAL_SEMAPHORE_RX)) != 0U);
+    vWithSemaphore_TX[core] = ((configure->oKernSync & (1U<<BSERIAL_SEMAPHORE_TX)) != 0U);
     RETURN_INT_RESTORE(KERR_SERIAL_NOERR);
 }
 

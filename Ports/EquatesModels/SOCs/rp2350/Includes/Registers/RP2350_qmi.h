@@ -40,6 +40,7 @@ typedef struct {
 #ifdef __cplusplus
 #define QMI_NS  reinterpret_cast<QMI_TypeDef *>(0x400D0000U)
 #define QMI_S   reinterpret_cast<QMI_TypeDef *>(0x400D0000U)
+
 #else
 #define QMI_NS  ((QMI_TypeDef *)0x400D0000U)
 #define QMI_S   ((QMI_TypeDef *)0x400D0000U)
@@ -75,6 +76,7 @@ typedef struct {
 #define QMI_DIRECT_TX_DWIDTH            (0x1U<<18U)
 #define QMI_DIRECT_TX_OE                (0x1U<<19U)
 #define QMI_DIRECT_TX_NOPUSH            (0x1U<<20U)
+
 #define QMI_DIRECT_TX_IWIDTH_S          (0x0U<<16U)
 #define QMI_DIRECT_TX_IWIDTH_D          (0x1U<<16U)
 #define QMI_DIRECT_TX_IWIDTH_Q          (0x2U<<16U)
@@ -101,6 +103,7 @@ typedef struct {
 #define QMI_M0_TIMING_PAGEBREAK_0       (0x1U<<28U)
 #define QMI_M0_TIMING_COOLDOWN          (0x3U<<30U)
 #define QMI_M0_TIMING_COOLDOWN_0        (0x1U<<30U)
+
 #define QMI_M0_TIMING_PAGEBREAK_NONE    (0x0U<<28U)
 #define QMI_M0_TIMING_PAGEBREAK_256     (0x1U<<28U)
 #define QMI_M0_TIMING_PAGEBREAK_1024    (0x2U<<28U)
@@ -124,6 +127,7 @@ typedef struct {
 #define QMI_M0_RFMT_DUMMY_LEN           (0x7U<<16U)
 #define QMI_M0_RFMT_DUMMY_LEN_0         (0x1U<<16U)
 #define QMI_M0_RFMT_DTR                 (0x1U<<28U)
+
 #define QMI_M0_RFMT_PREFIX_WIDTH_S      (0x0U<<0U)
 #define QMI_M0_RFMT_PREFIX_WIDTH_D      (0x1U<<0U)
 #define QMI_M0_RFMT_PREFIX_WIDTH_Q      (0x2U<<0U)
@@ -177,6 +181,7 @@ typedef struct {
 #define QMI_M0_WFMT_DUMMY_LEN           (0x7U<<16U)
 #define QMI_M0_WFMT_DUMMY_LEN_0         (0x1U<<16U)
 #define QMI_M0_WFMT_DTR                 (0x1U<<28U)
+
 #define QMI_M0_WFMT_PREFIX_WIDTH_S      (0x0U<<0U)
 #define QMI_M0_WFMT_PREFIX_WIDTH_D      (0x1U<<0U)
 #define QMI_M0_WFMT_PREFIX_WIDTH_Q      (0x2U<<0U)
@@ -229,6 +234,7 @@ typedef struct {
 #define QMI_M1_TIMING_PAGEBREAK_0       (0x1U<<28U)
 #define QMI_M1_TIMING_COOLDOWN          (0x3U<<30U)
 #define QMI_M1_TIMING_COOLDOWN_0        (0x1U<<30U)
+
 #define QMI_M1_TIMING_PAGEBREAK_NONE    (0x0U<<28U)
 #define QMI_M1_TIMING_PAGEBREAK_256     (0x1U<<28U)
 #define QMI_M1_TIMING_PAGEBREAK_1024    (0x2U<<28U)
@@ -252,6 +258,7 @@ typedef struct {
 #define QMI_M1_RFMT_DUMMY_LEN           (0x7U<<16U)
 #define QMI_M1_RFMT_DUMMY_LEN_0         (0x1U<<16U)
 #define QMI_M1_RFMT_DTR                 (0x1U<<28U)
+
 #define QMI_M1_RFMT_PREFIX_WIDTH_S      (0x0U<<0U)
 #define QMI_M1_RFMT_PREFIX_WIDTH_D      (0x1U<<0U)
 #define QMI_M1_RFMT_PREFIX_WIDTH_Q      (0x2U<<0U)
@@ -305,6 +312,7 @@ typedef struct {
 #define QMI_M1_WFMT_DUMMY_LEN           (0x7U<<16U)
 #define QMI_M1_WFMT_DUMMY_LEN_0         (0x1U<<16U)
 #define QMI_M1_WFMT_DTR                 (0x1U<<28U)
+
 #define QMI_M1_WFMT_PREFIX_WIDTH_S      (0x0U<<0U)
 #define QMI_M1_WFMT_PREFIX_WIDTH_D      (0x1U<<0U)
 #define QMI_M1_WFMT_PREFIX_WIDTH_Q      (0x2U<<0U)

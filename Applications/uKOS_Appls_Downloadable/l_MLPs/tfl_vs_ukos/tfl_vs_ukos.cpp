@@ -128,28 +128,46 @@ static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 }
 
 MODULE(
-    Tfl_vs_ukos,                        // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                        // Family (defined in the module.h)
-    KNUM_ROMABLE_0,                     // Module identifier (defined in the module.h)
-    nullptr,                            // Address of the initialisation code (early pre-init)
-    prgm,                               // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                            // Address of the clean code (clean the module)
-    " 1.0",                             // Revision string (major . minor)
-    ((1u<<BSHOW) | (1u<<BEXE_CONSOLE)), // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                   // Execution cores
+    // Module name (the first letter has to be upper case)
+    Tfl_vs_ukos,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_ROMABLE_0,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1u<<BSHOW) | (1u<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 #else
 MODULE(
-    UserAppl,                           // Module name (the first letter has to be upper case)
-    KID_FAM_APPLICATIONS,               // Family (defined in the module.h)
-    KNUM_APPLICATION,                   // Module identifier (defined in the module.h)
-    nullptr,                            // Address of the initialisation code (early pre-init)
-    aStart,                             // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                            // Address of the clean code (clean the module)
-    " 1.0",                             // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)), // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                   // Execution cores
+    // Module name (the first letter has to be upper case)
+    UserAppl,
+    // Family (defined in the module.h)
+    KID_FAM_APPLICATIONS,
+    // Module identifier (defined in the module.h)
+    KNUM_APPLICATION,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    aStart,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 #endif
 

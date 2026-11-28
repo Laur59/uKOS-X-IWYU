@@ -64,31 +64,37 @@ typedef struct {
 // TASKS_START Configuration
 
 #define TIMER_TASKS_START_TASKS_START                       (0x1U<<0U)
+
 #define TIMER_TASKS_START_TASKS_START_TRIGGER               (0x1U<<0U)
 
 // TASKS_STOP Configuration
 
 #define TIMER_TASKS_STOP_TASKS_STOP                         (0x1U<<0U)
+
 #define TIMER_TASKS_STOP_TASKS_STOP_TRIGGER                 (0x1U<<0U)
 
 // TASKS_COUNT Configuration
 
 #define TIMER_TASKS_COUNT_TASKS_COUNT                       (0x1U<<0U)
+
 #define TIMER_TASKS_COUNT_TASKS_COUNT_TRIGGER               (0x1U<<0U)
 
 // TASKS_CLEAR Configuration
 
 #define TIMER_TASKS_CLEAR_TASKS_CLEAR                       (0x1U<<0U)
+
 #define TIMER_TASKS_CLEAR_TASKS_CLEAR_TRIGGER               (0x1U<<0U)
 
 // TASKS_SHUTDOWN Configuration
 
 #define TIMER_TASKS_SHUTDOWN_TASKS_SHUTDOWN                 (0x1U<<0U)
+
 #define TIMER_TASKS_SHUTDOWN_TASKS_SHUTDOWN_TRIGGER         (0x1U<<0U)
 
 // TASKS_CAPTURE Configuration
 
 #define TIMER_TASKS_CAPTURE_TASKS_CAPTURE                   (0x1U<<0U)
+
 #define TIMER_TASKS_CAPTURE_TASKS_CAPTURE_TRIGGER           (0x1U<<0U)
 
 // SUBSCRIBE_START Configuration
@@ -96,6 +102,7 @@ typedef struct {
 #define TIMER_SUBSCRIBE_START_EN                            (0x1U<<31U)
 #define TIMER_SUBSCRIBE_START_CHIDX                         (0xFFU<<0U)
 #define TIMER_SUBSCRIBE_START_CHIDX_0                       (0x1U<<0U)
+
 #define TIMER_SUBSCRIBE_START_EN_DISABLED                   (0x0U<<31U)
 #define TIMER_SUBSCRIBE_START_EN_ENABLED                    (0x1U<<31U)
 
@@ -104,6 +111,7 @@ typedef struct {
 #define TIMER_SUBSCRIBE_STOP_EN                             (0x1U<<31U)
 #define TIMER_SUBSCRIBE_STOP_CHIDX                          (0xFFU<<0U)
 #define TIMER_SUBSCRIBE_STOP_CHIDX_0                        (0x1U<<0U)
+
 #define TIMER_SUBSCRIBE_STOP_EN_DISABLED                    (0x0U<<31U)
 #define TIMER_SUBSCRIBE_STOP_EN_ENABLED                     (0x1U<<31U)
 
@@ -112,6 +120,7 @@ typedef struct {
 #define TIMER_SUBSCRIBE_COUNT_EN                            (0x1U<<31U)
 #define TIMER_SUBSCRIBE_COUNT_CHIDX                         (0xFFU<<0U)
 #define TIMER_SUBSCRIBE_COUNT_CHIDX_0                       (0x1U<<0U)
+
 #define TIMER_SUBSCRIBE_COUNT_EN_DISABLED                   (0x0U<<31U)
 #define TIMER_SUBSCRIBE_COUNT_EN_ENABLED                    (0x1U<<31U)
 
@@ -120,6 +129,7 @@ typedef struct {
 #define TIMER_SUBSCRIBE_CLEAR_EN                            (0x1U<<31U)
 #define TIMER_SUBSCRIBE_CLEAR_CHIDX                         (0xFFU<<0U)
 #define TIMER_SUBSCRIBE_CLEAR_CHIDX_0                       (0x1U<<0U)
+
 #define TIMER_SUBSCRIBE_CLEAR_EN_DISABLED                   (0x0U<<31U)
 #define TIMER_SUBSCRIBE_CLEAR_EN_ENABLED                    (0x1U<<31U)
 
@@ -128,6 +138,7 @@ typedef struct {
 #define TIMER_SUBSCRIBE_SHUTDOWN_EN                         (0x1U<<31U)
 #define TIMER_SUBSCRIBE_SHUTDOWN_CHIDX                      (0xFFU<<0U)
 #define TIMER_SUBSCRIBE_SHUTDOWN_CHIDX_0                    (0x1U<<0U)
+
 #define TIMER_SUBSCRIBE_SHUTDOWN_EN_DISABLED                (0x0U<<31U)
 #define TIMER_SUBSCRIBE_SHUTDOWN_EN_ENABLED                 (0x1U<<31U)
 
@@ -136,12 +147,14 @@ typedef struct {
 #define TIMER_SUBSCRIBE_CAPTURE_EN                          (0x1U<<31U)
 #define TIMER_SUBSCRIBE_CAPTURE_CHIDX                       (0xFFU<<0U)
 #define TIMER_SUBSCRIBE_CAPTURE_CHIDX_0                     (0x1U<<0U)
+
 #define TIMER_SUBSCRIBE_CAPTURE_EN_DISABLED                 (0x0U<<31U)
 #define TIMER_SUBSCRIBE_CAPTURE_EN_ENABLED                  (0x1U<<31U)
 
 // EVENTS_COMPARE Configuration
 
 #define TIMER_EVENTS_COMPARE_EVENTS_COMPARE                 (0x1U<<0U)
+
 #define TIMER_EVENTS_COMPARE_EVENTS_COMPARE_NOTGENERATED    (0x0U<<0U)
 #define TIMER_EVENTS_COMPARE_EVENTS_COMPARE_GENERATED       (0x1U<<0U)
 
@@ -150,6 +163,7 @@ typedef struct {
 #define TIMER_PUBLISH_COMPARE_EN                            (0x1U<<31U)
 #define TIMER_PUBLISH_COMPARE_CHIDX                         (0xFFU<<0U)
 #define TIMER_PUBLISH_COMPARE_CHIDX_0                       (0x1U<<0U)
+
 #define TIMER_PUBLISH_COMPARE_EN_DISABLED                   (0x0U<<31U)
 #define TIMER_PUBLISH_COMPARE_EN_ENABLED                    (0x1U<<31U)
 
@@ -171,6 +185,7 @@ typedef struct {
 #define TIMER_SHORTS_COMPARE2_CLEAR                         (0x1U<<2U)
 #define TIMER_SHORTS_COMPARE1_CLEAR                         (0x1U<<1U)
 #define TIMER_SHORTS_COMPARE0_CLEAR                         (0x1U<<0U)
+
 #define TIMER_SHORTS_COMPARE7_STOP_DISABLED                 (0x0U<<23U)
 #define TIMER_SHORTS_COMPARE7_STOP_ENABLED                  (0x1U<<23U)
 #define TIMER_SHORTS_COMPARE6_STOP_DISABLED                 (0x0U<<22U)
@@ -214,6 +229,7 @@ typedef struct {
 #define TIMER_INTEN_COMPARE2                                (0x1U<<18U)
 #define TIMER_INTEN_COMPARE1                                (0x1U<<17U)
 #define TIMER_INTEN_COMPARE0                                (0x1U<<16U)
+
 #define TIMER_INTEN_COMPARE7_DISABLED                       (0x0U<<23U)
 #define TIMER_INTEN_COMPARE7_ENABLED                        (0x1U<<23U)
 #define TIMER_INTEN_COMPARE6_DISABLED                       (0x0U<<22U)
@@ -241,6 +257,7 @@ typedef struct {
 #define TIMER_INTENSET_COMPARE2                             (0x1U<<18U)
 #define TIMER_INTENSET_COMPARE1                             (0x1U<<17U)
 #define TIMER_INTENSET_COMPARE0                             (0x1U<<16U)
+
 #define TIMER_INTENSET_COMPARE7_DISABLED                    (0x0U<<23U)
 #define TIMER_INTENSET_COMPARE7_ENABLED                     (0x1U<<23U)
 #define TIMER_INTENSET_COMPARE7_SET                         (0x1U<<23U)
@@ -276,6 +293,7 @@ typedef struct {
 #define TIMER_INTENCLR_COMPARE2                             (0x1U<<18U)
 #define TIMER_INTENCLR_COMPARE1                             (0x1U<<17U)
 #define TIMER_INTENCLR_COMPARE0                             (0x1U<<16U)
+
 #define TIMER_INTENCLR_COMPARE7_DISABLED                    (0x0U<<23U)
 #define TIMER_INTENCLR_COMPARE7_ENABLED                     (0x1U<<23U)
 #define TIMER_INTENCLR_COMPARE7_CLEAR                       (0x1U<<23U)
@@ -305,6 +323,7 @@ typedef struct {
 
 #define TIMER_MODE_MODE                                     (0x3U<<0U)
 #define TIMER_MODE_MODE_0                                   (0x1U<<0U)
+
 #define TIMER_MODE_MODE_TIMER                               (0x0U<<0U)
 #define TIMER_MODE_MODE_COUNTER                             (0x1U<<0U)
 #define TIMER_MODE_MODE_LOWPOWERCOUNTER                     (0x2U<<0U)
@@ -313,6 +332,7 @@ typedef struct {
 
 #define TIMER_BITMODE_BITMODE                               (0x3U<<0U)
 #define TIMER_BITMODE_BITMODE_0                             (0x1U<<0U)
+
 #define TIMER_BITMODE_BITMODE_16BIT                         (0x0U<<0U)
 #define TIMER_BITMODE_BITMODE_08BIT                         (0x1U<<0U)
 #define TIMER_BITMODE_BITMODE_24BIT                         (0x2U<<0U)
@@ -331,5 +351,6 @@ typedef struct {
 // ONESHOTEN Configuration
 
 #define TIMER_ONESHOTEN_ONESHOTEN                           (0x1U<<0U)
+
 #define TIMER_ONESHOTEN_ONESHOTEN_DISABLE                   (0x0U<<0U)
 #define TIMER_ONESHOTEN_ONESHOTEN_ENABLE                    (0x1U<<0U)

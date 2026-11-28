@@ -72,15 +72,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Intel hex+ (32-bit) loader\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Hexloader,                                  // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_HEX_LOADER,                            // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Hexloader,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_HEX_LOADER,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -190,29 +199,44 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
                     switch (type) {
                         case 0U: {
                             address = (uint8_t *)(page + offset);
-                            error = local_getData(&counter, &checksum, address); if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
-                            error = local_getHexValue(&hexValue);                if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
-                            if (hexValue != (uint8_t)(0U - checksum))             { error  = KERR_H_LOADER_CHK;   terminate = true; break; }
+                            error = local_getData(&counter, &checksum, address);
+                            if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
+                            error = local_getHexValue(&hexValue);
+                            if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
+                            if (hexValue != (uint8_t)(0U - checksum)) {
+                                error  = KERR_H_LOADER_CHK; terminate = true; break;
+                            }
                             break;
                         }
                         case 1U: {
-                            error = local_getHexValue(&hexValue);                if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
-                            if (hexValue != (uint8_t)(0U - checksum))             { error  = KERR_H_LOADER_CHK;   terminate = true; break; }
+                            error = local_getHexValue(&hexValue);
+                            if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
+                            if (hexValue != (uint8_t)(0U - checksum)) {
+                                error  = KERR_H_LOADER_CHK; terminate = true; break;
+                            }
                             terminate = true;
                             break;
                         }
                         case 4U: {
-                            error = local_getOffset(&page, &checksum);           if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
+                            error = local_getOffset(&page, &checksum);
+                            if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
                             page <<= 16U;
                             if (page == 0U) { page = (uintptr_t)linker_stUMemo; }
-                            error = local_getHexValue(&hexValue);                if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
-                            if (hexValue != (uint8_t)(0U - checksum))             { error  = KERR_H_LOADER_CHK;   terminate = true; break; }
+                            error = local_getHexValue(&hexValue);
+                            if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
+                            if (hexValue != (uint8_t)(0U - checksum)) {
+                                error  = KERR_H_LOADER_CHK; terminate = true; break;
+                            }
                             break;
                         }
                         case 5U: {
-                            error = local_getExecAddress(&address, &checksum);   if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
-                            error = local_getHexValue(&hexValue);                if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
-                            if (hexValue != (uint8_t)(0U - checksum))             { error  = KERR_H_LOADER_CHK;   terminate = true; break; }
+                            error = local_getExecAddress(&address, &checksum);
+                            if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
+                            error = local_getHexValue(&hexValue);
+                            if (error != KERR_H_LOADER_NOT) { terminate = true; break; }
+                            if (hexValue != (uint8_t)(0U - checksum)) {
+                                error  = KERR_H_LOADER_CHK; terminate = true; break;
+                            }
                             break;
                         }
                         default: {
@@ -276,13 +300,27 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
             status = EXIT_OS_SUCCESS_CLI;
             break;
         }
-        case KERR_H_LOADER_CHK: { (void)dprintf(KSYST, "\nHex: wrong checksum.\n\n");    status = EXIT_OS_FAILURE;     break; }
-        case KERR_H_LOADER_BFU: { (void)dprintf(KSYST, "\nHex: buffer full error.\n\n"); status = EXIT_OS_FAILURE;     break; }
-        case KERR_H_LOADER_NOI: { (void)dprintf(KSYST, "\nHex: noise error.\n\n");       status = EXIT_OS_FAILURE;     break; }
-        case KERR_H_LOADER_FRA: { (void)dprintf(KSYST, "\nHex: framing error.\n\n");     status = EXIT_OS_FAILURE;     break; }
-        case KERR_H_LOADER_PAR: { (void)dprintf(KSYST, "\nHex: parity error.\n\n");      status = EXIT_OS_FAILURE;     break; }
-        case KERR_H_LOADER_HEX: { (void)dprintf(KSYST, "\nHex: not a hex digit.\n\n");  status = EXIT_OS_FAILURE;     break; }
-        default:                {                                                        status = EXIT_OS_FAILURE;     break; }
+        case KERR_H_LOADER_CHK: {
+            (void)dprintf(KSYST, "\nHex: wrong checksum.\n\n");    status = EXIT_OS_FAILURE;     break;
+        }
+        case KERR_H_LOADER_BFU: {
+            (void)dprintf(KSYST, "\nHex: buffer full error.\n\n"); status = EXIT_OS_FAILURE;     break;
+        }
+        case KERR_H_LOADER_NOI: {
+            (void)dprintf(KSYST, "\nHex: noise error.\n\n");       status = EXIT_OS_FAILURE;     break;
+        }
+        case KERR_H_LOADER_FRA: {
+            (void)dprintf(KSYST, "\nHex: framing error.\n\n");     status = EXIT_OS_FAILURE;     break;
+        }
+        case KERR_H_LOADER_PAR: {
+            (void)dprintf(KSYST, "\nHex: parity error.\n\n");      status = EXIT_OS_FAILURE;     break;
+        }
+        case KERR_H_LOADER_HEX: {
+            (void)dprintf(KSYST, "\nHex: not a hex digit.\n\n");  status = EXIT_OS_FAILURE;     break;
+        }
+        default: {
+            status = EXIT_OS_FAILURE;     break;
+        }
     }
 
 // Nothing runs from the user memory on any path that reaches here - a failed
@@ -373,14 +411,26 @@ static  int32_t local_getHexValue(uint8_t *value) {
 // A character that is not a hex digit is an error: it used to contribute 0,
 // so only the record checksum stood between a corrupt stream and a bad load
 
-    if       ((byte >= '0') && (byte <= '9'))                                      { *value  = (uint8_t)(aTabAB[byte - (uint8_t)'0']<<4U);                       }
-    else if (((byte >= 'A') && (byte <= 'F')) || ((byte >= 'a') && (byte <= 'f'))) { *value  = (uint8_t)(aTabAB[(byte & (uint8_t)(~0x20U)) - (uint8_t)'0']<<4U); }
-    else                                                                             { return KERR_H_LOADER_HEX; }
+    if ((byte >= '0') && (byte <= '9')) {
+        *value  = (uint8_t)(aTabAB[byte - (uint8_t)'0']<<4U);
+    }
+    else if (((byte >= 'A') && (byte <= 'F')) || ((byte >= 'a') && (byte <= 'f'))) {
+        *value  = (uint8_t)(aTabAB[(byte & (uint8_t)(~0x20U)) - (uint8_t)'0']<<4U);
+    }
+    else {
+        return KERR_H_LOADER_HEX;
+    }
 
     status = local_getByte(&byte);  if (status != KERR_H_LOADER_NOT) { return status; }
-    if       ((byte >= '0') && (byte <= '9'))                                      { *value += (uint8_t)aTabAB[byte - (uint8_t)'0'];                           }
-    else if (((byte >= 'A') && (byte <= 'F')) || ((byte >= 'a') && (byte <= 'f'))) { *value += (uint8_t)aTabAB[(byte & (uint8_t)(~0x20U)) - (uint8_t)'0'];     }
-    else                                                                             { return KERR_H_LOADER_HEX; }
+    if ((byte >= '0') && (byte <= '9')) {
+        *value += aTabAB[byte - (uint8_t)'0'];
+    }
+    else if (((byte >= 'A') && (byte <= 'F')) || ((byte >= 'a') && (byte <= 'f'))) {
+        *value += aTabAB[(byte & (uint8_t)(~0x20U)) - (uint8_t)'0'];
+    }
+    else {
+        return KERR_H_LOADER_HEX;
+    }
 
     return KERR_H_LOADER_NOT;
 }

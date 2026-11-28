@@ -152,7 +152,9 @@ int32_t kern_setNewTimeout(proc_t *handle, uint32_t timeout) {
 
     wkHandle = (wkHandle == nullptr) ? vKern_runProc[core] : wkHandle;
 
-    if ((wkHandle->oInternal.oState & (1U<<BPROC_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO; }
+    if ((wkHandle->oInternal.oState & (1U<<BPROC_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO;
+    }
 
 // -------------------------- inputs --------------------------     -------------------------------------- output ---------------------------------------
 //
@@ -162,7 +164,7 @@ int32_t kern_setNewTimeout(proc_t *handle, uint32_t timeout) {
 //                   == KWAIT_REMAINING_TIMEOUT                     = vKern_runProc[core]->oInternal.oTimeout               = vKern_runProc[core]->oInternal.oTimeout
 //                                              == timeout value    = (timeout value / unit)                                = (timeout value / unit)
 
-    wkTimeout = (timeout == KWAIT_INFINITY)          ? (KWAIT_INFINITY)                          : (timeout / KKERN_TIC_TIME);
+    wkTimeout = (timeout == KWAIT_INFINITY) ? (KWAIT_INFINITY) : (timeout / KKERN_TIC_TIME);
     wkTimeout = (timeout == KWAIT_REMAINING_TIMEOUT) ? vKern_runProc[core]->oInternal.oTimeout : wkTimeout;
     vKern_runProc[core]->oInternal.oTimeout = wkTimeout;
 
@@ -205,8 +207,12 @@ int32_t kern_resumeProcessWithTimeout(proc_t *handle) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                                        { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO; }
-    if ((handle->oInternal.oState & (1U<<BPROC_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO;
+    }
+    if ((handle->oInternal.oState & (1U<<BPROC_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO;
+    }
 
     if ((handle->oInternal.oState & KSTATE_EOT_MASK) != 0U) {
 
@@ -215,7 +221,8 @@ int32_t kern_resumeProcessWithTimeout(proc_t *handle) {
         handle->oInternal.oStatus = KERR_KERN_TIMEO;
 
         DEBUG_KERN_TRACE("exit: OK");
-        if ((handle->oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority) || (vKern_runProc[core] == &vKern_proc[core][0])) {
+        if ((handle->oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority) ||
+            (vKern_runProc[core] == &vKern_proc[core][0])) {
             PREEMPTION;
         }
         INTERRUPTION_RESTORE;
@@ -446,26 +453,34 @@ void    temporal_testEOTime(uint32_t time) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     for (i = 0U; i < KKERN_NB_PROCESSES; i++) {
-        if (((vKern_proc[core][i].oInternal.oState & KSTATE_EOT_MASK) != 0U) && (vKern_proc[core][i].oInternal.oTimeout != KWAIT_INFINITY)) {
+        if (((vKern_proc[core][i].oInternal.oState & KSTATE_EOT_MASK) != 0U) &&
+            (vKern_proc[core][i].oInternal.oTimeout != KWAIT_INFINITY)) {
 
-                vKern_proc[core][i].oInternal.oTimeout = (vKern_proc[core][i].oInternal.oTimeout < time) ? 0U : (vKern_proc[core][i].oInternal.oTimeout - time);
+                vKern_proc[core][i].oInternal.oTimeout = (vKern_proc[core][i].oInternal.oTimeout < time) ?
+                                                         0U : (vKern_proc[core][i].oInternal.oTimeout - time);
 
                 if (vKern_proc[core][i].oInternal.oTimeout == 0U) {
-                    lists_disconnectConnect(vKern_proc[core][i].oObject.oList, &vKern_listExec[core], &vKern_proc[core][i]);
+                    lists_disconnectConnect(vKern_proc[core][i].oObject.oList,
+                                            &vKern_listExec[core], &vKern_proc[core][i]);
                     vKern_proc[core][i].oInternal.oState &= (uint16_t)~KSTATE_EOT_MASK;
                     vKern_proc[core][i].oInternal.oStatus = KERR_KERN_TIMEO;
 
 // If the ready process has a higher priority, then preemption occurs
 
-                    preemption |= (bool)((vKern_proc[core][i].oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority) || (vKern_runProc[core] == &vKern_proc[core][0]));
+                    preemption = ((vKern_proc[core][i].oInternal.oDynamicPriority
+                                           < vKern_runProc[core]->oInternal.oDynamicPriority) ||
+                                         (vKern_runProc[core] == &vKern_proc[core][0])) || preemption;
                 }
             }
 
 // Decrement the internal timeout of all the process installed and not suspended.
 // The process that can be scheduled
 
-        if (((vKern_proc[core][i].oInternal.oState & (1U<<BPROC_INSTALLED)) != 0U) && ((vKern_proc[core][i].oInternal.oState & KSTATE_EOT_MASK) == 0U) && (vKern_proc[core][i].oInternal.oTimeout != KWAIT_INFINITY)) {
-                vKern_proc[core][i].oInternal.oTimeout = (vKern_proc[core][i].oInternal.oTimeout < time) ? 0U : (vKern_proc[core][i].oInternal.oTimeout - time);
+        if (((vKern_proc[core][i].oInternal.oState & (1U<<BPROC_INSTALLED)) != 0U) &&
+            ((vKern_proc[core][i].oInternal.oState & KSTATE_EOT_MASK) == 0U) &&
+            (vKern_proc[core][i].oInternal.oTimeout != KWAIT_INFINITY)) {
+                vKern_proc[core][i].oInternal.oTimeout = (vKern_proc[core][i].oInternal.oTimeout < time) ?
+                                                         0U : (vKern_proc[core][i].oInternal.oTimeout - time);
             }
         }
     INTERRUPTION_RESTORE;

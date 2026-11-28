@@ -69,6 +69,7 @@ typedef struct {
 #define EXTI_RTSR1_RT2              (0x1U<<2U)
 #define EXTI_RTSR1_RT1              (0x1U<<1U)
 #define EXTI_RTSR1_RT0              (0x1U<<0U)
+
 #define EXTI_RTSR1_RT25_B_0X0       (0x0U<<25U)
 #define EXTI_RTSR1_RT25_B_0X1       (0x1U<<25U)
 #define EXTI_RTSR1_RT24_B_0X0       (0x0U<<24U)
@@ -150,6 +151,7 @@ typedef struct {
 #define EXTI_FTSR1_FT2              (0x1U<<2U)
 #define EXTI_FTSR1_FT1              (0x1U<<1U)
 #define EXTI_FTSR1_FT0              (0x1U<<0U)
+
 #define EXTI_FTSR1_FT25_B_0X0       (0x0U<<25U)
 #define EXTI_FTSR1_FT25_B_0X1       (0x1U<<25U)
 #define EXTI_FTSR1_FT24_B_0X0       (0x0U<<24U)
@@ -231,6 +233,7 @@ typedef struct {
 #define EXTI_SWIER1_SWI2            (0x1U<<2U)
 #define EXTI_SWIER1_SWI1            (0x1U<<1U)
 #define EXTI_SWIER1_SWI0            (0x1U<<0U)
+
 #define EXTI_SWIER1_SWI25_B_0X0     (0x0U<<25U)
 #define EXTI_SWIER1_SWI25_B_0X1     (0x1U<<25U)
 #define EXTI_SWIER1_SWI24_B_0X0     (0x0U<<24U)
@@ -312,6 +315,7 @@ typedef struct {
 #define EXTI_RPR1_RPIF2             (0x1U<<2U)
 #define EXTI_RPR1_RPIF1             (0x1U<<1U)
 #define EXTI_RPR1_RPIF0             (0x1U<<0U)
+
 #define EXTI_RPR1_RPIF25_B_0X0      (0x0U<<25U)
 #define EXTI_RPR1_RPIF25_B_0X1      (0x1U<<25U)
 #define EXTI_RPR1_RPIF24_B_0X0      (0x0U<<24U)
@@ -393,6 +397,7 @@ typedef struct {
 #define EXTI_FPR1_FPIF2             (0x1U<<2U)
 #define EXTI_FPR1_FPIF1             (0x1U<<1U)
 #define EXTI_FPR1_FPIF0             (0x1U<<0U)
+
 #define EXTI_FPR1_FPIF25_B_0X0      (0x0U<<25U)
 #define EXTI_FPR1_FPIF25_B_0X1      (0x1U<<25U)
 #define EXTI_FPR1_FPIF24_B_0X0      (0x0U<<24U)
@@ -474,6 +479,7 @@ typedef struct {
 #define EXTI_SECCFGR1_SEC2          (0x1U<<2U)
 #define EXTI_SECCFGR1_SEC1          (0x1U<<1U)
 #define EXTI_SECCFGR1_SEC0          (0x1U<<0U)
+
 #define EXTI_SECCFGR1_SEC25_B_0X0   (0x0U<<25U)
 #define EXTI_SECCFGR1_SEC25_B_0X1   (0x1U<<25U)
 #define EXTI_SECCFGR1_SEC24_B_0X0   (0x0U<<24U)
@@ -555,6 +561,7 @@ typedef struct {
 #define EXTI_PRIVCFGR1_PRIV2        (0x1U<<2U)
 #define EXTI_PRIVCFGR1_PRIV1        (0x1U<<1U)
 #define EXTI_PRIVCFGR1_PRIV0        (0x1U<<0U)
+
 #define EXTI_PRIVCFGR1_PRIV25_B_0X0 (0x0U<<25U)
 #define EXTI_PRIVCFGR1_PRIV25_B_0X1 (0x1U<<25U)
 #define EXTI_PRIVCFGR1_PRIV24_B_0X0 (0x0U<<24U)
@@ -655,6 +662,7 @@ typedef struct {
 // LOCKR Configuration
 
 #define EXTI_LOCKR_LOCK             (0x1U<<0U)
+
 #define EXTI_LOCKR_LOCK_B_0X0       (0x0U<<0U)
 #define EXTI_LOCKR_LOCK_B_0X1       (0x1U<<0U)
 
@@ -686,6 +694,7 @@ typedef struct {
 #define EXTI_IMR1_IM2               (0x1U<<2U)
 #define EXTI_IMR1_IM1               (0x1U<<1U)
 #define EXTI_IMR1_IM0               (0x1U<<0U)
+
 #define EXTI_IMR1_IM25_B_0X0        (0x0U<<25U)
 #define EXTI_IMR1_IM25_B_0X1        (0x1U<<25U)
 #define EXTI_IMR1_IM24_B_0X0        (0x0U<<24U)
@@ -767,6 +776,7 @@ typedef struct {
 #define EXTI_EMR1_EM2               (0x1U<<2U)
 #define EXTI_EMR1_EM1               (0x1U<<1U)
 #define EXTI_EMR1_EM0               (0x1U<<0U)
+
 #define EXTI_EMR1_EM25_B_0X0        (0x0U<<25U)
 #define EXTI_EMR1_EM25_B_0X1        (0x1U<<25U)
 #define EXTI_EMR1_EM24_B_0X0        (0x0U<<24U)

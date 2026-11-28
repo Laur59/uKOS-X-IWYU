@@ -41,15 +41,24 @@ STRG_LOC_CONST(aStrHelp[])        = "MicroPython Embedded for uKOS-X\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    MicroPython,                                        // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                        // Family (defined in the module.h)
-    KNUM_WK_MICROPYTHON,                                // Module identifier (defined in the module.h)
-    nullptr,                                            // Address of the initialisation code (early pre-init)
-    prgm,                                               // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                            // Address of the clean code (clean the module)
-    " 1.0",                                             // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),                 // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                                   // Execution cores
+    // Module name (the first letter has to be upper case)
+    MicroPython,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_WK_MICROPYTHON,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -133,28 +142,54 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
         pack.oReleasePack       = &releasePack;
 
         PROCESS_STACKMALLOC(
-            0,                                  // Index
-            specification,                      // Specifications (just use specification_x)
-            aStrText,                           // Info string (nullptr if anonymous)
-            KKERN_SZ_STACK_MPY,                 // KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
-            local_process,                      // Code of the process
-            aStrIden,                           // Identifier (nullptr if anonymous)
-            MPYSerialManager,                   // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
-            KKERN_PRIORITY_HIGH_01              // KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14. KKERN_PRIORITY_LOW_15 is reserved for the idle process
+            // Index
+            0,
+            // Specifications (just use specification_x)
+            specification,
+            // Info string (nullptr if anonymous)
+            aStrText,
+            /* KKERN_SZ_STACK_xx Stack size (number of words (machine size).
+               _XL Extra large, _LL Large, _MM Medium, _SS Small) */
+            KKERN_SZ_STACK_MPY,
+            // Code of the process
+            local_process,
+            // Identifier (nullptr if anonymous)
+            aStrIden,
+            // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
+            MPYSerialManager,
+            /* KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14.
+               KKERN_PRIORITY_LOW_15 is reserved for the idle process */
+            KKERN_PRIORITY_HIGH_01
         );
 
 // kern_createProcess() does not release a stack it refuses: give it back here,
 // otherwise every rejected launch leaks one MicroPython stack
 
-        if (kern_createProcess(&specification, &pack, &MPYProcess) != KERR_KERN_NOERR) { memo_free(vStack_0); error = KERR_LOK; }
+        if (kern_createProcess(&specification, &pack, &MPYProcess) != KERR_KERN_NOERR) {
+            memo_free(vStack_0); error = KERR_LOK;
+        }
     }
 
     switch (error) {
-        case KERR_NOT: {                                                                                    status = EXIT_OS_SUCCESS_CLI; break; }
-        case KERR_LOK: { memo_free(MPYMemory); (void)dprintf(KSYST, "microPython session is running.\n\n"); status = EXIT_OS_FAILURE;     break; }
-        case KERR_INA: {                       (void)dprintf(KSYST, "Incorrect arguments.\n\n");            status = EXIT_OS_FAILURE;     break; }
-        case KERR_NME: {                       (void)dprintf(KSYST, "Not enough memory.\n\n");              status = EXIT_OS_FAILURE;     break; }
-        default:       {                                                                                    status = EXIT_OS_FAILURE;     break; }
+        case KERR_NOT: {
+            status = EXIT_OS_SUCCESS_CLI; break;
+        }
+        case KERR_LOK: {
+            memo_free(MPYMemory);
+            (void)dprintf(KSYST, "microPython session is running.\n\n");
+            status = EXIT_OS_FAILURE; break;
+        }
+        case KERR_INA: {
+            (void)dprintf(KSYST, "Incorrect arguments.\n\n");
+            status = EXIT_OS_FAILURE; break;
+        }
+        case KERR_NME: {
+            (void)dprintf(KSYST, "Not enough memory.\n\n");
+            status = EXIT_OS_FAILURE; break;
+        }
+        default: {
+            status = EXIT_OS_FAILURE; break;
+        }
     }
 
 // Let the time to the process "local_process" to run

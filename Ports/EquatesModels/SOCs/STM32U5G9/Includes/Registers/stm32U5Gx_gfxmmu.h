@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include <stdint.h>
+#include    <stdint.h>
 
 // GFXMMU address definitions
 // --------------------------
@@ -2100,6 +2100,7 @@ typedef struct {
 #define GFXMMU_CR_B2OIE             (0x1U<<2U)
 #define GFXMMU_CR_B1OIE             (0x1U<<1U)
 #define GFXMMU_CR_B0OIE             (0x1U<<0U)
+
 #define GFXMMU_CR_OB_B_0X0          (0x0U<<17U)
 #define GFXMMU_CR_OB_B_0X1          (0x1U<<17U)
 #define GFXMMU_CR_OC_B_0X0          (0x0U<<16U)
@@ -2149,6 +2150,7 @@ typedef struct {
 
 #define GFXMMU_CCR_FI               (0x1U<<1U)
 #define GFXMMU_CCR_FF               (0x1U<<0U)
+
 #define GFXMMU_CCR_FI_B_0X0         (0x0U<<1U)
 #define GFXMMU_CCR_FI_B_0X1         (0x1U<<1U)
 #define GFXMMU_CCR_FF_B_0X0         (0x0U<<0U)
@@ -2194,6 +2196,7 @@ typedef struct {
 #define GFXMMU_LUT0L_FVB            (0xFFU<<8U)
 #define GFXMMU_LUT0L_FVB_0          (0x1U<<8U)
 #define GFXMMU_LUT0L_EN             (0x1U<<0U)
+
 #define GFXMMU_LUT0L_EN_B_0X0       (0x0U<<0U)
 #define GFXMMU_LUT0L_EN_B_0X1       (0x1U<<0U)
 
@@ -2209,6 +2212,7 @@ typedef struct {
 #define GFXMMU_LUT1L_FVB            (0xFFU<<8U)
 #define GFXMMU_LUT1L_FVB_0          (0x1U<<8U)
 #define GFXMMU_LUT1L_EN             (0x1U<<0U)
+
 #define GFXMMU_LUT1L_EN_B_0X0       (0x0U<<0U)
 #define GFXMMU_LUT1L_EN_B_0X1       (0x1U<<0U)
 
@@ -2224,6 +2228,7 @@ typedef struct {
 #define GFXMMU_LUT2L_FVB            (0xFFU<<8U)
 #define GFXMMU_LUT2L_FVB_0          (0x1U<<8U)
 #define GFXMMU_LUT2L_EN             (0x1U<<0U)
+
 #define GFXMMU_LUT2L_EN_B_0X0       (0x0U<<0U)
 #define GFXMMU_LUT2L_EN_B_0X1       (0x1U<<0U)
 
@@ -2239,6 +2244,7 @@ typedef struct {
 #define GFXMMU_LUT3L_FVB            (0xFFU<<8U)
 #define GFXMMU_LUT3L_FVB_0          (0x1U<<8U)
 #define GFXMMU_LUT3L_EN             (0x1U<<0U)
+
 #define GFXMMU_LUT3L_EN_B_0X0       (0x0U<<0U)
 #define GFXMMU_LUT3L_EN_B_0X1       (0x1U<<0U)
 
@@ -2254,6 +2260,7 @@ typedef struct {
 #define GFXMMU_LUT4L_FVB            (0xFFU<<8U)
 #define GFXMMU_LUT4L_FVB_0          (0x1U<<8U)
 #define GFXMMU_LUT4L_EN             (0x1U<<0U)
+
 #define GFXMMU_LUT4L_EN_B_0X0       (0x0U<<0U)
 #define GFXMMU_LUT4L_EN_B_0X1       (0x1U<<0U)
 
@@ -2269,6 +2276,7 @@ typedef struct {
 #define GFXMMU_LUT5L_FVB            (0xFFU<<8U)
 #define GFXMMU_LUT5L_FVB_0          (0x1U<<8U)
 #define GFXMMU_LUT5L_EN             (0x1U<<0U)
+
 #define GFXMMU_LUT5L_EN_B_0X0       (0x0U<<0U)
 #define GFXMMU_LUT5L_EN_B_0X1       (0x1U<<0U)
 
@@ -2284,6 +2292,7 @@ typedef struct {
 #define GFXMMU_LUT6L_FVB            (0xFFU<<8U)
 #define GFXMMU_LUT6L_FVB_0          (0x1U<<8U)
 #define GFXMMU_LUT6L_EN             (0x1U<<0U)
+
 #define GFXMMU_LUT6L_EN_B_0X0       (0x0U<<0U)
 #define GFXMMU_LUT6L_EN_B_0X1       (0x1U<<0U)
 
@@ -2299,6 +2308,7 @@ typedef struct {
 #define GFXMMU_LUT7L_FVB            (0xFFU<<8U)
 #define GFXMMU_LUT7L_FVB_0          (0x1U<<8U)
 #define GFXMMU_LUT7L_EN             (0x1U<<0U)
+
 #define GFXMMU_LUT7L_EN_B_0X0       (0x0U<<0U)
 #define GFXMMU_LUT7L_EN_B_0X1       (0x1U<<0U)
 
@@ -2314,6 +2324,7 @@ typedef struct {
 #define GFXMMU_LUT8L_FVB            (0xFFU<<8U)
 #define GFXMMU_LUT8L_FVB_0          (0x1U<<8U)
 #define GFXMMU_LUT8L_EN             (0x1U<<0U)
+
 #define GFXMMU_LUT8L_EN_B_0X0       (0x0U<<0U)
 #define GFXMMU_LUT8L_EN_B_0X1       (0x1U<<0U)
 
@@ -2329,6 +2340,7 @@ typedef struct {
 #define GFXMMU_LUT9L_FVB            (0xFFU<<8U)
 #define GFXMMU_LUT9L_FVB_0          (0x1U<<8U)
 #define GFXMMU_LUT9L_EN             (0x1U<<0U)
+
 #define GFXMMU_LUT9L_EN_B_0X0       (0x0U<<0U)
 #define GFXMMU_LUT9L_EN_B_0X1       (0x1U<<0U)
 
@@ -2344,6 +2356,7 @@ typedef struct {
 #define GFXMMU_LUT10L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT10L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT10L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT10L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT10L_EN_B_0X1      (0x1U<<0U)
 
@@ -2359,6 +2372,7 @@ typedef struct {
 #define GFXMMU_LUT11L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT11L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT11L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT11L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT11L_EN_B_0X1      (0x1U<<0U)
 
@@ -2374,6 +2388,7 @@ typedef struct {
 #define GFXMMU_LUT12L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT12L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT12L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT12L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT12L_EN_B_0X1      (0x1U<<0U)
 
@@ -2389,6 +2404,7 @@ typedef struct {
 #define GFXMMU_LUT13L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT13L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT13L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT13L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT13L_EN_B_0X1      (0x1U<<0U)
 
@@ -2404,6 +2420,7 @@ typedef struct {
 #define GFXMMU_LUT14L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT14L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT14L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT14L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT14L_EN_B_0X1      (0x1U<<0U)
 
@@ -2419,6 +2436,7 @@ typedef struct {
 #define GFXMMU_LUT15L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT15L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT15L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT15L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT15L_EN_B_0X1      (0x1U<<0U)
 
@@ -2434,6 +2452,7 @@ typedef struct {
 #define GFXMMU_LUT16L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT16L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT16L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT16L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT16L_EN_B_0X1      (0x1U<<0U)
 
@@ -2449,6 +2468,7 @@ typedef struct {
 #define GFXMMU_LUT17L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT17L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT17L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT17L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT17L_EN_B_0X1      (0x1U<<0U)
 
@@ -2464,6 +2484,7 @@ typedef struct {
 #define GFXMMU_LUT18L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT18L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT18L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT18L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT18L_EN_B_0X1      (0x1U<<0U)
 
@@ -2479,6 +2500,7 @@ typedef struct {
 #define GFXMMU_LUT19L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT19L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT19L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT19L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT19L_EN_B_0X1      (0x1U<<0U)
 
@@ -2494,6 +2516,7 @@ typedef struct {
 #define GFXMMU_LUT20L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT20L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT20L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT20L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT20L_EN_B_0X1      (0x1U<<0U)
 
@@ -2509,6 +2532,7 @@ typedef struct {
 #define GFXMMU_LUT21L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT21L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT21L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT21L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT21L_EN_B_0X1      (0x1U<<0U)
 
@@ -2524,6 +2548,7 @@ typedef struct {
 #define GFXMMU_LUT22L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT22L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT22L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT22L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT22L_EN_B_0X1      (0x1U<<0U)
 
@@ -2539,6 +2564,7 @@ typedef struct {
 #define GFXMMU_LUT23L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT23L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT23L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT23L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT23L_EN_B_0X1      (0x1U<<0U)
 
@@ -2554,6 +2580,7 @@ typedef struct {
 #define GFXMMU_LUT24L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT24L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT24L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT24L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT24L_EN_B_0X1      (0x1U<<0U)
 
@@ -2569,6 +2596,7 @@ typedef struct {
 #define GFXMMU_LUT25L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT25L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT25L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT25L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT25L_EN_B_0X1      (0x1U<<0U)
 
@@ -2584,6 +2612,7 @@ typedef struct {
 #define GFXMMU_LUT26L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT26L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT26L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT26L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT26L_EN_B_0X1      (0x1U<<0U)
 
@@ -2599,6 +2628,7 @@ typedef struct {
 #define GFXMMU_LUT27L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT27L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT27L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT27L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT27L_EN_B_0X1      (0x1U<<0U)
 
@@ -2614,6 +2644,7 @@ typedef struct {
 #define GFXMMU_LUT28L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT28L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT28L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT28L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT28L_EN_B_0X1      (0x1U<<0U)
 
@@ -2629,6 +2660,7 @@ typedef struct {
 #define GFXMMU_LUT29L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT29L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT29L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT29L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT29L_EN_B_0X1      (0x1U<<0U)
 
@@ -2644,6 +2676,7 @@ typedef struct {
 #define GFXMMU_LUT30L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT30L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT30L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT30L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT30L_EN_B_0X1      (0x1U<<0U)
 
@@ -2659,6 +2692,7 @@ typedef struct {
 #define GFXMMU_LUT31L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT31L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT31L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT31L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT31L_EN_B_0X1      (0x1U<<0U)
 
@@ -2674,6 +2708,7 @@ typedef struct {
 #define GFXMMU_LUT32L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT32L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT32L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT32L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT32L_EN_B_0X1      (0x1U<<0U)
 
@@ -2689,6 +2724,7 @@ typedef struct {
 #define GFXMMU_LUT33L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT33L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT33L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT33L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT33L_EN_B_0X1      (0x1U<<0U)
 
@@ -2704,6 +2740,7 @@ typedef struct {
 #define GFXMMU_LUT34L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT34L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT34L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT34L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT34L_EN_B_0X1      (0x1U<<0U)
 
@@ -2719,6 +2756,7 @@ typedef struct {
 #define GFXMMU_LUT35L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT35L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT35L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT35L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT35L_EN_B_0X1      (0x1U<<0U)
 
@@ -2734,6 +2772,7 @@ typedef struct {
 #define GFXMMU_LUT36L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT36L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT36L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT36L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT36L_EN_B_0X1      (0x1U<<0U)
 
@@ -2749,6 +2788,7 @@ typedef struct {
 #define GFXMMU_LUT37L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT37L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT37L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT37L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT37L_EN_B_0X1      (0x1U<<0U)
 
@@ -2764,6 +2804,7 @@ typedef struct {
 #define GFXMMU_LUT38L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT38L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT38L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT38L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT38L_EN_B_0X1      (0x1U<<0U)
 
@@ -2779,6 +2820,7 @@ typedef struct {
 #define GFXMMU_LUT39L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT39L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT39L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT39L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT39L_EN_B_0X1      (0x1U<<0U)
 
@@ -2794,6 +2836,7 @@ typedef struct {
 #define GFXMMU_LUT40L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT40L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT40L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT40L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT40L_EN_B_0X1      (0x1U<<0U)
 
@@ -2809,6 +2852,7 @@ typedef struct {
 #define GFXMMU_LUT41L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT41L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT41L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT41L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT41L_EN_B_0X1      (0x1U<<0U)
 
@@ -2824,6 +2868,7 @@ typedef struct {
 #define GFXMMU_LUT42L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT42L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT42L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT42L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT42L_EN_B_0X1      (0x1U<<0U)
 
@@ -2839,6 +2884,7 @@ typedef struct {
 #define GFXMMU_LUT43L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT43L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT43L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT43L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT43L_EN_B_0X1      (0x1U<<0U)
 
@@ -2854,6 +2900,7 @@ typedef struct {
 #define GFXMMU_LUT44L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT44L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT44L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT44L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT44L_EN_B_0X1      (0x1U<<0U)
 
@@ -2869,6 +2916,7 @@ typedef struct {
 #define GFXMMU_LUT45L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT45L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT45L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT45L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT45L_EN_B_0X1      (0x1U<<0U)
 
@@ -2884,6 +2932,7 @@ typedef struct {
 #define GFXMMU_LUT46L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT46L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT46L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT46L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT46L_EN_B_0X1      (0x1U<<0U)
 
@@ -2899,6 +2948,7 @@ typedef struct {
 #define GFXMMU_LUT47L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT47L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT47L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT47L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT47L_EN_B_0X1      (0x1U<<0U)
 
@@ -2914,6 +2964,7 @@ typedef struct {
 #define GFXMMU_LUT48L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT48L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT48L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT48L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT48L_EN_B_0X1      (0x1U<<0U)
 
@@ -2929,6 +2980,7 @@ typedef struct {
 #define GFXMMU_LUT49L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT49L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT49L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT49L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT49L_EN_B_0X1      (0x1U<<0U)
 
@@ -2944,6 +2996,7 @@ typedef struct {
 #define GFXMMU_LUT50L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT50L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT50L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT50L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT50L_EN_B_0X1      (0x1U<<0U)
 
@@ -2959,6 +3012,7 @@ typedef struct {
 #define GFXMMU_LUT51L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT51L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT51L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT51L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT51L_EN_B_0X1      (0x1U<<0U)
 
@@ -2974,6 +3028,7 @@ typedef struct {
 #define GFXMMU_LUT52L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT52L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT52L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT52L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT52L_EN_B_0X1      (0x1U<<0U)
 
@@ -2989,6 +3044,7 @@ typedef struct {
 #define GFXMMU_LUT53L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT53L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT53L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT53L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT53L_EN_B_0X1      (0x1U<<0U)
 
@@ -3004,6 +3060,7 @@ typedef struct {
 #define GFXMMU_LUT54L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT54L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT54L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT54L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT54L_EN_B_0X1      (0x1U<<0U)
 
@@ -3019,6 +3076,7 @@ typedef struct {
 #define GFXMMU_LUT55L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT55L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT55L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT55L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT55L_EN_B_0X1      (0x1U<<0U)
 
@@ -3034,6 +3092,7 @@ typedef struct {
 #define GFXMMU_LUT56L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT56L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT56L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT56L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT56L_EN_B_0X1      (0x1U<<0U)
 
@@ -3049,6 +3108,7 @@ typedef struct {
 #define GFXMMU_LUT57L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT57L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT57L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT57L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT57L_EN_B_0X1      (0x1U<<0U)
 
@@ -3064,6 +3124,7 @@ typedef struct {
 #define GFXMMU_LUT58L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT58L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT58L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT58L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT58L_EN_B_0X1      (0x1U<<0U)
 
@@ -3079,6 +3140,7 @@ typedef struct {
 #define GFXMMU_LUT59L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT59L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT59L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT59L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT59L_EN_B_0X1      (0x1U<<0U)
 
@@ -3094,6 +3156,7 @@ typedef struct {
 #define GFXMMU_LUT60L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT60L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT60L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT60L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT60L_EN_B_0X1      (0x1U<<0U)
 
@@ -3109,6 +3172,7 @@ typedef struct {
 #define GFXMMU_LUT61L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT61L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT61L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT61L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT61L_EN_B_0X1      (0x1U<<0U)
 
@@ -3124,6 +3188,7 @@ typedef struct {
 #define GFXMMU_LUT62L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT62L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT62L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT62L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT62L_EN_B_0X1      (0x1U<<0U)
 
@@ -3139,6 +3204,7 @@ typedef struct {
 #define GFXMMU_LUT63L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT63L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT63L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT63L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT63L_EN_B_0X1      (0x1U<<0U)
 
@@ -3154,6 +3220,7 @@ typedef struct {
 #define GFXMMU_LUT64L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT64L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT64L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT64L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT64L_EN_B_0X1      (0x1U<<0U)
 
@@ -3169,6 +3236,7 @@ typedef struct {
 #define GFXMMU_LUT65L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT65L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT65L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT65L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT65L_EN_B_0X1      (0x1U<<0U)
 
@@ -3184,6 +3252,7 @@ typedef struct {
 #define GFXMMU_LUT66L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT66L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT66L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT66L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT66L_EN_B_0X1      (0x1U<<0U)
 
@@ -3199,6 +3268,7 @@ typedef struct {
 #define GFXMMU_LUT67L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT67L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT67L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT67L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT67L_EN_B_0X1      (0x1U<<0U)
 
@@ -3214,6 +3284,7 @@ typedef struct {
 #define GFXMMU_LUT68L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT68L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT68L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT68L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT68L_EN_B_0X1      (0x1U<<0U)
 
@@ -3229,6 +3300,7 @@ typedef struct {
 #define GFXMMU_LUT69L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT69L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT69L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT69L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT69L_EN_B_0X1      (0x1U<<0U)
 
@@ -3244,6 +3316,7 @@ typedef struct {
 #define GFXMMU_LUT70L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT70L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT70L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT70L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT70L_EN_B_0X1      (0x1U<<0U)
 
@@ -3259,6 +3332,7 @@ typedef struct {
 #define GFXMMU_LUT71L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT71L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT71L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT71L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT71L_EN_B_0X1      (0x1U<<0U)
 
@@ -3274,6 +3348,7 @@ typedef struct {
 #define GFXMMU_LUT72L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT72L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT72L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT72L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT72L_EN_B_0X1      (0x1U<<0U)
 
@@ -3289,6 +3364,7 @@ typedef struct {
 #define GFXMMU_LUT73L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT73L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT73L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT73L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT73L_EN_B_0X1      (0x1U<<0U)
 
@@ -3304,6 +3380,7 @@ typedef struct {
 #define GFXMMU_LUT74L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT74L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT74L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT74L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT74L_EN_B_0X1      (0x1U<<0U)
 
@@ -3319,6 +3396,7 @@ typedef struct {
 #define GFXMMU_LUT75L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT75L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT75L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT75L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT75L_EN_B_0X1      (0x1U<<0U)
 
@@ -3334,6 +3412,7 @@ typedef struct {
 #define GFXMMU_LUT76L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT76L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT76L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT76L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT76L_EN_B_0X1      (0x1U<<0U)
 
@@ -3349,6 +3428,7 @@ typedef struct {
 #define GFXMMU_LUT77L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT77L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT77L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT77L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT77L_EN_B_0X1      (0x1U<<0U)
 
@@ -3364,6 +3444,7 @@ typedef struct {
 #define GFXMMU_LUT78L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT78L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT78L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT78L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT78L_EN_B_0X1      (0x1U<<0U)
 
@@ -3379,6 +3460,7 @@ typedef struct {
 #define GFXMMU_LUT79L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT79L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT79L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT79L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT79L_EN_B_0X1      (0x1U<<0U)
 
@@ -3394,6 +3476,7 @@ typedef struct {
 #define GFXMMU_LUT80L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT80L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT80L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT80L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT80L_EN_B_0X1      (0x1U<<0U)
 
@@ -3409,6 +3492,7 @@ typedef struct {
 #define GFXMMU_LUT81L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT81L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT81L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT81L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT81L_EN_B_0X1      (0x1U<<0U)
 
@@ -3424,6 +3508,7 @@ typedef struct {
 #define GFXMMU_LUT82L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT82L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT82L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT82L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT82L_EN_B_0X1      (0x1U<<0U)
 
@@ -3439,6 +3524,7 @@ typedef struct {
 #define GFXMMU_LUT83L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT83L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT83L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT83L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT83L_EN_B_0X1      (0x1U<<0U)
 
@@ -3454,6 +3540,7 @@ typedef struct {
 #define GFXMMU_LUT84L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT84L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT84L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT84L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT84L_EN_B_0X1      (0x1U<<0U)
 
@@ -3469,6 +3556,7 @@ typedef struct {
 #define GFXMMU_LUT85L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT85L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT85L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT85L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT85L_EN_B_0X1      (0x1U<<0U)
 
@@ -3484,6 +3572,7 @@ typedef struct {
 #define GFXMMU_LUT86L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT86L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT86L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT86L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT86L_EN_B_0X1      (0x1U<<0U)
 
@@ -3499,6 +3588,7 @@ typedef struct {
 #define GFXMMU_LUT87L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT87L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT87L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT87L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT87L_EN_B_0X1      (0x1U<<0U)
 
@@ -3514,6 +3604,7 @@ typedef struct {
 #define GFXMMU_LUT88L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT88L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT88L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT88L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT88L_EN_B_0X1      (0x1U<<0U)
 
@@ -3529,6 +3620,7 @@ typedef struct {
 #define GFXMMU_LUT89L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT89L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT89L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT89L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT89L_EN_B_0X1      (0x1U<<0U)
 
@@ -3544,6 +3636,7 @@ typedef struct {
 #define GFXMMU_LUT90L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT90L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT90L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT90L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT90L_EN_B_0X1      (0x1U<<0U)
 
@@ -3559,6 +3652,7 @@ typedef struct {
 #define GFXMMU_LUT91L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT91L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT91L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT91L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT91L_EN_B_0X1      (0x1U<<0U)
 
@@ -3574,6 +3668,7 @@ typedef struct {
 #define GFXMMU_LUT92L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT92L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT92L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT92L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT92L_EN_B_0X1      (0x1U<<0U)
 
@@ -3589,6 +3684,7 @@ typedef struct {
 #define GFXMMU_LUT93L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT93L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT93L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT93L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT93L_EN_B_0X1      (0x1U<<0U)
 
@@ -3604,6 +3700,7 @@ typedef struct {
 #define GFXMMU_LUT94L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT94L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT94L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT94L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT94L_EN_B_0X1      (0x1U<<0U)
 
@@ -3619,6 +3716,7 @@ typedef struct {
 #define GFXMMU_LUT95L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT95L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT95L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT95L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT95L_EN_B_0X1      (0x1U<<0U)
 
@@ -3634,6 +3732,7 @@ typedef struct {
 #define GFXMMU_LUT96L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT96L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT96L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT96L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT96L_EN_B_0X1      (0x1U<<0U)
 
@@ -3649,6 +3748,7 @@ typedef struct {
 #define GFXMMU_LUT97L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT97L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT97L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT97L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT97L_EN_B_0X1      (0x1U<<0U)
 
@@ -3664,6 +3764,7 @@ typedef struct {
 #define GFXMMU_LUT98L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT98L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT98L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT98L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT98L_EN_B_0X1      (0x1U<<0U)
 
@@ -3679,6 +3780,7 @@ typedef struct {
 #define GFXMMU_LUT99L_FVB           (0xFFU<<8U)
 #define GFXMMU_LUT99L_FVB_0         (0x1U<<8U)
 #define GFXMMU_LUT99L_EN            (0x1U<<0U)
+
 #define GFXMMU_LUT99L_EN_B_0X0      (0x0U<<0U)
 #define GFXMMU_LUT99L_EN_B_0X1      (0x1U<<0U)
 
@@ -3694,6 +3796,7 @@ typedef struct {
 #define GFXMMU_LUT100L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT100L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT100L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT100L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT100L_EN_B_0X1     (0x1U<<0U)
 
@@ -3709,6 +3812,7 @@ typedef struct {
 #define GFXMMU_LUT101L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT101L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT101L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT101L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT101L_EN_B_0X1     (0x1U<<0U)
 
@@ -3724,6 +3828,7 @@ typedef struct {
 #define GFXMMU_LUT102L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT102L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT102L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT102L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT102L_EN_B_0X1     (0x1U<<0U)
 
@@ -3739,6 +3844,7 @@ typedef struct {
 #define GFXMMU_LUT103L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT103L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT103L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT103L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT103L_EN_B_0X1     (0x1U<<0U)
 
@@ -3754,6 +3860,7 @@ typedef struct {
 #define GFXMMU_LUT104L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT104L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT104L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT104L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT104L_EN_B_0X1     (0x1U<<0U)
 
@@ -3769,6 +3876,7 @@ typedef struct {
 #define GFXMMU_LUT105L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT105L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT105L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT105L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT105L_EN_B_0X1     (0x1U<<0U)
 
@@ -3784,6 +3892,7 @@ typedef struct {
 #define GFXMMU_LUT106L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT106L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT106L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT106L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT106L_EN_B_0X1     (0x1U<<0U)
 
@@ -3799,6 +3908,7 @@ typedef struct {
 #define GFXMMU_LUT107L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT107L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT107L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT107L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT107L_EN_B_0X1     (0x1U<<0U)
 
@@ -3814,6 +3924,7 @@ typedef struct {
 #define GFXMMU_LUT108L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT108L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT108L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT108L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT108L_EN_B_0X1     (0x1U<<0U)
 
@@ -3829,6 +3940,7 @@ typedef struct {
 #define GFXMMU_LUT109L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT109L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT109L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT109L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT109L_EN_B_0X1     (0x1U<<0U)
 
@@ -3844,6 +3956,7 @@ typedef struct {
 #define GFXMMU_LUT110L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT110L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT110L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT110L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT110L_EN_B_0X1     (0x1U<<0U)
 
@@ -3859,6 +3972,7 @@ typedef struct {
 #define GFXMMU_LUT111L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT111L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT111L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT111L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT111L_EN_B_0X1     (0x1U<<0U)
 
@@ -3874,6 +3988,7 @@ typedef struct {
 #define GFXMMU_LUT112L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT112L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT112L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT112L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT112L_EN_B_0X1     (0x1U<<0U)
 
@@ -3889,6 +4004,7 @@ typedef struct {
 #define GFXMMU_LUT113L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT113L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT113L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT113L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT113L_EN_B_0X1     (0x1U<<0U)
 
@@ -3904,6 +4020,7 @@ typedef struct {
 #define GFXMMU_LUT114L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT114L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT114L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT114L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT114L_EN_B_0X1     (0x1U<<0U)
 
@@ -3919,6 +4036,7 @@ typedef struct {
 #define GFXMMU_LUT115L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT115L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT115L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT115L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT115L_EN_B_0X1     (0x1U<<0U)
 
@@ -3934,6 +4052,7 @@ typedef struct {
 #define GFXMMU_LUT116L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT116L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT116L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT116L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT116L_EN_B_0X1     (0x1U<<0U)
 
@@ -3949,6 +4068,7 @@ typedef struct {
 #define GFXMMU_LUT117L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT117L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT117L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT117L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT117L_EN_B_0X1     (0x1U<<0U)
 
@@ -3964,6 +4084,7 @@ typedef struct {
 #define GFXMMU_LUT118L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT118L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT118L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT118L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT118L_EN_B_0X1     (0x1U<<0U)
 
@@ -3979,6 +4100,7 @@ typedef struct {
 #define GFXMMU_LUT119L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT119L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT119L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT119L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT119L_EN_B_0X1     (0x1U<<0U)
 
@@ -3994,6 +4116,7 @@ typedef struct {
 #define GFXMMU_LUT120L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT120L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT120L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT120L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT120L_EN_B_0X1     (0x1U<<0U)
 
@@ -4009,6 +4132,7 @@ typedef struct {
 #define GFXMMU_LUT121L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT121L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT121L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT121L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT121L_EN_B_0X1     (0x1U<<0U)
 
@@ -4024,6 +4148,7 @@ typedef struct {
 #define GFXMMU_LUT122L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT122L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT122L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT122L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT122L_EN_B_0X1     (0x1U<<0U)
 
@@ -4039,6 +4164,7 @@ typedef struct {
 #define GFXMMU_LUT123L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT123L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT123L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT123L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT123L_EN_B_0X1     (0x1U<<0U)
 
@@ -4054,6 +4180,7 @@ typedef struct {
 #define GFXMMU_LUT124L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT124L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT124L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT124L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT124L_EN_B_0X1     (0x1U<<0U)
 
@@ -4069,6 +4196,7 @@ typedef struct {
 #define GFXMMU_LUT125L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT125L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT125L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT125L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT125L_EN_B_0X1     (0x1U<<0U)
 
@@ -4084,6 +4212,7 @@ typedef struct {
 #define GFXMMU_LUT126L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT126L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT126L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT126L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT126L_EN_B_0X1     (0x1U<<0U)
 
@@ -4099,6 +4228,7 @@ typedef struct {
 #define GFXMMU_LUT127L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT127L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT127L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT127L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT127L_EN_B_0X1     (0x1U<<0U)
 
@@ -4114,6 +4244,7 @@ typedef struct {
 #define GFXMMU_LUT128L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT128L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT128L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT128L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT128L_EN_B_0X1     (0x1U<<0U)
 
@@ -4129,6 +4260,7 @@ typedef struct {
 #define GFXMMU_LUT129L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT129L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT129L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT129L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT129L_EN_B_0X1     (0x1U<<0U)
 
@@ -4144,6 +4276,7 @@ typedef struct {
 #define GFXMMU_LUT130L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT130L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT130L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT130L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT130L_EN_B_0X1     (0x1U<<0U)
 
@@ -4159,6 +4292,7 @@ typedef struct {
 #define GFXMMU_LUT131L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT131L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT131L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT131L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT131L_EN_B_0X1     (0x1U<<0U)
 
@@ -4174,6 +4308,7 @@ typedef struct {
 #define GFXMMU_LUT132L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT132L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT132L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT132L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT132L_EN_B_0X1     (0x1U<<0U)
 
@@ -4189,6 +4324,7 @@ typedef struct {
 #define GFXMMU_LUT133L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT133L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT133L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT133L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT133L_EN_B_0X1     (0x1U<<0U)
 
@@ -4204,6 +4340,7 @@ typedef struct {
 #define GFXMMU_LUT134L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT134L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT134L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT134L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT134L_EN_B_0X1     (0x1U<<0U)
 
@@ -4219,6 +4356,7 @@ typedef struct {
 #define GFXMMU_LUT135L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT135L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT135L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT135L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT135L_EN_B_0X1     (0x1U<<0U)
 
@@ -4234,6 +4372,7 @@ typedef struct {
 #define GFXMMU_LUT136L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT136L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT136L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT136L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT136L_EN_B_0X1     (0x1U<<0U)
 
@@ -4249,6 +4388,7 @@ typedef struct {
 #define GFXMMU_LUT137L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT137L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT137L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT137L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT137L_EN_B_0X1     (0x1U<<0U)
 
@@ -4264,6 +4404,7 @@ typedef struct {
 #define GFXMMU_LUT138L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT138L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT138L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT138L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT138L_EN_B_0X1     (0x1U<<0U)
 
@@ -4279,6 +4420,7 @@ typedef struct {
 #define GFXMMU_LUT139L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT139L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT139L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT139L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT139L_EN_B_0X1     (0x1U<<0U)
 
@@ -4294,6 +4436,7 @@ typedef struct {
 #define GFXMMU_LUT140L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT140L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT140L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT140L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT140L_EN_B_0X1     (0x1U<<0U)
 
@@ -4309,6 +4452,7 @@ typedef struct {
 #define GFXMMU_LUT141L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT141L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT141L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT141L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT141L_EN_B_0X1     (0x1U<<0U)
 
@@ -4324,6 +4468,7 @@ typedef struct {
 #define GFXMMU_LUT142L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT142L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT142L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT142L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT142L_EN_B_0X1     (0x1U<<0U)
 
@@ -4339,6 +4484,7 @@ typedef struct {
 #define GFXMMU_LUT143L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT143L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT143L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT143L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT143L_EN_B_0X1     (0x1U<<0U)
 
@@ -4354,6 +4500,7 @@ typedef struct {
 #define GFXMMU_LUT144L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT144L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT144L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT144L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT144L_EN_B_0X1     (0x1U<<0U)
 
@@ -4369,6 +4516,7 @@ typedef struct {
 #define GFXMMU_LUT145L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT145L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT145L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT145L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT145L_EN_B_0X1     (0x1U<<0U)
 
@@ -4384,6 +4532,7 @@ typedef struct {
 #define GFXMMU_LUT146L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT146L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT146L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT146L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT146L_EN_B_0X1     (0x1U<<0U)
 
@@ -4399,6 +4548,7 @@ typedef struct {
 #define GFXMMU_LUT147L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT147L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT147L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT147L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT147L_EN_B_0X1     (0x1U<<0U)
 
@@ -4414,6 +4564,7 @@ typedef struct {
 #define GFXMMU_LUT148L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT148L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT148L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT148L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT148L_EN_B_0X1     (0x1U<<0U)
 
@@ -4429,6 +4580,7 @@ typedef struct {
 #define GFXMMU_LUT149L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT149L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT149L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT149L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT149L_EN_B_0X1     (0x1U<<0U)
 
@@ -4444,6 +4596,7 @@ typedef struct {
 #define GFXMMU_LUT150L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT150L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT150L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT150L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT150L_EN_B_0X1     (0x1U<<0U)
 
@@ -4459,6 +4612,7 @@ typedef struct {
 #define GFXMMU_LUT151L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT151L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT151L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT151L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT151L_EN_B_0X1     (0x1U<<0U)
 
@@ -4474,6 +4628,7 @@ typedef struct {
 #define GFXMMU_LUT152L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT152L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT152L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT152L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT152L_EN_B_0X1     (0x1U<<0U)
 
@@ -4489,6 +4644,7 @@ typedef struct {
 #define GFXMMU_LUT153L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT153L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT153L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT153L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT153L_EN_B_0X1     (0x1U<<0U)
 
@@ -4504,6 +4660,7 @@ typedef struct {
 #define GFXMMU_LUT154L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT154L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT154L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT154L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT154L_EN_B_0X1     (0x1U<<0U)
 
@@ -4519,6 +4676,7 @@ typedef struct {
 #define GFXMMU_LUT155L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT155L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT155L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT155L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT155L_EN_B_0X1     (0x1U<<0U)
 
@@ -4534,6 +4692,7 @@ typedef struct {
 #define GFXMMU_LUT156L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT156L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT156L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT156L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT156L_EN_B_0X1     (0x1U<<0U)
 
@@ -4549,6 +4708,7 @@ typedef struct {
 #define GFXMMU_LUT157L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT157L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT157L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT157L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT157L_EN_B_0X1     (0x1U<<0U)
 
@@ -4564,6 +4724,7 @@ typedef struct {
 #define GFXMMU_LUT158L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT158L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT158L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT158L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT158L_EN_B_0X1     (0x1U<<0U)
 
@@ -4579,6 +4740,7 @@ typedef struct {
 #define GFXMMU_LUT159L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT159L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT159L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT159L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT159L_EN_B_0X1     (0x1U<<0U)
 
@@ -4594,6 +4756,7 @@ typedef struct {
 #define GFXMMU_LUT160L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT160L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT160L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT160L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT160L_EN_B_0X1     (0x1U<<0U)
 
@@ -4609,6 +4772,7 @@ typedef struct {
 #define GFXMMU_LUT161L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT161L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT161L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT161L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT161L_EN_B_0X1     (0x1U<<0U)
 
@@ -4624,6 +4788,7 @@ typedef struct {
 #define GFXMMU_LUT162L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT162L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT162L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT162L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT162L_EN_B_0X1     (0x1U<<0U)
 
@@ -4639,6 +4804,7 @@ typedef struct {
 #define GFXMMU_LUT163L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT163L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT163L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT163L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT163L_EN_B_0X1     (0x1U<<0U)
 
@@ -4654,6 +4820,7 @@ typedef struct {
 #define GFXMMU_LUT164L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT164L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT164L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT164L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT164L_EN_B_0X1     (0x1U<<0U)
 
@@ -4669,6 +4836,7 @@ typedef struct {
 #define GFXMMU_LUT165L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT165L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT165L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT165L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT165L_EN_B_0X1     (0x1U<<0U)
 
@@ -4684,6 +4852,7 @@ typedef struct {
 #define GFXMMU_LUT166L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT166L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT166L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT166L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT166L_EN_B_0X1     (0x1U<<0U)
 
@@ -4699,6 +4868,7 @@ typedef struct {
 #define GFXMMU_LUT167L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT167L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT167L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT167L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT167L_EN_B_0X1     (0x1U<<0U)
 
@@ -4714,6 +4884,7 @@ typedef struct {
 #define GFXMMU_LUT168L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT168L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT168L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT168L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT168L_EN_B_0X1     (0x1U<<0U)
 
@@ -4729,6 +4900,7 @@ typedef struct {
 #define GFXMMU_LUT169L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT169L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT169L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT169L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT169L_EN_B_0X1     (0x1U<<0U)
 
@@ -4744,6 +4916,7 @@ typedef struct {
 #define GFXMMU_LUT170L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT170L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT170L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT170L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT170L_EN_B_0X1     (0x1U<<0U)
 
@@ -4759,6 +4932,7 @@ typedef struct {
 #define GFXMMU_LUT171L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT171L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT171L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT171L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT171L_EN_B_0X1     (0x1U<<0U)
 
@@ -4774,6 +4948,7 @@ typedef struct {
 #define GFXMMU_LUT172L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT172L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT172L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT172L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT172L_EN_B_0X1     (0x1U<<0U)
 
@@ -4789,6 +4964,7 @@ typedef struct {
 #define GFXMMU_LUT173L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT173L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT173L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT173L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT173L_EN_B_0X1     (0x1U<<0U)
 
@@ -4804,6 +4980,7 @@ typedef struct {
 #define GFXMMU_LUT174L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT174L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT174L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT174L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT174L_EN_B_0X1     (0x1U<<0U)
 
@@ -4819,6 +4996,7 @@ typedef struct {
 #define GFXMMU_LUT175L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT175L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT175L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT175L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT175L_EN_B_0X1     (0x1U<<0U)
 
@@ -4834,6 +5012,7 @@ typedef struct {
 #define GFXMMU_LUT176L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT176L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT176L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT176L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT176L_EN_B_0X1     (0x1U<<0U)
 
@@ -4849,6 +5028,7 @@ typedef struct {
 #define GFXMMU_LUT177L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT177L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT177L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT177L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT177L_EN_B_0X1     (0x1U<<0U)
 
@@ -4864,6 +5044,7 @@ typedef struct {
 #define GFXMMU_LUT178L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT178L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT178L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT178L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT178L_EN_B_0X1     (0x1U<<0U)
 
@@ -4879,6 +5060,7 @@ typedef struct {
 #define GFXMMU_LUT179L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT179L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT179L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT179L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT179L_EN_B_0X1     (0x1U<<0U)
 
@@ -4894,6 +5076,7 @@ typedef struct {
 #define GFXMMU_LUT180L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT180L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT180L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT180L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT180L_EN_B_0X1     (0x1U<<0U)
 
@@ -4909,6 +5092,7 @@ typedef struct {
 #define GFXMMU_LUT181L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT181L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT181L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT181L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT181L_EN_B_0X1     (0x1U<<0U)
 
@@ -4924,6 +5108,7 @@ typedef struct {
 #define GFXMMU_LUT182L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT182L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT182L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT182L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT182L_EN_B_0X1     (0x1U<<0U)
 
@@ -4939,6 +5124,7 @@ typedef struct {
 #define GFXMMU_LUT183L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT183L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT183L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT183L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT183L_EN_B_0X1     (0x1U<<0U)
 
@@ -4954,6 +5140,7 @@ typedef struct {
 #define GFXMMU_LUT184L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT184L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT184L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT184L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT184L_EN_B_0X1     (0x1U<<0U)
 
@@ -4969,6 +5156,7 @@ typedef struct {
 #define GFXMMU_LUT185L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT185L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT185L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT185L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT185L_EN_B_0X1     (0x1U<<0U)
 
@@ -4984,6 +5172,7 @@ typedef struct {
 #define GFXMMU_LUT186L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT186L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT186L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT186L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT186L_EN_B_0X1     (0x1U<<0U)
 
@@ -4999,6 +5188,7 @@ typedef struct {
 #define GFXMMU_LUT187L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT187L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT187L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT187L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT187L_EN_B_0X1     (0x1U<<0U)
 
@@ -5014,6 +5204,7 @@ typedef struct {
 #define GFXMMU_LUT188L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT188L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT188L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT188L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT188L_EN_B_0X1     (0x1U<<0U)
 
@@ -5029,6 +5220,7 @@ typedef struct {
 #define GFXMMU_LUT189L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT189L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT189L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT189L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT189L_EN_B_0X1     (0x1U<<0U)
 
@@ -5044,6 +5236,7 @@ typedef struct {
 #define GFXMMU_LUT190L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT190L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT190L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT190L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT190L_EN_B_0X1     (0x1U<<0U)
 
@@ -5059,6 +5252,7 @@ typedef struct {
 #define GFXMMU_LUT191L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT191L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT191L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT191L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT191L_EN_B_0X1     (0x1U<<0U)
 
@@ -5074,6 +5268,7 @@ typedef struct {
 #define GFXMMU_LUT192L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT192L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT192L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT192L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT192L_EN_B_0X1     (0x1U<<0U)
 
@@ -5089,6 +5284,7 @@ typedef struct {
 #define GFXMMU_LUT193L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT193L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT193L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT193L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT193L_EN_B_0X1     (0x1U<<0U)
 
@@ -5104,6 +5300,7 @@ typedef struct {
 #define GFXMMU_LUT194L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT194L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT194L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT194L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT194L_EN_B_0X1     (0x1U<<0U)
 
@@ -5119,6 +5316,7 @@ typedef struct {
 #define GFXMMU_LUT195L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT195L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT195L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT195L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT195L_EN_B_0X1     (0x1U<<0U)
 
@@ -5134,6 +5332,7 @@ typedef struct {
 #define GFXMMU_LUT196L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT196L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT196L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT196L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT196L_EN_B_0X1     (0x1U<<0U)
 
@@ -5149,6 +5348,7 @@ typedef struct {
 #define GFXMMU_LUT197L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT197L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT197L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT197L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT197L_EN_B_0X1     (0x1U<<0U)
 
@@ -5164,6 +5364,7 @@ typedef struct {
 #define GFXMMU_LUT198L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT198L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT198L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT198L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT198L_EN_B_0X1     (0x1U<<0U)
 
@@ -5179,6 +5380,7 @@ typedef struct {
 #define GFXMMU_LUT199L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT199L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT199L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT199L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT199L_EN_B_0X1     (0x1U<<0U)
 
@@ -5194,6 +5396,7 @@ typedef struct {
 #define GFXMMU_LUT200L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT200L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT200L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT200L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT200L_EN_B_0X1     (0x1U<<0U)
 
@@ -5209,6 +5412,7 @@ typedef struct {
 #define GFXMMU_LUT201L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT201L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT201L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT201L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT201L_EN_B_0X1     (0x1U<<0U)
 
@@ -5224,6 +5428,7 @@ typedef struct {
 #define GFXMMU_LUT202L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT202L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT202L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT202L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT202L_EN_B_0X1     (0x1U<<0U)
 
@@ -5239,6 +5444,7 @@ typedef struct {
 #define GFXMMU_LUT203L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT203L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT203L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT203L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT203L_EN_B_0X1     (0x1U<<0U)
 
@@ -5254,6 +5460,7 @@ typedef struct {
 #define GFXMMU_LUT204L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT204L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT204L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT204L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT204L_EN_B_0X1     (0x1U<<0U)
 
@@ -5269,6 +5476,7 @@ typedef struct {
 #define GFXMMU_LUT205L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT205L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT205L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT205L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT205L_EN_B_0X1     (0x1U<<0U)
 
@@ -5284,6 +5492,7 @@ typedef struct {
 #define GFXMMU_LUT206L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT206L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT206L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT206L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT206L_EN_B_0X1     (0x1U<<0U)
 
@@ -5299,6 +5508,7 @@ typedef struct {
 #define GFXMMU_LUT207L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT207L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT207L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT207L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT207L_EN_B_0X1     (0x1U<<0U)
 
@@ -5314,6 +5524,7 @@ typedef struct {
 #define GFXMMU_LUT208L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT208L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT208L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT208L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT208L_EN_B_0X1     (0x1U<<0U)
 
@@ -5329,6 +5540,7 @@ typedef struct {
 #define GFXMMU_LUT209L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT209L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT209L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT209L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT209L_EN_B_0X1     (0x1U<<0U)
 
@@ -5344,6 +5556,7 @@ typedef struct {
 #define GFXMMU_LUT210L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT210L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT210L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT210L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT210L_EN_B_0X1     (0x1U<<0U)
 
@@ -5359,6 +5572,7 @@ typedef struct {
 #define GFXMMU_LUT211L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT211L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT211L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT211L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT211L_EN_B_0X1     (0x1U<<0U)
 
@@ -5374,6 +5588,7 @@ typedef struct {
 #define GFXMMU_LUT212L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT212L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT212L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT212L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT212L_EN_B_0X1     (0x1U<<0U)
 
@@ -5389,6 +5604,7 @@ typedef struct {
 #define GFXMMU_LUT213L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT213L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT213L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT213L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT213L_EN_B_0X1     (0x1U<<0U)
 
@@ -5404,6 +5620,7 @@ typedef struct {
 #define GFXMMU_LUT214L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT214L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT214L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT214L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT214L_EN_B_0X1     (0x1U<<0U)
 
@@ -5419,6 +5636,7 @@ typedef struct {
 #define GFXMMU_LUT215L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT215L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT215L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT215L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT215L_EN_B_0X1     (0x1U<<0U)
 
@@ -5434,6 +5652,7 @@ typedef struct {
 #define GFXMMU_LUT216L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT216L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT216L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT216L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT216L_EN_B_0X1     (0x1U<<0U)
 
@@ -5449,6 +5668,7 @@ typedef struct {
 #define GFXMMU_LUT217L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT217L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT217L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT217L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT217L_EN_B_0X1     (0x1U<<0U)
 
@@ -5464,6 +5684,7 @@ typedef struct {
 #define GFXMMU_LUT218L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT218L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT218L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT218L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT218L_EN_B_0X1     (0x1U<<0U)
 
@@ -5479,6 +5700,7 @@ typedef struct {
 #define GFXMMU_LUT219L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT219L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT219L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT219L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT219L_EN_B_0X1     (0x1U<<0U)
 
@@ -5494,6 +5716,7 @@ typedef struct {
 #define GFXMMU_LUT220L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT220L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT220L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT220L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT220L_EN_B_0X1     (0x1U<<0U)
 
@@ -5509,6 +5732,7 @@ typedef struct {
 #define GFXMMU_LUT221L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT221L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT221L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT221L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT221L_EN_B_0X1     (0x1U<<0U)
 
@@ -5524,6 +5748,7 @@ typedef struct {
 #define GFXMMU_LUT222L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT222L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT222L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT222L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT222L_EN_B_0X1     (0x1U<<0U)
 
@@ -5539,6 +5764,7 @@ typedef struct {
 #define GFXMMU_LUT223L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT223L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT223L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT223L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT223L_EN_B_0X1     (0x1U<<0U)
 
@@ -5554,6 +5780,7 @@ typedef struct {
 #define GFXMMU_LUT224L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT224L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT224L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT224L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT224L_EN_B_0X1     (0x1U<<0U)
 
@@ -5569,6 +5796,7 @@ typedef struct {
 #define GFXMMU_LUT225L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT225L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT225L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT225L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT225L_EN_B_0X1     (0x1U<<0U)
 
@@ -5584,6 +5812,7 @@ typedef struct {
 #define GFXMMU_LUT226L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT226L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT226L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT226L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT226L_EN_B_0X1     (0x1U<<0U)
 
@@ -5599,6 +5828,7 @@ typedef struct {
 #define GFXMMU_LUT227L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT227L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT227L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT227L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT227L_EN_B_0X1     (0x1U<<0U)
 
@@ -5614,6 +5844,7 @@ typedef struct {
 #define GFXMMU_LUT228L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT228L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT228L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT228L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT228L_EN_B_0X1     (0x1U<<0U)
 
@@ -5629,6 +5860,7 @@ typedef struct {
 #define GFXMMU_LUT229L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT229L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT229L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT229L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT229L_EN_B_0X1     (0x1U<<0U)
 
@@ -5644,6 +5876,7 @@ typedef struct {
 #define GFXMMU_LUT230L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT230L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT230L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT230L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT230L_EN_B_0X1     (0x1U<<0U)
 
@@ -5659,6 +5892,7 @@ typedef struct {
 #define GFXMMU_LUT231L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT231L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT231L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT231L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT231L_EN_B_0X1     (0x1U<<0U)
 
@@ -5674,6 +5908,7 @@ typedef struct {
 #define GFXMMU_LUT232L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT232L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT232L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT232L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT232L_EN_B_0X1     (0x1U<<0U)
 
@@ -5689,6 +5924,7 @@ typedef struct {
 #define GFXMMU_LUT233L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT233L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT233L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT233L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT233L_EN_B_0X1     (0x1U<<0U)
 
@@ -5704,6 +5940,7 @@ typedef struct {
 #define GFXMMU_LUT234L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT234L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT234L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT234L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT234L_EN_B_0X1     (0x1U<<0U)
 
@@ -5719,6 +5956,7 @@ typedef struct {
 #define GFXMMU_LUT235L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT235L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT235L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT235L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT235L_EN_B_0X1     (0x1U<<0U)
 
@@ -5734,6 +5972,7 @@ typedef struct {
 #define GFXMMU_LUT236L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT236L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT236L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT236L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT236L_EN_B_0X1     (0x1U<<0U)
 
@@ -5749,6 +5988,7 @@ typedef struct {
 #define GFXMMU_LUT237L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT237L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT237L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT237L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT237L_EN_B_0X1     (0x1U<<0U)
 
@@ -5764,6 +6004,7 @@ typedef struct {
 #define GFXMMU_LUT238L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT238L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT238L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT238L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT238L_EN_B_0X1     (0x1U<<0U)
 
@@ -5779,6 +6020,7 @@ typedef struct {
 #define GFXMMU_LUT239L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT239L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT239L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT239L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT239L_EN_B_0X1     (0x1U<<0U)
 
@@ -5794,6 +6036,7 @@ typedef struct {
 #define GFXMMU_LUT240L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT240L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT240L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT240L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT240L_EN_B_0X1     (0x1U<<0U)
 
@@ -5809,6 +6052,7 @@ typedef struct {
 #define GFXMMU_LUT241L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT241L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT241L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT241L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT241L_EN_B_0X1     (0x1U<<0U)
 
@@ -5824,6 +6068,7 @@ typedef struct {
 #define GFXMMU_LUT242L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT242L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT242L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT242L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT242L_EN_B_0X1     (0x1U<<0U)
 
@@ -5839,6 +6084,7 @@ typedef struct {
 #define GFXMMU_LUT243L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT243L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT243L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT243L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT243L_EN_B_0X1     (0x1U<<0U)
 
@@ -5854,6 +6100,7 @@ typedef struct {
 #define GFXMMU_LUT244L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT244L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT244L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT244L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT244L_EN_B_0X1     (0x1U<<0U)
 
@@ -5869,6 +6116,7 @@ typedef struct {
 #define GFXMMU_LUT245L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT245L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT245L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT245L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT245L_EN_B_0X1     (0x1U<<0U)
 
@@ -5884,6 +6132,7 @@ typedef struct {
 #define GFXMMU_LUT246L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT246L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT246L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT246L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT246L_EN_B_0X1     (0x1U<<0U)
 
@@ -5899,6 +6148,7 @@ typedef struct {
 #define GFXMMU_LUT247L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT247L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT247L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT247L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT247L_EN_B_0X1     (0x1U<<0U)
 
@@ -5914,6 +6164,7 @@ typedef struct {
 #define GFXMMU_LUT248L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT248L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT248L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT248L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT248L_EN_B_0X1     (0x1U<<0U)
 
@@ -5929,6 +6180,7 @@ typedef struct {
 #define GFXMMU_LUT249L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT249L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT249L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT249L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT249L_EN_B_0X1     (0x1U<<0U)
 
@@ -5944,6 +6196,7 @@ typedef struct {
 #define GFXMMU_LUT250L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT250L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT250L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT250L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT250L_EN_B_0X1     (0x1U<<0U)
 
@@ -5959,6 +6212,7 @@ typedef struct {
 #define GFXMMU_LUT251L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT251L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT251L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT251L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT251L_EN_B_0X1     (0x1U<<0U)
 
@@ -5974,6 +6228,7 @@ typedef struct {
 #define GFXMMU_LUT252L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT252L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT252L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT252L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT252L_EN_B_0X1     (0x1U<<0U)
 
@@ -5989,6 +6244,7 @@ typedef struct {
 #define GFXMMU_LUT253L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT253L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT253L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT253L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT253L_EN_B_0X1     (0x1U<<0U)
 
@@ -6004,6 +6260,7 @@ typedef struct {
 #define GFXMMU_LUT254L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT254L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT254L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT254L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT254L_EN_B_0X1     (0x1U<<0U)
 
@@ -6019,6 +6276,7 @@ typedef struct {
 #define GFXMMU_LUT255L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT255L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT255L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT255L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT255L_EN_B_0X1     (0x1U<<0U)
 
@@ -6034,6 +6292,7 @@ typedef struct {
 #define GFXMMU_LUT256L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT256L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT256L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT256L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT256L_EN_B_0X1     (0x1U<<0U)
 
@@ -6049,6 +6308,7 @@ typedef struct {
 #define GFXMMU_LUT257L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT257L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT257L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT257L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT257L_EN_B_0X1     (0x1U<<0U)
 
@@ -6064,6 +6324,7 @@ typedef struct {
 #define GFXMMU_LUT258L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT258L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT258L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT258L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT258L_EN_B_0X1     (0x1U<<0U)
 
@@ -6079,6 +6340,7 @@ typedef struct {
 #define GFXMMU_LUT259L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT259L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT259L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT259L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT259L_EN_B_0X1     (0x1U<<0U)
 
@@ -6094,6 +6356,7 @@ typedef struct {
 #define GFXMMU_LUT260L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT260L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT260L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT260L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT260L_EN_B_0X1     (0x1U<<0U)
 
@@ -6109,6 +6372,7 @@ typedef struct {
 #define GFXMMU_LUT261L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT261L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT261L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT261L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT261L_EN_B_0X1     (0x1U<<0U)
 
@@ -6124,6 +6388,7 @@ typedef struct {
 #define GFXMMU_LUT262L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT262L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT262L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT262L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT262L_EN_B_0X1     (0x1U<<0U)
 
@@ -6139,6 +6404,7 @@ typedef struct {
 #define GFXMMU_LUT263L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT263L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT263L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT263L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT263L_EN_B_0X1     (0x1U<<0U)
 
@@ -6154,6 +6420,7 @@ typedef struct {
 #define GFXMMU_LUT264L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT264L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT264L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT264L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT264L_EN_B_0X1     (0x1U<<0U)
 
@@ -6169,6 +6436,7 @@ typedef struct {
 #define GFXMMU_LUT265L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT265L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT265L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT265L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT265L_EN_B_0X1     (0x1U<<0U)
 
@@ -6184,6 +6452,7 @@ typedef struct {
 #define GFXMMU_LUT266L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT266L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT266L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT266L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT266L_EN_B_0X1     (0x1U<<0U)
 
@@ -6199,6 +6468,7 @@ typedef struct {
 #define GFXMMU_LUT267L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT267L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT267L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT267L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT267L_EN_B_0X1     (0x1U<<0U)
 
@@ -6214,6 +6484,7 @@ typedef struct {
 #define GFXMMU_LUT268L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT268L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT268L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT268L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT268L_EN_B_0X1     (0x1U<<0U)
 
@@ -6229,6 +6500,7 @@ typedef struct {
 #define GFXMMU_LUT269L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT269L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT269L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT269L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT269L_EN_B_0X1     (0x1U<<0U)
 
@@ -6244,6 +6516,7 @@ typedef struct {
 #define GFXMMU_LUT270L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT270L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT270L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT270L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT270L_EN_B_0X1     (0x1U<<0U)
 
@@ -6259,6 +6532,7 @@ typedef struct {
 #define GFXMMU_LUT271L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT271L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT271L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT271L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT271L_EN_B_0X1     (0x1U<<0U)
 
@@ -6274,6 +6548,7 @@ typedef struct {
 #define GFXMMU_LUT272L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT272L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT272L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT272L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT272L_EN_B_0X1     (0x1U<<0U)
 
@@ -6289,6 +6564,7 @@ typedef struct {
 #define GFXMMU_LUT273L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT273L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT273L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT273L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT273L_EN_B_0X1     (0x1U<<0U)
 
@@ -6304,6 +6580,7 @@ typedef struct {
 #define GFXMMU_LUT274L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT274L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT274L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT274L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT274L_EN_B_0X1     (0x1U<<0U)
 
@@ -6319,6 +6596,7 @@ typedef struct {
 #define GFXMMU_LUT275L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT275L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT275L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT275L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT275L_EN_B_0X1     (0x1U<<0U)
 
@@ -6334,6 +6612,7 @@ typedef struct {
 #define GFXMMU_LUT276L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT276L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT276L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT276L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT276L_EN_B_0X1     (0x1U<<0U)
 
@@ -6349,6 +6628,7 @@ typedef struct {
 #define GFXMMU_LUT277L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT277L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT277L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT277L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT277L_EN_B_0X1     (0x1U<<0U)
 
@@ -6364,6 +6644,7 @@ typedef struct {
 #define GFXMMU_LUT278L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT278L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT278L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT278L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT278L_EN_B_0X1     (0x1U<<0U)
 
@@ -6379,6 +6660,7 @@ typedef struct {
 #define GFXMMU_LUT279L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT279L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT279L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT279L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT279L_EN_B_0X1     (0x1U<<0U)
 
@@ -6394,6 +6676,7 @@ typedef struct {
 #define GFXMMU_LUT280L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT280L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT280L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT280L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT280L_EN_B_0X1     (0x1U<<0U)
 
@@ -6409,6 +6692,7 @@ typedef struct {
 #define GFXMMU_LUT281L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT281L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT281L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT281L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT281L_EN_B_0X1     (0x1U<<0U)
 
@@ -6424,6 +6708,7 @@ typedef struct {
 #define GFXMMU_LUT282L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT282L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT282L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT282L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT282L_EN_B_0X1     (0x1U<<0U)
 
@@ -6439,6 +6724,7 @@ typedef struct {
 #define GFXMMU_LUT283L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT283L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT283L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT283L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT283L_EN_B_0X1     (0x1U<<0U)
 
@@ -6454,6 +6740,7 @@ typedef struct {
 #define GFXMMU_LUT284L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT284L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT284L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT284L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT284L_EN_B_0X1     (0x1U<<0U)
 
@@ -6469,6 +6756,7 @@ typedef struct {
 #define GFXMMU_LUT285L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT285L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT285L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT285L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT285L_EN_B_0X1     (0x1U<<0U)
 
@@ -6484,6 +6772,7 @@ typedef struct {
 #define GFXMMU_LUT286L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT286L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT286L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT286L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT286L_EN_B_0X1     (0x1U<<0U)
 
@@ -6499,6 +6788,7 @@ typedef struct {
 #define GFXMMU_LUT287L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT287L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT287L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT287L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT287L_EN_B_0X1     (0x1U<<0U)
 
@@ -6514,6 +6804,7 @@ typedef struct {
 #define GFXMMU_LUT288L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT288L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT288L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT288L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT288L_EN_B_0X1     (0x1U<<0U)
 
@@ -6529,6 +6820,7 @@ typedef struct {
 #define GFXMMU_LUT289L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT289L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT289L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT289L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT289L_EN_B_0X1     (0x1U<<0U)
 
@@ -6544,6 +6836,7 @@ typedef struct {
 #define GFXMMU_LUT290L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT290L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT290L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT290L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT290L_EN_B_0X1     (0x1U<<0U)
 
@@ -6559,6 +6852,7 @@ typedef struct {
 #define GFXMMU_LUT291L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT291L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT291L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT291L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT291L_EN_B_0X1     (0x1U<<0U)
 
@@ -6574,6 +6868,7 @@ typedef struct {
 #define GFXMMU_LUT292L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT292L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT292L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT292L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT292L_EN_B_0X1     (0x1U<<0U)
 
@@ -6589,6 +6884,7 @@ typedef struct {
 #define GFXMMU_LUT293L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT293L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT293L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT293L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT293L_EN_B_0X1     (0x1U<<0U)
 
@@ -6604,6 +6900,7 @@ typedef struct {
 #define GFXMMU_LUT294L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT294L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT294L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT294L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT294L_EN_B_0X1     (0x1U<<0U)
 
@@ -6619,6 +6916,7 @@ typedef struct {
 #define GFXMMU_LUT295L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT295L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT295L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT295L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT295L_EN_B_0X1     (0x1U<<0U)
 
@@ -6634,6 +6932,7 @@ typedef struct {
 #define GFXMMU_LUT296L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT296L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT296L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT296L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT296L_EN_B_0X1     (0x1U<<0U)
 
@@ -6649,6 +6948,7 @@ typedef struct {
 #define GFXMMU_LUT297L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT297L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT297L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT297L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT297L_EN_B_0X1     (0x1U<<0U)
 
@@ -6664,6 +6964,7 @@ typedef struct {
 #define GFXMMU_LUT298L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT298L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT298L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT298L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT298L_EN_B_0X1     (0x1U<<0U)
 
@@ -6679,6 +6980,7 @@ typedef struct {
 #define GFXMMU_LUT299L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT299L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT299L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT299L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT299L_EN_B_0X1     (0x1U<<0U)
 
@@ -6694,6 +6996,7 @@ typedef struct {
 #define GFXMMU_LUT300L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT300L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT300L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT300L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT300L_EN_B_0X1     (0x1U<<0U)
 
@@ -6709,6 +7012,7 @@ typedef struct {
 #define GFXMMU_LUT301L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT301L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT301L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT301L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT301L_EN_B_0X1     (0x1U<<0U)
 
@@ -6724,6 +7028,7 @@ typedef struct {
 #define GFXMMU_LUT302L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT302L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT302L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT302L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT302L_EN_B_0X1     (0x1U<<0U)
 
@@ -6739,6 +7044,7 @@ typedef struct {
 #define GFXMMU_LUT303L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT303L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT303L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT303L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT303L_EN_B_0X1     (0x1U<<0U)
 
@@ -6754,6 +7060,7 @@ typedef struct {
 #define GFXMMU_LUT304L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT304L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT304L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT304L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT304L_EN_B_0X1     (0x1U<<0U)
 
@@ -6769,6 +7076,7 @@ typedef struct {
 #define GFXMMU_LUT305L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT305L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT305L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT305L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT305L_EN_B_0X1     (0x1U<<0U)
 
@@ -6784,6 +7092,7 @@ typedef struct {
 #define GFXMMU_LUT306L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT306L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT306L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT306L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT306L_EN_B_0X1     (0x1U<<0U)
 
@@ -6799,6 +7108,7 @@ typedef struct {
 #define GFXMMU_LUT307L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT307L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT307L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT307L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT307L_EN_B_0X1     (0x1U<<0U)
 
@@ -6814,6 +7124,7 @@ typedef struct {
 #define GFXMMU_LUT308L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT308L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT308L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT308L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT308L_EN_B_0X1     (0x1U<<0U)
 
@@ -6829,6 +7140,7 @@ typedef struct {
 #define GFXMMU_LUT309L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT309L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT309L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT309L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT309L_EN_B_0X1     (0x1U<<0U)
 
@@ -6844,6 +7156,7 @@ typedef struct {
 #define GFXMMU_LUT310L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT310L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT310L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT310L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT310L_EN_B_0X1     (0x1U<<0U)
 
@@ -6859,6 +7172,7 @@ typedef struct {
 #define GFXMMU_LUT311L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT311L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT311L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT311L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT311L_EN_B_0X1     (0x1U<<0U)
 
@@ -6874,6 +7188,7 @@ typedef struct {
 #define GFXMMU_LUT312L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT312L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT312L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT312L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT312L_EN_B_0X1     (0x1U<<0U)
 
@@ -6889,6 +7204,7 @@ typedef struct {
 #define GFXMMU_LUT313L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT313L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT313L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT313L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT313L_EN_B_0X1     (0x1U<<0U)
 
@@ -6904,6 +7220,7 @@ typedef struct {
 #define GFXMMU_LUT314L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT314L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT314L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT314L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT314L_EN_B_0X1     (0x1U<<0U)
 
@@ -6919,6 +7236,7 @@ typedef struct {
 #define GFXMMU_LUT315L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT315L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT315L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT315L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT315L_EN_B_0X1     (0x1U<<0U)
 
@@ -6934,6 +7252,7 @@ typedef struct {
 #define GFXMMU_LUT316L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT316L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT316L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT316L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT316L_EN_B_0X1     (0x1U<<0U)
 
@@ -6949,6 +7268,7 @@ typedef struct {
 #define GFXMMU_LUT317L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT317L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT317L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT317L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT317L_EN_B_0X1     (0x1U<<0U)
 
@@ -6964,6 +7284,7 @@ typedef struct {
 #define GFXMMU_LUT318L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT318L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT318L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT318L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT318L_EN_B_0X1     (0x1U<<0U)
 
@@ -6979,6 +7300,7 @@ typedef struct {
 #define GFXMMU_LUT319L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT319L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT319L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT319L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT319L_EN_B_0X1     (0x1U<<0U)
 
@@ -6994,6 +7316,7 @@ typedef struct {
 #define GFXMMU_LUT320L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT320L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT320L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT320L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT320L_EN_B_0X1     (0x1U<<0U)
 
@@ -7009,6 +7332,7 @@ typedef struct {
 #define GFXMMU_LUT321L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT321L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT321L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT321L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT321L_EN_B_0X1     (0x1U<<0U)
 
@@ -7024,6 +7348,7 @@ typedef struct {
 #define GFXMMU_LUT322L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT322L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT322L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT322L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT322L_EN_B_0X1     (0x1U<<0U)
 
@@ -7039,6 +7364,7 @@ typedef struct {
 #define GFXMMU_LUT323L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT323L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT323L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT323L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT323L_EN_B_0X1     (0x1U<<0U)
 
@@ -7054,6 +7380,7 @@ typedef struct {
 #define GFXMMU_LUT324L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT324L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT324L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT324L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT324L_EN_B_0X1     (0x1U<<0U)
 
@@ -7069,6 +7396,7 @@ typedef struct {
 #define GFXMMU_LUT325L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT325L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT325L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT325L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT325L_EN_B_0X1     (0x1U<<0U)
 
@@ -7084,6 +7412,7 @@ typedef struct {
 #define GFXMMU_LUT326L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT326L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT326L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT326L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT326L_EN_B_0X1     (0x1U<<0U)
 
@@ -7099,6 +7428,7 @@ typedef struct {
 #define GFXMMU_LUT327L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT327L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT327L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT327L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT327L_EN_B_0X1     (0x1U<<0U)
 
@@ -7114,6 +7444,7 @@ typedef struct {
 #define GFXMMU_LUT328L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT328L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT328L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT328L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT328L_EN_B_0X1     (0x1U<<0U)
 
@@ -7129,6 +7460,7 @@ typedef struct {
 #define GFXMMU_LUT329L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT329L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT329L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT329L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT329L_EN_B_0X1     (0x1U<<0U)
 
@@ -7144,6 +7476,7 @@ typedef struct {
 #define GFXMMU_LUT330L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT330L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT330L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT330L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT330L_EN_B_0X1     (0x1U<<0U)
 
@@ -7159,6 +7492,7 @@ typedef struct {
 #define GFXMMU_LUT331L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT331L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT331L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT331L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT331L_EN_B_0X1     (0x1U<<0U)
 
@@ -7174,6 +7508,7 @@ typedef struct {
 #define GFXMMU_LUT332L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT332L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT332L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT332L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT332L_EN_B_0X1     (0x1U<<0U)
 
@@ -7189,6 +7524,7 @@ typedef struct {
 #define GFXMMU_LUT333L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT333L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT333L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT333L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT333L_EN_B_0X1     (0x1U<<0U)
 
@@ -7204,6 +7540,7 @@ typedef struct {
 #define GFXMMU_LUT334L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT334L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT334L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT334L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT334L_EN_B_0X1     (0x1U<<0U)
 
@@ -7219,6 +7556,7 @@ typedef struct {
 #define GFXMMU_LUT335L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT335L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT335L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT335L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT335L_EN_B_0X1     (0x1U<<0U)
 
@@ -7234,6 +7572,7 @@ typedef struct {
 #define GFXMMU_LUT336L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT336L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT336L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT336L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT336L_EN_B_0X1     (0x1U<<0U)
 
@@ -7249,6 +7588,7 @@ typedef struct {
 #define GFXMMU_LUT337L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT337L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT337L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT337L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT337L_EN_B_0X1     (0x1U<<0U)
 
@@ -7264,6 +7604,7 @@ typedef struct {
 #define GFXMMU_LUT338L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT338L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT338L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT338L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT338L_EN_B_0X1     (0x1U<<0U)
 
@@ -7279,6 +7620,7 @@ typedef struct {
 #define GFXMMU_LUT339L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT339L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT339L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT339L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT339L_EN_B_0X1     (0x1U<<0U)
 
@@ -7294,6 +7636,7 @@ typedef struct {
 #define GFXMMU_LUT340L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT340L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT340L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT340L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT340L_EN_B_0X1     (0x1U<<0U)
 
@@ -7309,6 +7652,7 @@ typedef struct {
 #define GFXMMU_LUT341L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT341L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT341L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT341L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT341L_EN_B_0X1     (0x1U<<0U)
 
@@ -7324,6 +7668,7 @@ typedef struct {
 #define GFXMMU_LUT342L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT342L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT342L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT342L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT342L_EN_B_0X1     (0x1U<<0U)
 
@@ -7339,6 +7684,7 @@ typedef struct {
 #define GFXMMU_LUT343L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT343L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT343L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT343L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT343L_EN_B_0X1     (0x1U<<0U)
 
@@ -7354,6 +7700,7 @@ typedef struct {
 #define GFXMMU_LUT344L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT344L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT344L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT344L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT344L_EN_B_0X1     (0x1U<<0U)
 
@@ -7369,6 +7716,7 @@ typedef struct {
 #define GFXMMU_LUT345L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT345L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT345L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT345L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT345L_EN_B_0X1     (0x1U<<0U)
 
@@ -7384,6 +7732,7 @@ typedef struct {
 #define GFXMMU_LUT346L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT346L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT346L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT346L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT346L_EN_B_0X1     (0x1U<<0U)
 
@@ -7399,6 +7748,7 @@ typedef struct {
 #define GFXMMU_LUT347L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT347L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT347L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT347L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT347L_EN_B_0X1     (0x1U<<0U)
 
@@ -7414,6 +7764,7 @@ typedef struct {
 #define GFXMMU_LUT348L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT348L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT348L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT348L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT348L_EN_B_0X1     (0x1U<<0U)
 
@@ -7429,6 +7780,7 @@ typedef struct {
 #define GFXMMU_LUT349L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT349L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT349L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT349L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT349L_EN_B_0X1     (0x1U<<0U)
 
@@ -7444,6 +7796,7 @@ typedef struct {
 #define GFXMMU_LUT350L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT350L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT350L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT350L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT350L_EN_B_0X1     (0x1U<<0U)
 
@@ -7459,6 +7812,7 @@ typedef struct {
 #define GFXMMU_LUT351L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT351L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT351L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT351L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT351L_EN_B_0X1     (0x1U<<0U)
 
@@ -7474,6 +7828,7 @@ typedef struct {
 #define GFXMMU_LUT352L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT352L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT352L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT352L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT352L_EN_B_0X1     (0x1U<<0U)
 
@@ -7489,6 +7844,7 @@ typedef struct {
 #define GFXMMU_LUT353L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT353L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT353L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT353L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT353L_EN_B_0X1     (0x1U<<0U)
 
@@ -7504,6 +7860,7 @@ typedef struct {
 #define GFXMMU_LUT354L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT354L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT354L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT354L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT354L_EN_B_0X1     (0x1U<<0U)
 
@@ -7519,6 +7876,7 @@ typedef struct {
 #define GFXMMU_LUT355L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT355L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT355L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT355L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT355L_EN_B_0X1     (0x1U<<0U)
 
@@ -7534,6 +7892,7 @@ typedef struct {
 #define GFXMMU_LUT356L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT356L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT356L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT356L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT356L_EN_B_0X1     (0x1U<<0U)
 
@@ -7549,6 +7908,7 @@ typedef struct {
 #define GFXMMU_LUT357L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT357L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT357L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT357L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT357L_EN_B_0X1     (0x1U<<0U)
 
@@ -7564,6 +7924,7 @@ typedef struct {
 #define GFXMMU_LUT358L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT358L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT358L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT358L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT358L_EN_B_0X1     (0x1U<<0U)
 
@@ -7579,6 +7940,7 @@ typedef struct {
 #define GFXMMU_LUT359L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT359L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT359L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT359L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT359L_EN_B_0X1     (0x1U<<0U)
 
@@ -7594,6 +7956,7 @@ typedef struct {
 #define GFXMMU_LUT360L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT360L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT360L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT360L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT360L_EN_B_0X1     (0x1U<<0U)
 
@@ -7609,6 +7972,7 @@ typedef struct {
 #define GFXMMU_LUT361L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT361L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT361L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT361L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT361L_EN_B_0X1     (0x1U<<0U)
 
@@ -7624,6 +7988,7 @@ typedef struct {
 #define GFXMMU_LUT362L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT362L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT362L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT362L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT362L_EN_B_0X1     (0x1U<<0U)
 
@@ -7639,6 +8004,7 @@ typedef struct {
 #define GFXMMU_LUT363L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT363L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT363L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT363L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT363L_EN_B_0X1     (0x1U<<0U)
 
@@ -7654,6 +8020,7 @@ typedef struct {
 #define GFXMMU_LUT364L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT364L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT364L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT364L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT364L_EN_B_0X1     (0x1U<<0U)
 
@@ -7669,6 +8036,7 @@ typedef struct {
 #define GFXMMU_LUT365L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT365L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT365L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT365L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT365L_EN_B_0X1     (0x1U<<0U)
 
@@ -7684,6 +8052,7 @@ typedef struct {
 #define GFXMMU_LUT366L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT366L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT366L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT366L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT366L_EN_B_0X1     (0x1U<<0U)
 
@@ -7699,6 +8068,7 @@ typedef struct {
 #define GFXMMU_LUT367L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT367L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT367L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT367L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT367L_EN_B_0X1     (0x1U<<0U)
 
@@ -7714,6 +8084,7 @@ typedef struct {
 #define GFXMMU_LUT368L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT368L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT368L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT368L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT368L_EN_B_0X1     (0x1U<<0U)
 
@@ -7729,6 +8100,7 @@ typedef struct {
 #define GFXMMU_LUT369L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT369L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT369L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT369L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT369L_EN_B_0X1     (0x1U<<0U)
 
@@ -7744,6 +8116,7 @@ typedef struct {
 #define GFXMMU_LUT370L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT370L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT370L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT370L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT370L_EN_B_0X1     (0x1U<<0U)
 
@@ -7759,6 +8132,7 @@ typedef struct {
 #define GFXMMU_LUT371L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT371L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT371L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT371L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT371L_EN_B_0X1     (0x1U<<0U)
 
@@ -7774,6 +8148,7 @@ typedef struct {
 #define GFXMMU_LUT372L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT372L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT372L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT372L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT372L_EN_B_0X1     (0x1U<<0U)
 
@@ -7789,6 +8164,7 @@ typedef struct {
 #define GFXMMU_LUT373L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT373L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT373L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT373L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT373L_EN_B_0X1     (0x1U<<0U)
 
@@ -7804,6 +8180,7 @@ typedef struct {
 #define GFXMMU_LUT374L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT374L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT374L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT374L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT374L_EN_B_0X1     (0x1U<<0U)
 
@@ -7819,6 +8196,7 @@ typedef struct {
 #define GFXMMU_LUT375L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT375L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT375L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT375L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT375L_EN_B_0X1     (0x1U<<0U)
 
@@ -7834,6 +8212,7 @@ typedef struct {
 #define GFXMMU_LUT376L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT376L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT376L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT376L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT376L_EN_B_0X1     (0x1U<<0U)
 
@@ -7849,6 +8228,7 @@ typedef struct {
 #define GFXMMU_LUT377L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT377L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT377L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT377L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT377L_EN_B_0X1     (0x1U<<0U)
 
@@ -7864,6 +8244,7 @@ typedef struct {
 #define GFXMMU_LUT378L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT378L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT378L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT378L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT378L_EN_B_0X1     (0x1U<<0U)
 
@@ -7879,6 +8260,7 @@ typedef struct {
 #define GFXMMU_LUT379L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT379L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT379L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT379L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT379L_EN_B_0X1     (0x1U<<0U)
 
@@ -7894,6 +8276,7 @@ typedef struct {
 #define GFXMMU_LUT380L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT380L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT380L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT380L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT380L_EN_B_0X1     (0x1U<<0U)
 
@@ -7909,6 +8292,7 @@ typedef struct {
 #define GFXMMU_LUT381L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT381L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT381L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT381L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT381L_EN_B_0X1     (0x1U<<0U)
 
@@ -7924,6 +8308,7 @@ typedef struct {
 #define GFXMMU_LUT382L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT382L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT382L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT382L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT382L_EN_B_0X1     (0x1U<<0U)
 
@@ -7939,6 +8324,7 @@ typedef struct {
 #define GFXMMU_LUT383L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT383L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT383L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT383L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT383L_EN_B_0X1     (0x1U<<0U)
 
@@ -7954,6 +8340,7 @@ typedef struct {
 #define GFXMMU_LUT384L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT384L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT384L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT384L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT384L_EN_B_0X1     (0x1U<<0U)
 
@@ -7969,6 +8356,7 @@ typedef struct {
 #define GFXMMU_LUT385L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT385L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT385L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT385L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT385L_EN_B_0X1     (0x1U<<0U)
 
@@ -7984,6 +8372,7 @@ typedef struct {
 #define GFXMMU_LUT386L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT386L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT386L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT386L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT386L_EN_B_0X1     (0x1U<<0U)
 
@@ -7999,6 +8388,7 @@ typedef struct {
 #define GFXMMU_LUT387L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT387L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT387L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT387L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT387L_EN_B_0X1     (0x1U<<0U)
 
@@ -8014,6 +8404,7 @@ typedef struct {
 #define GFXMMU_LUT388L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT388L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT388L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT388L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT388L_EN_B_0X1     (0x1U<<0U)
 
@@ -8029,6 +8420,7 @@ typedef struct {
 #define GFXMMU_LUT389L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT389L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT389L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT389L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT389L_EN_B_0X1     (0x1U<<0U)
 
@@ -8044,6 +8436,7 @@ typedef struct {
 #define GFXMMU_LUT390L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT390L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT390L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT390L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT390L_EN_B_0X1     (0x1U<<0U)
 
@@ -8059,6 +8452,7 @@ typedef struct {
 #define GFXMMU_LUT391L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT391L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT391L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT391L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT391L_EN_B_0X1     (0x1U<<0U)
 
@@ -8074,6 +8468,7 @@ typedef struct {
 #define GFXMMU_LUT392L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT392L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT392L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT392L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT392L_EN_B_0X1     (0x1U<<0U)
 
@@ -8089,6 +8484,7 @@ typedef struct {
 #define GFXMMU_LUT393L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT393L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT393L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT393L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT393L_EN_B_0X1     (0x1U<<0U)
 
@@ -8104,6 +8500,7 @@ typedef struct {
 #define GFXMMU_LUT394L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT394L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT394L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT394L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT394L_EN_B_0X1     (0x1U<<0U)
 
@@ -8119,6 +8516,7 @@ typedef struct {
 #define GFXMMU_LUT395L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT395L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT395L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT395L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT395L_EN_B_0X1     (0x1U<<0U)
 
@@ -8134,6 +8532,7 @@ typedef struct {
 #define GFXMMU_LUT396L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT396L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT396L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT396L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT396L_EN_B_0X1     (0x1U<<0U)
 
@@ -8149,6 +8548,7 @@ typedef struct {
 #define GFXMMU_LUT397L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT397L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT397L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT397L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT397L_EN_B_0X1     (0x1U<<0U)
 
@@ -8164,6 +8564,7 @@ typedef struct {
 #define GFXMMU_LUT398L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT398L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT398L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT398L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT398L_EN_B_0X1     (0x1U<<0U)
 
@@ -8179,6 +8580,7 @@ typedef struct {
 #define GFXMMU_LUT399L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT399L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT399L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT399L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT399L_EN_B_0X1     (0x1U<<0U)
 
@@ -8194,6 +8596,7 @@ typedef struct {
 #define GFXMMU_LUT400L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT400L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT400L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT400L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT400L_EN_B_0X1     (0x1U<<0U)
 
@@ -8209,6 +8612,7 @@ typedef struct {
 #define GFXMMU_LUT401L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT401L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT401L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT401L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT401L_EN_B_0X1     (0x1U<<0U)
 
@@ -8224,6 +8628,7 @@ typedef struct {
 #define GFXMMU_LUT402L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT402L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT402L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT402L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT402L_EN_B_0X1     (0x1U<<0U)
 
@@ -8239,6 +8644,7 @@ typedef struct {
 #define GFXMMU_LUT403L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT403L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT403L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT403L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT403L_EN_B_0X1     (0x1U<<0U)
 
@@ -8254,6 +8660,7 @@ typedef struct {
 #define GFXMMU_LUT404L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT404L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT404L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT404L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT404L_EN_B_0X1     (0x1U<<0U)
 
@@ -8269,6 +8676,7 @@ typedef struct {
 #define GFXMMU_LUT405L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT405L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT405L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT405L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT405L_EN_B_0X1     (0x1U<<0U)
 
@@ -8284,6 +8692,7 @@ typedef struct {
 #define GFXMMU_LUT406L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT406L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT406L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT406L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT406L_EN_B_0X1     (0x1U<<0U)
 
@@ -8299,6 +8708,7 @@ typedef struct {
 #define GFXMMU_LUT407L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT407L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT407L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT407L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT407L_EN_B_0X1     (0x1U<<0U)
 
@@ -8314,6 +8724,7 @@ typedef struct {
 #define GFXMMU_LUT408L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT408L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT408L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT408L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT408L_EN_B_0X1     (0x1U<<0U)
 
@@ -8329,6 +8740,7 @@ typedef struct {
 #define GFXMMU_LUT409L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT409L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT409L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT409L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT409L_EN_B_0X1     (0x1U<<0U)
 
@@ -8344,6 +8756,7 @@ typedef struct {
 #define GFXMMU_LUT410L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT410L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT410L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT410L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT410L_EN_B_0X1     (0x1U<<0U)
 
@@ -8359,6 +8772,7 @@ typedef struct {
 #define GFXMMU_LUT411L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT411L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT411L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT411L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT411L_EN_B_0X1     (0x1U<<0U)
 
@@ -8374,6 +8788,7 @@ typedef struct {
 #define GFXMMU_LUT412L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT412L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT412L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT412L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT412L_EN_B_0X1     (0x1U<<0U)
 
@@ -8389,6 +8804,7 @@ typedef struct {
 #define GFXMMU_LUT413L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT413L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT413L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT413L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT413L_EN_B_0X1     (0x1U<<0U)
 
@@ -8404,6 +8820,7 @@ typedef struct {
 #define GFXMMU_LUT414L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT414L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT414L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT414L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT414L_EN_B_0X1     (0x1U<<0U)
 
@@ -8419,6 +8836,7 @@ typedef struct {
 #define GFXMMU_LUT415L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT415L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT415L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT415L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT415L_EN_B_0X1     (0x1U<<0U)
 
@@ -8434,6 +8852,7 @@ typedef struct {
 #define GFXMMU_LUT416L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT416L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT416L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT416L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT416L_EN_B_0X1     (0x1U<<0U)
 
@@ -8449,6 +8868,7 @@ typedef struct {
 #define GFXMMU_LUT417L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT417L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT417L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT417L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT417L_EN_B_0X1     (0x1U<<0U)
 
@@ -8464,6 +8884,7 @@ typedef struct {
 #define GFXMMU_LUT418L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT418L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT418L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT418L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT418L_EN_B_0X1     (0x1U<<0U)
 
@@ -8479,6 +8900,7 @@ typedef struct {
 #define GFXMMU_LUT419L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT419L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT419L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT419L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT419L_EN_B_0X1     (0x1U<<0U)
 
@@ -8494,6 +8916,7 @@ typedef struct {
 #define GFXMMU_LUT420L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT420L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT420L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT420L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT420L_EN_B_0X1     (0x1U<<0U)
 
@@ -8509,6 +8932,7 @@ typedef struct {
 #define GFXMMU_LUT421L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT421L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT421L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT421L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT421L_EN_B_0X1     (0x1U<<0U)
 
@@ -8524,6 +8948,7 @@ typedef struct {
 #define GFXMMU_LUT422L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT422L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT422L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT422L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT422L_EN_B_0X1     (0x1U<<0U)
 
@@ -8539,6 +8964,7 @@ typedef struct {
 #define GFXMMU_LUT423L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT423L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT423L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT423L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT423L_EN_B_0X1     (0x1U<<0U)
 
@@ -8554,6 +8980,7 @@ typedef struct {
 #define GFXMMU_LUT424L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT424L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT424L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT424L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT424L_EN_B_0X1     (0x1U<<0U)
 
@@ -8569,6 +8996,7 @@ typedef struct {
 #define GFXMMU_LUT425L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT425L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT425L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT425L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT425L_EN_B_0X1     (0x1U<<0U)
 
@@ -8584,6 +9012,7 @@ typedef struct {
 #define GFXMMU_LUT426L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT426L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT426L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT426L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT426L_EN_B_0X1     (0x1U<<0U)
 
@@ -8599,6 +9028,7 @@ typedef struct {
 #define GFXMMU_LUT427L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT427L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT427L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT427L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT427L_EN_B_0X1     (0x1U<<0U)
 
@@ -8614,6 +9044,7 @@ typedef struct {
 #define GFXMMU_LUT428L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT428L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT428L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT428L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT428L_EN_B_0X1     (0x1U<<0U)
 
@@ -8629,6 +9060,7 @@ typedef struct {
 #define GFXMMU_LUT429L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT429L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT429L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT429L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT429L_EN_B_0X1     (0x1U<<0U)
 
@@ -8644,6 +9076,7 @@ typedef struct {
 #define GFXMMU_LUT430L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT430L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT430L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT430L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT430L_EN_B_0X1     (0x1U<<0U)
 
@@ -8659,6 +9092,7 @@ typedef struct {
 #define GFXMMU_LUT431L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT431L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT431L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT431L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT431L_EN_B_0X1     (0x1U<<0U)
 
@@ -8674,6 +9108,7 @@ typedef struct {
 #define GFXMMU_LUT432L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT432L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT432L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT432L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT432L_EN_B_0X1     (0x1U<<0U)
 
@@ -8689,6 +9124,7 @@ typedef struct {
 #define GFXMMU_LUT433L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT433L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT433L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT433L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT433L_EN_B_0X1     (0x1U<<0U)
 
@@ -8704,6 +9140,7 @@ typedef struct {
 #define GFXMMU_LUT434L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT434L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT434L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT434L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT434L_EN_B_0X1     (0x1U<<0U)
 
@@ -8719,6 +9156,7 @@ typedef struct {
 #define GFXMMU_LUT435L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT435L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT435L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT435L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT435L_EN_B_0X1     (0x1U<<0U)
 
@@ -8734,6 +9172,7 @@ typedef struct {
 #define GFXMMU_LUT436L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT436L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT436L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT436L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT436L_EN_B_0X1     (0x1U<<0U)
 
@@ -8749,6 +9188,7 @@ typedef struct {
 #define GFXMMU_LUT437L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT437L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT437L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT437L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT437L_EN_B_0X1     (0x1U<<0U)
 
@@ -8764,6 +9204,7 @@ typedef struct {
 #define GFXMMU_LUT438L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT438L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT438L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT438L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT438L_EN_B_0X1     (0x1U<<0U)
 
@@ -8779,6 +9220,7 @@ typedef struct {
 #define GFXMMU_LUT439L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT439L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT439L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT439L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT439L_EN_B_0X1     (0x1U<<0U)
 
@@ -8794,6 +9236,7 @@ typedef struct {
 #define GFXMMU_LUT440L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT440L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT440L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT440L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT440L_EN_B_0X1     (0x1U<<0U)
 
@@ -8809,6 +9252,7 @@ typedef struct {
 #define GFXMMU_LUT441L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT441L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT441L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT441L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT441L_EN_B_0X1     (0x1U<<0U)
 
@@ -8824,6 +9268,7 @@ typedef struct {
 #define GFXMMU_LUT442L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT442L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT442L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT442L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT442L_EN_B_0X1     (0x1U<<0U)
 
@@ -8839,6 +9284,7 @@ typedef struct {
 #define GFXMMU_LUT443L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT443L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT443L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT443L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT443L_EN_B_0X1     (0x1U<<0U)
 
@@ -8854,6 +9300,7 @@ typedef struct {
 #define GFXMMU_LUT444L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT444L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT444L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT444L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT444L_EN_B_0X1     (0x1U<<0U)
 
@@ -8869,6 +9316,7 @@ typedef struct {
 #define GFXMMU_LUT445L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT445L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT445L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT445L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT445L_EN_B_0X1     (0x1U<<0U)
 
@@ -8884,6 +9332,7 @@ typedef struct {
 #define GFXMMU_LUT446L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT446L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT446L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT446L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT446L_EN_B_0X1     (0x1U<<0U)
 
@@ -8899,6 +9348,7 @@ typedef struct {
 #define GFXMMU_LUT447L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT447L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT447L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT447L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT447L_EN_B_0X1     (0x1U<<0U)
 
@@ -8914,6 +9364,7 @@ typedef struct {
 #define GFXMMU_LUT448L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT448L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT448L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT448L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT448L_EN_B_0X1     (0x1U<<0U)
 
@@ -8929,6 +9380,7 @@ typedef struct {
 #define GFXMMU_LUT449L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT449L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT449L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT449L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT449L_EN_B_0X1     (0x1U<<0U)
 
@@ -8944,6 +9396,7 @@ typedef struct {
 #define GFXMMU_LUT450L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT450L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT450L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT450L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT450L_EN_B_0X1     (0x1U<<0U)
 
@@ -8959,6 +9412,7 @@ typedef struct {
 #define GFXMMU_LUT451L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT451L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT451L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT451L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT451L_EN_B_0X1     (0x1U<<0U)
 
@@ -8974,6 +9428,7 @@ typedef struct {
 #define GFXMMU_LUT452L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT452L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT452L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT452L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT452L_EN_B_0X1     (0x1U<<0U)
 
@@ -8989,6 +9444,7 @@ typedef struct {
 #define GFXMMU_LUT453L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT453L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT453L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT453L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT453L_EN_B_0X1     (0x1U<<0U)
 
@@ -9004,6 +9460,7 @@ typedef struct {
 #define GFXMMU_LUT454L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT454L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT454L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT454L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT454L_EN_B_0X1     (0x1U<<0U)
 
@@ -9019,6 +9476,7 @@ typedef struct {
 #define GFXMMU_LUT455L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT455L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT455L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT455L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT455L_EN_B_0X1     (0x1U<<0U)
 
@@ -9034,6 +9492,7 @@ typedef struct {
 #define GFXMMU_LUT456L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT456L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT456L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT456L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT456L_EN_B_0X1     (0x1U<<0U)
 
@@ -9049,6 +9508,7 @@ typedef struct {
 #define GFXMMU_LUT457L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT457L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT457L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT457L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT457L_EN_B_0X1     (0x1U<<0U)
 
@@ -9064,6 +9524,7 @@ typedef struct {
 #define GFXMMU_LUT458L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT458L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT458L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT458L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT458L_EN_B_0X1     (0x1U<<0U)
 
@@ -9079,6 +9540,7 @@ typedef struct {
 #define GFXMMU_LUT459L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT459L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT459L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT459L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT459L_EN_B_0X1     (0x1U<<0U)
 
@@ -9094,6 +9556,7 @@ typedef struct {
 #define GFXMMU_LUT460L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT460L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT460L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT460L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT460L_EN_B_0X1     (0x1U<<0U)
 
@@ -9109,6 +9572,7 @@ typedef struct {
 #define GFXMMU_LUT461L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT461L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT461L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT461L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT461L_EN_B_0X1     (0x1U<<0U)
 
@@ -9124,6 +9588,7 @@ typedef struct {
 #define GFXMMU_LUT462L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT462L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT462L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT462L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT462L_EN_B_0X1     (0x1U<<0U)
 
@@ -9139,6 +9604,7 @@ typedef struct {
 #define GFXMMU_LUT463L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT463L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT463L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT463L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT463L_EN_B_0X1     (0x1U<<0U)
 
@@ -9154,6 +9620,7 @@ typedef struct {
 #define GFXMMU_LUT464L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT464L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT464L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT464L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT464L_EN_B_0X1     (0x1U<<0U)
 
@@ -9169,6 +9636,7 @@ typedef struct {
 #define GFXMMU_LUT465L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT465L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT465L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT465L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT465L_EN_B_0X1     (0x1U<<0U)
 
@@ -9184,6 +9652,7 @@ typedef struct {
 #define GFXMMU_LUT466L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT466L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT466L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT466L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT466L_EN_B_0X1     (0x1U<<0U)
 
@@ -9199,6 +9668,7 @@ typedef struct {
 #define GFXMMU_LUT467L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT467L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT467L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT467L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT467L_EN_B_0X1     (0x1U<<0U)
 
@@ -9214,6 +9684,7 @@ typedef struct {
 #define GFXMMU_LUT468L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT468L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT468L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT468L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT468L_EN_B_0X1     (0x1U<<0U)
 
@@ -9229,6 +9700,7 @@ typedef struct {
 #define GFXMMU_LUT469L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT469L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT469L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT469L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT469L_EN_B_0X1     (0x1U<<0U)
 
@@ -9244,6 +9716,7 @@ typedef struct {
 #define GFXMMU_LUT470L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT470L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT470L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT470L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT470L_EN_B_0X1     (0x1U<<0U)
 
@@ -9259,6 +9732,7 @@ typedef struct {
 #define GFXMMU_LUT471L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT471L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT471L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT471L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT471L_EN_B_0X1     (0x1U<<0U)
 
@@ -9274,6 +9748,7 @@ typedef struct {
 #define GFXMMU_LUT472L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT472L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT472L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT472L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT472L_EN_B_0X1     (0x1U<<0U)
 
@@ -9289,6 +9764,7 @@ typedef struct {
 #define GFXMMU_LUT473L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT473L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT473L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT473L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT473L_EN_B_0X1     (0x1U<<0U)
 
@@ -9304,6 +9780,7 @@ typedef struct {
 #define GFXMMU_LUT474L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT474L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT474L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT474L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT474L_EN_B_0X1     (0x1U<<0U)
 
@@ -9319,6 +9796,7 @@ typedef struct {
 #define GFXMMU_LUT475L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT475L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT475L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT475L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT475L_EN_B_0X1     (0x1U<<0U)
 
@@ -9334,6 +9812,7 @@ typedef struct {
 #define GFXMMU_LUT476L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT476L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT476L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT476L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT476L_EN_B_0X1     (0x1U<<0U)
 
@@ -9349,6 +9828,7 @@ typedef struct {
 #define GFXMMU_LUT477L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT477L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT477L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT477L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT477L_EN_B_0X1     (0x1U<<0U)
 
@@ -9364,6 +9844,7 @@ typedef struct {
 #define GFXMMU_LUT478L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT478L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT478L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT478L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT478L_EN_B_0X1     (0x1U<<0U)
 
@@ -9379,6 +9860,7 @@ typedef struct {
 #define GFXMMU_LUT479L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT479L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT479L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT479L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT479L_EN_B_0X1     (0x1U<<0U)
 
@@ -9394,6 +9876,7 @@ typedef struct {
 #define GFXMMU_LUT480L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT480L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT480L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT480L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT480L_EN_B_0X1     (0x1U<<0U)
 
@@ -9409,6 +9892,7 @@ typedef struct {
 #define GFXMMU_LUT481L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT481L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT481L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT481L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT481L_EN_B_0X1     (0x1U<<0U)
 
@@ -9424,6 +9908,7 @@ typedef struct {
 #define GFXMMU_LUT482L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT482L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT482L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT482L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT482L_EN_B_0X1     (0x1U<<0U)
 
@@ -9439,6 +9924,7 @@ typedef struct {
 #define GFXMMU_LUT483L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT483L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT483L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT483L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT483L_EN_B_0X1     (0x1U<<0U)
 
@@ -9454,6 +9940,7 @@ typedef struct {
 #define GFXMMU_LUT484L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT484L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT484L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT484L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT484L_EN_B_0X1     (0x1U<<0U)
 
@@ -9469,6 +9956,7 @@ typedef struct {
 #define GFXMMU_LUT485L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT485L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT485L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT485L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT485L_EN_B_0X1     (0x1U<<0U)
 
@@ -9484,6 +9972,7 @@ typedef struct {
 #define GFXMMU_LUT486L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT486L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT486L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT486L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT486L_EN_B_0X1     (0x1U<<0U)
 
@@ -9499,6 +9988,7 @@ typedef struct {
 #define GFXMMU_LUT487L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT487L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT487L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT487L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT487L_EN_B_0X1     (0x1U<<0U)
 
@@ -9514,6 +10004,7 @@ typedef struct {
 #define GFXMMU_LUT488L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT488L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT488L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT488L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT488L_EN_B_0X1     (0x1U<<0U)
 
@@ -9529,6 +10020,7 @@ typedef struct {
 #define GFXMMU_LUT489L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT489L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT489L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT489L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT489L_EN_B_0X1     (0x1U<<0U)
 
@@ -9544,6 +10036,7 @@ typedef struct {
 #define GFXMMU_LUT490L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT490L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT490L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT490L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT490L_EN_B_0X1     (0x1U<<0U)
 
@@ -9559,6 +10052,7 @@ typedef struct {
 #define GFXMMU_LUT491L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT491L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT491L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT491L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT491L_EN_B_0X1     (0x1U<<0U)
 
@@ -9574,6 +10068,7 @@ typedef struct {
 #define GFXMMU_LUT492L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT492L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT492L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT492L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT492L_EN_B_0X1     (0x1U<<0U)
 
@@ -9589,6 +10084,7 @@ typedef struct {
 #define GFXMMU_LUT493L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT493L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT493L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT493L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT493L_EN_B_0X1     (0x1U<<0U)
 
@@ -9604,6 +10100,7 @@ typedef struct {
 #define GFXMMU_LUT494L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT494L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT494L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT494L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT494L_EN_B_0X1     (0x1U<<0U)
 
@@ -9619,6 +10116,7 @@ typedef struct {
 #define GFXMMU_LUT495L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT495L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT495L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT495L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT495L_EN_B_0X1     (0x1U<<0U)
 
@@ -9634,6 +10132,7 @@ typedef struct {
 #define GFXMMU_LUT496L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT496L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT496L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT496L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT496L_EN_B_0X1     (0x1U<<0U)
 
@@ -9649,6 +10148,7 @@ typedef struct {
 #define GFXMMU_LUT497L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT497L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT497L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT497L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT497L_EN_B_0X1     (0x1U<<0U)
 
@@ -9664,6 +10164,7 @@ typedef struct {
 #define GFXMMU_LUT498L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT498L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT498L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT498L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT498L_EN_B_0X1     (0x1U<<0U)
 
@@ -9679,6 +10180,7 @@ typedef struct {
 #define GFXMMU_LUT499L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT499L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT499L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT499L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT499L_EN_B_0X1     (0x1U<<0U)
 
@@ -9694,6 +10196,7 @@ typedef struct {
 #define GFXMMU_LUT500L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT500L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT500L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT500L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT500L_EN_B_0X1     (0x1U<<0U)
 
@@ -9709,6 +10212,7 @@ typedef struct {
 #define GFXMMU_LUT501L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT501L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT501L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT501L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT501L_EN_B_0X1     (0x1U<<0U)
 
@@ -9724,6 +10228,7 @@ typedef struct {
 #define GFXMMU_LUT502L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT502L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT502L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT502L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT502L_EN_B_0X1     (0x1U<<0U)
 
@@ -9739,6 +10244,7 @@ typedef struct {
 #define GFXMMU_LUT503L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT503L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT503L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT503L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT503L_EN_B_0X1     (0x1U<<0U)
 
@@ -9754,6 +10260,7 @@ typedef struct {
 #define GFXMMU_LUT504L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT504L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT504L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT504L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT504L_EN_B_0X1     (0x1U<<0U)
 
@@ -9769,6 +10276,7 @@ typedef struct {
 #define GFXMMU_LUT505L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT505L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT505L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT505L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT505L_EN_B_0X1     (0x1U<<0U)
 
@@ -9784,6 +10292,7 @@ typedef struct {
 #define GFXMMU_LUT506L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT506L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT506L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT506L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT506L_EN_B_0X1     (0x1U<<0U)
 
@@ -9799,6 +10308,7 @@ typedef struct {
 #define GFXMMU_LUT507L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT507L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT507L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT507L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT507L_EN_B_0X1     (0x1U<<0U)
 
@@ -9814,6 +10324,7 @@ typedef struct {
 #define GFXMMU_LUT508L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT508L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT508L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT508L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT508L_EN_B_0X1     (0x1U<<0U)
 
@@ -9829,6 +10340,7 @@ typedef struct {
 #define GFXMMU_LUT509L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT509L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT509L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT509L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT509L_EN_B_0X1     (0x1U<<0U)
 
@@ -9844,6 +10356,7 @@ typedef struct {
 #define GFXMMU_LUT510L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT510L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT510L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT510L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT510L_EN_B_0X1     (0x1U<<0U)
 
@@ -9859,6 +10372,7 @@ typedef struct {
 #define GFXMMU_LUT511L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT511L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT511L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT511L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT511L_EN_B_0X1     (0x1U<<0U)
 
@@ -9874,6 +10388,7 @@ typedef struct {
 #define GFXMMU_LUT512L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT512L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT512L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT512L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT512L_EN_B_0X1     (0x1U<<0U)
 
@@ -9889,6 +10404,7 @@ typedef struct {
 #define GFXMMU_LUT513L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT513L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT513L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT513L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT513L_EN_B_0X1     (0x1U<<0U)
 
@@ -9904,6 +10420,7 @@ typedef struct {
 #define GFXMMU_LUT514L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT514L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT514L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT514L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT514L_EN_B_0X1     (0x1U<<0U)
 
@@ -9919,6 +10436,7 @@ typedef struct {
 #define GFXMMU_LUT515L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT515L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT515L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT515L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT515L_EN_B_0X1     (0x1U<<0U)
 
@@ -9934,6 +10452,7 @@ typedef struct {
 #define GFXMMU_LUT516L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT516L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT516L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT516L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT516L_EN_B_0X1     (0x1U<<0U)
 
@@ -9949,6 +10468,7 @@ typedef struct {
 #define GFXMMU_LUT517L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT517L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT517L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT517L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT517L_EN_B_0X1     (0x1U<<0U)
 
@@ -9964,6 +10484,7 @@ typedef struct {
 #define GFXMMU_LUT518L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT518L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT518L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT518L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT518L_EN_B_0X1     (0x1U<<0U)
 
@@ -9979,6 +10500,7 @@ typedef struct {
 #define GFXMMU_LUT519L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT519L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT519L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT519L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT519L_EN_B_0X1     (0x1U<<0U)
 
@@ -9994,6 +10516,7 @@ typedef struct {
 #define GFXMMU_LUT520L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT520L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT520L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT520L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT520L_EN_B_0X1     (0x1U<<0U)
 
@@ -10009,6 +10532,7 @@ typedef struct {
 #define GFXMMU_LUT521L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT521L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT521L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT521L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT521L_EN_B_0X1     (0x1U<<0U)
 
@@ -10024,6 +10548,7 @@ typedef struct {
 #define GFXMMU_LUT522L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT522L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT522L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT522L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT522L_EN_B_0X1     (0x1U<<0U)
 
@@ -10039,6 +10564,7 @@ typedef struct {
 #define GFXMMU_LUT523L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT523L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT523L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT523L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT523L_EN_B_0X1     (0x1U<<0U)
 
@@ -10054,6 +10580,7 @@ typedef struct {
 #define GFXMMU_LUT524L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT524L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT524L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT524L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT524L_EN_B_0X1     (0x1U<<0U)
 
@@ -10069,6 +10596,7 @@ typedef struct {
 #define GFXMMU_LUT525L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT525L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT525L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT525L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT525L_EN_B_0X1     (0x1U<<0U)
 
@@ -10084,6 +10612,7 @@ typedef struct {
 #define GFXMMU_LUT526L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT526L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT526L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT526L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT526L_EN_B_0X1     (0x1U<<0U)
 
@@ -10099,6 +10628,7 @@ typedef struct {
 #define GFXMMU_LUT527L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT527L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT527L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT527L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT527L_EN_B_0X1     (0x1U<<0U)
 
@@ -10114,6 +10644,7 @@ typedef struct {
 #define GFXMMU_LUT528L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT528L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT528L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT528L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT528L_EN_B_0X1     (0x1U<<0U)
 
@@ -10129,6 +10660,7 @@ typedef struct {
 #define GFXMMU_LUT529L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT529L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT529L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT529L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT529L_EN_B_0X1     (0x1U<<0U)
 
@@ -10144,6 +10676,7 @@ typedef struct {
 #define GFXMMU_LUT530L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT530L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT530L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT530L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT530L_EN_B_0X1     (0x1U<<0U)
 
@@ -10159,6 +10692,7 @@ typedef struct {
 #define GFXMMU_LUT531L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT531L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT531L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT531L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT531L_EN_B_0X1     (0x1U<<0U)
 
@@ -10174,6 +10708,7 @@ typedef struct {
 #define GFXMMU_LUT532L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT532L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT532L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT532L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT532L_EN_B_0X1     (0x1U<<0U)
 
@@ -10189,6 +10724,7 @@ typedef struct {
 #define GFXMMU_LUT533L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT533L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT533L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT533L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT533L_EN_B_0X1     (0x1U<<0U)
 
@@ -10204,6 +10740,7 @@ typedef struct {
 #define GFXMMU_LUT534L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT534L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT534L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT534L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT534L_EN_B_0X1     (0x1U<<0U)
 
@@ -10219,6 +10756,7 @@ typedef struct {
 #define GFXMMU_LUT535L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT535L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT535L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT535L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT535L_EN_B_0X1     (0x1U<<0U)
 
@@ -10234,6 +10772,7 @@ typedef struct {
 #define GFXMMU_LUT536L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT536L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT536L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT536L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT536L_EN_B_0X1     (0x1U<<0U)
 
@@ -10249,6 +10788,7 @@ typedef struct {
 #define GFXMMU_LUT537L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT537L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT537L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT537L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT537L_EN_B_0X1     (0x1U<<0U)
 
@@ -10264,6 +10804,7 @@ typedef struct {
 #define GFXMMU_LUT538L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT538L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT538L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT538L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT538L_EN_B_0X1     (0x1U<<0U)
 
@@ -10279,6 +10820,7 @@ typedef struct {
 #define GFXMMU_LUT539L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT539L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT539L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT539L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT539L_EN_B_0X1     (0x1U<<0U)
 
@@ -10294,6 +10836,7 @@ typedef struct {
 #define GFXMMU_LUT540L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT540L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT540L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT540L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT540L_EN_B_0X1     (0x1U<<0U)
 
@@ -10309,6 +10852,7 @@ typedef struct {
 #define GFXMMU_LUT541L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT541L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT541L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT541L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT541L_EN_B_0X1     (0x1U<<0U)
 
@@ -10324,6 +10868,7 @@ typedef struct {
 #define GFXMMU_LUT542L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT542L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT542L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT542L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT542L_EN_B_0X1     (0x1U<<0U)
 
@@ -10339,6 +10884,7 @@ typedef struct {
 #define GFXMMU_LUT543L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT543L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT543L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT543L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT543L_EN_B_0X1     (0x1U<<0U)
 
@@ -10354,6 +10900,7 @@ typedef struct {
 #define GFXMMU_LUT544L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT544L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT544L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT544L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT544L_EN_B_0X1     (0x1U<<0U)
 
@@ -10369,6 +10916,7 @@ typedef struct {
 #define GFXMMU_LUT545L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT545L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT545L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT545L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT545L_EN_B_0X1     (0x1U<<0U)
 
@@ -10384,6 +10932,7 @@ typedef struct {
 #define GFXMMU_LUT546L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT546L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT546L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT546L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT546L_EN_B_0X1     (0x1U<<0U)
 
@@ -10399,6 +10948,7 @@ typedef struct {
 #define GFXMMU_LUT547L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT547L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT547L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT547L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT547L_EN_B_0X1     (0x1U<<0U)
 
@@ -10414,6 +10964,7 @@ typedef struct {
 #define GFXMMU_LUT548L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT548L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT548L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT548L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT548L_EN_B_0X1     (0x1U<<0U)
 
@@ -10429,6 +10980,7 @@ typedef struct {
 #define GFXMMU_LUT549L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT549L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT549L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT549L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT549L_EN_B_0X1     (0x1U<<0U)
 
@@ -10444,6 +10996,7 @@ typedef struct {
 #define GFXMMU_LUT550L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT550L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT550L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT550L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT550L_EN_B_0X1     (0x1U<<0U)
 
@@ -10459,6 +11012,7 @@ typedef struct {
 #define GFXMMU_LUT551L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT551L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT551L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT551L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT551L_EN_B_0X1     (0x1U<<0U)
 
@@ -10474,6 +11028,7 @@ typedef struct {
 #define GFXMMU_LUT552L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT552L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT552L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT552L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT552L_EN_B_0X1     (0x1U<<0U)
 
@@ -10489,6 +11044,7 @@ typedef struct {
 #define GFXMMU_LUT553L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT553L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT553L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT553L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT553L_EN_B_0X1     (0x1U<<0U)
 
@@ -10504,6 +11060,7 @@ typedef struct {
 #define GFXMMU_LUT554L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT554L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT554L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT554L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT554L_EN_B_0X1     (0x1U<<0U)
 
@@ -10519,6 +11076,7 @@ typedef struct {
 #define GFXMMU_LUT555L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT555L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT555L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT555L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT555L_EN_B_0X1     (0x1U<<0U)
 
@@ -10534,6 +11092,7 @@ typedef struct {
 #define GFXMMU_LUT556L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT556L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT556L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT556L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT556L_EN_B_0X1     (0x1U<<0U)
 
@@ -10549,6 +11108,7 @@ typedef struct {
 #define GFXMMU_LUT557L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT557L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT557L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT557L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT557L_EN_B_0X1     (0x1U<<0U)
 
@@ -10564,6 +11124,7 @@ typedef struct {
 #define GFXMMU_LUT558L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT558L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT558L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT558L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT558L_EN_B_0X1     (0x1U<<0U)
 
@@ -10579,6 +11140,7 @@ typedef struct {
 #define GFXMMU_LUT559L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT559L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT559L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT559L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT559L_EN_B_0X1     (0x1U<<0U)
 
@@ -10594,6 +11156,7 @@ typedef struct {
 #define GFXMMU_LUT560L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT560L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT560L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT560L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT560L_EN_B_0X1     (0x1U<<0U)
 
@@ -10609,6 +11172,7 @@ typedef struct {
 #define GFXMMU_LUT561L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT561L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT561L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT561L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT561L_EN_B_0X1     (0x1U<<0U)
 
@@ -10624,6 +11188,7 @@ typedef struct {
 #define GFXMMU_LUT562L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT562L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT562L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT562L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT562L_EN_B_0X1     (0x1U<<0U)
 
@@ -10639,6 +11204,7 @@ typedef struct {
 #define GFXMMU_LUT563L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT563L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT563L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT563L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT563L_EN_B_0X1     (0x1U<<0U)
 
@@ -10654,6 +11220,7 @@ typedef struct {
 #define GFXMMU_LUT564L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT564L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT564L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT564L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT564L_EN_B_0X1     (0x1U<<0U)
 
@@ -10669,6 +11236,7 @@ typedef struct {
 #define GFXMMU_LUT565L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT565L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT565L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT565L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT565L_EN_B_0X1     (0x1U<<0U)
 
@@ -10684,6 +11252,7 @@ typedef struct {
 #define GFXMMU_LUT566L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT566L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT566L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT566L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT566L_EN_B_0X1     (0x1U<<0U)
 
@@ -10699,6 +11268,7 @@ typedef struct {
 #define GFXMMU_LUT567L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT567L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT567L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT567L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT567L_EN_B_0X1     (0x1U<<0U)
 
@@ -10714,6 +11284,7 @@ typedef struct {
 #define GFXMMU_LUT568L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT568L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT568L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT568L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT568L_EN_B_0X1     (0x1U<<0U)
 
@@ -10729,6 +11300,7 @@ typedef struct {
 #define GFXMMU_LUT569L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT569L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT569L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT569L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT569L_EN_B_0X1     (0x1U<<0U)
 
@@ -10744,6 +11316,7 @@ typedef struct {
 #define GFXMMU_LUT570L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT570L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT570L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT570L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT570L_EN_B_0X1     (0x1U<<0U)
 
@@ -10759,6 +11332,7 @@ typedef struct {
 #define GFXMMU_LUT571L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT571L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT571L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT571L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT571L_EN_B_0X1     (0x1U<<0U)
 
@@ -10774,6 +11348,7 @@ typedef struct {
 #define GFXMMU_LUT572L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT572L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT572L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT572L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT572L_EN_B_0X1     (0x1U<<0U)
 
@@ -10789,6 +11364,7 @@ typedef struct {
 #define GFXMMU_LUT573L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT573L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT573L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT573L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT573L_EN_B_0X1     (0x1U<<0U)
 
@@ -10804,6 +11380,7 @@ typedef struct {
 #define GFXMMU_LUT574L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT574L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT574L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT574L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT574L_EN_B_0X1     (0x1U<<0U)
 
@@ -10819,6 +11396,7 @@ typedef struct {
 #define GFXMMU_LUT575L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT575L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT575L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT575L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT575L_EN_B_0X1     (0x1U<<0U)
 
@@ -10834,6 +11412,7 @@ typedef struct {
 #define GFXMMU_LUT576L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT576L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT576L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT576L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT576L_EN_B_0X1     (0x1U<<0U)
 
@@ -10849,6 +11428,7 @@ typedef struct {
 #define GFXMMU_LUT577L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT577L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT577L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT577L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT577L_EN_B_0X1     (0x1U<<0U)
 
@@ -10864,6 +11444,7 @@ typedef struct {
 #define GFXMMU_LUT578L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT578L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT578L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT578L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT578L_EN_B_0X1     (0x1U<<0U)
 
@@ -10879,6 +11460,7 @@ typedef struct {
 #define GFXMMU_LUT579L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT579L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT579L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT579L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT579L_EN_B_0X1     (0x1U<<0U)
 
@@ -10894,6 +11476,7 @@ typedef struct {
 #define GFXMMU_LUT580L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT580L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT580L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT580L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT580L_EN_B_0X1     (0x1U<<0U)
 
@@ -10909,6 +11492,7 @@ typedef struct {
 #define GFXMMU_LUT581L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT581L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT581L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT581L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT581L_EN_B_0X1     (0x1U<<0U)
 
@@ -10924,6 +11508,7 @@ typedef struct {
 #define GFXMMU_LUT582L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT582L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT582L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT582L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT582L_EN_B_0X1     (0x1U<<0U)
 
@@ -10939,6 +11524,7 @@ typedef struct {
 #define GFXMMU_LUT583L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT583L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT583L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT583L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT583L_EN_B_0X1     (0x1U<<0U)
 
@@ -10954,6 +11540,7 @@ typedef struct {
 #define GFXMMU_LUT584L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT584L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT584L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT584L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT584L_EN_B_0X1     (0x1U<<0U)
 
@@ -10969,6 +11556,7 @@ typedef struct {
 #define GFXMMU_LUT585L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT585L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT585L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT585L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT585L_EN_B_0X1     (0x1U<<0U)
 
@@ -10984,6 +11572,7 @@ typedef struct {
 #define GFXMMU_LUT586L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT586L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT586L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT586L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT586L_EN_B_0X1     (0x1U<<0U)
 
@@ -10999,6 +11588,7 @@ typedef struct {
 #define GFXMMU_LUT587L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT587L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT587L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT587L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT587L_EN_B_0X1     (0x1U<<0U)
 
@@ -11014,6 +11604,7 @@ typedef struct {
 #define GFXMMU_LUT588L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT588L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT588L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT588L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT588L_EN_B_0X1     (0x1U<<0U)
 
@@ -11029,6 +11620,7 @@ typedef struct {
 #define GFXMMU_LUT589L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT589L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT589L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT589L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT589L_EN_B_0X1     (0x1U<<0U)
 
@@ -11044,6 +11636,7 @@ typedef struct {
 #define GFXMMU_LUT590L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT590L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT590L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT590L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT590L_EN_B_0X1     (0x1U<<0U)
 
@@ -11059,6 +11652,7 @@ typedef struct {
 #define GFXMMU_LUT591L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT591L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT591L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT591L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT591L_EN_B_0X1     (0x1U<<0U)
 
@@ -11074,6 +11668,7 @@ typedef struct {
 #define GFXMMU_LUT592L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT592L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT592L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT592L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT592L_EN_B_0X1     (0x1U<<0U)
 
@@ -11089,6 +11684,7 @@ typedef struct {
 #define GFXMMU_LUT593L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT593L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT593L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT593L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT593L_EN_B_0X1     (0x1U<<0U)
 
@@ -11104,6 +11700,7 @@ typedef struct {
 #define GFXMMU_LUT594L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT594L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT594L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT594L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT594L_EN_B_0X1     (0x1U<<0U)
 
@@ -11119,6 +11716,7 @@ typedef struct {
 #define GFXMMU_LUT595L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT595L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT595L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT595L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT595L_EN_B_0X1     (0x1U<<0U)
 
@@ -11134,6 +11732,7 @@ typedef struct {
 #define GFXMMU_LUT596L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT596L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT596L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT596L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT596L_EN_B_0X1     (0x1U<<0U)
 
@@ -11149,6 +11748,7 @@ typedef struct {
 #define GFXMMU_LUT597L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT597L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT597L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT597L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT597L_EN_B_0X1     (0x1U<<0U)
 
@@ -11164,6 +11764,7 @@ typedef struct {
 #define GFXMMU_LUT598L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT598L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT598L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT598L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT598L_EN_B_0X1     (0x1U<<0U)
 
@@ -11179,6 +11780,7 @@ typedef struct {
 #define GFXMMU_LUT599L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT599L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT599L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT599L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT599L_EN_B_0X1     (0x1U<<0U)
 
@@ -11194,6 +11796,7 @@ typedef struct {
 #define GFXMMU_LUT600L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT600L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT600L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT600L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT600L_EN_B_0X1     (0x1U<<0U)
 
@@ -11209,6 +11812,7 @@ typedef struct {
 #define GFXMMU_LUT601L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT601L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT601L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT601L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT601L_EN_B_0X1     (0x1U<<0U)
 
@@ -11224,6 +11828,7 @@ typedef struct {
 #define GFXMMU_LUT602L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT602L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT602L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT602L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT602L_EN_B_0X1     (0x1U<<0U)
 
@@ -11239,6 +11844,7 @@ typedef struct {
 #define GFXMMU_LUT603L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT603L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT603L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT603L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT603L_EN_B_0X1     (0x1U<<0U)
 
@@ -11254,6 +11860,7 @@ typedef struct {
 #define GFXMMU_LUT604L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT604L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT604L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT604L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT604L_EN_B_0X1     (0x1U<<0U)
 
@@ -11269,6 +11876,7 @@ typedef struct {
 #define GFXMMU_LUT605L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT605L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT605L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT605L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT605L_EN_B_0X1     (0x1U<<0U)
 
@@ -11284,6 +11892,7 @@ typedef struct {
 #define GFXMMU_LUT606L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT606L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT606L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT606L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT606L_EN_B_0X1     (0x1U<<0U)
 
@@ -11299,6 +11908,7 @@ typedef struct {
 #define GFXMMU_LUT607L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT607L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT607L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT607L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT607L_EN_B_0X1     (0x1U<<0U)
 
@@ -11314,6 +11924,7 @@ typedef struct {
 #define GFXMMU_LUT608L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT608L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT608L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT608L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT608L_EN_B_0X1     (0x1U<<0U)
 
@@ -11329,6 +11940,7 @@ typedef struct {
 #define GFXMMU_LUT609L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT609L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT609L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT609L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT609L_EN_B_0X1     (0x1U<<0U)
 
@@ -11344,6 +11956,7 @@ typedef struct {
 #define GFXMMU_LUT610L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT610L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT610L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT610L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT610L_EN_B_0X1     (0x1U<<0U)
 
@@ -11359,6 +11972,7 @@ typedef struct {
 #define GFXMMU_LUT611L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT611L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT611L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT611L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT611L_EN_B_0X1     (0x1U<<0U)
 
@@ -11374,6 +11988,7 @@ typedef struct {
 #define GFXMMU_LUT612L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT612L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT612L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT612L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT612L_EN_B_0X1     (0x1U<<0U)
 
@@ -11389,6 +12004,7 @@ typedef struct {
 #define GFXMMU_LUT613L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT613L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT613L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT613L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT613L_EN_B_0X1     (0x1U<<0U)
 
@@ -11404,6 +12020,7 @@ typedef struct {
 #define GFXMMU_LUT614L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT614L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT614L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT614L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT614L_EN_B_0X1     (0x1U<<0U)
 
@@ -11419,6 +12036,7 @@ typedef struct {
 #define GFXMMU_LUT615L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT615L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT615L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT615L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT615L_EN_B_0X1     (0x1U<<0U)
 
@@ -11434,6 +12052,7 @@ typedef struct {
 #define GFXMMU_LUT616L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT616L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT616L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT616L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT616L_EN_B_0X1     (0x1U<<0U)
 
@@ -11449,6 +12068,7 @@ typedef struct {
 #define GFXMMU_LUT617L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT617L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT617L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT617L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT617L_EN_B_0X1     (0x1U<<0U)
 
@@ -11464,6 +12084,7 @@ typedef struct {
 #define GFXMMU_LUT618L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT618L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT618L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT618L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT618L_EN_B_0X1     (0x1U<<0U)
 
@@ -11479,6 +12100,7 @@ typedef struct {
 #define GFXMMU_LUT619L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT619L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT619L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT619L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT619L_EN_B_0X1     (0x1U<<0U)
 
@@ -11494,6 +12116,7 @@ typedef struct {
 #define GFXMMU_LUT620L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT620L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT620L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT620L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT620L_EN_B_0X1     (0x1U<<0U)
 
@@ -11509,6 +12132,7 @@ typedef struct {
 #define GFXMMU_LUT621L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT621L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT621L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT621L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT621L_EN_B_0X1     (0x1U<<0U)
 
@@ -11524,6 +12148,7 @@ typedef struct {
 #define GFXMMU_LUT622L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT622L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT622L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT622L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT622L_EN_B_0X1     (0x1U<<0U)
 
@@ -11539,6 +12164,7 @@ typedef struct {
 #define GFXMMU_LUT623L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT623L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT623L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT623L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT623L_EN_B_0X1     (0x1U<<0U)
 
@@ -11554,6 +12180,7 @@ typedef struct {
 #define GFXMMU_LUT624L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT624L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT624L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT624L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT624L_EN_B_0X1     (0x1U<<0U)
 
@@ -11569,6 +12196,7 @@ typedef struct {
 #define GFXMMU_LUT625L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT625L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT625L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT625L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT625L_EN_B_0X1     (0x1U<<0U)
 
@@ -11584,6 +12212,7 @@ typedef struct {
 #define GFXMMU_LUT626L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT626L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT626L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT626L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT626L_EN_B_0X1     (0x1U<<0U)
 
@@ -11599,6 +12228,7 @@ typedef struct {
 #define GFXMMU_LUT627L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT627L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT627L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT627L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT627L_EN_B_0X1     (0x1U<<0U)
 
@@ -11614,6 +12244,7 @@ typedef struct {
 #define GFXMMU_LUT628L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT628L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT628L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT628L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT628L_EN_B_0X1     (0x1U<<0U)
 
@@ -11629,6 +12260,7 @@ typedef struct {
 #define GFXMMU_LUT629L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT629L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT629L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT629L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT629L_EN_B_0X1     (0x1U<<0U)
 
@@ -11644,6 +12276,7 @@ typedef struct {
 #define GFXMMU_LUT630L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT630L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT630L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT630L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT630L_EN_B_0X1     (0x1U<<0U)
 
@@ -11659,6 +12292,7 @@ typedef struct {
 #define GFXMMU_LUT631L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT631L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT631L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT631L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT631L_EN_B_0X1     (0x1U<<0U)
 
@@ -11674,6 +12308,7 @@ typedef struct {
 #define GFXMMU_LUT632L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT632L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT632L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT632L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT632L_EN_B_0X1     (0x1U<<0U)
 
@@ -11689,6 +12324,7 @@ typedef struct {
 #define GFXMMU_LUT633L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT633L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT633L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT633L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT633L_EN_B_0X1     (0x1U<<0U)
 
@@ -11704,6 +12340,7 @@ typedef struct {
 #define GFXMMU_LUT634L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT634L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT634L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT634L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT634L_EN_B_0X1     (0x1U<<0U)
 
@@ -11719,6 +12356,7 @@ typedef struct {
 #define GFXMMU_LUT635L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT635L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT635L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT635L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT635L_EN_B_0X1     (0x1U<<0U)
 
@@ -11734,6 +12372,7 @@ typedef struct {
 #define GFXMMU_LUT636L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT636L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT636L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT636L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT636L_EN_B_0X1     (0x1U<<0U)
 
@@ -11749,6 +12388,7 @@ typedef struct {
 #define GFXMMU_LUT637L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT637L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT637L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT637L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT637L_EN_B_0X1     (0x1U<<0U)
 
@@ -11764,6 +12404,7 @@ typedef struct {
 #define GFXMMU_LUT638L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT638L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT638L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT638L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT638L_EN_B_0X1     (0x1U<<0U)
 
@@ -11779,6 +12420,7 @@ typedef struct {
 #define GFXMMU_LUT639L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT639L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT639L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT639L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT639L_EN_B_0X1     (0x1U<<0U)
 
@@ -11794,6 +12436,7 @@ typedef struct {
 #define GFXMMU_LUT640L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT640L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT640L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT640L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT640L_EN_B_0X1     (0x1U<<0U)
 
@@ -11809,6 +12452,7 @@ typedef struct {
 #define GFXMMU_LUT641L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT641L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT641L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT641L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT641L_EN_B_0X1     (0x1U<<0U)
 
@@ -11824,6 +12468,7 @@ typedef struct {
 #define GFXMMU_LUT642L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT642L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT642L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT642L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT642L_EN_B_0X1     (0x1U<<0U)
 
@@ -11839,6 +12484,7 @@ typedef struct {
 #define GFXMMU_LUT643L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT643L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT643L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT643L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT643L_EN_B_0X1     (0x1U<<0U)
 
@@ -11854,6 +12500,7 @@ typedef struct {
 #define GFXMMU_LUT644L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT644L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT644L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT644L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT644L_EN_B_0X1     (0x1U<<0U)
 
@@ -11869,6 +12516,7 @@ typedef struct {
 #define GFXMMU_LUT645L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT645L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT645L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT645L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT645L_EN_B_0X1     (0x1U<<0U)
 
@@ -11884,6 +12532,7 @@ typedef struct {
 #define GFXMMU_LUT646L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT646L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT646L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT646L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT646L_EN_B_0X1     (0x1U<<0U)
 
@@ -11899,6 +12548,7 @@ typedef struct {
 #define GFXMMU_LUT647L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT647L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT647L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT647L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT647L_EN_B_0X1     (0x1U<<0U)
 
@@ -11914,6 +12564,7 @@ typedef struct {
 #define GFXMMU_LUT648L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT648L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT648L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT648L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT648L_EN_B_0X1     (0x1U<<0U)
 
@@ -11929,6 +12580,7 @@ typedef struct {
 #define GFXMMU_LUT649L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT649L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT649L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT649L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT649L_EN_B_0X1     (0x1U<<0U)
 
@@ -11944,6 +12596,7 @@ typedef struct {
 #define GFXMMU_LUT650L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT650L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT650L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT650L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT650L_EN_B_0X1     (0x1U<<0U)
 
@@ -11959,6 +12612,7 @@ typedef struct {
 #define GFXMMU_LUT651L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT651L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT651L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT651L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT651L_EN_B_0X1     (0x1U<<0U)
 
@@ -11974,6 +12628,7 @@ typedef struct {
 #define GFXMMU_LUT652L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT652L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT652L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT652L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT652L_EN_B_0X1     (0x1U<<0U)
 
@@ -11989,6 +12644,7 @@ typedef struct {
 #define GFXMMU_LUT653L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT653L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT653L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT653L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT653L_EN_B_0X1     (0x1U<<0U)
 
@@ -12004,6 +12660,7 @@ typedef struct {
 #define GFXMMU_LUT654L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT654L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT654L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT654L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT654L_EN_B_0X1     (0x1U<<0U)
 
@@ -12019,6 +12676,7 @@ typedef struct {
 #define GFXMMU_LUT655L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT655L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT655L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT655L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT655L_EN_B_0X1     (0x1U<<0U)
 
@@ -12034,6 +12692,7 @@ typedef struct {
 #define GFXMMU_LUT656L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT656L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT656L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT656L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT656L_EN_B_0X1     (0x1U<<0U)
 
@@ -12049,6 +12708,7 @@ typedef struct {
 #define GFXMMU_LUT657L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT657L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT657L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT657L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT657L_EN_B_0X1     (0x1U<<0U)
 
@@ -12064,6 +12724,7 @@ typedef struct {
 #define GFXMMU_LUT658L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT658L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT658L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT658L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT658L_EN_B_0X1     (0x1U<<0U)
 
@@ -12079,6 +12740,7 @@ typedef struct {
 #define GFXMMU_LUT659L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT659L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT659L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT659L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT659L_EN_B_0X1     (0x1U<<0U)
 
@@ -12094,6 +12756,7 @@ typedef struct {
 #define GFXMMU_LUT660L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT660L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT660L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT660L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT660L_EN_B_0X1     (0x1U<<0U)
 
@@ -12109,6 +12772,7 @@ typedef struct {
 #define GFXMMU_LUT661L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT661L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT661L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT661L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT661L_EN_B_0X1     (0x1U<<0U)
 
@@ -12124,6 +12788,7 @@ typedef struct {
 #define GFXMMU_LUT662L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT662L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT662L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT662L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT662L_EN_B_0X1     (0x1U<<0U)
 
@@ -12139,6 +12804,7 @@ typedef struct {
 #define GFXMMU_LUT663L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT663L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT663L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT663L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT663L_EN_B_0X1     (0x1U<<0U)
 
@@ -12154,6 +12820,7 @@ typedef struct {
 #define GFXMMU_LUT664L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT664L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT664L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT664L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT664L_EN_B_0X1     (0x1U<<0U)
 
@@ -12169,6 +12836,7 @@ typedef struct {
 #define GFXMMU_LUT665L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT665L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT665L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT665L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT665L_EN_B_0X1     (0x1U<<0U)
 
@@ -12184,6 +12852,7 @@ typedef struct {
 #define GFXMMU_LUT666L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT666L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT666L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT666L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT666L_EN_B_0X1     (0x1U<<0U)
 
@@ -12199,6 +12868,7 @@ typedef struct {
 #define GFXMMU_LUT667L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT667L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT667L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT667L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT667L_EN_B_0X1     (0x1U<<0U)
 
@@ -12214,6 +12884,7 @@ typedef struct {
 #define GFXMMU_LUT668L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT668L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT668L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT668L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT668L_EN_B_0X1     (0x1U<<0U)
 
@@ -12229,6 +12900,7 @@ typedef struct {
 #define GFXMMU_LUT669L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT669L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT669L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT669L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT669L_EN_B_0X1     (0x1U<<0U)
 
@@ -12244,6 +12916,7 @@ typedef struct {
 #define GFXMMU_LUT670L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT670L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT670L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT670L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT670L_EN_B_0X1     (0x1U<<0U)
 
@@ -12259,6 +12932,7 @@ typedef struct {
 #define GFXMMU_LUT671L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT671L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT671L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT671L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT671L_EN_B_0X1     (0x1U<<0U)
 
@@ -12274,6 +12948,7 @@ typedef struct {
 #define GFXMMU_LUT672L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT672L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT672L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT672L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT672L_EN_B_0X1     (0x1U<<0U)
 
@@ -12289,6 +12964,7 @@ typedef struct {
 #define GFXMMU_LUT673L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT673L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT673L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT673L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT673L_EN_B_0X1     (0x1U<<0U)
 
@@ -12304,6 +12980,7 @@ typedef struct {
 #define GFXMMU_LUT674L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT674L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT674L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT674L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT674L_EN_B_0X1     (0x1U<<0U)
 
@@ -12319,6 +12996,7 @@ typedef struct {
 #define GFXMMU_LUT675L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT675L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT675L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT675L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT675L_EN_B_0X1     (0x1U<<0U)
 
@@ -12334,6 +13012,7 @@ typedef struct {
 #define GFXMMU_LUT676L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT676L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT676L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT676L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT676L_EN_B_0X1     (0x1U<<0U)
 
@@ -12349,6 +13028,7 @@ typedef struct {
 #define GFXMMU_LUT677L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT677L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT677L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT677L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT677L_EN_B_0X1     (0x1U<<0U)
 
@@ -12364,6 +13044,7 @@ typedef struct {
 #define GFXMMU_LUT678L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT678L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT678L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT678L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT678L_EN_B_0X1     (0x1U<<0U)
 
@@ -12379,6 +13060,7 @@ typedef struct {
 #define GFXMMU_LUT679L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT679L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT679L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT679L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT679L_EN_B_0X1     (0x1U<<0U)
 
@@ -12394,6 +13076,7 @@ typedef struct {
 #define GFXMMU_LUT680L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT680L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT680L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT680L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT680L_EN_B_0X1     (0x1U<<0U)
 
@@ -12409,6 +13092,7 @@ typedef struct {
 #define GFXMMU_LUT681L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT681L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT681L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT681L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT681L_EN_B_0X1     (0x1U<<0U)
 
@@ -12424,6 +13108,7 @@ typedef struct {
 #define GFXMMU_LUT682L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT682L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT682L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT682L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT682L_EN_B_0X1     (0x1U<<0U)
 
@@ -12439,6 +13124,7 @@ typedef struct {
 #define GFXMMU_LUT683L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT683L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT683L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT683L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT683L_EN_B_0X1     (0x1U<<0U)
 
@@ -12454,6 +13140,7 @@ typedef struct {
 #define GFXMMU_LUT684L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT684L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT684L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT684L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT684L_EN_B_0X1     (0x1U<<0U)
 
@@ -12469,6 +13156,7 @@ typedef struct {
 #define GFXMMU_LUT685L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT685L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT685L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT685L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT685L_EN_B_0X1     (0x1U<<0U)
 
@@ -12484,6 +13172,7 @@ typedef struct {
 #define GFXMMU_LUT686L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT686L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT686L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT686L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT686L_EN_B_0X1     (0x1U<<0U)
 
@@ -12499,6 +13188,7 @@ typedef struct {
 #define GFXMMU_LUT687L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT687L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT687L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT687L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT687L_EN_B_0X1     (0x1U<<0U)
 
@@ -12514,6 +13204,7 @@ typedef struct {
 #define GFXMMU_LUT688L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT688L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT688L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT688L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT688L_EN_B_0X1     (0x1U<<0U)
 
@@ -12529,6 +13220,7 @@ typedef struct {
 #define GFXMMU_LUT689L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT689L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT689L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT689L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT689L_EN_B_0X1     (0x1U<<0U)
 
@@ -12544,6 +13236,7 @@ typedef struct {
 #define GFXMMU_LUT690L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT690L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT690L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT690L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT690L_EN_B_0X1     (0x1U<<0U)
 
@@ -12559,6 +13252,7 @@ typedef struct {
 #define GFXMMU_LUT691L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT691L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT691L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT691L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT691L_EN_B_0X1     (0x1U<<0U)
 
@@ -12574,6 +13268,7 @@ typedef struct {
 #define GFXMMU_LUT692L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT692L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT692L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT692L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT692L_EN_B_0X1     (0x1U<<0U)
 
@@ -12589,6 +13284,7 @@ typedef struct {
 #define GFXMMU_LUT693L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT693L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT693L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT693L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT693L_EN_B_0X1     (0x1U<<0U)
 
@@ -12604,6 +13300,7 @@ typedef struct {
 #define GFXMMU_LUT694L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT694L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT694L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT694L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT694L_EN_B_0X1     (0x1U<<0U)
 
@@ -12619,6 +13316,7 @@ typedef struct {
 #define GFXMMU_LUT695L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT695L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT695L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT695L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT695L_EN_B_0X1     (0x1U<<0U)
 
@@ -12634,6 +13332,7 @@ typedef struct {
 #define GFXMMU_LUT696L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT696L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT696L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT696L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT696L_EN_B_0X1     (0x1U<<0U)
 
@@ -12649,6 +13348,7 @@ typedef struct {
 #define GFXMMU_LUT697L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT697L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT697L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT697L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT697L_EN_B_0X1     (0x1U<<0U)
 
@@ -12664,6 +13364,7 @@ typedef struct {
 #define GFXMMU_LUT698L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT698L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT698L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT698L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT698L_EN_B_0X1     (0x1U<<0U)
 
@@ -12679,6 +13380,7 @@ typedef struct {
 #define GFXMMU_LUT699L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT699L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT699L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT699L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT699L_EN_B_0X1     (0x1U<<0U)
 
@@ -12694,6 +13396,7 @@ typedef struct {
 #define GFXMMU_LUT700L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT700L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT700L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT700L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT700L_EN_B_0X1     (0x1U<<0U)
 
@@ -12709,6 +13412,7 @@ typedef struct {
 #define GFXMMU_LUT701L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT701L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT701L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT701L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT701L_EN_B_0X1     (0x1U<<0U)
 
@@ -12724,6 +13428,7 @@ typedef struct {
 #define GFXMMU_LUT702L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT702L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT702L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT702L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT702L_EN_B_0X1     (0x1U<<0U)
 
@@ -12739,6 +13444,7 @@ typedef struct {
 #define GFXMMU_LUT703L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT703L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT703L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT703L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT703L_EN_B_0X1     (0x1U<<0U)
 
@@ -12754,6 +13460,7 @@ typedef struct {
 #define GFXMMU_LUT704L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT704L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT704L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT704L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT704L_EN_B_0X1     (0x1U<<0U)
 
@@ -12769,6 +13476,7 @@ typedef struct {
 #define GFXMMU_LUT705L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT705L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT705L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT705L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT705L_EN_B_0X1     (0x1U<<0U)
 
@@ -12784,6 +13492,7 @@ typedef struct {
 #define GFXMMU_LUT706L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT706L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT706L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT706L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT706L_EN_B_0X1     (0x1U<<0U)
 
@@ -12799,6 +13508,7 @@ typedef struct {
 #define GFXMMU_LUT707L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT707L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT707L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT707L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT707L_EN_B_0X1     (0x1U<<0U)
 
@@ -12814,6 +13524,7 @@ typedef struct {
 #define GFXMMU_LUT708L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT708L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT708L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT708L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT708L_EN_B_0X1     (0x1U<<0U)
 
@@ -12829,6 +13540,7 @@ typedef struct {
 #define GFXMMU_LUT709L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT709L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT709L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT709L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT709L_EN_B_0X1     (0x1U<<0U)
 
@@ -12844,6 +13556,7 @@ typedef struct {
 #define GFXMMU_LUT710L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT710L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT710L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT710L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT710L_EN_B_0X1     (0x1U<<0U)
 
@@ -12859,6 +13572,7 @@ typedef struct {
 #define GFXMMU_LUT711L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT711L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT711L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT711L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT711L_EN_B_0X1     (0x1U<<0U)
 
@@ -12874,6 +13588,7 @@ typedef struct {
 #define GFXMMU_LUT712L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT712L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT712L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT712L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT712L_EN_B_0X1     (0x1U<<0U)
 
@@ -12889,6 +13604,7 @@ typedef struct {
 #define GFXMMU_LUT713L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT713L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT713L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT713L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT713L_EN_B_0X1     (0x1U<<0U)
 
@@ -12904,6 +13620,7 @@ typedef struct {
 #define GFXMMU_LUT714L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT714L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT714L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT714L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT714L_EN_B_0X1     (0x1U<<0U)
 
@@ -12919,6 +13636,7 @@ typedef struct {
 #define GFXMMU_LUT715L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT715L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT715L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT715L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT715L_EN_B_0X1     (0x1U<<0U)
 
@@ -12934,6 +13652,7 @@ typedef struct {
 #define GFXMMU_LUT716L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT716L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT716L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT716L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT716L_EN_B_0X1     (0x1U<<0U)
 
@@ -12949,6 +13668,7 @@ typedef struct {
 #define GFXMMU_LUT717L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT717L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT717L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT717L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT717L_EN_B_0X1     (0x1U<<0U)
 
@@ -12964,6 +13684,7 @@ typedef struct {
 #define GFXMMU_LUT718L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT718L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT718L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT718L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT718L_EN_B_0X1     (0x1U<<0U)
 
@@ -12979,6 +13700,7 @@ typedef struct {
 #define GFXMMU_LUT719L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT719L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT719L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT719L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT719L_EN_B_0X1     (0x1U<<0U)
 
@@ -12994,6 +13716,7 @@ typedef struct {
 #define GFXMMU_LUT720L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT720L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT720L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT720L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT720L_EN_B_0X1     (0x1U<<0U)
 
@@ -13009,6 +13732,7 @@ typedef struct {
 #define GFXMMU_LUT721L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT721L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT721L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT721L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT721L_EN_B_0X1     (0x1U<<0U)
 
@@ -13024,6 +13748,7 @@ typedef struct {
 #define GFXMMU_LUT722L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT722L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT722L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT722L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT722L_EN_B_0X1     (0x1U<<0U)
 
@@ -13039,6 +13764,7 @@ typedef struct {
 #define GFXMMU_LUT723L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT723L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT723L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT723L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT723L_EN_B_0X1     (0x1U<<0U)
 
@@ -13054,6 +13780,7 @@ typedef struct {
 #define GFXMMU_LUT724L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT724L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT724L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT724L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT724L_EN_B_0X1     (0x1U<<0U)
 
@@ -13069,6 +13796,7 @@ typedef struct {
 #define GFXMMU_LUT725L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT725L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT725L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT725L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT725L_EN_B_0X1     (0x1U<<0U)
 
@@ -13084,6 +13812,7 @@ typedef struct {
 #define GFXMMU_LUT726L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT726L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT726L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT726L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT726L_EN_B_0X1     (0x1U<<0U)
 
@@ -13099,6 +13828,7 @@ typedef struct {
 #define GFXMMU_LUT727L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT727L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT727L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT727L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT727L_EN_B_0X1     (0x1U<<0U)
 
@@ -13114,6 +13844,7 @@ typedef struct {
 #define GFXMMU_LUT728L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT728L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT728L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT728L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT728L_EN_B_0X1     (0x1U<<0U)
 
@@ -13129,6 +13860,7 @@ typedef struct {
 #define GFXMMU_LUT729L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT729L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT729L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT729L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT729L_EN_B_0X1     (0x1U<<0U)
 
@@ -13144,6 +13876,7 @@ typedef struct {
 #define GFXMMU_LUT730L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT730L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT730L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT730L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT730L_EN_B_0X1     (0x1U<<0U)
 
@@ -13159,6 +13892,7 @@ typedef struct {
 #define GFXMMU_LUT731L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT731L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT731L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT731L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT731L_EN_B_0X1     (0x1U<<0U)
 
@@ -13174,6 +13908,7 @@ typedef struct {
 #define GFXMMU_LUT732L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT732L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT732L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT732L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT732L_EN_B_0X1     (0x1U<<0U)
 
@@ -13189,6 +13924,7 @@ typedef struct {
 #define GFXMMU_LUT733L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT733L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT733L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT733L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT733L_EN_B_0X1     (0x1U<<0U)
 
@@ -13204,6 +13940,7 @@ typedef struct {
 #define GFXMMU_LUT734L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT734L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT734L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT734L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT734L_EN_B_0X1     (0x1U<<0U)
 
@@ -13219,6 +13956,7 @@ typedef struct {
 #define GFXMMU_LUT735L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT735L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT735L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT735L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT735L_EN_B_0X1     (0x1U<<0U)
 
@@ -13234,6 +13972,7 @@ typedef struct {
 #define GFXMMU_LUT736L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT736L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT736L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT736L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT736L_EN_B_0X1     (0x1U<<0U)
 
@@ -13249,6 +13988,7 @@ typedef struct {
 #define GFXMMU_LUT737L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT737L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT737L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT737L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT737L_EN_B_0X1     (0x1U<<0U)
 
@@ -13264,6 +14004,7 @@ typedef struct {
 #define GFXMMU_LUT738L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT738L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT738L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT738L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT738L_EN_B_0X1     (0x1U<<0U)
 
@@ -13279,6 +14020,7 @@ typedef struct {
 #define GFXMMU_LUT739L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT739L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT739L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT739L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT739L_EN_B_0X1     (0x1U<<0U)
 
@@ -13294,6 +14036,7 @@ typedef struct {
 #define GFXMMU_LUT740L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT740L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT740L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT740L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT740L_EN_B_0X1     (0x1U<<0U)
 
@@ -13309,6 +14052,7 @@ typedef struct {
 #define GFXMMU_LUT741L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT741L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT741L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT741L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT741L_EN_B_0X1     (0x1U<<0U)
 
@@ -13324,6 +14068,7 @@ typedef struct {
 #define GFXMMU_LUT742L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT742L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT742L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT742L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT742L_EN_B_0X1     (0x1U<<0U)
 
@@ -13339,6 +14084,7 @@ typedef struct {
 #define GFXMMU_LUT743L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT743L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT743L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT743L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT743L_EN_B_0X1     (0x1U<<0U)
 
@@ -13354,6 +14100,7 @@ typedef struct {
 #define GFXMMU_LUT744L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT744L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT744L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT744L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT744L_EN_B_0X1     (0x1U<<0U)
 
@@ -13369,6 +14116,7 @@ typedef struct {
 #define GFXMMU_LUT745L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT745L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT745L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT745L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT745L_EN_B_0X1     (0x1U<<0U)
 
@@ -13384,6 +14132,7 @@ typedef struct {
 #define GFXMMU_LUT746L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT746L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT746L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT746L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT746L_EN_B_0X1     (0x1U<<0U)
 
@@ -13399,6 +14148,7 @@ typedef struct {
 #define GFXMMU_LUT747L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT747L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT747L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT747L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT747L_EN_B_0X1     (0x1U<<0U)
 
@@ -13414,6 +14164,7 @@ typedef struct {
 #define GFXMMU_LUT748L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT748L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT748L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT748L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT748L_EN_B_0X1     (0x1U<<0U)
 
@@ -13429,6 +14180,7 @@ typedef struct {
 #define GFXMMU_LUT749L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT749L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT749L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT749L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT749L_EN_B_0X1     (0x1U<<0U)
 
@@ -13444,6 +14196,7 @@ typedef struct {
 #define GFXMMU_LUT750L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT750L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT750L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT750L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT750L_EN_B_0X1     (0x1U<<0U)
 
@@ -13459,6 +14212,7 @@ typedef struct {
 #define GFXMMU_LUT751L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT751L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT751L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT751L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT751L_EN_B_0X1     (0x1U<<0U)
 
@@ -13474,6 +14228,7 @@ typedef struct {
 #define GFXMMU_LUT752L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT752L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT752L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT752L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT752L_EN_B_0X1     (0x1U<<0U)
 
@@ -13489,6 +14244,7 @@ typedef struct {
 #define GFXMMU_LUT753L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT753L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT753L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT753L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT753L_EN_B_0X1     (0x1U<<0U)
 
@@ -13504,6 +14260,7 @@ typedef struct {
 #define GFXMMU_LUT754L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT754L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT754L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT754L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT754L_EN_B_0X1     (0x1U<<0U)
 
@@ -13519,6 +14276,7 @@ typedef struct {
 #define GFXMMU_LUT755L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT755L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT755L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT755L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT755L_EN_B_0X1     (0x1U<<0U)
 
@@ -13534,6 +14292,7 @@ typedef struct {
 #define GFXMMU_LUT756L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT756L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT756L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT756L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT756L_EN_B_0X1     (0x1U<<0U)
 
@@ -13549,6 +14308,7 @@ typedef struct {
 #define GFXMMU_LUT757L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT757L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT757L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT757L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT757L_EN_B_0X1     (0x1U<<0U)
 
@@ -13564,6 +14324,7 @@ typedef struct {
 #define GFXMMU_LUT758L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT758L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT758L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT758L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT758L_EN_B_0X1     (0x1U<<0U)
 
@@ -13579,6 +14340,7 @@ typedef struct {
 #define GFXMMU_LUT759L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT759L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT759L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT759L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT759L_EN_B_0X1     (0x1U<<0U)
 
@@ -13594,6 +14356,7 @@ typedef struct {
 #define GFXMMU_LUT760L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT760L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT760L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT760L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT760L_EN_B_0X1     (0x1U<<0U)
 
@@ -13609,6 +14372,7 @@ typedef struct {
 #define GFXMMU_LUT761L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT761L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT761L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT761L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT761L_EN_B_0X1     (0x1U<<0U)
 
@@ -13624,6 +14388,7 @@ typedef struct {
 #define GFXMMU_LUT762L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT762L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT762L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT762L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT762L_EN_B_0X1     (0x1U<<0U)
 
@@ -13639,6 +14404,7 @@ typedef struct {
 #define GFXMMU_LUT763L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT763L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT763L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT763L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT763L_EN_B_0X1     (0x1U<<0U)
 
@@ -13654,6 +14420,7 @@ typedef struct {
 #define GFXMMU_LUT764L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT764L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT764L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT764L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT764L_EN_B_0X1     (0x1U<<0U)
 
@@ -13669,6 +14436,7 @@ typedef struct {
 #define GFXMMU_LUT765L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT765L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT765L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT765L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT765L_EN_B_0X1     (0x1U<<0U)
 
@@ -13684,6 +14452,7 @@ typedef struct {
 #define GFXMMU_LUT766L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT766L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT766L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT766L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT766L_EN_B_0X1     (0x1U<<0U)
 
@@ -13699,6 +14468,7 @@ typedef struct {
 #define GFXMMU_LUT767L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT767L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT767L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT767L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT767L_EN_B_0X1     (0x1U<<0U)
 
@@ -13714,6 +14484,7 @@ typedef struct {
 #define GFXMMU_LUT768L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT768L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT768L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT768L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT768L_EN_B_0X1     (0x1U<<0U)
 
@@ -13729,6 +14500,7 @@ typedef struct {
 #define GFXMMU_LUT769L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT769L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT769L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT769L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT769L_EN_B_0X1     (0x1U<<0U)
 
@@ -13744,6 +14516,7 @@ typedef struct {
 #define GFXMMU_LUT770L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT770L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT770L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT770L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT770L_EN_B_0X1     (0x1U<<0U)
 
@@ -13759,6 +14532,7 @@ typedef struct {
 #define GFXMMU_LUT771L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT771L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT771L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT771L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT771L_EN_B_0X1     (0x1U<<0U)
 
@@ -13774,6 +14548,7 @@ typedef struct {
 #define GFXMMU_LUT772L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT772L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT772L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT772L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT772L_EN_B_0X1     (0x1U<<0U)
 
@@ -13789,6 +14564,7 @@ typedef struct {
 #define GFXMMU_LUT773L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT773L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT773L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT773L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT773L_EN_B_0X1     (0x1U<<0U)
 
@@ -13804,6 +14580,7 @@ typedef struct {
 #define GFXMMU_LUT774L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT774L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT774L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT774L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT774L_EN_B_0X1     (0x1U<<0U)
 
@@ -13819,6 +14596,7 @@ typedef struct {
 #define GFXMMU_LUT775L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT775L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT775L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT775L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT775L_EN_B_0X1     (0x1U<<0U)
 
@@ -13834,6 +14612,7 @@ typedef struct {
 #define GFXMMU_LUT776L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT776L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT776L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT776L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT776L_EN_B_0X1     (0x1U<<0U)
 
@@ -13849,6 +14628,7 @@ typedef struct {
 #define GFXMMU_LUT777L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT777L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT777L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT777L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT777L_EN_B_0X1     (0x1U<<0U)
 
@@ -13864,6 +14644,7 @@ typedef struct {
 #define GFXMMU_LUT778L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT778L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT778L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT778L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT778L_EN_B_0X1     (0x1U<<0U)
 
@@ -13879,6 +14660,7 @@ typedef struct {
 #define GFXMMU_LUT779L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT779L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT779L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT779L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT779L_EN_B_0X1     (0x1U<<0U)
 
@@ -13894,6 +14676,7 @@ typedef struct {
 #define GFXMMU_LUT780L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT780L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT780L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT780L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT780L_EN_B_0X1     (0x1U<<0U)
 
@@ -13909,6 +14692,7 @@ typedef struct {
 #define GFXMMU_LUT781L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT781L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT781L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT781L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT781L_EN_B_0X1     (0x1U<<0U)
 
@@ -13924,6 +14708,7 @@ typedef struct {
 #define GFXMMU_LUT782L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT782L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT782L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT782L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT782L_EN_B_0X1     (0x1U<<0U)
 
@@ -13939,6 +14724,7 @@ typedef struct {
 #define GFXMMU_LUT783L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT783L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT783L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT783L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT783L_EN_B_0X1     (0x1U<<0U)
 
@@ -13954,6 +14740,7 @@ typedef struct {
 #define GFXMMU_LUT784L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT784L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT784L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT784L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT784L_EN_B_0X1     (0x1U<<0U)
 
@@ -13969,6 +14756,7 @@ typedef struct {
 #define GFXMMU_LUT785L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT785L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT785L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT785L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT785L_EN_B_0X1     (0x1U<<0U)
 
@@ -13984,6 +14772,7 @@ typedef struct {
 #define GFXMMU_LUT786L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT786L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT786L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT786L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT786L_EN_B_0X1     (0x1U<<0U)
 
@@ -13999,6 +14788,7 @@ typedef struct {
 #define GFXMMU_LUT787L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT787L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT787L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT787L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT787L_EN_B_0X1     (0x1U<<0U)
 
@@ -14014,6 +14804,7 @@ typedef struct {
 #define GFXMMU_LUT788L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT788L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT788L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT788L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT788L_EN_B_0X1     (0x1U<<0U)
 
@@ -14029,6 +14820,7 @@ typedef struct {
 #define GFXMMU_LUT789L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT789L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT789L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT789L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT789L_EN_B_0X1     (0x1U<<0U)
 
@@ -14044,6 +14836,7 @@ typedef struct {
 #define GFXMMU_LUT790L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT790L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT790L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT790L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT790L_EN_B_0X1     (0x1U<<0U)
 
@@ -14059,6 +14852,7 @@ typedef struct {
 #define GFXMMU_LUT791L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT791L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT791L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT791L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT791L_EN_B_0X1     (0x1U<<0U)
 
@@ -14074,6 +14868,7 @@ typedef struct {
 #define GFXMMU_LUT792L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT792L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT792L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT792L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT792L_EN_B_0X1     (0x1U<<0U)
 
@@ -14089,6 +14884,7 @@ typedef struct {
 #define GFXMMU_LUT793L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT793L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT793L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT793L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT793L_EN_B_0X1     (0x1U<<0U)
 
@@ -14104,6 +14900,7 @@ typedef struct {
 #define GFXMMU_LUT794L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT794L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT794L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT794L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT794L_EN_B_0X1     (0x1U<<0U)
 
@@ -14119,6 +14916,7 @@ typedef struct {
 #define GFXMMU_LUT795L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT795L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT795L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT795L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT795L_EN_B_0X1     (0x1U<<0U)
 
@@ -14134,6 +14932,7 @@ typedef struct {
 #define GFXMMU_LUT796L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT796L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT796L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT796L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT796L_EN_B_0X1     (0x1U<<0U)
 
@@ -14149,6 +14948,7 @@ typedef struct {
 #define GFXMMU_LUT797L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT797L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT797L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT797L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT797L_EN_B_0X1     (0x1U<<0U)
 
@@ -14164,6 +14964,7 @@ typedef struct {
 #define GFXMMU_LUT798L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT798L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT798L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT798L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT798L_EN_B_0X1     (0x1U<<0U)
 
@@ -14179,6 +14980,7 @@ typedef struct {
 #define GFXMMU_LUT799L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT799L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT799L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT799L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT799L_EN_B_0X1     (0x1U<<0U)
 
@@ -14194,6 +14996,7 @@ typedef struct {
 #define GFXMMU_LUT800L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT800L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT800L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT800L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT800L_EN_B_0X1     (0x1U<<0U)
 
@@ -14209,6 +15012,7 @@ typedef struct {
 #define GFXMMU_LUT801L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT801L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT801L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT801L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT801L_EN_B_0X1     (0x1U<<0U)
 
@@ -14224,6 +15028,7 @@ typedef struct {
 #define GFXMMU_LUT802L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT802L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT802L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT802L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT802L_EN_B_0X1     (0x1U<<0U)
 
@@ -14239,6 +15044,7 @@ typedef struct {
 #define GFXMMU_LUT803L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT803L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT803L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT803L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT803L_EN_B_0X1     (0x1U<<0U)
 
@@ -14254,6 +15060,7 @@ typedef struct {
 #define GFXMMU_LUT804L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT804L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT804L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT804L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT804L_EN_B_0X1     (0x1U<<0U)
 
@@ -14269,6 +15076,7 @@ typedef struct {
 #define GFXMMU_LUT805L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT805L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT805L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT805L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT805L_EN_B_0X1     (0x1U<<0U)
 
@@ -14284,6 +15092,7 @@ typedef struct {
 #define GFXMMU_LUT806L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT806L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT806L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT806L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT806L_EN_B_0X1     (0x1U<<0U)
 
@@ -14299,6 +15108,7 @@ typedef struct {
 #define GFXMMU_LUT807L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT807L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT807L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT807L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT807L_EN_B_0X1     (0x1U<<0U)
 
@@ -14314,6 +15124,7 @@ typedef struct {
 #define GFXMMU_LUT808L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT808L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT808L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT808L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT808L_EN_B_0X1     (0x1U<<0U)
 
@@ -14329,6 +15140,7 @@ typedef struct {
 #define GFXMMU_LUT809L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT809L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT809L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT809L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT809L_EN_B_0X1     (0x1U<<0U)
 
@@ -14344,6 +15156,7 @@ typedef struct {
 #define GFXMMU_LUT810L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT810L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT810L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT810L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT810L_EN_B_0X1     (0x1U<<0U)
 
@@ -14359,6 +15172,7 @@ typedef struct {
 #define GFXMMU_LUT811L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT811L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT811L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT811L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT811L_EN_B_0X1     (0x1U<<0U)
 
@@ -14374,6 +15188,7 @@ typedef struct {
 #define GFXMMU_LUT812L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT812L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT812L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT812L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT812L_EN_B_0X1     (0x1U<<0U)
 
@@ -14389,6 +15204,7 @@ typedef struct {
 #define GFXMMU_LUT813L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT813L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT813L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT813L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT813L_EN_B_0X1     (0x1U<<0U)
 
@@ -14404,6 +15220,7 @@ typedef struct {
 #define GFXMMU_LUT814L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT814L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT814L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT814L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT814L_EN_B_0X1     (0x1U<<0U)
 
@@ -14419,6 +15236,7 @@ typedef struct {
 #define GFXMMU_LUT815L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT815L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT815L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT815L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT815L_EN_B_0X1     (0x1U<<0U)
 
@@ -14434,6 +15252,7 @@ typedef struct {
 #define GFXMMU_LUT816L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT816L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT816L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT816L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT816L_EN_B_0X1     (0x1U<<0U)
 
@@ -14449,6 +15268,7 @@ typedef struct {
 #define GFXMMU_LUT817L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT817L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT817L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT817L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT817L_EN_B_0X1     (0x1U<<0U)
 
@@ -14464,6 +15284,7 @@ typedef struct {
 #define GFXMMU_LUT818L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT818L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT818L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT818L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT818L_EN_B_0X1     (0x1U<<0U)
 
@@ -14479,6 +15300,7 @@ typedef struct {
 #define GFXMMU_LUT819L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT819L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT819L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT819L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT819L_EN_B_0X1     (0x1U<<0U)
 
@@ -14494,6 +15316,7 @@ typedef struct {
 #define GFXMMU_LUT820L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT820L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT820L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT820L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT820L_EN_B_0X1     (0x1U<<0U)
 
@@ -14509,6 +15332,7 @@ typedef struct {
 #define GFXMMU_LUT821L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT821L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT821L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT821L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT821L_EN_B_0X1     (0x1U<<0U)
 
@@ -14524,6 +15348,7 @@ typedef struct {
 #define GFXMMU_LUT822L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT822L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT822L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT822L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT822L_EN_B_0X1     (0x1U<<0U)
 
@@ -14539,6 +15364,7 @@ typedef struct {
 #define GFXMMU_LUT823L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT823L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT823L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT823L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT823L_EN_B_0X1     (0x1U<<0U)
 
@@ -14554,6 +15380,7 @@ typedef struct {
 #define GFXMMU_LUT824L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT824L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT824L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT824L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT824L_EN_B_0X1     (0x1U<<0U)
 
@@ -14569,6 +15396,7 @@ typedef struct {
 #define GFXMMU_LUT825L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT825L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT825L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT825L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT825L_EN_B_0X1     (0x1U<<0U)
 
@@ -14584,6 +15412,7 @@ typedef struct {
 #define GFXMMU_LUT826L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT826L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT826L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT826L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT826L_EN_B_0X1     (0x1U<<0U)
 
@@ -14599,6 +15428,7 @@ typedef struct {
 #define GFXMMU_LUT827L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT827L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT827L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT827L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT827L_EN_B_0X1     (0x1U<<0U)
 
@@ -14614,6 +15444,7 @@ typedef struct {
 #define GFXMMU_LUT828L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT828L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT828L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT828L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT828L_EN_B_0X1     (0x1U<<0U)
 
@@ -14629,6 +15460,7 @@ typedef struct {
 #define GFXMMU_LUT829L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT829L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT829L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT829L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT829L_EN_B_0X1     (0x1U<<0U)
 
@@ -14644,6 +15476,7 @@ typedef struct {
 #define GFXMMU_LUT830L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT830L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT830L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT830L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT830L_EN_B_0X1     (0x1U<<0U)
 
@@ -14659,6 +15492,7 @@ typedef struct {
 #define GFXMMU_LUT831L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT831L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT831L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT831L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT831L_EN_B_0X1     (0x1U<<0U)
 
@@ -14674,6 +15508,7 @@ typedef struct {
 #define GFXMMU_LUT832L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT832L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT832L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT832L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT832L_EN_B_0X1     (0x1U<<0U)
 
@@ -14689,6 +15524,7 @@ typedef struct {
 #define GFXMMU_LUT833L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT833L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT833L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT833L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT833L_EN_B_0X1     (0x1U<<0U)
 
@@ -14704,6 +15540,7 @@ typedef struct {
 #define GFXMMU_LUT834L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT834L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT834L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT834L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT834L_EN_B_0X1     (0x1U<<0U)
 
@@ -14719,6 +15556,7 @@ typedef struct {
 #define GFXMMU_LUT835L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT835L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT835L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT835L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT835L_EN_B_0X1     (0x1U<<0U)
 
@@ -14734,6 +15572,7 @@ typedef struct {
 #define GFXMMU_LUT836L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT836L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT836L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT836L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT836L_EN_B_0X1     (0x1U<<0U)
 
@@ -14749,6 +15588,7 @@ typedef struct {
 #define GFXMMU_LUT837L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT837L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT837L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT837L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT837L_EN_B_0X1     (0x1U<<0U)
 
@@ -14764,6 +15604,7 @@ typedef struct {
 #define GFXMMU_LUT838L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT838L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT838L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT838L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT838L_EN_B_0X1     (0x1U<<0U)
 
@@ -14779,6 +15620,7 @@ typedef struct {
 #define GFXMMU_LUT839L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT839L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT839L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT839L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT839L_EN_B_0X1     (0x1U<<0U)
 
@@ -14794,6 +15636,7 @@ typedef struct {
 #define GFXMMU_LUT840L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT840L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT840L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT840L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT840L_EN_B_0X1     (0x1U<<0U)
 
@@ -14809,6 +15652,7 @@ typedef struct {
 #define GFXMMU_LUT841L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT841L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT841L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT841L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT841L_EN_B_0X1     (0x1U<<0U)
 
@@ -14824,6 +15668,7 @@ typedef struct {
 #define GFXMMU_LUT842L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT842L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT842L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT842L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT842L_EN_B_0X1     (0x1U<<0U)
 
@@ -14839,6 +15684,7 @@ typedef struct {
 #define GFXMMU_LUT843L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT843L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT843L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT843L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT843L_EN_B_0X1     (0x1U<<0U)
 
@@ -14854,6 +15700,7 @@ typedef struct {
 #define GFXMMU_LUT844L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT844L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT844L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT844L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT844L_EN_B_0X1     (0x1U<<0U)
 
@@ -14869,6 +15716,7 @@ typedef struct {
 #define GFXMMU_LUT845L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT845L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT845L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT845L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT845L_EN_B_0X1     (0x1U<<0U)
 
@@ -14884,6 +15732,7 @@ typedef struct {
 #define GFXMMU_LUT846L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT846L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT846L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT846L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT846L_EN_B_0X1     (0x1U<<0U)
 
@@ -14899,6 +15748,7 @@ typedef struct {
 #define GFXMMU_LUT847L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT847L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT847L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT847L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT847L_EN_B_0X1     (0x1U<<0U)
 
@@ -14914,6 +15764,7 @@ typedef struct {
 #define GFXMMU_LUT848L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT848L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT848L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT848L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT848L_EN_B_0X1     (0x1U<<0U)
 
@@ -14929,6 +15780,7 @@ typedef struct {
 #define GFXMMU_LUT849L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT849L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT849L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT849L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT849L_EN_B_0X1     (0x1U<<0U)
 
@@ -14944,6 +15796,7 @@ typedef struct {
 #define GFXMMU_LUT850L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT850L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT850L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT850L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT850L_EN_B_0X1     (0x1U<<0U)
 
@@ -14959,6 +15812,7 @@ typedef struct {
 #define GFXMMU_LUT851L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT851L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT851L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT851L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT851L_EN_B_0X1     (0x1U<<0U)
 
@@ -14974,6 +15828,7 @@ typedef struct {
 #define GFXMMU_LUT852L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT852L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT852L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT852L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT852L_EN_B_0X1     (0x1U<<0U)
 
@@ -14989,6 +15844,7 @@ typedef struct {
 #define GFXMMU_LUT853L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT853L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT853L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT853L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT853L_EN_B_0X1     (0x1U<<0U)
 
@@ -15004,6 +15860,7 @@ typedef struct {
 #define GFXMMU_LUT854L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT854L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT854L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT854L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT854L_EN_B_0X1     (0x1U<<0U)
 
@@ -15019,6 +15876,7 @@ typedef struct {
 #define GFXMMU_LUT855L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT855L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT855L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT855L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT855L_EN_B_0X1     (0x1U<<0U)
 
@@ -15034,6 +15892,7 @@ typedef struct {
 #define GFXMMU_LUT856L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT856L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT856L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT856L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT856L_EN_B_0X1     (0x1U<<0U)
 
@@ -15049,6 +15908,7 @@ typedef struct {
 #define GFXMMU_LUT857L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT857L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT857L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT857L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT857L_EN_B_0X1     (0x1U<<0U)
 
@@ -15064,6 +15924,7 @@ typedef struct {
 #define GFXMMU_LUT858L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT858L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT858L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT858L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT858L_EN_B_0X1     (0x1U<<0U)
 
@@ -15079,6 +15940,7 @@ typedef struct {
 #define GFXMMU_LUT859L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT859L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT859L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT859L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT859L_EN_B_0X1     (0x1U<<0U)
 
@@ -15094,6 +15956,7 @@ typedef struct {
 #define GFXMMU_LUT860L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT860L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT860L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT860L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT860L_EN_B_0X1     (0x1U<<0U)
 
@@ -15109,6 +15972,7 @@ typedef struct {
 #define GFXMMU_LUT861L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT861L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT861L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT861L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT861L_EN_B_0X1     (0x1U<<0U)
 
@@ -15124,6 +15988,7 @@ typedef struct {
 #define GFXMMU_LUT862L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT862L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT862L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT862L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT862L_EN_B_0X1     (0x1U<<0U)
 
@@ -15139,6 +16004,7 @@ typedef struct {
 #define GFXMMU_LUT863L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT863L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT863L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT863L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT863L_EN_B_0X1     (0x1U<<0U)
 
@@ -15154,6 +16020,7 @@ typedef struct {
 #define GFXMMU_LUT864L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT864L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT864L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT864L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT864L_EN_B_0X1     (0x1U<<0U)
 
@@ -15169,6 +16036,7 @@ typedef struct {
 #define GFXMMU_LUT865L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT865L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT865L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT865L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT865L_EN_B_0X1     (0x1U<<0U)
 
@@ -15184,6 +16052,7 @@ typedef struct {
 #define GFXMMU_LUT866L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT866L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT866L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT866L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT866L_EN_B_0X1     (0x1U<<0U)
 
@@ -15199,6 +16068,7 @@ typedef struct {
 #define GFXMMU_LUT867L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT867L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT867L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT867L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT867L_EN_B_0X1     (0x1U<<0U)
 
@@ -15214,6 +16084,7 @@ typedef struct {
 #define GFXMMU_LUT868L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT868L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT868L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT868L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT868L_EN_B_0X1     (0x1U<<0U)
 
@@ -15229,6 +16100,7 @@ typedef struct {
 #define GFXMMU_LUT869L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT869L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT869L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT869L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT869L_EN_B_0X1     (0x1U<<0U)
 
@@ -15244,6 +16116,7 @@ typedef struct {
 #define GFXMMU_LUT870L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT870L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT870L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT870L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT870L_EN_B_0X1     (0x1U<<0U)
 
@@ -15259,6 +16132,7 @@ typedef struct {
 #define GFXMMU_LUT871L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT871L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT871L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT871L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT871L_EN_B_0X1     (0x1U<<0U)
 
@@ -15274,6 +16148,7 @@ typedef struct {
 #define GFXMMU_LUT872L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT872L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT872L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT872L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT872L_EN_B_0X1     (0x1U<<0U)
 
@@ -15289,6 +16164,7 @@ typedef struct {
 #define GFXMMU_LUT873L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT873L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT873L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT873L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT873L_EN_B_0X1     (0x1U<<0U)
 
@@ -15304,6 +16180,7 @@ typedef struct {
 #define GFXMMU_LUT874L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT874L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT874L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT874L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT874L_EN_B_0X1     (0x1U<<0U)
 
@@ -15319,6 +16196,7 @@ typedef struct {
 #define GFXMMU_LUT875L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT875L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT875L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT875L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT875L_EN_B_0X1     (0x1U<<0U)
 
@@ -15334,6 +16212,7 @@ typedef struct {
 #define GFXMMU_LUT876L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT876L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT876L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT876L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT876L_EN_B_0X1     (0x1U<<0U)
 
@@ -15349,6 +16228,7 @@ typedef struct {
 #define GFXMMU_LUT877L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT877L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT877L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT877L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT877L_EN_B_0X1     (0x1U<<0U)
 
@@ -15364,6 +16244,7 @@ typedef struct {
 #define GFXMMU_LUT878L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT878L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT878L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT878L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT878L_EN_B_0X1     (0x1U<<0U)
 
@@ -15379,6 +16260,7 @@ typedef struct {
 #define GFXMMU_LUT879L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT879L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT879L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT879L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT879L_EN_B_0X1     (0x1U<<0U)
 
@@ -15394,6 +16276,7 @@ typedef struct {
 #define GFXMMU_LUT880L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT880L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT880L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT880L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT880L_EN_B_0X1     (0x1U<<0U)
 
@@ -15409,6 +16292,7 @@ typedef struct {
 #define GFXMMU_LUT881L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT881L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT881L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT881L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT881L_EN_B_0X1     (0x1U<<0U)
 
@@ -15424,6 +16308,7 @@ typedef struct {
 #define GFXMMU_LUT882L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT882L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT882L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT882L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT882L_EN_B_0X1     (0x1U<<0U)
 
@@ -15439,6 +16324,7 @@ typedef struct {
 #define GFXMMU_LUT883L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT883L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT883L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT883L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT883L_EN_B_0X1     (0x1U<<0U)
 
@@ -15454,6 +16340,7 @@ typedef struct {
 #define GFXMMU_LUT884L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT884L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT884L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT884L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT884L_EN_B_0X1     (0x1U<<0U)
 
@@ -15469,6 +16356,7 @@ typedef struct {
 #define GFXMMU_LUT885L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT885L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT885L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT885L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT885L_EN_B_0X1     (0x1U<<0U)
 
@@ -15484,6 +16372,7 @@ typedef struct {
 #define GFXMMU_LUT886L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT886L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT886L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT886L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT886L_EN_B_0X1     (0x1U<<0U)
 
@@ -15499,6 +16388,7 @@ typedef struct {
 #define GFXMMU_LUT887L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT887L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT887L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT887L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT887L_EN_B_0X1     (0x1U<<0U)
 
@@ -15514,6 +16404,7 @@ typedef struct {
 #define GFXMMU_LUT888L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT888L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT888L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT888L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT888L_EN_B_0X1     (0x1U<<0U)
 
@@ -15529,6 +16420,7 @@ typedef struct {
 #define GFXMMU_LUT889L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT889L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT889L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT889L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT889L_EN_B_0X1     (0x1U<<0U)
 
@@ -15544,6 +16436,7 @@ typedef struct {
 #define GFXMMU_LUT890L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT890L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT890L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT890L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT890L_EN_B_0X1     (0x1U<<0U)
 
@@ -15559,6 +16452,7 @@ typedef struct {
 #define GFXMMU_LUT891L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT891L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT891L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT891L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT891L_EN_B_0X1     (0x1U<<0U)
 
@@ -15574,6 +16468,7 @@ typedef struct {
 #define GFXMMU_LUT892L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT892L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT892L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT892L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT892L_EN_B_0X1     (0x1U<<0U)
 
@@ -15589,6 +16484,7 @@ typedef struct {
 #define GFXMMU_LUT893L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT893L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT893L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT893L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT893L_EN_B_0X1     (0x1U<<0U)
 
@@ -15604,6 +16500,7 @@ typedef struct {
 #define GFXMMU_LUT894L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT894L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT894L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT894L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT894L_EN_B_0X1     (0x1U<<0U)
 
@@ -15619,6 +16516,7 @@ typedef struct {
 #define GFXMMU_LUT895L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT895L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT895L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT895L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT895L_EN_B_0X1     (0x1U<<0U)
 
@@ -15634,6 +16532,7 @@ typedef struct {
 #define GFXMMU_LUT896L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT896L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT896L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT896L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT896L_EN_B_0X1     (0x1U<<0U)
 
@@ -15649,6 +16548,7 @@ typedef struct {
 #define GFXMMU_LUT897L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT897L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT897L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT897L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT897L_EN_B_0X1     (0x1U<<0U)
 
@@ -15664,6 +16564,7 @@ typedef struct {
 #define GFXMMU_LUT898L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT898L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT898L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT898L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT898L_EN_B_0X1     (0x1U<<0U)
 
@@ -15679,6 +16580,7 @@ typedef struct {
 #define GFXMMU_LUT899L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT899L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT899L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT899L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT899L_EN_B_0X1     (0x1U<<0U)
 
@@ -15694,6 +16596,7 @@ typedef struct {
 #define GFXMMU_LUT900L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT900L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT900L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT900L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT900L_EN_B_0X1     (0x1U<<0U)
 
@@ -15709,6 +16612,7 @@ typedef struct {
 #define GFXMMU_LUT901L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT901L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT901L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT901L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT901L_EN_B_0X1     (0x1U<<0U)
 
@@ -15724,6 +16628,7 @@ typedef struct {
 #define GFXMMU_LUT902L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT902L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT902L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT902L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT902L_EN_B_0X1     (0x1U<<0U)
 
@@ -15739,6 +16644,7 @@ typedef struct {
 #define GFXMMU_LUT903L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT903L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT903L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT903L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT903L_EN_B_0X1     (0x1U<<0U)
 
@@ -15754,6 +16660,7 @@ typedef struct {
 #define GFXMMU_LUT904L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT904L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT904L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT904L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT904L_EN_B_0X1     (0x1U<<0U)
 
@@ -15769,6 +16676,7 @@ typedef struct {
 #define GFXMMU_LUT905L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT905L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT905L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT905L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT905L_EN_B_0X1     (0x1U<<0U)
 
@@ -15784,6 +16692,7 @@ typedef struct {
 #define GFXMMU_LUT906L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT906L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT906L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT906L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT906L_EN_B_0X1     (0x1U<<0U)
 
@@ -15799,6 +16708,7 @@ typedef struct {
 #define GFXMMU_LUT907L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT907L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT907L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT907L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT907L_EN_B_0X1     (0x1U<<0U)
 
@@ -15814,6 +16724,7 @@ typedef struct {
 #define GFXMMU_LUT908L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT908L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT908L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT908L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT908L_EN_B_0X1     (0x1U<<0U)
 
@@ -15829,6 +16740,7 @@ typedef struct {
 #define GFXMMU_LUT909L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT909L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT909L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT909L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT909L_EN_B_0X1     (0x1U<<0U)
 
@@ -15844,6 +16756,7 @@ typedef struct {
 #define GFXMMU_LUT910L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT910L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT910L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT910L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT910L_EN_B_0X1     (0x1U<<0U)
 
@@ -15859,6 +16772,7 @@ typedef struct {
 #define GFXMMU_LUT911L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT911L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT911L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT911L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT911L_EN_B_0X1     (0x1U<<0U)
 
@@ -15874,6 +16788,7 @@ typedef struct {
 #define GFXMMU_LUT912L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT912L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT912L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT912L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT912L_EN_B_0X1     (0x1U<<0U)
 
@@ -15889,6 +16804,7 @@ typedef struct {
 #define GFXMMU_LUT913L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT913L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT913L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT913L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT913L_EN_B_0X1     (0x1U<<0U)
 
@@ -15904,6 +16820,7 @@ typedef struct {
 #define GFXMMU_LUT914L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT914L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT914L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT914L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT914L_EN_B_0X1     (0x1U<<0U)
 
@@ -15919,6 +16836,7 @@ typedef struct {
 #define GFXMMU_LUT915L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT915L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT915L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT915L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT915L_EN_B_0X1     (0x1U<<0U)
 
@@ -15934,6 +16852,7 @@ typedef struct {
 #define GFXMMU_LUT916L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT916L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT916L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT916L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT916L_EN_B_0X1     (0x1U<<0U)
 
@@ -15949,6 +16868,7 @@ typedef struct {
 #define GFXMMU_LUT917L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT917L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT917L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT917L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT917L_EN_B_0X1     (0x1U<<0U)
 
@@ -15964,6 +16884,7 @@ typedef struct {
 #define GFXMMU_LUT918L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT918L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT918L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT918L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT918L_EN_B_0X1     (0x1U<<0U)
 
@@ -15979,6 +16900,7 @@ typedef struct {
 #define GFXMMU_LUT919L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT919L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT919L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT919L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT919L_EN_B_0X1     (0x1U<<0U)
 
@@ -15994,6 +16916,7 @@ typedef struct {
 #define GFXMMU_LUT920L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT920L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT920L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT920L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT920L_EN_B_0X1     (0x1U<<0U)
 
@@ -16009,6 +16932,7 @@ typedef struct {
 #define GFXMMU_LUT921L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT921L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT921L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT921L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT921L_EN_B_0X1     (0x1U<<0U)
 
@@ -16024,6 +16948,7 @@ typedef struct {
 #define GFXMMU_LUT922L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT922L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT922L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT922L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT922L_EN_B_0X1     (0x1U<<0U)
 
@@ -16039,6 +16964,7 @@ typedef struct {
 #define GFXMMU_LUT923L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT923L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT923L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT923L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT923L_EN_B_0X1     (0x1U<<0U)
 
@@ -16054,6 +16980,7 @@ typedef struct {
 #define GFXMMU_LUT924L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT924L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT924L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT924L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT924L_EN_B_0X1     (0x1U<<0U)
 
@@ -16069,6 +16996,7 @@ typedef struct {
 #define GFXMMU_LUT925L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT925L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT925L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT925L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT925L_EN_B_0X1     (0x1U<<0U)
 
@@ -16084,6 +17012,7 @@ typedef struct {
 #define GFXMMU_LUT926L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT926L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT926L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT926L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT926L_EN_B_0X1     (0x1U<<0U)
 
@@ -16099,6 +17028,7 @@ typedef struct {
 #define GFXMMU_LUT927L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT927L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT927L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT927L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT927L_EN_B_0X1     (0x1U<<0U)
 
@@ -16114,6 +17044,7 @@ typedef struct {
 #define GFXMMU_LUT928L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT928L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT928L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT928L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT928L_EN_B_0X1     (0x1U<<0U)
 
@@ -16129,6 +17060,7 @@ typedef struct {
 #define GFXMMU_LUT929L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT929L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT929L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT929L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT929L_EN_B_0X1     (0x1U<<0U)
 
@@ -16144,6 +17076,7 @@ typedef struct {
 #define GFXMMU_LUT930L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT930L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT930L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT930L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT930L_EN_B_0X1     (0x1U<<0U)
 
@@ -16159,6 +17092,7 @@ typedef struct {
 #define GFXMMU_LUT931L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT931L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT931L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT931L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT931L_EN_B_0X1     (0x1U<<0U)
 
@@ -16174,6 +17108,7 @@ typedef struct {
 #define GFXMMU_LUT932L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT932L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT932L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT932L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT932L_EN_B_0X1     (0x1U<<0U)
 
@@ -16189,6 +17124,7 @@ typedef struct {
 #define GFXMMU_LUT933L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT933L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT933L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT933L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT933L_EN_B_0X1     (0x1U<<0U)
 
@@ -16204,6 +17140,7 @@ typedef struct {
 #define GFXMMU_LUT934L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT934L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT934L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT934L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT934L_EN_B_0X1     (0x1U<<0U)
 
@@ -16219,6 +17156,7 @@ typedef struct {
 #define GFXMMU_LUT935L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT935L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT935L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT935L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT935L_EN_B_0X1     (0x1U<<0U)
 
@@ -16234,6 +17172,7 @@ typedef struct {
 #define GFXMMU_LUT936L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT936L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT936L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT936L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT936L_EN_B_0X1     (0x1U<<0U)
 
@@ -16249,6 +17188,7 @@ typedef struct {
 #define GFXMMU_LUT937L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT937L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT937L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT937L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT937L_EN_B_0X1     (0x1U<<0U)
 
@@ -16264,6 +17204,7 @@ typedef struct {
 #define GFXMMU_LUT938L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT938L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT938L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT938L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT938L_EN_B_0X1     (0x1U<<0U)
 
@@ -16279,6 +17220,7 @@ typedef struct {
 #define GFXMMU_LUT939L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT939L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT939L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT939L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT939L_EN_B_0X1     (0x1U<<0U)
 
@@ -16294,6 +17236,7 @@ typedef struct {
 #define GFXMMU_LUT940L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT940L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT940L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT940L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT940L_EN_B_0X1     (0x1U<<0U)
 
@@ -16309,6 +17252,7 @@ typedef struct {
 #define GFXMMU_LUT941L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT941L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT941L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT941L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT941L_EN_B_0X1     (0x1U<<0U)
 
@@ -16324,6 +17268,7 @@ typedef struct {
 #define GFXMMU_LUT942L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT942L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT942L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT942L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT942L_EN_B_0X1     (0x1U<<0U)
 
@@ -16339,6 +17284,7 @@ typedef struct {
 #define GFXMMU_LUT943L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT943L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT943L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT943L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT943L_EN_B_0X1     (0x1U<<0U)
 
@@ -16354,6 +17300,7 @@ typedef struct {
 #define GFXMMU_LUT944L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT944L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT944L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT944L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT944L_EN_B_0X1     (0x1U<<0U)
 
@@ -16369,6 +17316,7 @@ typedef struct {
 #define GFXMMU_LUT945L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT945L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT945L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT945L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT945L_EN_B_0X1     (0x1U<<0U)
 
@@ -16384,6 +17332,7 @@ typedef struct {
 #define GFXMMU_LUT946L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT946L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT946L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT946L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT946L_EN_B_0X1     (0x1U<<0U)
 
@@ -16399,6 +17348,7 @@ typedef struct {
 #define GFXMMU_LUT947L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT947L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT947L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT947L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT947L_EN_B_0X1     (0x1U<<0U)
 
@@ -16414,6 +17364,7 @@ typedef struct {
 #define GFXMMU_LUT948L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT948L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT948L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT948L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT948L_EN_B_0X1     (0x1U<<0U)
 
@@ -16429,6 +17380,7 @@ typedef struct {
 #define GFXMMU_LUT949L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT949L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT949L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT949L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT949L_EN_B_0X1     (0x1U<<0U)
 
@@ -16444,6 +17396,7 @@ typedef struct {
 #define GFXMMU_LUT950L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT950L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT950L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT950L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT950L_EN_B_0X1     (0x1U<<0U)
 
@@ -16459,6 +17412,7 @@ typedef struct {
 #define GFXMMU_LUT951L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT951L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT951L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT951L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT951L_EN_B_0X1     (0x1U<<0U)
 
@@ -16474,6 +17428,7 @@ typedef struct {
 #define GFXMMU_LUT952L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT952L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT952L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT952L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT952L_EN_B_0X1     (0x1U<<0U)
 
@@ -16489,6 +17444,7 @@ typedef struct {
 #define GFXMMU_LUT953L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT953L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT953L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT953L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT953L_EN_B_0X1     (0x1U<<0U)
 
@@ -16504,6 +17460,7 @@ typedef struct {
 #define GFXMMU_LUT954L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT954L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT954L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT954L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT954L_EN_B_0X1     (0x1U<<0U)
 
@@ -16519,6 +17476,7 @@ typedef struct {
 #define GFXMMU_LUT955L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT955L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT955L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT955L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT955L_EN_B_0X1     (0x1U<<0U)
 
@@ -16534,6 +17492,7 @@ typedef struct {
 #define GFXMMU_LUT956L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT956L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT956L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT956L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT956L_EN_B_0X1     (0x1U<<0U)
 
@@ -16549,6 +17508,7 @@ typedef struct {
 #define GFXMMU_LUT957L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT957L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT957L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT957L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT957L_EN_B_0X1     (0x1U<<0U)
 
@@ -16564,6 +17524,7 @@ typedef struct {
 #define GFXMMU_LUT958L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT958L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT958L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT958L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT958L_EN_B_0X1     (0x1U<<0U)
 
@@ -16579,6 +17540,7 @@ typedef struct {
 #define GFXMMU_LUT959L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT959L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT959L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT959L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT959L_EN_B_0X1     (0x1U<<0U)
 
@@ -16594,6 +17556,7 @@ typedef struct {
 #define GFXMMU_LUT960L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT960L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT960L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT960L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT960L_EN_B_0X1     (0x1U<<0U)
 
@@ -16609,6 +17572,7 @@ typedef struct {
 #define GFXMMU_LUT961L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT961L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT961L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT961L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT961L_EN_B_0X1     (0x1U<<0U)
 
@@ -16624,6 +17588,7 @@ typedef struct {
 #define GFXMMU_LUT962L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT962L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT962L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT962L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT962L_EN_B_0X1     (0x1U<<0U)
 
@@ -16639,6 +17604,7 @@ typedef struct {
 #define GFXMMU_LUT963L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT963L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT963L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT963L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT963L_EN_B_0X1     (0x1U<<0U)
 
@@ -16654,6 +17620,7 @@ typedef struct {
 #define GFXMMU_LUT964L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT964L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT964L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT964L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT964L_EN_B_0X1     (0x1U<<0U)
 
@@ -16669,6 +17636,7 @@ typedef struct {
 #define GFXMMU_LUT965L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT965L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT965L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT965L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT965L_EN_B_0X1     (0x1U<<0U)
 
@@ -16684,6 +17652,7 @@ typedef struct {
 #define GFXMMU_LUT966L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT966L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT966L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT966L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT966L_EN_B_0X1     (0x1U<<0U)
 
@@ -16699,6 +17668,7 @@ typedef struct {
 #define GFXMMU_LUT967L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT967L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT967L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT967L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT967L_EN_B_0X1     (0x1U<<0U)
 
@@ -16714,6 +17684,7 @@ typedef struct {
 #define GFXMMU_LUT968L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT968L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT968L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT968L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT968L_EN_B_0X1     (0x1U<<0U)
 
@@ -16729,6 +17700,7 @@ typedef struct {
 #define GFXMMU_LUT969L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT969L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT969L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT969L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT969L_EN_B_0X1     (0x1U<<0U)
 
@@ -16744,6 +17716,7 @@ typedef struct {
 #define GFXMMU_LUT970L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT970L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT970L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT970L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT970L_EN_B_0X1     (0x1U<<0U)
 
@@ -16759,6 +17732,7 @@ typedef struct {
 #define GFXMMU_LUT971L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT971L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT971L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT971L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT971L_EN_B_0X1     (0x1U<<0U)
 
@@ -16774,6 +17748,7 @@ typedef struct {
 #define GFXMMU_LUT972L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT972L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT972L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT972L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT972L_EN_B_0X1     (0x1U<<0U)
 
@@ -16789,6 +17764,7 @@ typedef struct {
 #define GFXMMU_LUT973L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT973L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT973L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT973L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT973L_EN_B_0X1     (0x1U<<0U)
 
@@ -16804,6 +17780,7 @@ typedef struct {
 #define GFXMMU_LUT974L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT974L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT974L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT974L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT974L_EN_B_0X1     (0x1U<<0U)
 
@@ -16819,6 +17796,7 @@ typedef struct {
 #define GFXMMU_LUT975L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT975L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT975L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT975L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT975L_EN_B_0X1     (0x1U<<0U)
 
@@ -16834,6 +17812,7 @@ typedef struct {
 #define GFXMMU_LUT976L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT976L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT976L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT976L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT976L_EN_B_0X1     (0x1U<<0U)
 
@@ -16849,6 +17828,7 @@ typedef struct {
 #define GFXMMU_LUT977L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT977L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT977L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT977L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT977L_EN_B_0X1     (0x1U<<0U)
 
@@ -16864,6 +17844,7 @@ typedef struct {
 #define GFXMMU_LUT978L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT978L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT978L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT978L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT978L_EN_B_0X1     (0x1U<<0U)
 
@@ -16879,6 +17860,7 @@ typedef struct {
 #define GFXMMU_LUT979L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT979L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT979L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT979L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT979L_EN_B_0X1     (0x1U<<0U)
 
@@ -16894,6 +17876,7 @@ typedef struct {
 #define GFXMMU_LUT980L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT980L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT980L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT980L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT980L_EN_B_0X1     (0x1U<<0U)
 
@@ -16909,6 +17892,7 @@ typedef struct {
 #define GFXMMU_LUT981L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT981L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT981L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT981L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT981L_EN_B_0X1     (0x1U<<0U)
 
@@ -16924,6 +17908,7 @@ typedef struct {
 #define GFXMMU_LUT982L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT982L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT982L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT982L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT982L_EN_B_0X1     (0x1U<<0U)
 
@@ -16939,6 +17924,7 @@ typedef struct {
 #define GFXMMU_LUT983L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT983L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT983L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT983L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT983L_EN_B_0X1     (0x1U<<0U)
 
@@ -16954,6 +17940,7 @@ typedef struct {
 #define GFXMMU_LUT984L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT984L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT984L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT984L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT984L_EN_B_0X1     (0x1U<<0U)
 
@@ -16969,6 +17956,7 @@ typedef struct {
 #define GFXMMU_LUT985L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT985L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT985L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT985L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT985L_EN_B_0X1     (0x1U<<0U)
 
@@ -16984,6 +17972,7 @@ typedef struct {
 #define GFXMMU_LUT986L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT986L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT986L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT986L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT986L_EN_B_0X1     (0x1U<<0U)
 
@@ -16999,6 +17988,7 @@ typedef struct {
 #define GFXMMU_LUT987L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT987L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT987L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT987L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT987L_EN_B_0X1     (0x1U<<0U)
 
@@ -17014,6 +18004,7 @@ typedef struct {
 #define GFXMMU_LUT988L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT988L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT988L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT988L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT988L_EN_B_0X1     (0x1U<<0U)
 
@@ -17029,6 +18020,7 @@ typedef struct {
 #define GFXMMU_LUT989L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT989L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT989L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT989L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT989L_EN_B_0X1     (0x1U<<0U)
 
@@ -17044,6 +18036,7 @@ typedef struct {
 #define GFXMMU_LUT990L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT990L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT990L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT990L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT990L_EN_B_0X1     (0x1U<<0U)
 
@@ -17059,6 +18052,7 @@ typedef struct {
 #define GFXMMU_LUT991L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT991L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT991L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT991L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT991L_EN_B_0X1     (0x1U<<0U)
 
@@ -17074,6 +18068,7 @@ typedef struct {
 #define GFXMMU_LUT992L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT992L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT992L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT992L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT992L_EN_B_0X1     (0x1U<<0U)
 
@@ -17089,6 +18084,7 @@ typedef struct {
 #define GFXMMU_LUT993L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT993L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT993L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT993L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT993L_EN_B_0X1     (0x1U<<0U)
 
@@ -17104,6 +18100,7 @@ typedef struct {
 #define GFXMMU_LUT994L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT994L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT994L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT994L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT994L_EN_B_0X1     (0x1U<<0U)
 
@@ -17119,6 +18116,7 @@ typedef struct {
 #define GFXMMU_LUT995L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT995L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT995L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT995L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT995L_EN_B_0X1     (0x1U<<0U)
 
@@ -17134,6 +18132,7 @@ typedef struct {
 #define GFXMMU_LUT996L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT996L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT996L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT996L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT996L_EN_B_0X1     (0x1U<<0U)
 
@@ -17149,6 +18148,7 @@ typedef struct {
 #define GFXMMU_LUT997L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT997L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT997L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT997L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT997L_EN_B_0X1     (0x1U<<0U)
 
@@ -17164,6 +18164,7 @@ typedef struct {
 #define GFXMMU_LUT998L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT998L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT998L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT998L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT998L_EN_B_0X1     (0x1U<<0U)
 
@@ -17179,6 +18180,7 @@ typedef struct {
 #define GFXMMU_LUT999L_FVB          (0xFFU<<8U)
 #define GFXMMU_LUT999L_FVB_0        (0x1U<<8U)
 #define GFXMMU_LUT999L_EN           (0x1U<<0U)
+
 #define GFXMMU_LUT999L_EN_B_0X0     (0x0U<<0U)
 #define GFXMMU_LUT999L_EN_B_0X1     (0x1U<<0U)
 
@@ -17194,6 +18196,7 @@ typedef struct {
 #define GFXMMU_LUT1000L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1000L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1000L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1000L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1000L_EN_B_0X1    (0x1U<<0U)
 
@@ -17209,6 +18212,7 @@ typedef struct {
 #define GFXMMU_LUT1001L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1001L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1001L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1001L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1001L_EN_B_0X1    (0x1U<<0U)
 
@@ -17224,6 +18228,7 @@ typedef struct {
 #define GFXMMU_LUT1002L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1002L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1002L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1002L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1002L_EN_B_0X1    (0x1U<<0U)
 
@@ -17239,6 +18244,7 @@ typedef struct {
 #define GFXMMU_LUT1003L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1003L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1003L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1003L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1003L_EN_B_0X1    (0x1U<<0U)
 
@@ -17254,6 +18260,7 @@ typedef struct {
 #define GFXMMU_LUT1004L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1004L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1004L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1004L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1004L_EN_B_0X1    (0x1U<<0U)
 
@@ -17269,6 +18276,7 @@ typedef struct {
 #define GFXMMU_LUT1005L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1005L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1005L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1005L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1005L_EN_B_0X1    (0x1U<<0U)
 
@@ -17284,6 +18292,7 @@ typedef struct {
 #define GFXMMU_LUT1006L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1006L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1006L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1006L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1006L_EN_B_0X1    (0x1U<<0U)
 
@@ -17299,6 +18308,7 @@ typedef struct {
 #define GFXMMU_LUT1007L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1007L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1007L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1007L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1007L_EN_B_0X1    (0x1U<<0U)
 
@@ -17314,6 +18324,7 @@ typedef struct {
 #define GFXMMU_LUT1008L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1008L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1008L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1008L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1008L_EN_B_0X1    (0x1U<<0U)
 
@@ -17329,6 +18340,7 @@ typedef struct {
 #define GFXMMU_LUT1009L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1009L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1009L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1009L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1009L_EN_B_0X1    (0x1U<<0U)
 
@@ -17344,6 +18356,7 @@ typedef struct {
 #define GFXMMU_LUT1010L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1010L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1010L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1010L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1010L_EN_B_0X1    (0x1U<<0U)
 
@@ -17359,6 +18372,7 @@ typedef struct {
 #define GFXMMU_LUT1011L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1011L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1011L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1011L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1011L_EN_B_0X1    (0x1U<<0U)
 
@@ -17374,6 +18388,7 @@ typedef struct {
 #define GFXMMU_LUT1012L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1012L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1012L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1012L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1012L_EN_B_0X1    (0x1U<<0U)
 
@@ -17389,6 +18404,7 @@ typedef struct {
 #define GFXMMU_LUT1013L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1013L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1013L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1013L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1013L_EN_B_0X1    (0x1U<<0U)
 
@@ -17404,6 +18420,7 @@ typedef struct {
 #define GFXMMU_LUT1014L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1014L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1014L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1014L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1014L_EN_B_0X1    (0x1U<<0U)
 
@@ -17419,6 +18436,7 @@ typedef struct {
 #define GFXMMU_LUT1015L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1015L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1015L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1015L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1015L_EN_B_0X1    (0x1U<<0U)
 
@@ -17434,6 +18452,7 @@ typedef struct {
 #define GFXMMU_LUT1016L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1016L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1016L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1016L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1016L_EN_B_0X1    (0x1U<<0U)
 
@@ -17449,6 +18468,7 @@ typedef struct {
 #define GFXMMU_LUT1017L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1017L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1017L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1017L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1017L_EN_B_0X1    (0x1U<<0U)
 
@@ -17464,6 +18484,7 @@ typedef struct {
 #define GFXMMU_LUT1018L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1018L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1018L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1018L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1018L_EN_B_0X1    (0x1U<<0U)
 
@@ -17479,6 +18500,7 @@ typedef struct {
 #define GFXMMU_LUT1019L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1019L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1019L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1019L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1019L_EN_B_0X1    (0x1U<<0U)
 
@@ -17494,6 +18516,7 @@ typedef struct {
 #define GFXMMU_LUT1020L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1020L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1020L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1020L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1020L_EN_B_0X1    (0x1U<<0U)
 
@@ -17509,6 +18532,7 @@ typedef struct {
 #define GFXMMU_LUT1021L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1021L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1021L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1021L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1021L_EN_B_0X1    (0x1U<<0U)
 
@@ -17524,6 +18548,7 @@ typedef struct {
 #define GFXMMU_LUT1022L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1022L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1022L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1022L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1022L_EN_B_0X1    (0x1U<<0U)
 
@@ -17539,6 +18564,7 @@ typedef struct {
 #define GFXMMU_LUT1023L_FVB         (0xFFU<<8U)
 #define GFXMMU_LUT1023L_FVB_0       (0x1U<<8U)
 #define GFXMMU_LUT1023L_EN          (0x1U<<0U)
+
 #define GFXMMU_LUT1023L_EN_B_0X0    (0x0U<<0U)
 #define GFXMMU_LUT1023L_EN_B_0X1    (0x1U<<0U)
 

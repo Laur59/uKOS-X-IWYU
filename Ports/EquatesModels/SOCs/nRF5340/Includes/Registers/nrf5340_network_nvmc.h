@@ -41,12 +41,14 @@ typedef struct {
 // READY Configuration
 
 #define NVMC_READY_READY                    (0x1U<<0U)
+
 #define NVMC_READY_READY_BUSY               (0x0U<<0U)
 #define NVMC_READY_READY_READY              (0x1U<<0U)
 
 // READYNEXT Configuration
 
 #define NVMC_READYNEXT_READYNEXT            (0x1U<<0U)
+
 #define NVMC_READYNEXT_READYNEXT_BUSY       (0x0U<<0U)
 #define NVMC_READYNEXT_READYNEXT_READY      (0x1U<<0U)
 
@@ -54,6 +56,7 @@ typedef struct {
 
 #define NVMC_CONFIG_WEN                     (0x7U<<0U)
 #define NVMC_CONFIG_WEN_0                   (0x1U<<0U)
+
 #define NVMC_CONFIG_WEN_REN                 (0x0U<<0U)
 #define NVMC_CONFIG_WEN_WEN                 (0x1U<<0U)
 #define NVMC_CONFIG_WEN_EEN                 (0x2U<<0U)
@@ -62,6 +65,7 @@ typedef struct {
 // ERASEALL Configuration
 
 #define NVMC_ERASEALL_ERASEALL              (0x1U<<0U)
+
 #define NVMC_ERASEALL_ERASEALL_NOOPERATION  (0x0U<<0U)
 #define NVMC_ERASEALL_ERASEALL_ERASE        (0x1U<<0U)
 
@@ -74,6 +78,7 @@ typedef struct {
 
 #define NVMC_ICACHECNF_CACHEPROFEN          (0x1U<<8U)
 #define NVMC_ICACHECNF_CACHEEN              (0x1U<<0U)
+
 #define NVMC_ICACHECNF_CACHEPROFEN_DISABLED (0x0U<<8U)
 #define NVMC_ICACHECNF_CACHEPROFEN_ENABLED  (0x1U<<8U)
 #define NVMC_ICACHECNF_CACHEEN_DISABLED     (0x0U<<0U)

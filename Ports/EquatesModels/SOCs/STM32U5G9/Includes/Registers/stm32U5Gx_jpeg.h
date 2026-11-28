@@ -604,6 +604,7 @@ typedef struct {
 // CONFR0 Configuration
 
 #define JPEG_CONFR0_START               (0x1U<<0U)
+
 #define JPEG_CONFR0_START_B_0X0         (0x0U<<0U)
 #define JPEG_CONFR0_START_B_0X1         (0x1U<<0U)
 
@@ -619,6 +620,7 @@ typedef struct {
 #define JPEG_CONFR1_DE                  (0x1U<<3U)
 #define JPEG_CONFR1_NF                  (0x3U<<0U)
 #define JPEG_CONFR1_NF_0                (0x1U<<0U)
+
 #define JPEG_CONFR1_HDR_B_0X0           (0x0U<<8U)
 #define JPEG_CONFR1_HDR_B_0X1           (0x1U<<8U)
 #define JPEG_CONFR1_COLSPACE_B_0X0      (0x0U<<4U)
@@ -654,6 +656,7 @@ typedef struct {
 #define JPEG_CONFR4_QT_0                (0x1U<<2U)
 #define JPEG_CONFR4_HA                  (0x1U<<1U)
 #define JPEG_CONFR4_HD                  (0x1U<<0U)
+
 #define JPEG_CONFR4_QT_B_0X0            (0x0U<<2U)
 #define JPEG_CONFR4_QT_B_0X1            (0x1U<<2U)
 #define JPEG_CONFR4_QT_B_0X2            (0x2U<<2U)
@@ -675,6 +678,7 @@ typedef struct {
 #define JPEG_CONFR5_QT_0                (0x1U<<2U)
 #define JPEG_CONFR5_HA                  (0x1U<<1U)
 #define JPEG_CONFR5_HD                  (0x1U<<0U)
+
 #define JPEG_CONFR5_QT_B_0X0            (0x0U<<2U)
 #define JPEG_CONFR5_QT_B_0X1            (0x1U<<2U)
 #define JPEG_CONFR5_QT_B_0X2            (0x2U<<2U)
@@ -696,6 +700,7 @@ typedef struct {
 #define JPEG_CONFR6_QT_0                (0x1U<<2U)
 #define JPEG_CONFR6_HA                  (0x1U<<1U)
 #define JPEG_CONFR6_HD                  (0x1U<<0U)
+
 #define JPEG_CONFR6_QT_B_0X0            (0x0U<<2U)
 #define JPEG_CONFR6_QT_B_0X1            (0x1U<<2U)
 #define JPEG_CONFR6_QT_B_0X2            (0x2U<<2U)
@@ -717,6 +722,7 @@ typedef struct {
 #define JPEG_CONFR7_QT_0                (0x1U<<2U)
 #define JPEG_CONFR7_HA                  (0x1U<<1U)
 #define JPEG_CONFR7_HD                  (0x1U<<0U)
+
 #define JPEG_CONFR7_QT_B_0X0            (0x0U<<2U)
 #define JPEG_CONFR7_QT_B_0X1            (0x1U<<2U)
 #define JPEG_CONFR7_QT_B_0X2            (0x2U<<2U)
@@ -739,6 +745,7 @@ typedef struct {
 #define JPEG_CR_IFNFIE                  (0x1U<<2U)
 #define JPEG_CR_IFTIE                   (0x1U<<1U)
 #define JPEG_CR_JCEN                    (0x1U<<0U)
+
 #define JPEG_CR_OFF_B_0X0               (0x0U<<14U)
 #define JPEG_CR_OFF_B_0X1               (0x1U<<14U)
 #define JPEG_CR_IFF_B_0X0               (0x0U<<13U)
@@ -771,6 +778,7 @@ typedef struct {
 #define JPEG_SR_OFTF                    (0x1U<<3U)
 #define JPEG_SR_IFNFF                   (0x1U<<2U)
 #define JPEG_SR_IFTF                    (0x1U<<1U)
+
 #define JPEG_SR_COF_B_0X0               (0x0U<<7U)
 #define JPEG_SR_COF_B_0X1               (0x1U<<7U)
 #define JPEG_SR_HPDF_B_0X0              (0x0U<<6U)
@@ -790,6 +798,7 @@ typedef struct {
 
 #define JPEG_CFR_CHPDF                  (0x1U<<6U)
 #define JPEG_CFR_CEOCF                  (0x1U<<5U)
+
 #define JPEG_CFR_CHPDF_B_0X0            (0x0U<<6U)
 #define JPEG_CFR_CHPDF_B_0X1            (0x1U<<6U)
 #define JPEG_CFR_CEOCF_B_0X0            (0x0U<<5U)

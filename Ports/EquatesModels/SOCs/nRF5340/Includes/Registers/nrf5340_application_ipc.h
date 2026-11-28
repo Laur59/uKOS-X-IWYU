@@ -46,6 +46,7 @@ typedef struct {
 // TASKS_SEND Configuration
 
 #define IPC_TASKS_SEND_TASKS_SEND                       (0x1U<<0U)
+
 #define IPC_TASKS_SEND_TASKS_SEND_TRIGGER               (0x1U<<0U)
 
 // SUBSCRIBE_SEND Configuration
@@ -53,12 +54,14 @@ typedef struct {
 #define IPC_SUBSCRIBE_SEND_EN                           (0x1U<<31U)
 #define IPC_SUBSCRIBE_SEND_CHIDX                        (0xFFU<<0U)
 #define IPC_SUBSCRIBE_SEND_CHIDX_0                      (0x1U<<0U)
+
 #define IPC_SUBSCRIBE_SEND_EN_DISABLED                  (0x0U<<31U)
 #define IPC_SUBSCRIBE_SEND_EN_ENABLED                   (0x1U<<31U)
 
 // EVENTS_RECEIVE Configuration
 
 #define IPC_EVENTS_RECEIVE_EVENTS_RECEIVE               (0x1U<<0U)
+
 #define IPC_EVENTS_RECEIVE_EVENTS_RECEIVE_NOTGENERATED  (0x0U<<0U)
 #define IPC_EVENTS_RECEIVE_EVENTS_RECEIVE_GENERATED     (0x1U<<0U)
 
@@ -67,6 +70,7 @@ typedef struct {
 #define IPC_PUBLISH_RECEIVE_EN                          (0x1U<<31U)
 #define IPC_PUBLISH_RECEIVE_CHIDX                       (0xFFU<<0U)
 #define IPC_PUBLISH_RECEIVE_CHIDX_0                     (0x1U<<0U)
+
 #define IPC_PUBLISH_RECEIVE_EN_DISABLED                 (0x0U<<31U)
 #define IPC_PUBLISH_RECEIVE_EN_ENABLED                  (0x1U<<31U)
 
@@ -88,6 +92,7 @@ typedef struct {
 #define IPC_INTEN_RECEIVE2                              (0x1U<<2U)
 #define IPC_INTEN_RECEIVE1                              (0x1U<<1U)
 #define IPC_INTEN_RECEIVE0                              (0x1U<<0U)
+
 #define IPC_INTEN_RECEIVE15_DISABLED                    (0x0U<<15U)
 #define IPC_INTEN_RECEIVE15_ENABLED                     (0x1U<<15U)
 #define IPC_INTEN_RECEIVE14_DISABLED                    (0x0U<<14U)
@@ -139,6 +144,7 @@ typedef struct {
 #define IPC_INTENSET_RECEIVE2                           (0x1U<<2U)
 #define IPC_INTENSET_RECEIVE1                           (0x1U<<1U)
 #define IPC_INTENSET_RECEIVE0                           (0x1U<<0U)
+
 #define IPC_INTENSET_RECEIVE15_DISABLED                 (0x0U<<15U)
 #define IPC_INTENSET_RECEIVE15_ENABLED                  (0x1U<<15U)
 #define IPC_INTENSET_RECEIVE15_SET                      (0x1U<<15U)
@@ -206,6 +212,7 @@ typedef struct {
 #define IPC_INTENCLR_RECEIVE2                           (0x1U<<2U)
 #define IPC_INTENCLR_RECEIVE1                           (0x1U<<1U)
 #define IPC_INTENCLR_RECEIVE0                           (0x1U<<0U)
+
 #define IPC_INTENCLR_RECEIVE15_DISABLED                 (0x0U<<15U)
 #define IPC_INTENCLR_RECEIVE15_ENABLED                  (0x1U<<15U)
 #define IPC_INTENCLR_RECEIVE15_CLEAR                    (0x1U<<15U)
@@ -273,6 +280,7 @@ typedef struct {
 #define IPC_INTPEND_RECEIVE2                            (0x1U<<2U)
 #define IPC_INTPEND_RECEIVE1                            (0x1U<<1U)
 #define IPC_INTPEND_RECEIVE0                            (0x1U<<0U)
+
 #define IPC_INTPEND_RECEIVE15_NOTPENDING                (0x0U<<15U)
 #define IPC_INTPEND_RECEIVE15_PENDING                   (0x1U<<15U)
 #define IPC_INTPEND_RECEIVE14_NOTPENDING                (0x0U<<14U)
@@ -324,6 +332,7 @@ typedef struct {
 #define IPC_SEND_CNF_CHEN2                              (0x1U<<2U)
 #define IPC_SEND_CNF_CHEN1                              (0x1U<<1U)
 #define IPC_SEND_CNF_CHEN0                              (0x1U<<0U)
+
 #define IPC_SEND_CNF_CHEN15_DISABLE                     (0x0U<<15U)
 #define IPC_SEND_CNF_CHEN15_ENABLE                      (0x1U<<15U)
 #define IPC_SEND_CNF_CHEN14_DISABLE                     (0x0U<<14U)
@@ -375,6 +384,7 @@ typedef struct {
 #define IPC_RECEIVE_CNF_CHEN2                           (0x1U<<2U)
 #define IPC_RECEIVE_CNF_CHEN1                           (0x1U<<1U)
 #define IPC_RECEIVE_CNF_CHEN0                           (0x1U<<0U)
+
 #define IPC_RECEIVE_CNF_CHEN15_DISABLE                  (0x0U<<15U)
 #define IPC_RECEIVE_CNF_CHEN15_ENABLE                   (0x1U<<15U)
 #define IPC_RECEIVE_CNF_CHEN14_DISABLE                  (0x0U<<14U)

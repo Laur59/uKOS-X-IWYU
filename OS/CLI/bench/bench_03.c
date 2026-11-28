@@ -56,7 +56,8 @@ bool    bench_03(void) {
     uint64_t    time, sumTime = 0U;
     uint32_t    i, j, *array, value, min, max;
 
-    array = (uint32_t *)memo_malloc(KMEMO_ALIGN_8, (KNB_ELEMENTS * sizeof(uint32_t)), "bench"); if (array == nullptr) { return false; }
+    array = (uint32_t *)memo_malloc(KMEMO_ALIGN_8, (KNB_ELEMENTS * sizeof(uint32_t)), "bench");
+    if (array == nullptr) { return false; }
 
 // Initialise the array with a random value
 
@@ -79,7 +80,8 @@ bool    bench_03(void) {
                          "          the internal memory with a random pattern.\n"
                          "          Then, compute the min / max values.\n"
                          "          Number of tests                              n = %6d [-]\n"
-                         "          Min / Max                                    t = %6lld [us]\n\n", KNB_TESTS, sumTime);
+                         "          Min / Max                                    t = %6lld [us]\n\n",
+                         KNB_TESTS, sumTime);
     return true;
 }
 

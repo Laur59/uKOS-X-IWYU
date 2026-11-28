@@ -177,66 +177,79 @@ typedef struct {
 // TASKS_TXEN Configuration
 
 #define RADIO_TASKS_TXEN_TASKS_TXEN                             (0x1U<<0U)
+
 #define RADIO_TASKS_TXEN_TASKS_TXEN_TRIGGER                     (0x1U<<0U)
 
 // TASKS_RXEN Configuration
 
 #define RADIO_TASKS_RXEN_TASKS_RXEN                             (0x1U<<0U)
+
 #define RADIO_TASKS_RXEN_TASKS_RXEN_TRIGGER                     (0x1U<<0U)
 
 // TASKS_START Configuration
 
 #define RADIO_TASKS_START_TASKS_START                           (0x1U<<0U)
+
 #define RADIO_TASKS_START_TASKS_START_TRIGGER                   (0x1U<<0U)
 
 // TASKS_STOP Configuration
 
 #define RADIO_TASKS_STOP_TASKS_STOP                             (0x1U<<0U)
+
 #define RADIO_TASKS_STOP_TASKS_STOP_TRIGGER                     (0x1U<<0U)
 
 // TASKS_DISABLE Configuration
 
 #define RADIO_TASKS_DISABLE_TASKS_DISABLE                       (0x1U<<0U)
+
 #define RADIO_TASKS_DISABLE_TASKS_DISABLE_TRIGGER               (0x1U<<0U)
 
 // TASKS_RSSISTART Configuration
 
 #define RADIO_TASKS_RSSISTART_TASKS_RSSISTART                   (0x1U<<0U)
+
 #define RADIO_TASKS_RSSISTART_TASKS_RSSISTART_TRIGGER           (0x1U<<0U)
 
 // TASKS_RSSISTOP Configuration
 
 #define RADIO_TASKS_RSSISTOP_TASKS_RSSISTOP                     (0x1U<<0U)
+
 #define RADIO_TASKS_RSSISTOP_TASKS_RSSISTOP_TRIGGER             (0x1U<<0U)
 
 // TASKS_BCSTART Configuration
 
 #define RADIO_TASKS_BCSTART_TASKS_BCSTART                       (0x1U<<0U)
+
 #define RADIO_TASKS_BCSTART_TASKS_BCSTART_TRIGGER               (0x1U<<0U)
 
 // TASKS_BCSTOP Configuration
 
 #define RADIO_TASKS_BCSTOP_TASKS_BCSTOP                         (0x1U<<0U)
+
 #define RADIO_TASKS_BCSTOP_TASKS_BCSTOP_TRIGGER                 (0x1U<<0U)
 
 // TASKS_EDSTART Configuration
 
 #define RADIO_TASKS_EDSTART_TASKS_EDSTART                       (0x1U<<0U)
+
 #define RADIO_TASKS_EDSTART_TASKS_EDSTART_TRIGGER               (0x1U<<0U)
 
 // TASKS_EDSTOP Configuration
 
 #define RADIO_TASKS_EDSTOP_TASKS_EDSTOP                         (0x1U<<0U)
+
 #define RADIO_TASKS_EDSTOP_TASKS_EDSTOP_TRIGGER                 (0x1U<<0U)
 
 // TASKS_CCASTART Configuration
 
 #define RADIO_TASKS_CCASTART_TASKS_CCASTART                     (0x1U<<0U)
+
 #define RADIO_TASKS_CCASTART_TASKS_CCASTART_TRIGGER             (0x1U<<0U)
 
 // TASKS_CCASTOP Configuration
 
 #define RADIO_TASKS_CCASTOP_TASKS_CCASTOP                       (0x1U<<0U)
+
 #define RADIO_TASKS_CCASTOP_TASKS_CCASTOP_TRIGGER               (0x1U<<0U)
 
 // SUBSCRIBE_TXEN Configuration
@@ -244,6 +257,7 @@ typedef struct {
 #define RADIO_SUBSCRIBE_TXEN_EN                                 (0x1U<<31U)
 #define RADIO_SUBSCRIBE_TXEN_CHIDX                              (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_TXEN_CHIDX_0                            (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_TXEN_EN_DISABLED                        (0x0U<<31U)
 #define RADIO_SUBSCRIBE_TXEN_EN_ENABLED                         (0x1U<<31U)
 
@@ -252,6 +266,7 @@ typedef struct {
 #define RADIO_SUBSCRIBE_RXEN_EN                                 (0x1U<<31U)
 #define RADIO_SUBSCRIBE_RXEN_CHIDX                              (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_RXEN_CHIDX_0                            (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_RXEN_EN_DISABLED                        (0x0U<<31U)
 #define RADIO_SUBSCRIBE_RXEN_EN_ENABLED                         (0x1U<<31U)
 
@@ -260,6 +275,7 @@ typedef struct {
 #define RADIO_SUBSCRIBE_START_EN                                (0x1U<<31U)
 #define RADIO_SUBSCRIBE_START_CHIDX                             (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_START_CHIDX_0                           (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_START_EN_DISABLED                       (0x0U<<31U)
 #define RADIO_SUBSCRIBE_START_EN_ENABLED                        (0x1U<<31U)
 
@@ -268,6 +284,7 @@ typedef struct {
 #define RADIO_SUBSCRIBE_STOP_EN                                 (0x1U<<31U)
 #define RADIO_SUBSCRIBE_STOP_CHIDX                              (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_STOP_CHIDX_0                            (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_STOP_EN_DISABLED                        (0x0U<<31U)
 #define RADIO_SUBSCRIBE_STOP_EN_ENABLED                         (0x1U<<31U)
 
@@ -276,6 +293,7 @@ typedef struct {
 #define RADIO_SUBSCRIBE_DISABLE_EN                              (0x1U<<31U)
 #define RADIO_SUBSCRIBE_DISABLE_CHIDX                           (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_DISABLE_CHIDX_0                         (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_DISABLE_EN_DISABLED                     (0x0U<<31U)
 #define RADIO_SUBSCRIBE_DISABLE_EN_ENABLED                      (0x1U<<31U)
 
@@ -284,6 +302,7 @@ typedef struct {
 #define RADIO_SUBSCRIBE_RSSISTART_EN                            (0x1U<<31U)
 #define RADIO_SUBSCRIBE_RSSISTART_CHIDX                         (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_RSSISTART_CHIDX_0                       (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_RSSISTART_EN_DISABLED                   (0x0U<<31U)
 #define RADIO_SUBSCRIBE_RSSISTART_EN_ENABLED                    (0x1U<<31U)
 
@@ -292,6 +311,7 @@ typedef struct {
 #define RADIO_SUBSCRIBE_RSSISTOP_EN                             (0x1U<<31U)
 #define RADIO_SUBSCRIBE_RSSISTOP_CHIDX                          (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_RSSISTOP_CHIDX_0                        (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_RSSISTOP_EN_DISABLED                    (0x0U<<31U)
 #define RADIO_SUBSCRIBE_RSSISTOP_EN_ENABLED                     (0x1U<<31U)
 
@@ -300,6 +320,7 @@ typedef struct {
 #define RADIO_SUBSCRIBE_BCSTART_EN                              (0x1U<<31U)
 #define RADIO_SUBSCRIBE_BCSTART_CHIDX                           (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_BCSTART_CHIDX_0                         (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_BCSTART_EN_DISABLED                     (0x0U<<31U)
 #define RADIO_SUBSCRIBE_BCSTART_EN_ENABLED                      (0x1U<<31U)
 
@@ -308,6 +329,7 @@ typedef struct {
 #define RADIO_SUBSCRIBE_BCSTOP_EN                               (0x1U<<31U)
 #define RADIO_SUBSCRIBE_BCSTOP_CHIDX                            (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_BCSTOP_CHIDX_0                          (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_BCSTOP_EN_DISABLED                      (0x0U<<31U)
 #define RADIO_SUBSCRIBE_BCSTOP_EN_ENABLED                       (0x1U<<31U)
 
@@ -316,6 +338,7 @@ typedef struct {
 #define RADIO_SUBSCRIBE_EDSTART_EN                              (0x1U<<31U)
 #define RADIO_SUBSCRIBE_EDSTART_CHIDX                           (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_EDSTART_CHIDX_0                         (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_EDSTART_EN_DISABLED                     (0x0U<<31U)
 #define RADIO_SUBSCRIBE_EDSTART_EN_ENABLED                      (0x1U<<31U)
 
@@ -324,6 +347,7 @@ typedef struct {
 #define RADIO_SUBSCRIBE_EDSTOP_EN                               (0x1U<<31U)
 #define RADIO_SUBSCRIBE_EDSTOP_CHIDX                            (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_EDSTOP_CHIDX_0                          (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_EDSTOP_EN_DISABLED                      (0x0U<<31U)
 #define RADIO_SUBSCRIBE_EDSTOP_EN_ENABLED                       (0x1U<<31U)
 
@@ -332,6 +356,7 @@ typedef struct {
 #define RADIO_SUBSCRIBE_CCASTART_EN                             (0x1U<<31U)
 #define RADIO_SUBSCRIBE_CCASTART_CHIDX                          (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_CCASTART_CHIDX_0                        (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_CCASTART_EN_DISABLED                    (0x0U<<31U)
 #define RADIO_SUBSCRIBE_CCASTART_EN_ENABLED                     (0x1U<<31U)
 
@@ -340,150 +365,175 @@ typedef struct {
 #define RADIO_SUBSCRIBE_CCASTOP_EN                              (0x1U<<31U)
 #define RADIO_SUBSCRIBE_CCASTOP_CHIDX                           (0xFFU<<0U)
 #define RADIO_SUBSCRIBE_CCASTOP_CHIDX_0                         (0x1U<<0U)
+
 #define RADIO_SUBSCRIBE_CCASTOP_EN_DISABLED                     (0x0U<<31U)
 #define RADIO_SUBSCRIBE_CCASTOP_EN_ENABLED                      (0x1U<<31U)
 
 // EVENTS_READY Configuration
 
 #define RADIO_EVENTS_READY_EVENTS_READY                         (0x1U<<0U)
+
 #define RADIO_EVENTS_READY_EVENTS_READY_NOTGENERATED            (0x0U<<0U)
 #define RADIO_EVENTS_READY_EVENTS_READY_GENERATED               (0x1U<<0U)
 
 // EVENTS_ADDRESS Configuration
 
 #define RADIO_EVENTS_ADDRESS_EVENTS_ADDRESS                     (0x1U<<0U)
+
 #define RADIO_EVENTS_ADDRESS_EVENTS_ADDRESS_NOTGENERATED        (0x0U<<0U)
 #define RADIO_EVENTS_ADDRESS_EVENTS_ADDRESS_GENERATED           (0x1U<<0U)
 
 // EVENTS_PAYLOAD Configuration
 
 #define RADIO_EVENTS_PAYLOAD_EVENTS_PAYLOAD                     (0x1U<<0U)
+
 #define RADIO_EVENTS_PAYLOAD_EVENTS_PAYLOAD_NOTGENERATED        (0x0U<<0U)
 #define RADIO_EVENTS_PAYLOAD_EVENTS_PAYLOAD_GENERATED           (0x1U<<0U)
 
 // EVENTS_END Configuration
 
 #define RADIO_EVENTS_END_EVENTS_END                             (0x1U<<0U)
+
 #define RADIO_EVENTS_END_EVENTS_END_NOTGENERATED                (0x0U<<0U)
 #define RADIO_EVENTS_END_EVENTS_END_GENERATED                   (0x1U<<0U)
 
 // EVENTS_DISABLED Configuration
 
 #define RADIO_EVENTS_DISABLED_EVENTS_DISABLED                   (0x1U<<0U)
+
 #define RADIO_EVENTS_DISABLED_EVENTS_DISABLED_NOTGENERATED      (0x0U<<0U)
 #define RADIO_EVENTS_DISABLED_EVENTS_DISABLED_GENERATED         (0x1U<<0U)
 
 // EVENTS_DEVMATCH Configuration
 
 #define RADIO_EVENTS_DEVMATCH_EVENTS_DEVMATCH                   (0x1U<<0U)
+
 #define RADIO_EVENTS_DEVMATCH_EVENTS_DEVMATCH_NOTGENERATED      (0x0U<<0U)
 #define RADIO_EVENTS_DEVMATCH_EVENTS_DEVMATCH_GENERATED         (0x1U<<0U)
 
 // EVENTS_DEVMISS Configuration
 
 #define RADIO_EVENTS_DEVMISS_EVENTS_DEVMISS                     (0x1U<<0U)
+
 #define RADIO_EVENTS_DEVMISS_EVENTS_DEVMISS_NOTGENERATED        (0x0U<<0U)
 #define RADIO_EVENTS_DEVMISS_EVENTS_DEVMISS_GENERATED           (0x1U<<0U)
 
 // EVENTS_RSSIEND Configuration
 
 #define RADIO_EVENTS_RSSIEND_EVENTS_RSSIEND                     (0x1U<<0U)
+
 #define RADIO_EVENTS_RSSIEND_EVENTS_RSSIEND_NOTGENERATED        (0x0U<<0U)
 #define RADIO_EVENTS_RSSIEND_EVENTS_RSSIEND_GENERATED           (0x1U<<0U)
 
 // EVENTS_BCMATCH Configuration
 
 #define RADIO_EVENTS_BCMATCH_EVENTS_BCMATCH                     (0x1U<<0U)
+
 #define RADIO_EVENTS_BCMATCH_EVENTS_BCMATCH_NOTGENERATED        (0x0U<<0U)
 #define RADIO_EVENTS_BCMATCH_EVENTS_BCMATCH_GENERATED           (0x1U<<0U)
 
 // EVENTS_CRCOK Configuration
 
 #define RADIO_EVENTS_CRCOK_EVENTS_CRCOK                         (0x1U<<0U)
+
 #define RADIO_EVENTS_CRCOK_EVENTS_CRCOK_NOTGENERATED            (0x0U<<0U)
 #define RADIO_EVENTS_CRCOK_EVENTS_CRCOK_GENERATED               (0x1U<<0U)
 
 // EVENTS_CRCERROR Configuration
 
 #define RADIO_EVENTS_CRCERROR_EVENTS_CRCERROR                   (0x1U<<0U)
+
 #define RADIO_EVENTS_CRCERROR_EVENTS_CRCERROR_NOTGENERATED      (0x0U<<0U)
 #define RADIO_EVENTS_CRCERROR_EVENTS_CRCERROR_GENERATED         (0x1U<<0U)
 
 // EVENTS_FRAMESTART Configuration
 
 #define RADIO_EVENTS_FRAMESTART_EVENTS_FRAMESTART               (0x1U<<0U)
+
 #define RADIO_EVENTS_FRAMESTART_EVENTS_FRAMESTART_NOTGENERATED  (0x0U<<0U)
 #define RADIO_EVENTS_FRAMESTART_EVENTS_FRAMESTART_GENERATED     (0x1U<<0U)
 
 // EVENTS_EDEND Configuration
 
 #define RADIO_EVENTS_EDEND_EVENTS_EDEND                         (0x1U<<0U)
+
 #define RADIO_EVENTS_EDEND_EVENTS_EDEND_NOTGENERATED            (0x0U<<0U)
 #define RADIO_EVENTS_EDEND_EVENTS_EDEND_GENERATED               (0x1U<<0U)
 
 // EVENTS_EDSTOPPED Configuration
 
 #define RADIO_EVENTS_EDSTOPPED_EVENTS_EDSTOPPED                 (0x1U<<0U)
+
 #define RADIO_EVENTS_EDSTOPPED_EVENTS_EDSTOPPED_NOTGENERATED    (0x0U<<0U)
 #define RADIO_EVENTS_EDSTOPPED_EVENTS_EDSTOPPED_GENERATED       (0x1U<<0U)
 
 // EVENTS_CCAIDLE Configuration
 
 #define RADIO_EVENTS_CCAIDLE_EVENTS_CCAIDLE                     (0x1U<<0U)
+
 #define RADIO_EVENTS_CCAIDLE_EVENTS_CCAIDLE_NOTGENERATED        (0x0U<<0U)
 #define RADIO_EVENTS_CCAIDLE_EVENTS_CCAIDLE_GENERATED           (0x1U<<0U)
 
 // EVENTS_CCABUSY Configuration
 
 #define RADIO_EVENTS_CCABUSY_EVENTS_CCABUSY                     (0x1U<<0U)
+
 #define RADIO_EVENTS_CCABUSY_EVENTS_CCABUSY_NOTGENERATED        (0x0U<<0U)
 #define RADIO_EVENTS_CCABUSY_EVENTS_CCABUSY_GENERATED           (0x1U<<0U)
 
 // EVENTS_CCASTOPPED Configuration
 
 #define RADIO_EVENTS_CCASTOPPED_EVENTS_CCASTOPPED               (0x1U<<0U)
+
 #define RADIO_EVENTS_CCASTOPPED_EVENTS_CCASTOPPED_NOTGENERATED  (0x0U<<0U)
 #define RADIO_EVENTS_CCASTOPPED_EVENTS_CCASTOPPED_GENERATED     (0x1U<<0U)
 
 // EVENTS_RATEBOOST Configuration
 
 #define RADIO_EVENTS_RATEBOOST_EVENTS_RATEBOOST                 (0x1U<<0U)
+
 #define RADIO_EVENTS_RATEBOOST_EVENTS_RATEBOOST_NOTGENERATED    (0x0U<<0U)
 #define RADIO_EVENTS_RATEBOOST_EVENTS_RATEBOOST_GENERATED       (0x1U<<0U)
 
 // EVENTS_TXREADY Configuration
 
 #define RADIO_EVENTS_TXREADY_EVENTS_TXREADY                     (0x1U<<0U)
+
 #define RADIO_EVENTS_TXREADY_EVENTS_TXREADY_NOTGENERATED        (0x0U<<0U)
 #define RADIO_EVENTS_TXREADY_EVENTS_TXREADY_GENERATED           (0x1U<<0U)
 
 // EVENTS_RXREADY Configuration
 
 #define RADIO_EVENTS_RXREADY_EVENTS_RXREADY                     (0x1U<<0U)
+
 #define RADIO_EVENTS_RXREADY_EVENTS_RXREADY_NOTGENERATED        (0x0U<<0U)
 #define RADIO_EVENTS_RXREADY_EVENTS_RXREADY_GENERATED           (0x1U<<0U)
 
 // EVENTS_MHRMATCH Configuration
 
 #define RADIO_EVENTS_MHRMATCH_EVENTS_MHRMATCH                   (0x1U<<0U)
+
 #define RADIO_EVENTS_MHRMATCH_EVENTS_MHRMATCH_NOTGENERATED      (0x0U<<0U)
 #define RADIO_EVENTS_MHRMATCH_EVENTS_MHRMATCH_GENERATED         (0x1U<<0U)
 
 // EVENTS_SYNC Configuration
 
 #define RADIO_EVENTS_SYNC_EVENTS_SYNC                           (0x1U<<0U)
+
 #define RADIO_EVENTS_SYNC_EVENTS_SYNC_NOTGENERATED              (0x0U<<0U)
 #define RADIO_EVENTS_SYNC_EVENTS_SYNC_GENERATED                 (0x1U<<0U)
 
 // EVENTS_PHYEND Configuration
 
 #define RADIO_EVENTS_PHYEND_EVENTS_PHYEND                       (0x1U<<0U)
+
 #define RADIO_EVENTS_PHYEND_EVENTS_PHYEND_NOTGENERATED          (0x0U<<0U)
 #define RADIO_EVENTS_PHYEND_EVENTS_PHYEND_GENERATED             (0x1U<<0U)
 
 // EVENTS_CTEPRESENT Configuration
 
 #define RADIO_EVENTS_CTEPRESENT_EVENTS_CTEPRESENT               (0x1U<<0U)
+
 #define RADIO_EVENTS_CTEPRESENT_EVENTS_CTEPRESENT_NOTGENERATED  (0x0U<<0U)
 #define RADIO_EVENTS_CTEPRESENT_EVENTS_CTEPRESENT_GENERATED     (0x1U<<0U)
 
@@ -492,6 +542,7 @@ typedef struct {
 #define RADIO_PUBLISH_READY_EN                                  (0x1U<<31U)
 #define RADIO_PUBLISH_READY_CHIDX                               (0xFFU<<0U)
 #define RADIO_PUBLISH_READY_CHIDX_0                             (0x1U<<0U)
+
 #define RADIO_PUBLISH_READY_EN_DISABLED                         (0x0U<<31U)
 #define RADIO_PUBLISH_READY_EN_ENABLED                          (0x1U<<31U)
 
@@ -500,6 +551,7 @@ typedef struct {
 #define RADIO_PUBLISH_ADDRESS_EN                                (0x1U<<31U)
 #define RADIO_PUBLISH_ADDRESS_CHIDX                             (0xFFU<<0U)
 #define RADIO_PUBLISH_ADDRESS_CHIDX_0                           (0x1U<<0U)
+
 #define RADIO_PUBLISH_ADDRESS_EN_DISABLED                       (0x0U<<31U)
 #define RADIO_PUBLISH_ADDRESS_EN_ENABLED                        (0x1U<<31U)
 
@@ -508,6 +560,7 @@ typedef struct {
 #define RADIO_PUBLISH_PAYLOAD_EN                                (0x1U<<31U)
 #define RADIO_PUBLISH_PAYLOAD_CHIDX                             (0xFFU<<0U)
 #define RADIO_PUBLISH_PAYLOAD_CHIDX_0                           (0x1U<<0U)
+
 #define RADIO_PUBLISH_PAYLOAD_EN_DISABLED                       (0x0U<<31U)
 #define RADIO_PUBLISH_PAYLOAD_EN_ENABLED                        (0x1U<<31U)
 
@@ -516,6 +569,7 @@ typedef struct {
 #define RADIO_PUBLISH_END_EN                                    (0x1U<<31U)
 #define RADIO_PUBLISH_END_CHIDX                                 (0xFFU<<0U)
 #define RADIO_PUBLISH_END_CHIDX_0                               (0x1U<<0U)
+
 #define RADIO_PUBLISH_END_EN_DISABLED                           (0x0U<<31U)
 #define RADIO_PUBLISH_END_EN_ENABLED                            (0x1U<<31U)
 
@@ -524,6 +578,7 @@ typedef struct {
 #define RADIO_PUBLISH_DISABLED_EN                               (0x1U<<31U)
 #define RADIO_PUBLISH_DISABLED_CHIDX                            (0xFFU<<0U)
 #define RADIO_PUBLISH_DISABLED_CHIDX_0                          (0x1U<<0U)
+
 #define RADIO_PUBLISH_DISABLED_EN_DISABLED                      (0x0U<<31U)
 #define RADIO_PUBLISH_DISABLED_EN_ENABLED                       (0x1U<<31U)
 
@@ -532,6 +587,7 @@ typedef struct {
 #define RADIO_PUBLISH_DEVMATCH_EN                               (0x1U<<31U)
 #define RADIO_PUBLISH_DEVMATCH_CHIDX                            (0xFFU<<0U)
 #define RADIO_PUBLISH_DEVMATCH_CHIDX_0                          (0x1U<<0U)
+
 #define RADIO_PUBLISH_DEVMATCH_EN_DISABLED                      (0x0U<<31U)
 #define RADIO_PUBLISH_DEVMATCH_EN_ENABLED                       (0x1U<<31U)
 
@@ -540,6 +596,7 @@ typedef struct {
 #define RADIO_PUBLISH_DEVMISS_EN                                (0x1U<<31U)
 #define RADIO_PUBLISH_DEVMISS_CHIDX                             (0xFFU<<0U)
 #define RADIO_PUBLISH_DEVMISS_CHIDX_0                           (0x1U<<0U)
+
 #define RADIO_PUBLISH_DEVMISS_EN_DISABLED                       (0x0U<<31U)
 #define RADIO_PUBLISH_DEVMISS_EN_ENABLED                        (0x1U<<31U)
 
@@ -548,6 +605,7 @@ typedef struct {
 #define RADIO_PUBLISH_RSSIEND_EN                                (0x1U<<31U)
 #define RADIO_PUBLISH_RSSIEND_CHIDX                             (0xFFU<<0U)
 #define RADIO_PUBLISH_RSSIEND_CHIDX_0                           (0x1U<<0U)
+
 #define RADIO_PUBLISH_RSSIEND_EN_DISABLED                       (0x0U<<31U)
 #define RADIO_PUBLISH_RSSIEND_EN_ENABLED                        (0x1U<<31U)
 
@@ -556,6 +614,7 @@ typedef struct {
 #define RADIO_PUBLISH_BCMATCH_EN                                (0x1U<<31U)
 #define RADIO_PUBLISH_BCMATCH_CHIDX                             (0xFFU<<0U)
 #define RADIO_PUBLISH_BCMATCH_CHIDX_0                           (0x1U<<0U)
+
 #define RADIO_PUBLISH_BCMATCH_EN_DISABLED                       (0x0U<<31U)
 #define RADIO_PUBLISH_BCMATCH_EN_ENABLED                        (0x1U<<31U)
 
@@ -564,6 +623,7 @@ typedef struct {
 #define RADIO_PUBLISH_CRCOK_EN                                  (0x1U<<31U)
 #define RADIO_PUBLISH_CRCOK_CHIDX                               (0xFFU<<0U)
 #define RADIO_PUBLISH_CRCOK_CHIDX_0                             (0x1U<<0U)
+
 #define RADIO_PUBLISH_CRCOK_EN_DISABLED                         (0x0U<<31U)
 #define RADIO_PUBLISH_CRCOK_EN_ENABLED                          (0x1U<<31U)
 
@@ -572,6 +632,7 @@ typedef struct {
 #define RADIO_PUBLISH_CRCERROR_EN                               (0x1U<<31U)
 #define RADIO_PUBLISH_CRCERROR_CHIDX                            (0xFFU<<0U)
 #define RADIO_PUBLISH_CRCERROR_CHIDX_0                          (0x1U<<0U)
+
 #define RADIO_PUBLISH_CRCERROR_EN_DISABLED                      (0x0U<<31U)
 #define RADIO_PUBLISH_CRCERROR_EN_ENABLED                       (0x1U<<31U)
 
@@ -580,6 +641,7 @@ typedef struct {
 #define RADIO_PUBLISH_FRAMESTART_EN                             (0x1U<<31U)
 #define RADIO_PUBLISH_FRAMESTART_CHIDX                          (0xFFU<<0U)
 #define RADIO_PUBLISH_FRAMESTART_CHIDX_0                        (0x1U<<0U)
+
 #define RADIO_PUBLISH_FRAMESTART_EN_DISABLED                    (0x0U<<31U)
 #define RADIO_PUBLISH_FRAMESTART_EN_ENABLED                     (0x1U<<31U)
 
@@ -588,6 +650,7 @@ typedef struct {
 #define RADIO_PUBLISH_EDEND_EN                                  (0x1U<<31U)
 #define RADIO_PUBLISH_EDEND_CHIDX                               (0xFFU<<0U)
 #define RADIO_PUBLISH_EDEND_CHIDX_0                             (0x1U<<0U)
+
 #define RADIO_PUBLISH_EDEND_EN_DISABLED                         (0x0U<<31U)
 #define RADIO_PUBLISH_EDEND_EN_ENABLED                          (0x1U<<31U)
 
@@ -596,6 +659,7 @@ typedef struct {
 #define RADIO_PUBLISH_EDSTOPPED_EN                              (0x1U<<31U)
 #define RADIO_PUBLISH_EDSTOPPED_CHIDX                           (0xFFU<<0U)
 #define RADIO_PUBLISH_EDSTOPPED_CHIDX_0                         (0x1U<<0U)
+
 #define RADIO_PUBLISH_EDSTOPPED_EN_DISABLED                     (0x0U<<31U)
 #define RADIO_PUBLISH_EDSTOPPED_EN_ENABLED                      (0x1U<<31U)
 
@@ -604,6 +668,7 @@ typedef struct {
 #define RADIO_PUBLISH_CCAIDLE_EN                                (0x1U<<31U)
 #define RADIO_PUBLISH_CCAIDLE_CHIDX                             (0xFFU<<0U)
 #define RADIO_PUBLISH_CCAIDLE_CHIDX_0                           (0x1U<<0U)
+
 #define RADIO_PUBLISH_CCAIDLE_EN_DISABLED                       (0x0U<<31U)
 #define RADIO_PUBLISH_CCAIDLE_EN_ENABLED                        (0x1U<<31U)
 
@@ -612,6 +677,7 @@ typedef struct {
 #define RADIO_PUBLISH_CCABUSY_EN                                (0x1U<<31U)
 #define RADIO_PUBLISH_CCABUSY_CHIDX                             (0xFFU<<0U)
 #define RADIO_PUBLISH_CCABUSY_CHIDX_0                           (0x1U<<0U)
+
 #define RADIO_PUBLISH_CCABUSY_EN_DISABLED                       (0x0U<<31U)
 #define RADIO_PUBLISH_CCABUSY_EN_ENABLED                        (0x1U<<31U)
 
@@ -620,6 +686,7 @@ typedef struct {
 #define RADIO_PUBLISH_CCASTOPPED_EN                             (0x1U<<31U)
 #define RADIO_PUBLISH_CCASTOPPED_CHIDX                          (0xFFU<<0U)
 #define RADIO_PUBLISH_CCASTOPPED_CHIDX_0                        (0x1U<<0U)
+
 #define RADIO_PUBLISH_CCASTOPPED_EN_DISABLED                    (0x0U<<31U)
 #define RADIO_PUBLISH_CCASTOPPED_EN_ENABLED                     (0x1U<<31U)
 
@@ -628,6 +695,7 @@ typedef struct {
 #define RADIO_PUBLISH_RATEBOOST_EN                              (0x1U<<31U)
 #define RADIO_PUBLISH_RATEBOOST_CHIDX                           (0xFFU<<0U)
 #define RADIO_PUBLISH_RATEBOOST_CHIDX_0                         (0x1U<<0U)
+
 #define RADIO_PUBLISH_RATEBOOST_EN_DISABLED                     (0x0U<<31U)
 #define RADIO_PUBLISH_RATEBOOST_EN_ENABLED                      (0x1U<<31U)
 
@@ -636,6 +704,7 @@ typedef struct {
 #define RADIO_PUBLISH_TXREADY_EN                                (0x1U<<31U)
 #define RADIO_PUBLISH_TXREADY_CHIDX                             (0xFFU<<0U)
 #define RADIO_PUBLISH_TXREADY_CHIDX_0                           (0x1U<<0U)
+
 #define RADIO_PUBLISH_TXREADY_EN_DISABLED                       (0x0U<<31U)
 #define RADIO_PUBLISH_TXREADY_EN_ENABLED                        (0x1U<<31U)
 
@@ -644,6 +713,7 @@ typedef struct {
 #define RADIO_PUBLISH_RXREADY_EN                                (0x1U<<31U)
 #define RADIO_PUBLISH_RXREADY_CHIDX                             (0xFFU<<0U)
 #define RADIO_PUBLISH_RXREADY_CHIDX_0                           (0x1U<<0U)
+
 #define RADIO_PUBLISH_RXREADY_EN_DISABLED                       (0x0U<<31U)
 #define RADIO_PUBLISH_RXREADY_EN_ENABLED                        (0x1U<<31U)
 
@@ -652,6 +722,7 @@ typedef struct {
 #define RADIO_PUBLISH_MHRMATCH_EN                               (0x1U<<31U)
 #define RADIO_PUBLISH_MHRMATCH_CHIDX                            (0xFFU<<0U)
 #define RADIO_PUBLISH_MHRMATCH_CHIDX_0                          (0x1U<<0U)
+
 #define RADIO_PUBLISH_MHRMATCH_EN_DISABLED                      (0x0U<<31U)
 #define RADIO_PUBLISH_MHRMATCH_EN_ENABLED                       (0x1U<<31U)
 
@@ -660,6 +731,7 @@ typedef struct {
 #define RADIO_PUBLISH_SYNC_EN                                   (0x1U<<31U)
 #define RADIO_PUBLISH_SYNC_CHIDX                                (0xFFU<<0U)
 #define RADIO_PUBLISH_SYNC_CHIDX_0                              (0x1U<<0U)
+
 #define RADIO_PUBLISH_SYNC_EN_DISABLED                          (0x0U<<31U)
 #define RADIO_PUBLISH_SYNC_EN_ENABLED                           (0x1U<<31U)
 
@@ -668,6 +740,7 @@ typedef struct {
 #define RADIO_PUBLISH_PHYEND_EN                                 (0x1U<<31U)
 #define RADIO_PUBLISH_PHYEND_CHIDX                              (0xFFU<<0U)
 #define RADIO_PUBLISH_PHYEND_CHIDX_0                            (0x1U<<0U)
+
 #define RADIO_PUBLISH_PHYEND_EN_DISABLED                        (0x0U<<31U)
 #define RADIO_PUBLISH_PHYEND_EN_ENABLED                         (0x1U<<31U)
 
@@ -676,6 +749,7 @@ typedef struct {
 #define RADIO_PUBLISH_CTEPRESENT_EN                             (0x1U<<31U)
 #define RADIO_PUBLISH_CTEPRESENT_CHIDX                          (0xFFU<<0U)
 #define RADIO_PUBLISH_CTEPRESENT_CHIDX_0                        (0x1U<<0U)
+
 #define RADIO_PUBLISH_CTEPRESENT_EN_DISABLED                    (0x0U<<31U)
 #define RADIO_PUBLISH_CTEPRESENT_EN_ENABLED                     (0x1U<<31U)
 
@@ -700,6 +774,7 @@ typedef struct {
 #define RADIO_SHORTS_DISABLED_TXEN                              (0x1U<<2U)
 #define RADIO_SHORTS_END_DISABLE                                (0x1U<<1U)
 #define RADIO_SHORTS_READY_START                                (0x1U<<0U)
+
 #define RADIO_SHORTS_PHYEND_START_DISABLED                      (0x0U<<21U)
 #define RADIO_SHORTS_PHYEND_START_ENABLED                       (0x1U<<21U)
 #define RADIO_SHORTS_PHYEND_DISABLE_DISABLED                    (0x0U<<20U)
@@ -765,6 +840,7 @@ typedef struct {
 #define RADIO_INTENSET_PAYLOAD                                  (0x1U<<2U)
 #define RADIO_INTENSET_ADDRESS                                  (0x1U<<1U)
 #define RADIO_INTENSET_READY                                    (0x1U<<0U)
+
 #define RADIO_INTENSET_CTEPRESENT_DISABLED                      (0x0U<<28U)
 #define RADIO_INTENSET_CTEPRESENT_ENABLED                       (0x1U<<28U)
 #define RADIO_INTENSET_CTEPRESENT_SET                           (0x1U<<28U)
@@ -864,6 +940,7 @@ typedef struct {
 #define RADIO_INTENCLR_PAYLOAD                                  (0x1U<<2U)
 #define RADIO_INTENCLR_ADDRESS                                  (0x1U<<1U)
 #define RADIO_INTENCLR_READY                                    (0x1U<<0U)
+
 #define RADIO_INTENCLR_CTEPRESENT_DISABLED                      (0x0U<<28U)
 #define RADIO_INTENCLR_CTEPRESENT_ENABLED                       (0x1U<<28U)
 #define RADIO_INTENCLR_CTEPRESENT_CLEAR                         (0x1U<<28U)
@@ -940,6 +1017,7 @@ typedef struct {
 // CRCSTATUS Configuration
 
 #define RADIO_CRCSTATUS_CRCSTATUS                               (0x1U<<0U)
+
 #define RADIO_CRCSTATUS_CRCSTATUS_CRCERROR                      (0x0U<<0U)
 #define RADIO_CRCSTATUS_CRCSTATUS_CRCOK                         (0x1U<<0U)
 
@@ -963,6 +1041,7 @@ typedef struct {
 #define RADIO_PDUSTAT_CISTAT                                    (0x3U<<1U)
 #define RADIO_PDUSTAT_CISTAT_0                                  (0x1U<<1U)
 #define RADIO_PDUSTAT_PDUSTAT                                   (0x1U<<0U)
+
 #define RADIO_PDUSTAT_CISTAT_LR125KBIT                          (0x0U<<1U)
 #define RADIO_PDUSTAT_CISTAT_LR500KBIT                          (0x1U<<1U)
 #define RADIO_PDUSTAT_PDUSTAT_LESSTHAN                          (0x0U<<0U)
@@ -981,6 +1060,7 @@ typedef struct {
 #define RADIO_DFESTATUS_SAMPLINGSTATE                           (0x1U<<4U)
 #define RADIO_DFESTATUS_SWITCHINGSTATE                          (0x7U<<0U)
 #define RADIO_DFESTATUS_SWITCHINGSTATE_0                        (0x1U<<0U)
+
 #define RADIO_DFESTATUS_SAMPLINGSTATE_IDLE                      (0x0U<<4U)
 #define RADIO_DFESTATUS_SAMPLINGSTATE_SAMPLING                  (0x1U<<4U)
 #define RADIO_DFESTATUS_SWITCHINGSTATE_IDLE                     (0x0U<<0U)
@@ -1000,6 +1080,7 @@ typedef struct {
 #define RADIO_FREQUENCY_MAP                                     (0x1U<<8U)
 #define RADIO_FREQUENCY_FREQUENCY                               (0x7FU<<0U)
 #define RADIO_FREQUENCY_FREQUENCY_0                             (0x1U<<0U)
+
 #define RADIO_FREQUENCY_MAP_DEFAULT                             (0x0U<<8U)
 #define RADIO_FREQUENCY_MAP_LOW                                 (0x1U<<8U)
 
@@ -1007,6 +1088,7 @@ typedef struct {
 
 #define RADIO_TXPOWER_TXPOWER                                   (0xFFU<<0U)
 #define RADIO_TXPOWER_TXPOWER_0                                 (0x1U<<0U)
+
 #define RADIO_TXPOWER_TXPOWER_0DBM                              (0x0U<<0U)
 #define RADIO_TXPOWER_TXPOWER_NEG1DBM                           (0xFFU<<0U)
 #define RADIO_TXPOWER_TXPOWER_NEG2DBM                           (0xFEU<<0U)
@@ -1026,6 +1108,7 @@ typedef struct {
 
 #define RADIO_MODE_MODE                                         (0xFU<<0U)
 #define RADIO_MODE_MODE_0                                       (0x1U<<0U)
+
 #define RADIO_MODE_MODE_NRF_1MBIT                               (0x0U<<0U)
 #define RADIO_MODE_MODE_NRF_2MBIT                               (0x1U<<0U)
 #define RADIO_MODE_MODE_BLE_1MBIT                               (0x3U<<0U)
@@ -1049,6 +1132,7 @@ typedef struct {
 #define RADIO_PCNF0_S0LEN                                       (0x1U<<8U)
 #define RADIO_PCNF0_LFLEN                                       (0xFU<<0U)
 #define RADIO_PCNF0_LFLEN_0                                     (0x1U<<0U)
+
 #define RADIO_PCNF0_CRCINC_EXCLUDE                              (0x0U<<26U)
 #define RADIO_PCNF0_CRCINC_INCLUDE                              (0x1U<<26U)
 #define RADIO_PCNF0_PLEN_8BIT                                   (0x0U<<24U)
@@ -1068,6 +1152,7 @@ typedef struct {
 #define RADIO_PCNF1_STATLEN_0                                   (0x1U<<8U)
 #define RADIO_PCNF1_MAXLEN                                      (0xFFU<<0U)
 #define RADIO_PCNF1_MAXLEN_0                                    (0x1U<<0U)
+
 #define RADIO_PCNF1_WHITEEN_DISABLED                            (0x0U<<25U)
 #define RADIO_PCNF1_WHITEEN_ENABLED                             (0x1U<<25U)
 #define RADIO_PCNF1_ENDIAN_LITTLE                               (0x0U<<24U)
@@ -1120,6 +1205,7 @@ typedef struct {
 #define RADIO_RXADDRESSES_ADDR2                                 (0x1U<<2U)
 #define RADIO_RXADDRESSES_ADDR1                                 (0x1U<<1U)
 #define RADIO_RXADDRESSES_ADDR0                                 (0x1U<<0U)
+
 #define RADIO_RXADDRESSES_ADDR7_DISABLED                        (0x0U<<7U)
 #define RADIO_RXADDRESSES_ADDR7_ENABLED                         (0x1U<<7U)
 #define RADIO_RXADDRESSES_ADDR6_DISABLED                        (0x0U<<6U)
@@ -1143,6 +1229,7 @@ typedef struct {
 #define RADIO_CRCCNF_SKIPADDR_0                                 (0x1U<<8U)
 #define RADIO_CRCCNF_LEN                                        (0x3U<<0U)
 #define RADIO_CRCCNF_LEN_0                                      (0x1U<<0U)
+
 #define RADIO_CRCCNF_SKIPADDR_INCLUDE                           (0x0U<<8U)
 #define RADIO_CRCCNF_SKIPADDR_SKIP                              (0x1U<<8U)
 #define RADIO_CRCCNF_SKIPADDR_IEEE802154                        (0x2U<<8U)
@@ -1175,6 +1262,7 @@ typedef struct {
 
 #define RADIO_STATE_STATE                                       (0xFU<<0U)
 #define RADIO_STATE_STATE_0                                     (0x1U<<0U)
+
 #define RADIO_STATE_STATE_DISABLED                              (0x0U<<0U)
 #define RADIO_STATE_STATE_RXRU                                  (0x1U<<0U)
 #define RADIO_STATE_STATE_RXIDLE                                (0x2U<<0U)
@@ -1223,6 +1311,7 @@ typedef struct {
 #define RADIO_DACNF_ENA2                                        (0x1U<<2U)
 #define RADIO_DACNF_ENA1                                        (0x1U<<1U)
 #define RADIO_DACNF_ENA0                                        (0x1U<<0U)
+
 #define RADIO_DACNF_ENA7_DISABLED                               (0x0U<<7U)
 #define RADIO_DACNF_ENA7_ENABLED                                (0x1U<<7U)
 #define RADIO_DACNF_ENA6_DISABLED                               (0x0U<<6U)
@@ -1255,6 +1344,7 @@ typedef struct {
 #define RADIO_MODECNF0_DTX                                      (0x3U<<8U)
 #define RADIO_MODECNF0_DTX_0                                    (0x1U<<8U)
 #define RADIO_MODECNF0_RU                                       (0x1U<<0U)
+
 #define RADIO_MODECNF0_DTX_B1                                   (0x0U<<8U)
 #define RADIO_MODECNF0_DTX_B0                                   (0x1U<<8U)
 #define RADIO_MODECNF0_DTX_CENTER                               (0x2U<<8U)
@@ -1286,6 +1376,7 @@ typedef struct {
 #define RADIO_CCACTRL_CCAEDTHRES_0                              (0x1U<<8U)
 #define RADIO_CCACTRL_CCAMODE                                   (0x7U<<0U)
 #define RADIO_CCACTRL_CCAMODE_0                                 (0x1U<<0U)
+
 #define RADIO_CCACTRL_CCAMODE_EDMODE                            (0x0U<<0U)
 #define RADIO_CCACTRL_CCAMODE_CARRIERMODE                       (0x1U<<0U)
 #define RADIO_CCACTRL_CCAMODE_CARRIERANDEDMODE                  (0x2U<<0U)
@@ -1296,6 +1387,7 @@ typedef struct {
 
 #define RADIO_DFEMODE_DFEOPMODE                                 (0x3U<<0U)
 #define RADIO_DFEMODE_DFEOPMODE_0                               (0x1U<<0U)
+
 #define RADIO_DFEMODE_DFEOPMODE_DISABLED                        (0x0U<<0U)
 #define RADIO_DFEMODE_DFEOPMODE_AOD                             (0x2U<<0U)
 #define RADIO_DFEMODE_DFEOPMODE_AOA                             (0x3U<<0U)
@@ -1315,6 +1407,7 @@ typedef struct {
 #define RADIO_CTEINLINECONF_CTEERRORHANDLING                    (0x1U<<4U)
 #define RADIO_CTEINLINECONF_CTEINFOINS1                         (0x1U<<3U)
 #define RADIO_CTEINLINECONF_CTEINLINECTRLEN                     (0x1U<<0U)
+
 #define RADIO_CTEINLINECONF_CTEINLINERXMODE2US_4US              (0x1U<<13U)
 #define RADIO_CTEINLINECONF_CTEINLINERXMODE2US_2US              (0x2U<<13U)
 #define RADIO_CTEINLINECONF_CTEINLINERXMODE2US_1US              (0x3U<<13U)
@@ -1353,6 +1446,7 @@ typedef struct {
 #define RADIO_DFECTRL1_DFEINEXTENSION                           (0x1U<<7U)
 #define RADIO_DFECTRL1_NUMBEROF8US                              (0x3FU<<0U)
 #define RADIO_DFECTRL1_NUMBEROF8US_0                            (0x1U<<0U)
+
 #define RADIO_DFECTRL1_REPEATPATTERN_NOREPEAT                   (0x0U<<20U)
 #define RADIO_DFECTRL1_TSAMPLESPACING_4US                       (0x1U<<16U)
 #define RADIO_DFECTRL1_TSAMPLESPACING_2US                       (0x2U<<16U)
@@ -1389,6 +1483,7 @@ typedef struct {
 // CLEARPATTERN Configuration
 
 #define RADIO_CLEARPATTERN_CLEARPATTERN                         (0x1U<<0U)
+
 #define RADIO_CLEARPATTERN_CLEARPATTERN_CLEAR                   (0x1U<<0U)
 
 // DFEGPIO Configuration
@@ -1397,6 +1492,7 @@ typedef struct {
 #define RADIO_PSEL_DFEGPIO_PORT                                 (0x1U<<5U)
 #define RADIO_PSEL_DFEGPIO_PIN                                  (0x1FU<<0U)
 #define RADIO_PSEL_DFEGPIO_PIN_0                                (0x1U<<0U)
+
 #define RADIO_PSEL_DFEGPIO_CONNECT_DISCONNECTED                 (0x1U<<31U)
 #define RADIO_PSEL_DFEGPIO_CONNECT_CONNECTED                    (0x0U<<31U)
 
@@ -1418,5 +1514,6 @@ typedef struct {
 // POWER Configuration
 
 #define RADIO_POWER_POWER                                       (0x1U<<0U)
+
 #define RADIO_POWER_POWER_DISABLED                              (0x0U<<0U)
 #define RADIO_POWER_POWER_ENABLED                               (0x1U<<0U)

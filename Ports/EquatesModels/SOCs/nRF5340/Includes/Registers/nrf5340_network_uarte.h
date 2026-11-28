@@ -100,26 +100,31 @@ typedef struct {
 // TASKS_STARTRX Configuration
 
 #define UARTE_TASKS_STARTRX_TASKS_STARTRX                       (0x1U<<0U)
+
 #define UARTE_TASKS_STARTRX_TASKS_STARTRX_TRIGGER               (0x1U<<0U)
 
 // TASKS_STOPRX Configuration
 
 #define UARTE_TASKS_STOPRX_TASKS_STOPRX                         (0x1U<<0U)
+
 #define UARTE_TASKS_STOPRX_TASKS_STOPRX_TRIGGER                 (0x1U<<0U)
 
 // TASKS_STARTTX Configuration
 
 #define UARTE_TASKS_STARTTX_TASKS_STARTTX                       (0x1U<<0U)
+
 #define UARTE_TASKS_STARTTX_TASKS_STARTTX_TRIGGER               (0x1U<<0U)
 
 // TASKS_STOPTX Configuration
 
 #define UARTE_TASKS_STOPTX_TASKS_STOPTX                         (0x1U<<0U)
+
 #define UARTE_TASKS_STOPTX_TASKS_STOPTX_TRIGGER                 (0x1U<<0U)
 
 // TASKS_FLUSHRX Configuration
 
 #define UARTE_TASKS_FLUSHRX_TASKS_FLUSHRX                       (0x1U<<0U)
+
 #define UARTE_TASKS_FLUSHRX_TASKS_FLUSHRX_TRIGGER               (0x1U<<0U)
 
 // SUBSCRIBE_STARTRX Configuration
@@ -127,6 +132,7 @@ typedef struct {
 #define UARTE_SUBSCRIBE_STARTRX_EN                              (0x1U<<31U)
 #define UARTE_SUBSCRIBE_STARTRX_CHIDX                           (0xFFU<<0U)
 #define UARTE_SUBSCRIBE_STARTRX_CHIDX_0                         (0x1U<<0U)
+
 #define UARTE_SUBSCRIBE_STARTRX_EN_DISABLED                     (0x0U<<31U)
 #define UARTE_SUBSCRIBE_STARTRX_EN_ENABLED                      (0x1U<<31U)
 
@@ -135,6 +141,7 @@ typedef struct {
 #define UARTE_SUBSCRIBE_STOPRX_EN                               (0x1U<<31U)
 #define UARTE_SUBSCRIBE_STOPRX_CHIDX                            (0xFFU<<0U)
 #define UARTE_SUBSCRIBE_STOPRX_CHIDX_0                          (0x1U<<0U)
+
 #define UARTE_SUBSCRIBE_STOPRX_EN_DISABLED                      (0x0U<<31U)
 #define UARTE_SUBSCRIBE_STOPRX_EN_ENABLED                       (0x1U<<31U)
 
@@ -143,6 +150,7 @@ typedef struct {
 #define UARTE_SUBSCRIBE_STARTTX_EN                              (0x1U<<31U)
 #define UARTE_SUBSCRIBE_STARTTX_CHIDX                           (0xFFU<<0U)
 #define UARTE_SUBSCRIBE_STARTTX_CHIDX_0                         (0x1U<<0U)
+
 #define UARTE_SUBSCRIBE_STARTTX_EN_DISABLED                     (0x0U<<31U)
 #define UARTE_SUBSCRIBE_STARTTX_EN_ENABLED                      (0x1U<<31U)
 
@@ -151,6 +159,7 @@ typedef struct {
 #define UARTE_SUBSCRIBE_STOPTX_EN                               (0x1U<<31U)
 #define UARTE_SUBSCRIBE_STOPTX_CHIDX                            (0xFFU<<0U)
 #define UARTE_SUBSCRIBE_STOPTX_CHIDX_0                          (0x1U<<0U)
+
 #define UARTE_SUBSCRIBE_STOPTX_EN_DISABLED                      (0x0U<<31U)
 #define UARTE_SUBSCRIBE_STOPTX_EN_ENABLED                       (0x1U<<31U)
 
@@ -159,72 +168,84 @@ typedef struct {
 #define UARTE_SUBSCRIBE_FLUSHRX_EN                              (0x1U<<31U)
 #define UARTE_SUBSCRIBE_FLUSHRX_CHIDX                           (0xFFU<<0U)
 #define UARTE_SUBSCRIBE_FLUSHRX_CHIDX_0                         (0x1U<<0U)
+
 #define UARTE_SUBSCRIBE_FLUSHRX_EN_DISABLED                     (0x0U<<31U)
 #define UARTE_SUBSCRIBE_FLUSHRX_EN_ENABLED                      (0x1U<<31U)
 
 // EVENTS_CTS Configuration
 
 #define UARTE_EVENTS_CTS_EVENTS_CTS                             (0x1U<<0U)
+
 #define UARTE_EVENTS_CTS_EVENTS_CTS_NOTGENERATED                (0x0U<<0U)
 #define UARTE_EVENTS_CTS_EVENTS_CTS_GENERATED                   (0x1U<<0U)
 
 // EVENTS_NCTS Configuration
 
 #define UARTE_EVENTS_NCTS_EVENTS_NCTS                           (0x1U<<0U)
+
 #define UARTE_EVENTS_NCTS_EVENTS_NCTS_NOTGENERATED              (0x0U<<0U)
 #define UARTE_EVENTS_NCTS_EVENTS_NCTS_GENERATED                 (0x1U<<0U)
 
 // EVENTS_RXDRDY Configuration
 
 #define UARTE_EVENTS_RXDRDY_EVENTS_RXDRDY                       (0x1U<<0U)
+
 #define UARTE_EVENTS_RXDRDY_EVENTS_RXDRDY_NOTGENERATED          (0x0U<<0U)
 #define UARTE_EVENTS_RXDRDY_EVENTS_RXDRDY_GENERATED             (0x1U<<0U)
 
 // EVENTS_ENDRX Configuration
 
 #define UARTE_EVENTS_ENDRX_EVENTS_ENDRX                         (0x1U<<0U)
+
 #define UARTE_EVENTS_ENDRX_EVENTS_ENDRX_NOTGENERATED            (0x0U<<0U)
 #define UARTE_EVENTS_ENDRX_EVENTS_ENDRX_GENERATED               (0x1U<<0U)
 
 // EVENTS_TXDRDY Configuration
 
 #define UARTE_EVENTS_TXDRDY_EVENTS_TXDRDY                       (0x1U<<0U)
+
 #define UARTE_EVENTS_TXDRDY_EVENTS_TXDRDY_NOTGENERATED          (0x0U<<0U)
 #define UARTE_EVENTS_TXDRDY_EVENTS_TXDRDY_GENERATED             (0x1U<<0U)
 
 // EVENTS_ENDTX Configuration
 
 #define UARTE_EVENTS_ENDTX_EVENTS_ENDTX                         (0x1U<<0U)
+
 #define UARTE_EVENTS_ENDTX_EVENTS_ENDTX_NOTGENERATED            (0x0U<<0U)
 #define UARTE_EVENTS_ENDTX_EVENTS_ENDTX_GENERATED               (0x1U<<0U)
 
 // EVENTS_ERROR Configuration
 
 #define UARTE_EVENTS_ERROR_EVENTS_ERROR                         (0x1U<<0U)
+
 #define UARTE_EVENTS_ERROR_EVENTS_ERROR_NOTGENERATED            (0x0U<<0U)
 #define UARTE_EVENTS_ERROR_EVENTS_ERROR_GENERATED               (0x1U<<0U)
 
 // EVENTS_RXTO Configuration
 
 #define UARTE_EVENTS_RXTO_EVENTS_RXTO                           (0x1U<<0U)
+
 #define UARTE_EVENTS_RXTO_EVENTS_RXTO_NOTGENERATED              (0x0U<<0U)
 #define UARTE_EVENTS_RXTO_EVENTS_RXTO_GENERATED                 (0x1U<<0U)
 
 // EVENTS_RXSTARTED Configuration
 
 #define UARTE_EVENTS_RXSTARTED_EVENTS_RXSTARTED                 (0x1U<<0U)
+
 #define UARTE_EVENTS_RXSTARTED_EVENTS_RXSTARTED_NOTGENERATED    (0x0U<<0U)
 #define UARTE_EVENTS_RXSTARTED_EVENTS_RXSTARTED_GENERATED       (0x1U<<0U)
 
 // EVENTS_TXSTARTED Configuration
 
 #define UARTE_EVENTS_TXSTARTED_EVENTS_TXSTARTED                 (0x1U<<0U)
+
 #define UARTE_EVENTS_TXSTARTED_EVENTS_TXSTARTED_NOTGENERATED    (0x0U<<0U)
 #define UARTE_EVENTS_TXSTARTED_EVENTS_TXSTARTED_GENERATED       (0x1U<<0U)
 
 // EVENTS_TXSTOPPED Configuration
 
 #define UARTE_EVENTS_TXSTOPPED_EVENTS_TXSTOPPED                 (0x1U<<0U)
+
 #define UARTE_EVENTS_TXSTOPPED_EVENTS_TXSTOPPED_NOTGENERATED    (0x0U<<0U)
 #define UARTE_EVENTS_TXSTOPPED_EVENTS_TXSTOPPED_GENERATED       (0x1U<<0U)
 
@@ -233,6 +254,7 @@ typedef struct {
 #define UARTE_PUBLISH_CTS_EN                                    (0x1U<<31U)
 #define UARTE_PUBLISH_CTS_CHIDX                                 (0xFFU<<0U)
 #define UARTE_PUBLISH_CTS_CHIDX_0                               (0x1U<<0U)
+
 #define UARTE_PUBLISH_CTS_EN_DISABLED                           (0x0U<<31U)
 #define UARTE_PUBLISH_CTS_EN_ENABLED                            (0x1U<<31U)
 
@@ -241,6 +263,7 @@ typedef struct {
 #define UARTE_PUBLISH_NCTS_EN                                   (0x1U<<31U)
 #define UARTE_PUBLISH_NCTS_CHIDX                                (0xFFU<<0U)
 #define UARTE_PUBLISH_NCTS_CHIDX_0                              (0x1U<<0U)
+
 #define UARTE_PUBLISH_NCTS_EN_DISABLED                          (0x0U<<31U)
 #define UARTE_PUBLISH_NCTS_EN_ENABLED                           (0x1U<<31U)
 
@@ -249,6 +272,7 @@ typedef struct {
 #define UARTE_PUBLISH_RXDRDY_EN                                 (0x1U<<31U)
 #define UARTE_PUBLISH_RXDRDY_CHIDX                              (0xFFU<<0U)
 #define UARTE_PUBLISH_RXDRDY_CHIDX_0                            (0x1U<<0U)
+
 #define UARTE_PUBLISH_RXDRDY_EN_DISABLED                        (0x0U<<31U)
 #define UARTE_PUBLISH_RXDRDY_EN_ENABLED                         (0x1U<<31U)
 
@@ -257,6 +281,7 @@ typedef struct {
 #define UARTE_PUBLISH_ENDRX_EN                                  (0x1U<<31U)
 #define UARTE_PUBLISH_ENDRX_CHIDX                               (0xFFU<<0U)
 #define UARTE_PUBLISH_ENDRX_CHIDX_0                             (0x1U<<0U)
+
 #define UARTE_PUBLISH_ENDRX_EN_DISABLED                         (0x0U<<31U)
 #define UARTE_PUBLISH_ENDRX_EN_ENABLED                          (0x1U<<31U)
 
@@ -265,6 +290,7 @@ typedef struct {
 #define UARTE_PUBLISH_TXDRDY_EN                                 (0x1U<<31U)
 #define UARTE_PUBLISH_TXDRDY_CHIDX                              (0xFFU<<0U)
 #define UARTE_PUBLISH_TXDRDY_CHIDX_0                            (0x1U<<0U)
+
 #define UARTE_PUBLISH_TXDRDY_EN_DISABLED                        (0x0U<<31U)
 #define UARTE_PUBLISH_TXDRDY_EN_ENABLED                         (0x1U<<31U)
 
@@ -273,6 +299,7 @@ typedef struct {
 #define UARTE_PUBLISH_ENDTX_EN                                  (0x1U<<31U)
 #define UARTE_PUBLISH_ENDTX_CHIDX                               (0xFFU<<0U)
 #define UARTE_PUBLISH_ENDTX_CHIDX_0                             (0x1U<<0U)
+
 #define UARTE_PUBLISH_ENDTX_EN_DISABLED                         (0x0U<<31U)
 #define UARTE_PUBLISH_ENDTX_EN_ENABLED                          (0x1U<<31U)
 
@@ -281,6 +308,7 @@ typedef struct {
 #define UARTE_PUBLISH_ERROR_EN                                  (0x1U<<31U)
 #define UARTE_PUBLISH_ERROR_CHIDX                               (0xFFU<<0U)
 #define UARTE_PUBLISH_ERROR_CHIDX_0                             (0x1U<<0U)
+
 #define UARTE_PUBLISH_ERROR_EN_DISABLED                         (0x0U<<31U)
 #define UARTE_PUBLISH_ERROR_EN_ENABLED                          (0x1U<<31U)
 
@@ -289,6 +317,7 @@ typedef struct {
 #define UARTE_PUBLISH_RXTO_EN                                   (0x1U<<31U)
 #define UARTE_PUBLISH_RXTO_CHIDX                                (0xFFU<<0U)
 #define UARTE_PUBLISH_RXTO_CHIDX_0                              (0x1U<<0U)
+
 #define UARTE_PUBLISH_RXTO_EN_DISABLED                          (0x0U<<31U)
 #define UARTE_PUBLISH_RXTO_EN_ENABLED                           (0x1U<<31U)
 
@@ -297,6 +326,7 @@ typedef struct {
 #define UARTE_PUBLISH_RXSTARTED_EN                              (0x1U<<31U)
 #define UARTE_PUBLISH_RXSTARTED_CHIDX                           (0xFFU<<0U)
 #define UARTE_PUBLISH_RXSTARTED_CHIDX_0                         (0x1U<<0U)
+
 #define UARTE_PUBLISH_RXSTARTED_EN_DISABLED                     (0x0U<<31U)
 #define UARTE_PUBLISH_RXSTARTED_EN_ENABLED                      (0x1U<<31U)
 
@@ -305,6 +335,7 @@ typedef struct {
 #define UARTE_PUBLISH_TXSTARTED_EN                              (0x1U<<31U)
 #define UARTE_PUBLISH_TXSTARTED_CHIDX                           (0xFFU<<0U)
 #define UARTE_PUBLISH_TXSTARTED_CHIDX_0                         (0x1U<<0U)
+
 #define UARTE_PUBLISH_TXSTARTED_EN_DISABLED                     (0x0U<<31U)
 #define UARTE_PUBLISH_TXSTARTED_EN_ENABLED                      (0x1U<<31U)
 
@@ -313,6 +344,7 @@ typedef struct {
 #define UARTE_PUBLISH_TXSTOPPED_EN                              (0x1U<<31U)
 #define UARTE_PUBLISH_TXSTOPPED_CHIDX                           (0xFFU<<0U)
 #define UARTE_PUBLISH_TXSTOPPED_CHIDX_0                         (0x1U<<0U)
+
 #define UARTE_PUBLISH_TXSTOPPED_EN_DISABLED                     (0x0U<<31U)
 #define UARTE_PUBLISH_TXSTOPPED_EN_ENABLED                      (0x1U<<31U)
 
@@ -320,6 +352,7 @@ typedef struct {
 
 #define UARTE_SHORTS_ENDRX_STOPRX                               (0x1U<<6U)
 #define UARTE_SHORTS_ENDRX_STARTRX                              (0x1U<<5U)
+
 #define UARTE_SHORTS_ENDRX_STOPRX_DISABLED                      (0x0U<<6U)
 #define UARTE_SHORTS_ENDRX_STOPRX_ENABLED                       (0x1U<<6U)
 #define UARTE_SHORTS_ENDRX_STARTRX_DISABLED                     (0x0U<<5U)
@@ -338,6 +371,7 @@ typedef struct {
 #define UARTE_INTEN_RXDRDY                                      (0x1U<<2U)
 #define UARTE_INTEN_NCTS                                        (0x1U<<1U)
 #define UARTE_INTEN_CTS                                         (0x1U<<0U)
+
 #define UARTE_INTEN_TXSTOPPED_DISABLED                          (0x0U<<22U)
 #define UARTE_INTEN_TXSTOPPED_ENABLED                           (0x1U<<22U)
 #define UARTE_INTEN_TXSTARTED_DISABLED                          (0x0U<<20U)
@@ -374,6 +408,7 @@ typedef struct {
 #define UARTE_INTENSET_RXDRDY                                   (0x1U<<2U)
 #define UARTE_INTENSET_NCTS                                     (0x1U<<1U)
 #define UARTE_INTENSET_CTS                                      (0x1U<<0U)
+
 #define UARTE_INTENSET_TXSTOPPED_DISABLED                       (0x0U<<22U)
 #define UARTE_INTENSET_TXSTOPPED_ENABLED                        (0x1U<<22U)
 #define UARTE_INTENSET_TXSTOPPED_SET                            (0x1U<<22U)
@@ -421,6 +456,7 @@ typedef struct {
 #define UARTE_INTENCLR_RXDRDY                                   (0x1U<<2U)
 #define UARTE_INTENCLR_NCTS                                     (0x1U<<1U)
 #define UARTE_INTENCLR_CTS                                      (0x1U<<0U)
+
 #define UARTE_INTENCLR_TXSTOPPED_DISABLED                       (0x0U<<22U)
 #define UARTE_INTENCLR_TXSTOPPED_ENABLED                        (0x1U<<22U)
 #define UARTE_INTENCLR_TXSTOPPED_CLEAR                          (0x1U<<22U)
@@ -461,6 +497,7 @@ typedef struct {
 #define UARTE_ERRORSRC_FRAMING                                  (0x1U<<2U)
 #define UARTE_ERRORSRC_PARITY                                   (0x1U<<1U)
 #define UARTE_ERRORSRC_OVERRUN                                  (0x1U<<0U)
+
 #define UARTE_ERRORSRC_BREAK_NOTPRESENT                         (0x0U<<3U)
 #define UARTE_ERRORSRC_BREAK_PRESENT                            (0x1U<<3U)
 #define UARTE_ERRORSRC_FRAMING_NOTPRESENT                       (0x0U<<2U)
@@ -474,6 +511,7 @@ typedef struct {
 
 #define UARTE_ENABLE_ENABLE                                     (0xFU<<0U)
 #define UARTE_ENABLE_ENABLE_0                                   (0x1U<<0U)
+
 #define UARTE_ENABLE_ENABLE_DISABLED                            (0x0U<<0U)
 #define UARTE_ENABLE_ENABLE_ENABLED                             (0x8U<<0U)
 
@@ -483,6 +521,7 @@ typedef struct {
 #define UARTE_PSEL_RTS_PORT                                     (0x1U<<5U)
 #define UARTE_PSEL_RTS_PIN                                      (0x1FU<<0U)
 #define UARTE_PSEL_RTS_PIN_0                                    (0x1U<<0U)
+
 #define UARTE_PSEL_RTS_CONNECT_DISCONNECTED                     (0x1U<<31U)
 #define UARTE_PSEL_RTS_CONNECT_CONNECTED                        (0x0U<<31U)
 
@@ -492,6 +531,7 @@ typedef struct {
 #define UARTE_PSEL_TXD_PORT                                     (0x1U<<5U)
 #define UARTE_PSEL_TXD_PIN                                      (0x1FU<<0U)
 #define UARTE_PSEL_TXD_PIN_0                                    (0x1U<<0U)
+
 #define UARTE_PSEL_TXD_CONNECT_DISCONNECTED                     (0x1U<<31U)
 #define UARTE_PSEL_TXD_CONNECT_CONNECTED                        (0x0U<<31U)
 
@@ -501,6 +541,7 @@ typedef struct {
 #define UARTE_PSEL_CTS_PORT                                     (0x1U<<5U)
 #define UARTE_PSEL_CTS_PIN                                      (0x1FU<<0U)
 #define UARTE_PSEL_CTS_PIN_0                                    (0x1U<<0U)
+
 #define UARTE_PSEL_CTS_CONNECT_DISCONNECTED                     (0x1U<<31U)
 #define UARTE_PSEL_CTS_CONNECT_CONNECTED                        (0x0U<<31U)
 
@@ -510,6 +551,7 @@ typedef struct {
 #define UARTE_PSEL_RXD_PORT                                     (0x1U<<5U)
 #define UARTE_PSEL_RXD_PIN                                      (0x1FU<<0U)
 #define UARTE_PSEL_RXD_PIN_0                                    (0x1U<<0U)
+
 #define UARTE_PSEL_RXD_CONNECT_DISCONNECTED                     (0x1U<<31U)
 #define UARTE_PSEL_RXD_CONNECT_CONNECTED                        (0x0U<<31U)
 
@@ -517,6 +559,7 @@ typedef struct {
 
 #define UARTE_BAUDRATE_BAUDRATE                                 (0xFFFFFFFFU<<0U)
 #define UARTE_BAUDRATE_BAUDRATE_0                               (0x1U<<0U)
+
 #define UARTE_BAUDRATE_BAUDRATE_BAUD1200                        (0x4F000U<<0U)
 #define UARTE_BAUDRATE_BAUDRATE_BAUD2400                        (0x9D000U<<0U)
 #define UARTE_BAUDRATE_BAUDRATE_BAUD4800                        (0x13B000U<<0U)
@@ -573,6 +616,7 @@ typedef struct {
 #define UARTE_CONFIG_PARITY                                     (0x7U<<1U)
 #define UARTE_CONFIG_PARITY_0                                   (0x1U<<1U)
 #define UARTE_CONFIG_HWFC                                       (0x1U<<0U)
+
 #define UARTE_CONFIG_PARITYTYPE_EVEN                            (0x0U<<8U)
 #define UARTE_CONFIG_PARITYTYPE_ODD                             (0x1U<<8U)
 #define UARTE_CONFIG_STOP_ONE                                   (0x0U<<4U)

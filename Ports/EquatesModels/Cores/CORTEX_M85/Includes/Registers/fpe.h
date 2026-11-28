@@ -21,7 +21,7 @@ typedef struct {
     volatile    uint32_t    MVFR2;
 } FPE_TypeDef;
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 #define FPE_S   reinterpret_cast<FPE_TypeDef *>(0xE000EF30U)
 #define FPE_NS  reinterpret_cast<FPE_TypeDef *>(0xE002EF30U)
 

@@ -99,70 +99,134 @@ typedef struct {
 #define BDMA_ISR_HTIF0          (0x1U<<2U)
 #define BDMA_ISR_TCIF0          (0x1U<<1U)
 #define BDMA_ISR_GIF0           (0x1U<<0U)
-#define BDMA_ISR_TEIF7_B_0X0    (0x0U<<31U)
-#define BDMA_ISR_TEIF7_B_0X1    (0x1U<<31U)
-#define BDMA_ISR_HTIF7_B_0X0    (0x0U<<30U)
-#define BDMA_ISR_HTIF7_B_0X1    (0x1U<<30U)
-#define BDMA_ISR_TCIF7_B_0X0    (0x0U<<29U)
-#define BDMA_ISR_TCIF7_B_0X1    (0x1U<<29U)
-#define BDMA_ISR_GIF7_B_0X0     (0x0U<<28U)
-#define BDMA_ISR_GIF7_B_0X1     (0x1U<<28U)
-#define BDMA_ISR_TEIF6_B_0X0    (0x0U<<27U)
-#define BDMA_ISR_TEIF6_B_0X1    (0x1U<<27U)
-#define BDMA_ISR_HTIF6_B_0X0    (0x0U<<26U)
-#define BDMA_ISR_HTIF6_B_0X1    (0x1U<<26U)
-#define BDMA_ISR_TCIF6_B_0X0    (0x0U<<25U)
-#define BDMA_ISR_TCIF6_B_0X1    (0x1U<<25U)
-#define BDMA_ISR_GIF6_B_0X0     (0x0U<<24U)
-#define BDMA_ISR_GIF6_B_0X1     (0x1U<<24U)
-#define BDMA_ISR_TEIF5_B_0X0    (0x0U<<23U)
-#define BDMA_ISR_TEIF5_B_0X1    (0x1U<<23U)
-#define BDMA_ISR_HTIF5_B_0X0    (0x0U<<22U)
-#define BDMA_ISR_HTIF5_B_0X1    (0x1U<<22U)
-#define BDMA_ISR_TCIF5_B_0X0    (0x0U<<21U)
-#define BDMA_ISR_TCIF5_B_0X1    (0x1U<<21U)
-#define BDMA_ISR_GIF5_B_0X0     (0x0U<<20U)
-#define BDMA_ISR_GIF5_B_0X1     (0x1U<<20U)
-#define BDMA_ISR_TEIF4_B_0X0    (0x0U<<19U)
-#define BDMA_ISR_TEIF4_B_0X1    (0x1U<<19U)
-#define BDMA_ISR_HTIF4_B_0X0    (0x0U<<18U)
-#define BDMA_ISR_HTIF4_B_0X1    (0x1U<<18U)
-#define BDMA_ISR_TCIF4_B_0X0    (0x0U<<17U)
-#define BDMA_ISR_TCIF4_B_0X1    (0x1U<<17U)
-#define BDMA_ISR_GIF4_B_0X0     (0x0U<<16U)
-#define BDMA_ISR_GIF4_B_0X1     (0x1U<<16U)
-#define BDMA_ISR_TEIF3_B_0X0    (0x0U<<15U)
-#define BDMA_ISR_TEIF3_B_0X1    (0x1U<<15U)
-#define BDMA_ISR_HTIF3_B_0X0    (0x0U<<14U)
-#define BDMA_ISR_HTIF3_B_0X1    (0x1U<<14U)
-#define BDMA_ISR_TCIF3_B_0X0    (0x0U<<13U)
-#define BDMA_ISR_TCIF3_B_0X1    (0x1U<<13U)
-#define BDMA_ISR_GIF3_B_0X0     (0x0U<<12U)
-#define BDMA_ISR_GIF3_B_0X1     (0x1U<<12U)
-#define BDMA_ISR_TEIF2_B_0X0    (0x0U<<11U)
-#define BDMA_ISR_TEIF2_B_0X1    (0x1U<<11U)
-#define BDMA_ISR_HTIF2_B_0X0    (0x0U<<10U)
-#define BDMA_ISR_HTIF2_B_0X1    (0x1U<<10U)
-#define BDMA_ISR_TCIF2_B_0X0    (0x0U<<9U)
-#define BDMA_ISR_TCIF2_B_0X1    (0x1U<<9U)
-#define BDMA_ISR_GIF2_B_0X0     (0x0U<<8U)
-#define BDMA_ISR_GIF2_B_0X1     (0x1U<<8U)
-#define BDMA_ISR_TEIF1_B_0X0    (0x0U<<7U)
-#define BDMA_ISR_TEIF1_B_0X1    (0x1U<<7U)
-#define BDMA_ISR_HTIF1_B_0X0    (0x0U<<6U)
-#define BDMA_ISR_HTIF1_B_0X1    (0x1U<<6U)
-#define BDMA_ISR_TCIF1_B_0X0    (0x0U<<5U)
-#define BDMA_ISR_TCIF1_B_0X1    (0x1U<<5U)
-#define BDMA_ISR_GIF1_B_0X0     (0x0U<<4U)
-#define BDMA_ISR_GIF1_B_0X1     (0x1U<<4U)
-#define BDMA_ISR_TEIF0_B_0X0    (0x0U<<3U)
-#define BDMA_ISR_TEIF0_B_0X1    (0x1U<<3U)
-#define BDMA_ISR_HTIF0_B_0X0    (0x0U<<2U)
-#define BDMA_ISR_HTIF0_B_0X1    (0x1U<<2U)
-#define BDMA_ISR_TCIF0_B_0X0    (0x0U<<1U)
-#define BDMA_ISR_TCIF0_B_0X1    (0x1U<<1U)
-#define BDMA_ISR_GIF0_B_0X0     (0x0U<<0U)
-#define BDMA_ISR_GIF0_B_0X1     (0x1U<<0U)
+enum : uint32_t {
+    BDMA_ISR_TEIF7_B_0X0    =   (0x0U<<31U),
+    BDMA_ISR_TEIF7_B_0X1    =   (0x1U<<31U),
+};
+enum : uint32_t {
+    BDMA_ISR_HTIF7_B_0X0    =   (0x0U<<30U),
+    BDMA_ISR_HTIF7_B_0X1    =   (0x1U<<30U),
+};
+enum : uint32_t {
+    BDMA_ISR_TCIF7_B_0X0    =   (0x0U<<29U),
+    BDMA_ISR_TCIF7_B_0X1    =   (0x1U<<29U),
+};
+enum : uint32_t {
+    BDMA_ISR_GIF7_B_0X0 =   (0x0U<<28U),
+    BDMA_ISR_GIF7_B_0X1 =   (0x1U<<28U),
+};
+enum : uint32_t {
+    BDMA_ISR_TEIF6_B_0X0    =   (0x0U<<27U),
+    BDMA_ISR_TEIF6_B_0X1    =   (0x1U<<27U),
+};
+enum : uint32_t {
+    BDMA_ISR_HTIF6_B_0X0    =   (0x0U<<26U),
+    BDMA_ISR_HTIF6_B_0X1    =   (0x1U<<26U),
+};
+enum : uint32_t {
+    BDMA_ISR_TCIF6_B_0X0    =   (0x0U<<25U),
+    BDMA_ISR_TCIF6_B_0X1    =   (0x1U<<25U),
+};
+enum : uint32_t {
+    BDMA_ISR_GIF6_B_0X0 =   (0x0U<<24U),
+    BDMA_ISR_GIF6_B_0X1 =   (0x1U<<24U),
+};
+enum : uint32_t {
+    BDMA_ISR_TEIF5_B_0X0    =   (0x0U<<23U),
+    BDMA_ISR_TEIF5_B_0X1    =   (0x1U<<23U),
+};
+enum : uint32_t {
+    BDMA_ISR_HTIF5_B_0X0    =   (0x0U<<22U),
+    BDMA_ISR_HTIF5_B_0X1    =   (0x1U<<22U),
+};
+enum : uint32_t {
+    BDMA_ISR_TCIF5_B_0X0    =   (0x0U<<21U),
+    BDMA_ISR_TCIF5_B_0X1    =   (0x1U<<21U),
+};
+enum : uint32_t {
+    BDMA_ISR_GIF5_B_0X0 =   (0x0U<<20U),
+    BDMA_ISR_GIF5_B_0X1 =   (0x1U<<20U),
+};
+enum : uint32_t {
+    BDMA_ISR_TEIF4_B_0X0    =   (0x0U<<19U),
+    BDMA_ISR_TEIF4_B_0X1    =   (0x1U<<19U),
+};
+enum : uint32_t {
+    BDMA_ISR_HTIF4_B_0X0    =   (0x0U<<18U),
+    BDMA_ISR_HTIF4_B_0X1    =   (0x1U<<18U),
+};
+enum : uint32_t {
+    BDMA_ISR_TCIF4_B_0X0    =   (0x0U<<17U),
+    BDMA_ISR_TCIF4_B_0X1    =   (0x1U<<17U),
+};
+enum : uint32_t {
+    BDMA_ISR_GIF4_B_0X0 =   (0x0U<<16U),
+    BDMA_ISR_GIF4_B_0X1 =   (0x1U<<16U),
+};
+enum : uint32_t {
+    BDMA_ISR_TEIF3_B_0X0    =   (0x0U<<15U),
+    BDMA_ISR_TEIF3_B_0X1    =   (0x1U<<15U),
+};
+enum : uint32_t {
+    BDMA_ISR_HTIF3_B_0X0    =   (0x0U<<14U),
+    BDMA_ISR_HTIF3_B_0X1    =   (0x1U<<14U),
+};
+enum : uint32_t {
+    BDMA_ISR_TCIF3_B_0X0    =   (0x0U<<13U),
+    BDMA_ISR_TCIF3_B_0X1    =   (0x1U<<13U),
+};
+enum : uint32_t {
+    BDMA_ISR_GIF3_B_0X0 =   (0x0U<<12U),
+    BDMA_ISR_GIF3_B_0X1 =   (0x1U<<12U),
+};
+enum : uint32_t {
+    BDMA_ISR_TEIF2_B_0X0    =   (0x0U<<11U),
+    BDMA_ISR_TEIF2_B_0X1    =   (0x1U<<11U),
+};
+enum : uint32_t {
+    BDMA_ISR_HTIF2_B_0X0    =   (0x0U<<10U),
+    BDMA_ISR_HTIF2_B_0X1    =   (0x1U<<10U),
+};
+enum : uint32_t {
+    BDMA_ISR_TCIF2_B_0X0    =   (0x0U<<9U),
+    BDMA_ISR_TCIF2_B_0X1    =   (0x1U<<9U),
+};
+enum : uint32_t {
+    BDMA_ISR_GIF2_B_0X0 =   (0x0U<<8U),
+    BDMA_ISR_GIF2_B_0X1 =   (0x1U<<8U),
+};
+enum : uint32_t {
+    BDMA_ISR_TEIF1_B_0X0    =   (0x0U<<7U),
+    BDMA_ISR_TEIF1_B_0X1    =   (0x1U<<7U),
+};
+enum : uint32_t {
+    BDMA_ISR_HTIF1_B_0X0    =   (0x0U<<6U),
+    BDMA_ISR_HTIF1_B_0X1    =   (0x1U<<6U),
+};
+enum : uint32_t {
+    BDMA_ISR_TCIF1_B_0X0    =   (0x0U<<5U),
+    BDMA_ISR_TCIF1_B_0X1    =   (0x1U<<5U),
+};
+enum : uint32_t {
+    BDMA_ISR_GIF1_B_0X0 =   (0x0U<<4U),
+    BDMA_ISR_GIF1_B_0X1 =   (0x1U<<4U),
+};
+enum : uint32_t {
+    BDMA_ISR_TEIF0_B_0X0    =   (0x0U<<3U),
+    BDMA_ISR_TEIF0_B_0X1    =   (0x1U<<3U),
+};
+enum : uint32_t {
+    BDMA_ISR_HTIF0_B_0X0    =   (0x0U<<2U),
+    BDMA_ISR_HTIF0_B_0X1    =   (0x1U<<2U),
+};
+enum : uint32_t {
+    BDMA_ISR_TCIF0_B_0X0    =   (0x0U<<1U),
+    BDMA_ISR_TCIF0_B_0X1    =   (0x1U<<1U),
+};
+enum : uint32_t {
+    BDMA_ISR_GIF0_B_0X0 =   (0x0U<<0U),
+    BDMA_ISR_GIF0_B_0X1 =   (0x1U<<0U),
+};
 
 // IFCR Configuration
 
@@ -218,38 +282,66 @@ typedef struct {
 #define BDMA_CCR0_HTIE          (0x1U<<2U)
 #define BDMA_CCR0_TCIE          (0x1U<<1U)
 #define BDMA_CCR0_EN            (0x1U<<0U)
-#define BDMA_CCR0_CT_B_0X0      (0x0U<<16U)
-#define BDMA_CCR0_CT_B_0X1      (0x1U<<16U)
-#define BDMA_CCR0_DBM_B_0X0     (0x0U<<15U)
-#define BDMA_CCR0_DBM_B_0X1     (0x1U<<15U)
-#define BDMA_CCR0_MEM2MEM_B_0X0 (0x0U<<14U)
-#define BDMA_CCR0_MEM2MEM_B_0X1 (0x1U<<14U)
-#define BDMA_CCR0_PL_B_0X0      (0x0U<<12U)
-#define BDMA_CCR0_PL_B_0X1      (0x1U<<12U)
-#define BDMA_CCR0_PL_B_0X2      (0x2U<<12U)
-#define BDMA_CCR0_PL_B_0X3      (0x3U<<12U)
-#define BDMA_CCR0_MSIZE_B_0X0   (0x0U<<10U)
-#define BDMA_CCR0_MSIZE_B_0X1   (0x1U<<10U)
-#define BDMA_CCR0_MSIZE_B_0X2   (0x2U<<10U)
-#define BDMA_CCR0_PSIZE_B_0X0   (0x0U<<8U)
-#define BDMA_CCR0_PSIZE_B_0X1   (0x1U<<8U)
-#define BDMA_CCR0_PSIZE_B_0X2   (0x2U<<8U)
-#define BDMA_CCR0_MINC_B_0X0    (0x0U<<7U)
-#define BDMA_CCR0_MINC_B_0X1    (0x1U<<7U)
-#define BDMA_CCR0_PINC_B_0X0    (0x0U<<6U)
-#define BDMA_CCR0_PINC_B_0X1    (0x1U<<6U)
-#define BDMA_CCR0_CIRC_B_0X0    (0x0U<<5U)
-#define BDMA_CCR0_CIRC_B_0X1    (0x1U<<5U)
-#define BDMA_CCR0_DIR_B_0X0     (0x0U<<4U)
-#define BDMA_CCR0_DIR_B_0X1     (0x1U<<4U)
-#define BDMA_CCR0_TEIE_B_0X0    (0x0U<<3U)
-#define BDMA_CCR0_TEIE_B_0X1    (0x1U<<3U)
-#define BDMA_CCR0_HTIE_B_0X0    (0x0U<<2U)
-#define BDMA_CCR0_HTIE_B_0X1    (0x1U<<2U)
-#define BDMA_CCR0_TCIE_B_0X0    (0x0U<<1U)
-#define BDMA_CCR0_TCIE_B_0X1    (0x1U<<1U)
-#define BDMA_CCR0_EN_B_0X0      (0x0U<<0U)
-#define BDMA_CCR0_EN_B_0X1      (0x1U<<0U)
+enum : uint32_t {
+    BDMA_CCR0_CT_B_0X0  =   (0x0U<<16U),
+    BDMA_CCR0_CT_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    BDMA_CCR0_DBM_B_0X0 =   (0x0U<<15U),
+    BDMA_CCR0_DBM_B_0X1 =   (0x1U<<15U),
+};
+enum : uint32_t {
+    BDMA_CCR0_MEM2MEM_B_0X0 =   (0x0U<<14U),
+    BDMA_CCR0_MEM2MEM_B_0X1 =   (0x1U<<14U),
+};
+enum : uint32_t {
+    BDMA_CCR0_PL_B_0X0  =   (0x0U<<12U),
+    BDMA_CCR0_PL_B_0X1  =   (0x1U<<12U),
+    BDMA_CCR0_PL_B_0X2  =   (0x2U<<12U),
+    BDMA_CCR0_PL_B_0X3  =   (0x3U<<12U),
+};
+enum : uint32_t {
+    BDMA_CCR0_MSIZE_B_0X0   =   (0x0U<<10U),
+    BDMA_CCR0_MSIZE_B_0X1   =   (0x1U<<10U),
+    BDMA_CCR0_MSIZE_B_0X2   =   (0x2U<<10U),
+};
+enum : uint32_t {
+    BDMA_CCR0_PSIZE_B_0X0   =   (0x0U<<8U),
+    BDMA_CCR0_PSIZE_B_0X1   =   (0x1U<<8U),
+    BDMA_CCR0_PSIZE_B_0X2   =   (0x2U<<8U),
+};
+enum : uint32_t {
+    BDMA_CCR0_MINC_B_0X0    =   (0x0U<<7U),
+    BDMA_CCR0_MINC_B_0X1    =   (0x1U<<7U),
+};
+enum : uint32_t {
+    BDMA_CCR0_PINC_B_0X0    =   (0x0U<<6U),
+    BDMA_CCR0_PINC_B_0X1    =   (0x1U<<6U),
+};
+enum : uint32_t {
+    BDMA_CCR0_CIRC_B_0X0    =   (0x0U<<5U),
+    BDMA_CCR0_CIRC_B_0X1    =   (0x1U<<5U),
+};
+enum : uint32_t {
+    BDMA_CCR0_DIR_B_0X0 =   (0x0U<<4U),
+    BDMA_CCR0_DIR_B_0X1 =   (0x1U<<4U),
+};
+enum : uint32_t {
+    BDMA_CCR0_TEIE_B_0X0    =   (0x0U<<3U),
+    BDMA_CCR0_TEIE_B_0X1    =   (0x1U<<3U),
+};
+enum : uint32_t {
+    BDMA_CCR0_HTIE_B_0X0    =   (0x0U<<2U),
+    BDMA_CCR0_HTIE_B_0X1    =   (0x1U<<2U),
+};
+enum : uint32_t {
+    BDMA_CCR0_TCIE_B_0X0    =   (0x0U<<1U),
+    BDMA_CCR0_TCIE_B_0X1    =   (0x1U<<1U),
+};
+enum : uint32_t {
+    BDMA_CCR0_EN_B_0X0  =   (0x0U<<0U),
+    BDMA_CCR0_EN_B_0X1  =   (0x1U<<0U),
+};
 
 // CNDTR0 Configuration
 
@@ -290,38 +382,66 @@ typedef struct {
 #define BDMA_CCR1_HTIE          (0x1U<<2U)
 #define BDMA_CCR1_TCIE          (0x1U<<1U)
 #define BDMA_CCR1_EN            (0x1U<<0U)
-#define BDMA_CCR1_CT_B_0X0      (0x0U<<16U)
-#define BDMA_CCR1_CT_B_0X1      (0x1U<<16U)
-#define BDMA_CCR1_DBM_B_0X0     (0x0U<<15U)
-#define BDMA_CCR1_DBM_B_0X1     (0x1U<<15U)
-#define BDMA_CCR1_MEM2MEM_B_0X0 (0x0U<<14U)
-#define BDMA_CCR1_MEM2MEM_B_0X1 (0x1U<<14U)
-#define BDMA_CCR1_PL_B_0X0      (0x0U<<12U)
-#define BDMA_CCR1_PL_B_0X1      (0x1U<<12U)
-#define BDMA_CCR1_PL_B_0X2      (0x2U<<12U)
-#define BDMA_CCR1_PL_B_0X3      (0x3U<<12U)
-#define BDMA_CCR1_MSIZE_B_0X0   (0x0U<<10U)
-#define BDMA_CCR1_MSIZE_B_0X1   (0x1U<<10U)
-#define BDMA_CCR1_MSIZE_B_0X2   (0x2U<<10U)
-#define BDMA_CCR1_PSIZE_B_0X0   (0x0U<<8U)
-#define BDMA_CCR1_PSIZE_B_0X1   (0x1U<<8U)
-#define BDMA_CCR1_PSIZE_B_0X2   (0x2U<<8U)
-#define BDMA_CCR1_MINC_B_0X0    (0x0U<<7U)
-#define BDMA_CCR1_MINC_B_0X1    (0x1U<<7U)
-#define BDMA_CCR1_PINC_B_0X0    (0x0U<<6U)
-#define BDMA_CCR1_PINC_B_0X1    (0x1U<<6U)
-#define BDMA_CCR1_CIRC_B_0X0    (0x0U<<5U)
-#define BDMA_CCR1_CIRC_B_0X1    (0x1U<<5U)
-#define BDMA_CCR1_DIR_B_0X0     (0x0U<<4U)
-#define BDMA_CCR1_DIR_B_0X1     (0x1U<<4U)
-#define BDMA_CCR1_TEIE_B_0X0    (0x0U<<3U)
-#define BDMA_CCR1_TEIE_B_0X1    (0x1U<<3U)
-#define BDMA_CCR1_HTIE_B_0X0    (0x0U<<2U)
-#define BDMA_CCR1_HTIE_B_0X1    (0x1U<<2U)
-#define BDMA_CCR1_TCIE_B_0X0    (0x0U<<1U)
-#define BDMA_CCR1_TCIE_B_0X1    (0x1U<<1U)
-#define BDMA_CCR1_EN_B_0X0      (0x0U<<0U)
-#define BDMA_CCR1_EN_B_0X1      (0x1U<<0U)
+enum : uint32_t {
+    BDMA_CCR1_CT_B_0X0  =   (0x0U<<16U),
+    BDMA_CCR1_CT_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    BDMA_CCR1_DBM_B_0X0 =   (0x0U<<15U),
+    BDMA_CCR1_DBM_B_0X1 =   (0x1U<<15U),
+};
+enum : uint32_t {
+    BDMA_CCR1_MEM2MEM_B_0X0 =   (0x0U<<14U),
+    BDMA_CCR1_MEM2MEM_B_0X1 =   (0x1U<<14U),
+};
+enum : uint32_t {
+    BDMA_CCR1_PL_B_0X0  =   (0x0U<<12U),
+    BDMA_CCR1_PL_B_0X1  =   (0x1U<<12U),
+    BDMA_CCR1_PL_B_0X2  =   (0x2U<<12U),
+    BDMA_CCR1_PL_B_0X3  =   (0x3U<<12U),
+};
+enum : uint32_t {
+    BDMA_CCR1_MSIZE_B_0X0   =   (0x0U<<10U),
+    BDMA_CCR1_MSIZE_B_0X1   =   (0x1U<<10U),
+    BDMA_CCR1_MSIZE_B_0X2   =   (0x2U<<10U),
+};
+enum : uint32_t {
+    BDMA_CCR1_PSIZE_B_0X0   =   (0x0U<<8U),
+    BDMA_CCR1_PSIZE_B_0X1   =   (0x1U<<8U),
+    BDMA_CCR1_PSIZE_B_0X2   =   (0x2U<<8U),
+};
+enum : uint32_t {
+    BDMA_CCR1_MINC_B_0X0    =   (0x0U<<7U),
+    BDMA_CCR1_MINC_B_0X1    =   (0x1U<<7U),
+};
+enum : uint32_t {
+    BDMA_CCR1_PINC_B_0X0    =   (0x0U<<6U),
+    BDMA_CCR1_PINC_B_0X1    =   (0x1U<<6U),
+};
+enum : uint32_t {
+    BDMA_CCR1_CIRC_B_0X0    =   (0x0U<<5U),
+    BDMA_CCR1_CIRC_B_0X1    =   (0x1U<<5U),
+};
+enum : uint32_t {
+    BDMA_CCR1_DIR_B_0X0 =   (0x0U<<4U),
+    BDMA_CCR1_DIR_B_0X1 =   (0x1U<<4U),
+};
+enum : uint32_t {
+    BDMA_CCR1_TEIE_B_0X0    =   (0x0U<<3U),
+    BDMA_CCR1_TEIE_B_0X1    =   (0x1U<<3U),
+};
+enum : uint32_t {
+    BDMA_CCR1_HTIE_B_0X0    =   (0x0U<<2U),
+    BDMA_CCR1_HTIE_B_0X1    =   (0x1U<<2U),
+};
+enum : uint32_t {
+    BDMA_CCR1_TCIE_B_0X0    =   (0x0U<<1U),
+    BDMA_CCR1_TCIE_B_0X1    =   (0x1U<<1U),
+};
+enum : uint32_t {
+    BDMA_CCR1_EN_B_0X0  =   (0x0U<<0U),
+    BDMA_CCR1_EN_B_0X1  =   (0x1U<<0U),
+};
 
 // CNDTR1 Configuration
 
@@ -362,38 +482,66 @@ typedef struct {
 #define BDMA_CCR2_HTIE          (0x1U<<2U)
 #define BDMA_CCR2_TCIE          (0x1U<<1U)
 #define BDMA_CCR2_EN            (0x1U<<0U)
-#define BDMA_CCR2_CT_B_0X0      (0x0U<<16U)
-#define BDMA_CCR2_CT_B_0X1      (0x1U<<16U)
-#define BDMA_CCR2_DBM_B_0X0     (0x0U<<15U)
-#define BDMA_CCR2_DBM_B_0X1     (0x1U<<15U)
-#define BDMA_CCR2_MEM2MEM_B_0X0 (0x0U<<14U)
-#define BDMA_CCR2_MEM2MEM_B_0X1 (0x1U<<14U)
-#define BDMA_CCR2_PL_B_0X0      (0x0U<<12U)
-#define BDMA_CCR2_PL_B_0X1      (0x1U<<12U)
-#define BDMA_CCR2_PL_B_0X2      (0x2U<<12U)
-#define BDMA_CCR2_PL_B_0X3      (0x3U<<12U)
-#define BDMA_CCR2_MSIZE_B_0X0   (0x0U<<10U)
-#define BDMA_CCR2_MSIZE_B_0X1   (0x1U<<10U)
-#define BDMA_CCR2_MSIZE_B_0X2   (0x2U<<10U)
-#define BDMA_CCR2_PSIZE_B_0X0   (0x0U<<8U)
-#define BDMA_CCR2_PSIZE_B_0X1   (0x1U<<8U)
-#define BDMA_CCR2_PSIZE_B_0X2   (0x2U<<8U)
-#define BDMA_CCR2_MINC_B_0X0    (0x0U<<7U)
-#define BDMA_CCR2_MINC_B_0X1    (0x1U<<7U)
-#define BDMA_CCR2_PINC_B_0X0    (0x0U<<6U)
-#define BDMA_CCR2_PINC_B_0X1    (0x1U<<6U)
-#define BDMA_CCR2_CIRC_B_0X0    (0x0U<<5U)
-#define BDMA_CCR2_CIRC_B_0X1    (0x1U<<5U)
-#define BDMA_CCR2_DIR_B_0X0     (0x0U<<4U)
-#define BDMA_CCR2_DIR_B_0X1     (0x1U<<4U)
-#define BDMA_CCR2_TEIE_B_0X0    (0x0U<<3U)
-#define BDMA_CCR2_TEIE_B_0X1    (0x1U<<3U)
-#define BDMA_CCR2_HTIE_B_0X0    (0x0U<<2U)
-#define BDMA_CCR2_HTIE_B_0X1    (0x1U<<2U)
-#define BDMA_CCR2_TCIE_B_0X0    (0x0U<<1U)
-#define BDMA_CCR2_TCIE_B_0X1    (0x1U<<1U)
-#define BDMA_CCR2_EN_B_0X0      (0x0U<<0U)
-#define BDMA_CCR2_EN_B_0X1      (0x1U<<0U)
+enum : uint32_t {
+    BDMA_CCR2_CT_B_0X0  =   (0x0U<<16U),
+    BDMA_CCR2_CT_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    BDMA_CCR2_DBM_B_0X0 =   (0x0U<<15U),
+    BDMA_CCR2_DBM_B_0X1 =   (0x1U<<15U),
+};
+enum : uint32_t {
+    BDMA_CCR2_MEM2MEM_B_0X0 =   (0x0U<<14U),
+    BDMA_CCR2_MEM2MEM_B_0X1 =   (0x1U<<14U),
+};
+enum : uint32_t {
+    BDMA_CCR2_PL_B_0X0  =   (0x0U<<12U),
+    BDMA_CCR2_PL_B_0X1  =   (0x1U<<12U),
+    BDMA_CCR2_PL_B_0X2  =   (0x2U<<12U),
+    BDMA_CCR2_PL_B_0X3  =   (0x3U<<12U),
+};
+enum : uint32_t {
+    BDMA_CCR2_MSIZE_B_0X0   =   (0x0U<<10U),
+    BDMA_CCR2_MSIZE_B_0X1   =   (0x1U<<10U),
+    BDMA_CCR2_MSIZE_B_0X2   =   (0x2U<<10U),
+};
+enum : uint32_t {
+    BDMA_CCR2_PSIZE_B_0X0   =   (0x0U<<8U),
+    BDMA_CCR2_PSIZE_B_0X1   =   (0x1U<<8U),
+    BDMA_CCR2_PSIZE_B_0X2   =   (0x2U<<8U),
+};
+enum : uint32_t {
+    BDMA_CCR2_MINC_B_0X0    =   (0x0U<<7U),
+    BDMA_CCR2_MINC_B_0X1    =   (0x1U<<7U),
+};
+enum : uint32_t {
+    BDMA_CCR2_PINC_B_0X0    =   (0x0U<<6U),
+    BDMA_CCR2_PINC_B_0X1    =   (0x1U<<6U),
+};
+enum : uint32_t {
+    BDMA_CCR2_CIRC_B_0X0    =   (0x0U<<5U),
+    BDMA_CCR2_CIRC_B_0X1    =   (0x1U<<5U),
+};
+enum : uint32_t {
+    BDMA_CCR2_DIR_B_0X0 =   (0x0U<<4U),
+    BDMA_CCR2_DIR_B_0X1 =   (0x1U<<4U),
+};
+enum : uint32_t {
+    BDMA_CCR2_TEIE_B_0X0    =   (0x0U<<3U),
+    BDMA_CCR2_TEIE_B_0X1    =   (0x1U<<3U),
+};
+enum : uint32_t {
+    BDMA_CCR2_HTIE_B_0X0    =   (0x0U<<2U),
+    BDMA_CCR2_HTIE_B_0X1    =   (0x1U<<2U),
+};
+enum : uint32_t {
+    BDMA_CCR2_TCIE_B_0X0    =   (0x0U<<1U),
+    BDMA_CCR2_TCIE_B_0X1    =   (0x1U<<1U),
+};
+enum : uint32_t {
+    BDMA_CCR2_EN_B_0X0  =   (0x0U<<0U),
+    BDMA_CCR2_EN_B_0X1  =   (0x1U<<0U),
+};
 
 // CNDTR2 Configuration
 
@@ -434,38 +582,66 @@ typedef struct {
 #define BDMA_CCR3_HTIE          (0x1U<<2U)
 #define BDMA_CCR3_TCIE          (0x1U<<1U)
 #define BDMA_CCR3_EN            (0x1U<<0U)
-#define BDMA_CCR3_CT_B_0X0      (0x0U<<16U)
-#define BDMA_CCR3_CT_B_0X1      (0x1U<<16U)
-#define BDMA_CCR3_DBM_B_0X0     (0x0U<<15U)
-#define BDMA_CCR3_DBM_B_0X1     (0x1U<<15U)
-#define BDMA_CCR3_MEM2MEM_B_0X0 (0x0U<<14U)
-#define BDMA_CCR3_MEM2MEM_B_0X1 (0x1U<<14U)
-#define BDMA_CCR3_PL_B_0X0      (0x0U<<12U)
-#define BDMA_CCR3_PL_B_0X1      (0x1U<<12U)
-#define BDMA_CCR3_PL_B_0X2      (0x2U<<12U)
-#define BDMA_CCR3_PL_B_0X3      (0x3U<<12U)
-#define BDMA_CCR3_MSIZE_B_0X0   (0x0U<<10U)
-#define BDMA_CCR3_MSIZE_B_0X1   (0x1U<<10U)
-#define BDMA_CCR3_MSIZE_B_0X2   (0x2U<<10U)
-#define BDMA_CCR3_PSIZE_B_0X0   (0x0U<<8U)
-#define BDMA_CCR3_PSIZE_B_0X1   (0x1U<<8U)
-#define BDMA_CCR3_PSIZE_B_0X2   (0x2U<<8U)
-#define BDMA_CCR3_MINC_B_0X0    (0x0U<<7U)
-#define BDMA_CCR3_MINC_B_0X1    (0x1U<<7U)
-#define BDMA_CCR3_PINC_B_0X0    (0x0U<<6U)
-#define BDMA_CCR3_PINC_B_0X1    (0x1U<<6U)
-#define BDMA_CCR3_CIRC_B_0X0    (0x0U<<5U)
-#define BDMA_CCR3_CIRC_B_0X1    (0x1U<<5U)
-#define BDMA_CCR3_DIR_B_0X0     (0x0U<<4U)
-#define BDMA_CCR3_DIR_B_0X1     (0x1U<<4U)
-#define BDMA_CCR3_TEIE_B_0X0    (0x0U<<3U)
-#define BDMA_CCR3_TEIE_B_0X1    (0x1U<<3U)
-#define BDMA_CCR3_HTIE_B_0X0    (0x0U<<2U)
-#define BDMA_CCR3_HTIE_B_0X1    (0x1U<<2U)
-#define BDMA_CCR3_TCIE_B_0X0    (0x0U<<1U)
-#define BDMA_CCR3_TCIE_B_0X1    (0x1U<<1U)
-#define BDMA_CCR3_EN_B_0X0      (0x0U<<0U)
-#define BDMA_CCR3_EN_B_0X1      (0x1U<<0U)
+enum : uint32_t {
+    BDMA_CCR3_CT_B_0X0  =   (0x0U<<16U),
+    BDMA_CCR3_CT_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    BDMA_CCR3_DBM_B_0X0 =   (0x0U<<15U),
+    BDMA_CCR3_DBM_B_0X1 =   (0x1U<<15U),
+};
+enum : uint32_t {
+    BDMA_CCR3_MEM2MEM_B_0X0 =   (0x0U<<14U),
+    BDMA_CCR3_MEM2MEM_B_0X1 =   (0x1U<<14U),
+};
+enum : uint32_t {
+    BDMA_CCR3_PL_B_0X0  =   (0x0U<<12U),
+    BDMA_CCR3_PL_B_0X1  =   (0x1U<<12U),
+    BDMA_CCR3_PL_B_0X2  =   (0x2U<<12U),
+    BDMA_CCR3_PL_B_0X3  =   (0x3U<<12U),
+};
+enum : uint32_t {
+    BDMA_CCR3_MSIZE_B_0X0   =   (0x0U<<10U),
+    BDMA_CCR3_MSIZE_B_0X1   =   (0x1U<<10U),
+    BDMA_CCR3_MSIZE_B_0X2   =   (0x2U<<10U),
+};
+enum : uint32_t {
+    BDMA_CCR3_PSIZE_B_0X0   =   (0x0U<<8U),
+    BDMA_CCR3_PSIZE_B_0X1   =   (0x1U<<8U),
+    BDMA_CCR3_PSIZE_B_0X2   =   (0x2U<<8U),
+};
+enum : uint32_t {
+    BDMA_CCR3_MINC_B_0X0    =   (0x0U<<7U),
+    BDMA_CCR3_MINC_B_0X1    =   (0x1U<<7U),
+};
+enum : uint32_t {
+    BDMA_CCR3_PINC_B_0X0    =   (0x0U<<6U),
+    BDMA_CCR3_PINC_B_0X1    =   (0x1U<<6U),
+};
+enum : uint32_t {
+    BDMA_CCR3_CIRC_B_0X0    =   (0x0U<<5U),
+    BDMA_CCR3_CIRC_B_0X1    =   (0x1U<<5U),
+};
+enum : uint32_t {
+    BDMA_CCR3_DIR_B_0X0 =   (0x0U<<4U),
+    BDMA_CCR3_DIR_B_0X1 =   (0x1U<<4U),
+};
+enum : uint32_t {
+    BDMA_CCR3_TEIE_B_0X0    =   (0x0U<<3U),
+    BDMA_CCR3_TEIE_B_0X1    =   (0x1U<<3U),
+};
+enum : uint32_t {
+    BDMA_CCR3_HTIE_B_0X0    =   (0x0U<<2U),
+    BDMA_CCR3_HTIE_B_0X1    =   (0x1U<<2U),
+};
+enum : uint32_t {
+    BDMA_CCR3_TCIE_B_0X0    =   (0x0U<<1U),
+    BDMA_CCR3_TCIE_B_0X1    =   (0x1U<<1U),
+};
+enum : uint32_t {
+    BDMA_CCR3_EN_B_0X0  =   (0x0U<<0U),
+    BDMA_CCR3_EN_B_0X1  =   (0x1U<<0U),
+};
 
 // CNDTR3 Configuration
 
@@ -506,38 +682,66 @@ typedef struct {
 #define BDMA_CCR4_HTIE          (0x1U<<2U)
 #define BDMA_CCR4_TCIE          (0x1U<<1U)
 #define BDMA_CCR4_EN            (0x1U<<0U)
-#define BDMA_CCR4_CT_B_0X0      (0x0U<<16U)
-#define BDMA_CCR4_CT_B_0X1      (0x1U<<16U)
-#define BDMA_CCR4_DBM_B_0X0     (0x0U<<15U)
-#define BDMA_CCR4_DBM_B_0X1     (0x1U<<15U)
-#define BDMA_CCR4_MEM2MEM_B_0X0 (0x0U<<14U)
-#define BDMA_CCR4_MEM2MEM_B_0X1 (0x1U<<14U)
-#define BDMA_CCR4_PL_B_0X0      (0x0U<<12U)
-#define BDMA_CCR4_PL_B_0X1      (0x1U<<12U)
-#define BDMA_CCR4_PL_B_0X2      (0x2U<<12U)
-#define BDMA_CCR4_PL_B_0X3      (0x3U<<12U)
-#define BDMA_CCR4_MSIZE_B_0X0   (0x0U<<10U)
-#define BDMA_CCR4_MSIZE_B_0X1   (0x1U<<10U)
-#define BDMA_CCR4_MSIZE_B_0X2   (0x2U<<10U)
-#define BDMA_CCR4_PSIZE_B_0X0   (0x0U<<8U)
-#define BDMA_CCR4_PSIZE_B_0X1   (0x1U<<8U)
-#define BDMA_CCR4_PSIZE_B_0X2   (0x2U<<8U)
-#define BDMA_CCR4_MINC_B_0X0    (0x0U<<7U)
-#define BDMA_CCR4_MINC_B_0X1    (0x1U<<7U)
-#define BDMA_CCR4_PINC_B_0X0    (0x0U<<6U)
-#define BDMA_CCR4_PINC_B_0X1    (0x1U<<6U)
-#define BDMA_CCR4_CIRC_B_0X0    (0x0U<<5U)
-#define BDMA_CCR4_CIRC_B_0X1    (0x1U<<5U)
-#define BDMA_CCR4_DIR_B_0X0     (0x0U<<4U)
-#define BDMA_CCR4_DIR_B_0X1     (0x1U<<4U)
-#define BDMA_CCR4_TEIE_B_0X0    (0x0U<<3U)
-#define BDMA_CCR4_TEIE_B_0X1    (0x1U<<3U)
-#define BDMA_CCR4_HTIE_B_0X0    (0x0U<<2U)
-#define BDMA_CCR4_HTIE_B_0X1    (0x1U<<2U)
-#define BDMA_CCR4_TCIE_B_0X0    (0x0U<<1U)
-#define BDMA_CCR4_TCIE_B_0X1    (0x1U<<1U)
-#define BDMA_CCR4_EN_B_0X0      (0x0U<<0U)
-#define BDMA_CCR4_EN_B_0X1      (0x1U<<0U)
+enum : uint32_t {
+    BDMA_CCR4_CT_B_0X0  =   (0x0U<<16U),
+    BDMA_CCR4_CT_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    BDMA_CCR4_DBM_B_0X0 =   (0x0U<<15U),
+    BDMA_CCR4_DBM_B_0X1 =   (0x1U<<15U),
+};
+enum : uint32_t {
+    BDMA_CCR4_MEM2MEM_B_0X0 =   (0x0U<<14U),
+    BDMA_CCR4_MEM2MEM_B_0X1 =   (0x1U<<14U),
+};
+enum : uint32_t {
+    BDMA_CCR4_PL_B_0X0  =   (0x0U<<12U),
+    BDMA_CCR4_PL_B_0X1  =   (0x1U<<12U),
+    BDMA_CCR4_PL_B_0X2  =   (0x2U<<12U),
+    BDMA_CCR4_PL_B_0X3  =   (0x3U<<12U),
+};
+enum : uint32_t {
+    BDMA_CCR4_MSIZE_B_0X0   =   (0x0U<<10U),
+    BDMA_CCR4_MSIZE_B_0X1   =   (0x1U<<10U),
+    BDMA_CCR4_MSIZE_B_0X2   =   (0x2U<<10U),
+};
+enum : uint32_t {
+    BDMA_CCR4_PSIZE_B_0X0   =   (0x0U<<8U),
+    BDMA_CCR4_PSIZE_B_0X1   =   (0x1U<<8U),
+    BDMA_CCR4_PSIZE_B_0X2   =   (0x2U<<8U),
+};
+enum : uint32_t {
+    BDMA_CCR4_MINC_B_0X0    =   (0x0U<<7U),
+    BDMA_CCR4_MINC_B_0X1    =   (0x1U<<7U),
+};
+enum : uint32_t {
+    BDMA_CCR4_PINC_B_0X0    =   (0x0U<<6U),
+    BDMA_CCR4_PINC_B_0X1    =   (0x1U<<6U),
+};
+enum : uint32_t {
+    BDMA_CCR4_CIRC_B_0X0    =   (0x0U<<5U),
+    BDMA_CCR4_CIRC_B_0X1    =   (0x1U<<5U),
+};
+enum : uint32_t {
+    BDMA_CCR4_DIR_B_0X0 =   (0x0U<<4U),
+    BDMA_CCR4_DIR_B_0X1 =   (0x1U<<4U),
+};
+enum : uint32_t {
+    BDMA_CCR4_TEIE_B_0X0    =   (0x0U<<3U),
+    BDMA_CCR4_TEIE_B_0X1    =   (0x1U<<3U),
+};
+enum : uint32_t {
+    BDMA_CCR4_HTIE_B_0X0    =   (0x0U<<2U),
+    BDMA_CCR4_HTIE_B_0X1    =   (0x1U<<2U),
+};
+enum : uint32_t {
+    BDMA_CCR4_TCIE_B_0X0    =   (0x0U<<1U),
+    BDMA_CCR4_TCIE_B_0X1    =   (0x1U<<1U),
+};
+enum : uint32_t {
+    BDMA_CCR4_EN_B_0X0  =   (0x0U<<0U),
+    BDMA_CCR4_EN_B_0X1  =   (0x1U<<0U),
+};
 
 // CNDTR4 Configuration
 
@@ -578,38 +782,66 @@ typedef struct {
 #define BDMA_CCR5_HTIE          (0x1U<<2U)
 #define BDMA_CCR5_TCIE          (0x1U<<1U)
 #define BDMA_CCR5_EN            (0x1U<<0U)
-#define BDMA_CCR5_CT_B_0X0      (0x0U<<16U)
-#define BDMA_CCR5_CT_B_0X1      (0x1U<<16U)
-#define BDMA_CCR5_DBM_B_0X0     (0x0U<<15U)
-#define BDMA_CCR5_DBM_B_0X1     (0x1U<<15U)
-#define BDMA_CCR5_MEM2MEM_B_0X0 (0x0U<<14U)
-#define BDMA_CCR5_MEM2MEM_B_0X1 (0x1U<<14U)
-#define BDMA_CCR5_PL_B_0X0      (0x0U<<12U)
-#define BDMA_CCR5_PL_B_0X1      (0x1U<<12U)
-#define BDMA_CCR5_PL_B_0X2      (0x2U<<12U)
-#define BDMA_CCR5_PL_B_0X3      (0x3U<<12U)
-#define BDMA_CCR5_MSIZE_B_0X0   (0x0U<<10U)
-#define BDMA_CCR5_MSIZE_B_0X1   (0x1U<<10U)
-#define BDMA_CCR5_MSIZE_B_0X2   (0x2U<<10U)
-#define BDMA_CCR5_PSIZE_B_0X0   (0x0U<<8U)
-#define BDMA_CCR5_PSIZE_B_0X1   (0x1U<<8U)
-#define BDMA_CCR5_PSIZE_B_0X2   (0x2U<<8U)
-#define BDMA_CCR5_MINC_B_0X0    (0x0U<<7U)
-#define BDMA_CCR5_MINC_B_0X1    (0x1U<<7U)
-#define BDMA_CCR5_PINC_B_0X0    (0x0U<<6U)
-#define BDMA_CCR5_PINC_B_0X1    (0x1U<<6U)
-#define BDMA_CCR5_CIRC_B_0X0    (0x0U<<5U)
-#define BDMA_CCR5_CIRC_B_0X1    (0x1U<<5U)
-#define BDMA_CCR5_DIR_B_0X0     (0x0U<<4U)
-#define BDMA_CCR5_DIR_B_0X1     (0x1U<<4U)
-#define BDMA_CCR5_TEIE_B_0X0    (0x0U<<3U)
-#define BDMA_CCR5_TEIE_B_0X1    (0x1U<<3U)
-#define BDMA_CCR5_HTIE_B_0X0    (0x0U<<2U)
-#define BDMA_CCR5_HTIE_B_0X1    (0x1U<<2U)
-#define BDMA_CCR5_TCIE_B_0X0    (0x0U<<1U)
-#define BDMA_CCR5_TCIE_B_0X1    (0x1U<<1U)
-#define BDMA_CCR5_EN_B_0X0      (0x0U<<0U)
-#define BDMA_CCR5_EN_B_0X1      (0x1U<<0U)
+enum : uint32_t {
+    BDMA_CCR5_CT_B_0X0  =   (0x0U<<16U),
+    BDMA_CCR5_CT_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    BDMA_CCR5_DBM_B_0X0 =   (0x0U<<15U),
+    BDMA_CCR5_DBM_B_0X1 =   (0x1U<<15U),
+};
+enum : uint32_t {
+    BDMA_CCR5_MEM2MEM_B_0X0 =   (0x0U<<14U),
+    BDMA_CCR5_MEM2MEM_B_0X1 =   (0x1U<<14U),
+};
+enum : uint32_t {
+    BDMA_CCR5_PL_B_0X0  =   (0x0U<<12U),
+    BDMA_CCR5_PL_B_0X1  =   (0x1U<<12U),
+    BDMA_CCR5_PL_B_0X2  =   (0x2U<<12U),
+    BDMA_CCR5_PL_B_0X3  =   (0x3U<<12U),
+};
+enum : uint32_t {
+    BDMA_CCR5_MSIZE_B_0X0   =   (0x0U<<10U),
+    BDMA_CCR5_MSIZE_B_0X1   =   (0x1U<<10U),
+    BDMA_CCR5_MSIZE_B_0X2   =   (0x2U<<10U),
+};
+enum : uint32_t {
+    BDMA_CCR5_PSIZE_B_0X0   =   (0x0U<<8U),
+    BDMA_CCR5_PSIZE_B_0X1   =   (0x1U<<8U),
+    BDMA_CCR5_PSIZE_B_0X2   =   (0x2U<<8U),
+};
+enum : uint32_t {
+    BDMA_CCR5_MINC_B_0X0    =   (0x0U<<7U),
+    BDMA_CCR5_MINC_B_0X1    =   (0x1U<<7U),
+};
+enum : uint32_t {
+    BDMA_CCR5_PINC_B_0X0    =   (0x0U<<6U),
+    BDMA_CCR5_PINC_B_0X1    =   (0x1U<<6U),
+};
+enum : uint32_t {
+    BDMA_CCR5_CIRC_B_0X0    =   (0x0U<<5U),
+    BDMA_CCR5_CIRC_B_0X1    =   (0x1U<<5U),
+};
+enum : uint32_t {
+    BDMA_CCR5_DIR_B_0X0 =   (0x0U<<4U),
+    BDMA_CCR5_DIR_B_0X1 =   (0x1U<<4U),
+};
+enum : uint32_t {
+    BDMA_CCR5_TEIE_B_0X0    =   (0x0U<<3U),
+    BDMA_CCR5_TEIE_B_0X1    =   (0x1U<<3U),
+};
+enum : uint32_t {
+    BDMA_CCR5_HTIE_B_0X0    =   (0x0U<<2U),
+    BDMA_CCR5_HTIE_B_0X1    =   (0x1U<<2U),
+};
+enum : uint32_t {
+    BDMA_CCR5_TCIE_B_0X0    =   (0x0U<<1U),
+    BDMA_CCR5_TCIE_B_0X1    =   (0x1U<<1U),
+};
+enum : uint32_t {
+    BDMA_CCR5_EN_B_0X0  =   (0x0U<<0U),
+    BDMA_CCR5_EN_B_0X1  =   (0x1U<<0U),
+};
 
 // CNDTR5 Configuration
 
@@ -650,38 +882,66 @@ typedef struct {
 #define BDMA_CCR6_HTIE          (0x1U<<2U)
 #define BDMA_CCR6_TCIE          (0x1U<<1U)
 #define BDMA_CCR6_EN            (0x1U<<0U)
-#define BDMA_CCR6_CT_B_0X0      (0x0U<<16U)
-#define BDMA_CCR6_CT_B_0X1      (0x1U<<16U)
-#define BDMA_CCR6_DBM_B_0X0     (0x0U<<15U)
-#define BDMA_CCR6_DBM_B_0X1     (0x1U<<15U)
-#define BDMA_CCR6_MEM2MEM_B_0X0 (0x0U<<14U)
-#define BDMA_CCR6_MEM2MEM_B_0X1 (0x1U<<14U)
-#define BDMA_CCR6_PL_B_0X0      (0x0U<<12U)
-#define BDMA_CCR6_PL_B_0X1      (0x1U<<12U)
-#define BDMA_CCR6_PL_B_0X2      (0x2U<<12U)
-#define BDMA_CCR6_PL_B_0X3      (0x3U<<12U)
-#define BDMA_CCR6_MSIZE_B_0X0   (0x0U<<10U)
-#define BDMA_CCR6_MSIZE_B_0X1   (0x1U<<10U)
-#define BDMA_CCR6_MSIZE_B_0X2   (0x2U<<10U)
-#define BDMA_CCR6_PSIZE_B_0X0   (0x0U<<8U)
-#define BDMA_CCR6_PSIZE_B_0X1   (0x1U<<8U)
-#define BDMA_CCR6_PSIZE_B_0X2   (0x2U<<8U)
-#define BDMA_CCR6_MINC_B_0X0    (0x0U<<7U)
-#define BDMA_CCR6_MINC_B_0X1    (0x1U<<7U)
-#define BDMA_CCR6_PINC_B_0X0    (0x0U<<6U)
-#define BDMA_CCR6_PINC_B_0X1    (0x1U<<6U)
-#define BDMA_CCR6_CIRC_B_0X0    (0x0U<<5U)
-#define BDMA_CCR6_CIRC_B_0X1    (0x1U<<5U)
-#define BDMA_CCR6_DIR_B_0X0     (0x0U<<4U)
-#define BDMA_CCR6_DIR_B_0X1     (0x1U<<4U)
-#define BDMA_CCR6_TEIE_B_0X0    (0x0U<<3U)
-#define BDMA_CCR6_TEIE_B_0X1    (0x1U<<3U)
-#define BDMA_CCR6_HTIE_B_0X0    (0x0U<<2U)
-#define BDMA_CCR6_HTIE_B_0X1    (0x1U<<2U)
-#define BDMA_CCR6_TCIE_B_0X0    (0x0U<<1U)
-#define BDMA_CCR6_TCIE_B_0X1    (0x1U<<1U)
-#define BDMA_CCR6_EN_B_0X0      (0x0U<<0U)
-#define BDMA_CCR6_EN_B_0X1      (0x1U<<0U)
+enum : uint32_t {
+    BDMA_CCR6_CT_B_0X0  =   (0x0U<<16U),
+    BDMA_CCR6_CT_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    BDMA_CCR6_DBM_B_0X0 =   (0x0U<<15U),
+    BDMA_CCR6_DBM_B_0X1 =   (0x1U<<15U),
+};
+enum : uint32_t {
+    BDMA_CCR6_MEM2MEM_B_0X0 =   (0x0U<<14U),
+    BDMA_CCR6_MEM2MEM_B_0X1 =   (0x1U<<14U),
+};
+enum : uint32_t {
+    BDMA_CCR6_PL_B_0X0  =   (0x0U<<12U),
+    BDMA_CCR6_PL_B_0X1  =   (0x1U<<12U),
+    BDMA_CCR6_PL_B_0X2  =   (0x2U<<12U),
+    BDMA_CCR6_PL_B_0X3  =   (0x3U<<12U),
+};
+enum : uint32_t {
+    BDMA_CCR6_MSIZE_B_0X0   =   (0x0U<<10U),
+    BDMA_CCR6_MSIZE_B_0X1   =   (0x1U<<10U),
+    BDMA_CCR6_MSIZE_B_0X2   =   (0x2U<<10U),
+};
+enum : uint32_t {
+    BDMA_CCR6_PSIZE_B_0X0   =   (0x0U<<8U),
+    BDMA_CCR6_PSIZE_B_0X1   =   (0x1U<<8U),
+    BDMA_CCR6_PSIZE_B_0X2   =   (0x2U<<8U),
+};
+enum : uint32_t {
+    BDMA_CCR6_MINC_B_0X0    =   (0x0U<<7U),
+    BDMA_CCR6_MINC_B_0X1    =   (0x1U<<7U),
+};
+enum : uint32_t {
+    BDMA_CCR6_PINC_B_0X0    =   (0x0U<<6U),
+    BDMA_CCR6_PINC_B_0X1    =   (0x1U<<6U),
+};
+enum : uint32_t {
+    BDMA_CCR6_CIRC_B_0X0    =   (0x0U<<5U),
+    BDMA_CCR6_CIRC_B_0X1    =   (0x1U<<5U),
+};
+enum : uint32_t {
+    BDMA_CCR6_DIR_B_0X0 =   (0x0U<<4U),
+    BDMA_CCR6_DIR_B_0X1 =   (0x1U<<4U),
+};
+enum : uint32_t {
+    BDMA_CCR6_TEIE_B_0X0    =   (0x0U<<3U),
+    BDMA_CCR6_TEIE_B_0X1    =   (0x1U<<3U),
+};
+enum : uint32_t {
+    BDMA_CCR6_HTIE_B_0X0    =   (0x0U<<2U),
+    BDMA_CCR6_HTIE_B_0X1    =   (0x1U<<2U),
+};
+enum : uint32_t {
+    BDMA_CCR6_TCIE_B_0X0    =   (0x0U<<1U),
+    BDMA_CCR6_TCIE_B_0X1    =   (0x1U<<1U),
+};
+enum : uint32_t {
+    BDMA_CCR6_EN_B_0X0  =   (0x0U<<0U),
+    BDMA_CCR6_EN_B_0X1  =   (0x1U<<0U),
+};
 
 // CNDTR6 Configuration
 
@@ -722,38 +982,66 @@ typedef struct {
 #define BDMA_CCR7_HTIE          (0x1U<<2U)
 #define BDMA_CCR7_TCIE          (0x1U<<1U)
 #define BDMA_CCR7_EN            (0x1U<<0U)
-#define BDMA_CCR7_CT_B_0X0      (0x0U<<16U)
-#define BDMA_CCR7_CT_B_0X1      (0x1U<<16U)
-#define BDMA_CCR7_DBM_B_0X0     (0x0U<<15U)
-#define BDMA_CCR7_DBM_B_0X1     (0x1U<<15U)
-#define BDMA_CCR7_MEM2MEM_B_0X0 (0x0U<<14U)
-#define BDMA_CCR7_MEM2MEM_B_0X1 (0x1U<<14U)
-#define BDMA_CCR7_PL_B_0X0      (0x0U<<12U)
-#define BDMA_CCR7_PL_B_0X1      (0x1U<<12U)
-#define BDMA_CCR7_PL_B_0X2      (0x2U<<12U)
-#define BDMA_CCR7_PL_B_0X3      (0x3U<<12U)
-#define BDMA_CCR7_MSIZE_B_0X0   (0x0U<<10U)
-#define BDMA_CCR7_MSIZE_B_0X1   (0x1U<<10U)
-#define BDMA_CCR7_MSIZE_B_0X2   (0x2U<<10U)
-#define BDMA_CCR7_PSIZE_B_0X0   (0x0U<<8U)
-#define BDMA_CCR7_PSIZE_B_0X1   (0x1U<<8U)
-#define BDMA_CCR7_PSIZE_B_0X2   (0x2U<<8U)
-#define BDMA_CCR7_MINC_B_0X0    (0x0U<<7U)
-#define BDMA_CCR7_MINC_B_0X1    (0x1U<<7U)
-#define BDMA_CCR7_PINC_B_0X0    (0x0U<<6U)
-#define BDMA_CCR7_PINC_B_0X1    (0x1U<<6U)
-#define BDMA_CCR7_CIRC_B_0X0    (0x0U<<5U)
-#define BDMA_CCR7_CIRC_B_0X1    (0x1U<<5U)
-#define BDMA_CCR7_DIR_B_0X0     (0x0U<<4U)
-#define BDMA_CCR7_DIR_B_0X1     (0x1U<<4U)
-#define BDMA_CCR7_TEIE_B_0X0    (0x0U<<3U)
-#define BDMA_CCR7_TEIE_B_0X1    (0x1U<<3U)
-#define BDMA_CCR7_HTIE_B_0X0    (0x0U<<2U)
-#define BDMA_CCR7_HTIE_B_0X1    (0x1U<<2U)
-#define BDMA_CCR7_TCIE_B_0X0    (0x0U<<1U)
-#define BDMA_CCR7_TCIE_B_0X1    (0x1U<<1U)
-#define BDMA_CCR7_EN_B_0X0      (0x0U<<0U)
-#define BDMA_CCR7_EN_B_0X1      (0x1U<<0U)
+enum : uint32_t {
+    BDMA_CCR7_CT_B_0X0  =   (0x0U<<16U),
+    BDMA_CCR7_CT_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    BDMA_CCR7_DBM_B_0X0 =   (0x0U<<15U),
+    BDMA_CCR7_DBM_B_0X1 =   (0x1U<<15U),
+};
+enum : uint32_t {
+    BDMA_CCR7_MEM2MEM_B_0X0 =   (0x0U<<14U),
+    BDMA_CCR7_MEM2MEM_B_0X1 =   (0x1U<<14U),
+};
+enum : uint32_t {
+    BDMA_CCR7_PL_B_0X0  =   (0x0U<<12U),
+    BDMA_CCR7_PL_B_0X1  =   (0x1U<<12U),
+    BDMA_CCR7_PL_B_0X2  =   (0x2U<<12U),
+    BDMA_CCR7_PL_B_0X3  =   (0x3U<<12U),
+};
+enum : uint32_t {
+    BDMA_CCR7_MSIZE_B_0X0   =   (0x0U<<10U),
+    BDMA_CCR7_MSIZE_B_0X1   =   (0x1U<<10U),
+    BDMA_CCR7_MSIZE_B_0X2   =   (0x2U<<10U),
+};
+enum : uint32_t {
+    BDMA_CCR7_PSIZE_B_0X0   =   (0x0U<<8U),
+    BDMA_CCR7_PSIZE_B_0X1   =   (0x1U<<8U),
+    BDMA_CCR7_PSIZE_B_0X2   =   (0x2U<<8U),
+};
+enum : uint32_t {
+    BDMA_CCR7_MINC_B_0X0    =   (0x0U<<7U),
+    BDMA_CCR7_MINC_B_0X1    =   (0x1U<<7U),
+};
+enum : uint32_t {
+    BDMA_CCR7_PINC_B_0X0    =   (0x0U<<6U),
+    BDMA_CCR7_PINC_B_0X1    =   (0x1U<<6U),
+};
+enum : uint32_t {
+    BDMA_CCR7_CIRC_B_0X0    =   (0x0U<<5U),
+    BDMA_CCR7_CIRC_B_0X1    =   (0x1U<<5U),
+};
+enum : uint32_t {
+    BDMA_CCR7_DIR_B_0X0 =   (0x0U<<4U),
+    BDMA_CCR7_DIR_B_0X1 =   (0x1U<<4U),
+};
+enum : uint32_t {
+    BDMA_CCR7_TEIE_B_0X0    =   (0x0U<<3U),
+    BDMA_CCR7_TEIE_B_0X1    =   (0x1U<<3U),
+};
+enum : uint32_t {
+    BDMA_CCR7_HTIE_B_0X0    =   (0x0U<<2U),
+    BDMA_CCR7_HTIE_B_0X1    =   (0x1U<<2U),
+};
+enum : uint32_t {
+    BDMA_CCR7_TCIE_B_0X0    =   (0x0U<<1U),
+    BDMA_CCR7_TCIE_B_0X1    =   (0x1U<<1U),
+};
+enum : uint32_t {
+    BDMA_CCR7_EN_B_0X0  =   (0x0U<<0U),
+    BDMA_CCR7_EN_B_0X1  =   (0x1U<<0U),
+};
 
 // CNDTR7 Configuration
 

@@ -65,6 +65,7 @@ typedef struct {
 #define LPUART1_CR1_RE                      (0x1U<<2U)
 #define LPUART1_CR1_UESM                    (0x1U<<1U)
 #define LPUART1_CR1_UE                      (0x1U<<0U)
+
 #define LPUART1_CR1_RXFFIE_B_0X0            (0x0U<<31U)
 #define LPUART1_CR1_RXFFIE_B_0X1            (0x1U<<31U)
 #define LPUART1_CR1_TXFEIE_B_0X0            (0x0U<<30U)
@@ -123,6 +124,7 @@ typedef struct {
 #define LPUART1_CR1_ALTERNATE_RE            (0x1U<<2U)
 #define LPUART1_CR1_ALTERNATE_UESM          (0x1U<<1U)
 #define LPUART1_CR1_ALTERNATE_UE            (0x1U<<0U)
+
 #define LPUART1_CR1_ALTERNATE_FIFOEN_B_0X0  (0x0U<<29U)
 #define LPUART1_CR1_ALTERNATE_FIFOEN_B_0X1  (0x1U<<29U)
 #define LPUART1_CR1_ALTERNATE_CMIE_B_0X0    (0x0U<<14U)
@@ -166,6 +168,7 @@ typedef struct {
 #define LPUART1_CR2_STOP                    (0x3U<<12U)
 #define LPUART1_CR2_STOP_0                  (0x1U<<12U)
 #define LPUART1_CR2_ADDM7                   (0x1U<<4U)
+
 #define LPUART1_CR2_MSBFIRST_B_0X0          (0x0U<<19U)
 #define LPUART1_CR2_MSBFIRST_B_0X1          (0x1U<<19U)
 #define LPUART1_CR2_DATAINV_B_0X0           (0x0U<<18U)
@@ -202,6 +205,7 @@ typedef struct {
 #define LPUART1_CR3_DMAR                    (0x1U<<6U)
 #define LPUART1_CR3_HDSEL                   (0x1U<<3U)
 #define LPUART1_CR3_EIE                     (0x1U<<0U)
+
 #define LPUART1_CR3_TXFTCFG_B_0X0           (0x0U<<29U)
 #define LPUART1_CR3_TXFTCFG_B_0X1           (0x1U<<29U)
 #define LPUART1_CR3_TXFTCFG_B_0X6           (0x6U<<29U)
@@ -281,6 +285,7 @@ typedef struct {
 #define LPUART1_ISR_NE                      (0x1U<<2U)
 #define LPUART1_ISR_FE                      (0x1U<<1U)
 #define LPUART1_ISR_PE                      (0x1U<<0U)
+
 #define LPUART1_ISR_TXFT_B_0X0              (0x0U<<27U)
 #define LPUART1_ISR_TXFT_B_0X1              (0x1U<<27U)
 #define LPUART1_ISR_RXFT_B_0X0              (0x0U<<26U)
@@ -337,6 +342,7 @@ typedef struct {
 #define LPUART1_ISR_ALTERNATE_NE            (0x1U<<2U)
 #define LPUART1_ISR_ALTERNATE_FE            (0x1U<<1U)
 #define LPUART1_ISR_ALTERNATE_PE            (0x1U<<0U)
+
 #define LPUART1_ISR_ALTERNATE_RWU_B_0X0     (0x0U<<19U)
 #define LPUART1_ISR_ALTERNATE_RWU_B_0X1     (0x1U<<19U)
 #define LPUART1_ISR_ALTERNATE_SBKF_B_0X0    (0x0U<<18U)
@@ -392,6 +398,7 @@ typedef struct {
 
 #define LPUART1_PRESC_PRESCALER             (0xFU<<0U)
 #define LPUART1_PRESC_PRESCALER_0           (0x1U<<0U)
+
 #define LPUART1_PRESC_PRESCALER_B_0X0       (0x0U<<0U)
 #define LPUART1_PRESC_PRESCALER_B_0X1       (0x1U<<0U)
 #define LPUART1_PRESC_PRESCALER_B_0X2       (0x2U<<0U)

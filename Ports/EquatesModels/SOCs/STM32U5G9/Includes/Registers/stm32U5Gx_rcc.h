@@ -118,6 +118,7 @@ typedef struct {
 #define RCC_CR_MSISRDY                      (0x1U<<2U)
 #define RCC_CR_MSIKERON                     (0x1U<<1U)
 #define RCC_CR_MSISON                       (0x1U<<0U)
+
 #define RCC_CR_PLL3RDY_B_0X0                (0x0U<<29U)
 #define RCC_CR_PLL3RDY_B_0X1                (0x1U<<29U)
 #define RCC_CR_PLL3ON_B_0X0                 (0x0U<<28U)
@@ -187,6 +188,7 @@ typedef struct {
 #define RCC_ICSCR1_MSICAL2_0                (0x1U<<5U)
 #define RCC_ICSCR1_MSICAL3                  (0x1FU<<0U)
 #define RCC_ICSCR1_MSICAL3_0                (0x1U<<0U)
+
 #define RCC_ICSCR1_MSISRANGE_B_0X0          (0x0U<<28U)
 #define RCC_ICSCR1_MSISRANGE_B_0X1          (0x1U<<28U)
 #define RCC_ICSCR1_MSISRANGE_B_0X2          (0x2U<<28U)
@@ -259,6 +261,7 @@ typedef struct {
 #define RCC_CFGR1_SWS_0                     (0x1U<<2U)
 #define RCC_CFGR1_SW                        (0x3U<<0U)
 #define RCC_CFGR1_SW_0                      (0x1U<<0U)
+
 #define RCC_CFGR1_MCOPRE_B_0X0              (0x0U<<28U)
 #define RCC_CFGR1_MCOPRE_B_0X1              (0x1U<<28U)
 #define RCC_CFGR1_MCOPRE_B_0X2              (0x2U<<28U)
@@ -302,6 +305,7 @@ typedef struct {
 #define RCC_CFGR2_PPRE1_0                   (0x1U<<4U)
 #define RCC_CFGR2_HPRE                      (0xFU<<0U)
 #define RCC_CFGR2_HPRE_0                    (0x1U<<0U)
+
 #define RCC_CFGR2_APB2DIS_B_0X0             (0x0U<<20U)
 #define RCC_CFGR2_APB2DIS_B_0X1             (0x1U<<20U)
 #define RCC_CFGR2_APB1DIS_B_0X0             (0x0U<<19U)
@@ -339,6 +343,7 @@ typedef struct {
 #define RCC_CFGR3_AHB3DIS                   (0x1U<<16U)
 #define RCC_CFGR3_PPRE3                     (0x7U<<4U)
 #define RCC_CFGR3_PPRE3_0                   (0x1U<<4U)
+
 #define RCC_CFGR3_APB3DIS_B_0X0             (0x0U<<17U)
 #define RCC_CFGR3_APB3DIS_B_0X1             (0x1U<<17U)
 #define RCC_CFGR3_AHB3DIS_B_0X0             (0x0U<<16U)
@@ -362,6 +367,7 @@ typedef struct {
 #define RCC_PLL1CFGR_PLL1RGE_0              (0x1U<<2U)
 #define RCC_PLL1CFGR_PLL1SRC                (0x3U<<0U)
 #define RCC_PLL1CFGR_PLL1SRC_0              (0x1U<<0U)
+
 #define RCC_PLL1CFGR_PLL1REN_B_0X0          (0x0U<<18U)
 #define RCC_PLL1CFGR_PLL1REN_B_0X1          (0x1U<<18U)
 #define RCC_PLL1CFGR_PLL1QEN_B_0X0          (0x0U<<17U)
@@ -399,6 +405,7 @@ typedef struct {
 #define RCC_PLL2CFGR_PLL2RGE_0              (0x1U<<2U)
 #define RCC_PLL2CFGR_PLL2SRC                (0x3U<<0U)
 #define RCC_PLL2CFGR_PLL2SRC_0              (0x1U<<0U)
+
 #define RCC_PLL2CFGR_PLL2REN_B_0X0          (0x0U<<18U)
 #define RCC_PLL2CFGR_PLL2REN_B_0X1          (0x1U<<18U)
 #define RCC_PLL2CFGR_PLL2QEN_B_0X0          (0x0U<<17U)
@@ -427,6 +434,7 @@ typedef struct {
 #define RCC_PLL3CFGR_PLL3RGE_0              (0x1U<<2U)
 #define RCC_PLL3CFGR_PLL3SRC                (0x3U<<0U)
 #define RCC_PLL3CFGR_PLL3SRC_0              (0x1U<<0U)
+
 #define RCC_PLL3CFGR_PLL3REN_B_0X0          (0x0U<<18U)
 #define RCC_PLL3CFGR_PLL3REN_B_0X1          (0x1U<<18U)
 #define RCC_PLL3CFGR_PLL3QEN_B_0X0          (0x0U<<17U)
@@ -453,6 +461,7 @@ typedef struct {
 #define RCC_PLL1DIVR_PLL1P_0                (0x1U<<9U)
 #define RCC_PLL1DIVR_PLL1N                  (0x1FFU<<0U)
 #define RCC_PLL1DIVR_PLL1N_0                (0x1U<<0U)
+
 #define RCC_PLL1DIVR_PLL1R_B_0X0            (0x0U<<24U)
 #define RCC_PLL1DIVR_PLL1R_B_0X1            (0x1U<<24U)
 #define RCC_PLL1DIVR_PLL1R_B_0X2            (0x2U<<24U)
@@ -489,6 +498,7 @@ typedef struct {
 #define RCC_PLL2DIVR_PLL2P_0                (0x1U<<9U)
 #define RCC_PLL2DIVR_PLL2N                  (0x1FFU<<0U)
 #define RCC_PLL2DIVR_PLL2N_0                (0x1U<<0U)
+
 #define RCC_PLL2DIVR_PLL2R_B_0X0            (0x0U<<24U)
 #define RCC_PLL2DIVR_PLL2R_B_0X1            (0x1U<<24U)
 #define RCC_PLL2DIVR_PLL2R_B_0X2            (0x2U<<24U)
@@ -525,6 +535,7 @@ typedef struct {
 #define RCC_PLL3DIVR_PLL3P_0                (0x1U<<9U)
 #define RCC_PLL3DIVR_PLL3N                  (0x1FFU<<0U)
 #define RCC_PLL3DIVR_PLL3N_0                (0x1U<<0U)
+
 #define RCC_PLL3DIVR_PLL3R_B_0X0            (0x0U<<24U)
 #define RCC_PLL3DIVR_PLL3R_B_0X1            (0x1U<<24U)
 #define RCC_PLL3DIVR_PLL3R_B_0X2            (0x2U<<24U)
@@ -564,6 +575,7 @@ typedef struct {
 #define RCC_CIER_MSISRDYIE                  (0x1U<<2U)
 #define RCC_CIER_LSERDYIE                   (0x1U<<1U)
 #define RCC_CIER_LSIRDYIE                   (0x1U<<0U)
+
 #define RCC_CIER_SHSIRDYIE_B_0X0            (0x0U<<12U)
 #define RCC_CIER_SHSIRDYIE_B_0X1            (0x1U<<12U)
 #define RCC_CIER_MSIKRDYIE_B_0X0            (0x0U<<11U)
@@ -601,6 +613,7 @@ typedef struct {
 #define RCC_CIFR_MSISRDYF                   (0x1U<<2U)
 #define RCC_CIFR_LSERDYF                    (0x1U<<1U)
 #define RCC_CIFR_LSIRDYF                    (0x1U<<0U)
+
 #define RCC_CIFR_SHSIRDYF_B_0X0             (0x0U<<12U)
 #define RCC_CIFR_SHSIRDYF_B_0X1             (0x1U<<12U)
 #define RCC_CIFR_MSIKRDYF_B_0X0             (0x0U<<11U)
@@ -654,6 +667,7 @@ typedef struct {
 #define RCC_AHB1RSTR_FMACRST                (0x1U<<2U)
 #define RCC_AHB1RSTR_CORDICRST              (0x1U<<1U)
 #define RCC_AHB1RSTR_GPDMA1RST              (0x1U<<0U)
+
 #define RCC_AHB1RSTR_GPU2DRST_B_0X0         (0x0U<<20U)
 #define RCC_AHB1RSTR_GPU2DRST_B_0X1         (0x1U<<20U)
 #define RCC_AHB1RSTR_GFXMMURST_B_0X0        (0x0U<<19U)
@@ -702,6 +716,7 @@ typedef struct {
 #define RCC_AHB2RSTR1_GPIOCRST              (0x1U<<2U)
 #define RCC_AHB2RSTR1_GPIOBRST              (0x1U<<1U)
 #define RCC_AHB2RSTR1_GPIOARST              (0x1U<<0U)
+
 #define RCC_AHB2RSTR1_SDMMC2RST_B_0X0       (0x0U<<28U)
 #define RCC_AHB2RSTR1_SDMMC2RST_B_0X1       (0x1U<<28U)
 #define RCC_AHB2RSTR1_SDMMC1RST_B_0X0       (0x0U<<27U)
@@ -755,6 +770,7 @@ typedef struct {
 #define RCC_AHB2RSTR2_OCTOSPI2RST           (0x1U<<8U)
 #define RCC_AHB2RSTR2_OCTOSPI1RST           (0x1U<<4U)
 #define RCC_AHB2RSTR2_FSMCRST               (0x1U<<0U)
+
 #define RCC_AHB2RSTR2_HSPI1RST_B_0X0        (0x0U<<12U)
 #define RCC_AHB2RSTR2_HSPI1RST_B_0X1        (0x1U<<12U)
 #define RCC_AHB2RSTR2_OCTOSPI2RST_B_0X0     (0x0U<<8U)
@@ -771,6 +787,7 @@ typedef struct {
 #define RCC_AHB3RSTR_DAC1RST                (0x1U<<6U)
 #define RCC_AHB3RSTR_ADC4RST                (0x1U<<5U)
 #define RCC_AHB3RSTR_LPGPIO1RST             (0x1U<<0U)
+
 #define RCC_AHB3RSTR_ADF1RST_B_0X0          (0x0U<<10U)
 #define RCC_AHB3RSTR_ADF1RST_B_0X1          (0x1U<<10U)
 #define RCC_AHB3RSTR_LPDMA1RST_B_0X0        (0x0U<<9U)
@@ -799,6 +816,7 @@ typedef struct {
 #define RCC_APB1RSTR1_TIM4RST               (0x1U<<2U)
 #define RCC_APB1RSTR1_TIM3RST               (0x1U<<1U)
 #define RCC_APB1RSTR1_TIM2RST               (0x1U<<0U)
+
 #define RCC_APB1RSTR1_USART6RST_B_0X0       (0x0U<<25U)
 #define RCC_APB1RSTR1_USART6RST_B_0X1       (0x1U<<25U)
 #define RCC_APB1RSTR1_CRSRST_B_0X0          (0x0U<<24U)
@@ -838,6 +856,7 @@ typedef struct {
 #define RCC_APB1RSTR2_I2C5RST               (0x1U<<6U)
 #define RCC_APB1RSTR2_LPTIM2RST             (0x1U<<5U)
 #define RCC_APB1RSTR2_I2C4RST               (0x1U<<1U)
+
 #define RCC_APB1RSTR2_UCPD1RST_B_0X0        (0x0U<<23U)
 #define RCC_APB1RSTR2_UCPD1RST_B_0X1        (0x1U<<23U)
 #define RCC_APB1RSTR2_FDCAN1RST_B_0X0       (0x0U<<9U)
@@ -866,6 +885,7 @@ typedef struct {
 #define RCC_APB2RSTR_TIM8RST                (0x1U<<13U)
 #define RCC_APB2RSTR_SPI1RST                (0x1U<<12U)
 #define RCC_APB2RSTR_TIM1RST                (0x1U<<11U)
+
 #define RCC_APB2RSTR_DSIRST_B_0X0           (0x0U<<27U)
 #define RCC_APB2RSTR_DSIRST_B_0X1           (0x1U<<27U)
 #define RCC_APB2RSTR_LTDCRST_B_0X0          (0x0U<<26U)
@@ -905,6 +925,7 @@ typedef struct {
 #define RCC_APB3RSTR_LPUART1RST             (0x1U<<6U)
 #define RCC_APB3RSTR_SPI3RST                (0x1U<<5U)
 #define RCC_APB3RSTR_SYSCFGRST              (0x1U<<1U)
+
 #define RCC_APB3RSTR_VREFRST_B_0X0          (0x0U<<20U)
 #define RCC_APB3RSTR_VREFRST_B_0X1          (0x1U<<20U)
 #define RCC_APB3RSTR_COMPRST_B_0X0          (0x0U<<15U)
@@ -945,6 +966,7 @@ typedef struct {
 #define RCC_AHB1ENR_FMACEN                  (0x1U<<2U)
 #define RCC_AHB1ENR_CORDICEN                (0x1U<<1U)
 #define RCC_AHB1ENR_GPDMA1EN                (0x1U<<0U)
+
 #define RCC_AHB1ENR_SRAM1EN_B_0X0           (0x0U<<31U)
 #define RCC_AHB1ENR_SRAM1EN_B_0X1           (0x1U<<31U)
 #define RCC_AHB1ENR_DCACHE1EN_B_0X0         (0x0U<<30U)
@@ -1008,6 +1030,7 @@ typedef struct {
 #define RCC_AHB2ENR1_GPIOCEN                (0x1U<<2U)
 #define RCC_AHB2ENR1_GPIOBEN                (0x1U<<1U)
 #define RCC_AHB2ENR1_GPIOAEN                (0x1U<<0U)
+
 #define RCC_AHB2ENR1_SRAM3EN_B_0X0          (0x0U<<31U)
 #define RCC_AHB2ENR1_SRAM3EN_B_0X1          (0x1U<<31U)
 #define RCC_AHB2ENR1_SRAM2EN_B_0X0          (0x0U<<30U)
@@ -1069,6 +1092,7 @@ typedef struct {
 #define RCC_AHB2ENR2_OCTOSPI2EN             (0x1U<<8U)
 #define RCC_AHB2ENR2_OCTOSPI1EN             (0x1U<<4U)
 #define RCC_AHB2ENR2_FSMCEN                 (0x1U<<0U)
+
 #define RCC_AHB2ENR2_SRAM5EN_B_0X0          (0x0U<<31U)
 #define RCC_AHB2ENR2_SRAM5EN_B_0X1          (0x1U<<31U)
 #define RCC_AHB2ENR2_SRAM6EN_B_0X0          (0x0U<<30U)
@@ -1092,6 +1116,7 @@ typedef struct {
 #define RCC_AHB3ENR_ADC4EN                  (0x1U<<5U)
 #define RCC_AHB3ENR_PWREN                   (0x1U<<2U)
 #define RCC_AHB3ENR_LPGPIO1EN               (0x1U<<0U)
+
 #define RCC_AHB3ENR_SRAM4EN_B_0X0           (0x0U<<31U)
 #define RCC_AHB3ENR_SRAM4EN_B_0X1           (0x1U<<31U)
 #define RCC_AHB3ENR_GTZC2EN_B_0X0           (0x0U<<12U)
@@ -1127,6 +1152,7 @@ typedef struct {
 #define RCC_APB1ENR1_TIM4EN                 (0x1U<<2U)
 #define RCC_APB1ENR1_TIM3EN                 (0x1U<<1U)
 #define RCC_APB1ENR1_TIM2EN                 (0x1U<<0U)
+
 #define RCC_APB1ENR1_USART6EN_B_0X0         (0x0U<<25U)
 #define RCC_APB1ENR1_USART6EN_B_0X1         (0x1U<<25U)
 #define RCC_APB1ENR1_CRSEN_B_0X0            (0x0U<<24U)
@@ -1168,6 +1194,7 @@ typedef struct {
 #define RCC_APB1ENR2_I2C5EN                 (0x1U<<6U)
 #define RCC_APB1ENR2_LPTIM2EN               (0x1U<<5U)
 #define RCC_APB1ENR2_I2C4EN                 (0x1U<<1U)
+
 #define RCC_APB1ENR2_UCPD1EN_B_0X0          (0x0U<<23U)
 #define RCC_APB1ENR2_UCPD1EN_B_0X1          (0x1U<<23U)
 #define RCC_APB1ENR2_FDCAN1EN_B_0X0         (0x0U<<9U)
@@ -1196,6 +1223,7 @@ typedef struct {
 #define RCC_APB2ENR_TIM8EN                  (0x1U<<13U)
 #define RCC_APB2ENR_SPI1EN                  (0x1U<<12U)
 #define RCC_APB2ENR_TIM1EN                  (0x1U<<11U)
+
 #define RCC_APB2ENR_DSIEN_B_0X0             (0x0U<<27U)
 #define RCC_APB2ENR_DSIEN_B_0X1             (0x1U<<27U)
 #define RCC_APB2ENR_LTDCEN_B_0X0            (0x0U<<26U)
@@ -1236,6 +1264,7 @@ typedef struct {
 #define RCC_APB3ENR_LPUART1EN               (0x1U<<6U)
 #define RCC_APB3ENR_SPI3EN                  (0x1U<<5U)
 #define RCC_APB3ENR_SYSCFGEN                (0x1U<<1U)
+
 #define RCC_APB3ENR_RTCAPBEN_B_0X0          (0x0U<<21U)
 #define RCC_APB3ENR_RTCAPBEN_B_0X1          (0x1U<<21U)
 #define RCC_APB3ENR_VREFEN_B_0X0            (0x0U<<20U)
@@ -1279,6 +1308,7 @@ typedef struct {
 #define RCC_AHB1SMENR_FMACSMEN              (0x1U<<2U)
 #define RCC_AHB1SMENR_CORDICSMEN            (0x1U<<1U)
 #define RCC_AHB1SMENR_GPDMA1SMEN            (0x1U<<0U)
+
 #define RCC_AHB1SMENR_SRAM1SMEN_B_0X0       (0x0U<<31U)
 #define RCC_AHB1SMENR_SRAM1SMEN_B_0X1       (0x1U<<31U)
 #define RCC_AHB1SMENR_DCACHE1SMEN_B_0X0     (0x0U<<30U)
@@ -1344,6 +1374,7 @@ typedef struct {
 #define RCC_AHB2SMENR1_GPIOCSMEN            (0x1U<<2U)
 #define RCC_AHB2SMENR1_GPIOBSMEN            (0x1U<<1U)
 #define RCC_AHB2SMENR1_GPIOASMEN            (0x1U<<0U)
+
 #define RCC_AHB2SMENR1_SRAM3SMEN_B_0X0      (0x0U<<31U)
 #define RCC_AHB2SMENR1_SRAM3SMEN_B_0X1      (0x1U<<31U)
 #define RCC_AHB2SMENR1_SRAM2SMEN_B_0X0      (0x0U<<30U)
@@ -1405,6 +1436,7 @@ typedef struct {
 #define RCC_AHB2SMENR2_OCTOSPI2SMEN         (0x1U<<8U)
 #define RCC_AHB2SMENR2_OCTOSPI1SMEN         (0x1U<<4U)
 #define RCC_AHB2SMENR2_FSMCSMEN             (0x1U<<0U)
+
 #define RCC_AHB2SMENR2_SRAM5SMEN_B_0X0      (0x0U<<31U)
 #define RCC_AHB2SMENR2_SRAM5SMEN_B_0X1      (0x1U<<31U)
 #define RCC_AHB2SMENR2_SRAM6SMEN_B_0X0      (0x0U<<30U)
@@ -1428,6 +1460,7 @@ typedef struct {
 #define RCC_AHB3SMENR_ADC4SMEN              (0x1U<<5U)
 #define RCC_AHB3SMENR_PWRSMEN               (0x1U<<2U)
 #define RCC_AHB3SMENR_LPGPIO1SMEN           (0x1U<<0U)
+
 #define RCC_AHB3SMENR_SRAM4SMEN_B_0X0       (0x0U<<31U)
 #define RCC_AHB3SMENR_SRAM4SMEN_B_0X1       (0x1U<<31U)
 #define RCC_AHB3SMENR_GTZC2SMEN_B_0X0       (0x0U<<12U)
@@ -1463,6 +1496,7 @@ typedef struct {
 #define RCC_APB1SMENR1_TIM4SMEN             (0x1U<<2U)
 #define RCC_APB1SMENR1_TIM3SMEN             (0x1U<<1U)
 #define RCC_APB1SMENR1_TIM2SMEN             (0x1U<<0U)
+
 #define RCC_APB1SMENR1_USART6SMEN_B_0X0     (0x0U<<25U)
 #define RCC_APB1SMENR1_USART6SMEN_B_0X1     (0x1U<<25U)
 #define RCC_APB1SMENR1_CRSSMEN_B_0X0        (0x0U<<24U)
@@ -1504,6 +1538,7 @@ typedef struct {
 #define RCC_APB1SMENR2_I2C5SMEN             (0x1U<<6U)
 #define RCC_APB1SMENR2_LPTIM2SMEN           (0x1U<<5U)
 #define RCC_APB1SMENR2_I2C4SMEN             (0x1U<<1U)
+
 #define RCC_APB1SMENR2_UCPD1SMEN_B_0X0      (0x0U<<23U)
 #define RCC_APB1SMENR2_UCPD1SMEN_B_0X1      (0x1U<<23U)
 #define RCC_APB1SMENR2_FDCAN1SMEN_B_0X0     (0x0U<<9U)
@@ -1532,6 +1567,7 @@ typedef struct {
 #define RCC_APB2SMENR_TIM8SMEN              (0x1U<<13U)
 #define RCC_APB2SMENR_SPI1SMEN              (0x1U<<12U)
 #define RCC_APB2SMENR_TIM1SMEN              (0x1U<<11U)
+
 #define RCC_APB2SMENR_DSISMEN_B_0X0         (0x0U<<27U)
 #define RCC_APB2SMENR_DSISMEN_B_0X1         (0x1U<<27U)
 #define RCC_APB2SMENR_LTDCSMEN_B_0X0        (0x0U<<26U)
@@ -1572,6 +1608,7 @@ typedef struct {
 #define RCC_APB3SMENR_LPUART1SMEN           (0x1U<<6U)
 #define RCC_APB3SMENR_SPI3SMEN              (0x1U<<5U)
 #define RCC_APB3SMENR_SYSCFGSMEN            (0x1U<<1U)
+
 #define RCC_APB3SMENR_RTCAPBSMEN_B_0X0      (0x0U<<21U)
 #define RCC_APB3SMENR_RTCAPBSMEN_B_0X1      (0x1U<<21U)
 #define RCC_APB3SMENR_VREFSMEN_B_0X0        (0x0U<<20U)
@@ -1613,6 +1650,7 @@ typedef struct {
 #define RCC_SRDAMR_I2C3AMEN                 (0x1U<<7U)
 #define RCC_SRDAMR_LPUART1AMEN              (0x1U<<6U)
 #define RCC_SRDAMR_SPI3AMEN                 (0x1U<<5U)
+
 #define RCC_SRDAMR_SRAM4AMEN_B_0X0          (0x0U<<31U)
 #define RCC_SRDAMR_SRAM4AMEN_B_0X1          (0x1U<<31U)
 #define RCC_SRDAMR_ADF1AMEN_B_0X0           (0x0U<<29U)
@@ -1678,6 +1716,7 @@ typedef struct {
 #define RCC_CCIPR1_USART2SEL_0              (0x1U<<2U)
 #define RCC_CCIPR1_USART1SEL                (0x3U<<0U)
 #define RCC_CCIPR1_USART1SEL_0              (0x1U<<0U)
+
 #define RCC_CCIPR1_TIMICSEL_B_0X4           (0x4U<<29U)
 #define RCC_CCIPR1_TIMICSEL_B_0X5           (0x5U<<29U)
 #define RCC_CCIPR1_TIMICSEL_B_0X6           (0x6U<<29U)
@@ -1765,6 +1804,7 @@ typedef struct {
 #define RCC_CCIPR2_SAI1SEL_0                (0x1U<<5U)
 #define RCC_CCIPR2_MDF1SEL                  (0x7U<<0U)
 #define RCC_CCIPR2_MDF1SEL_0                (0x1U<<0U)
+
 #define RCC_CCIPR2_OTGHSSEL_B_0X0           (0x0U<<30U)
 #define RCC_CCIPR2_OTGHSSEL_B_0X1           (0x1U<<30U)
 #define RCC_CCIPR2_OTGHSSEL_B_0X2           (0x2U<<30U)
@@ -1834,6 +1874,7 @@ typedef struct {
 #define RCC_CCIPR3_SPI3SEL_0                (0x1U<<3U)
 #define RCC_CCIPR3_LPUART1SEL               (0x7U<<0U)
 #define RCC_CCIPR3_LPUART1SEL_0             (0x1U<<0U)
+
 #define RCC_CCIPR3_ADF1SEL_B_0X0            (0x0U<<16U)
 #define RCC_CCIPR3_ADF1SEL_B_0X1            (0x1U<<16U)
 #define RCC_CCIPR3_ADF1SEL_B_0X2            (0x2U<<16U)
@@ -1890,6 +1931,7 @@ typedef struct {
 #define RCC_BDCR_LSEBYP                     (0x1U<<2U)
 #define RCC_BDCR_LSERDY                     (0x1U<<1U)
 #define RCC_BDCR_LSEON                      (0x1U<<0U)
+
 #define RCC_BDCR_LSIPREDIV_B_0X0            (0x0U<<28U)
 #define RCC_BDCR_LSIPREDIV_B_0X1            (0x1U<<28U)
 #define RCC_BDCR_LSIRDY_B_0X0               (0x0U<<27U)
@@ -1943,6 +1985,7 @@ typedef struct {
 #define RCC_CSR_MSISSRANGE_0                (0x1U<<12U)
 #define RCC_CSR_MSIKSRANGE                  (0xFU<<8U)
 #define RCC_CSR_MSIKSRANGE_0                (0x1U<<8U)
+
 #define RCC_CSR_LPWRRSTF_B_0X0              (0x0U<<31U)
 #define RCC_CSR_LPWRRSTF_B_0X1              (0x1U<<31U)
 #define RCC_CSR_WWDGRSTF_B_0X0              (0x0U<<30U)
@@ -1985,6 +2028,7 @@ typedef struct {
 #define RCC_SECCFGR_MSISEC                  (0x1U<<2U)
 #define RCC_SECCFGR_HSESEC                  (0x1U<<1U)
 #define RCC_SECCFGR_HSISEC                  (0x1U<<0U)
+
 #define RCC_SECCFGR_RMVFSEC_B_0X0           (0x0U<<12U)
 #define RCC_SECCFGR_RMVFSEC_B_0X1           (0x1U<<12U)
 #define RCC_SECCFGR_HSI48SEC_B_0X0          (0x0U<<11U)
@@ -2016,6 +2060,7 @@ typedef struct {
 
 #define RCC_PRIVCFGR_NSPRIV                 (0x1U<<1U)
 #define RCC_PRIVCFGR_SPRIV                  (0x1U<<0U)
+
 #define RCC_PRIVCFGR_NSPRIV_B_0X0           (0x0U<<1U)
 #define RCC_PRIVCFGR_NSPRIV_B_0X1           (0x1U<<1U)
 #define RCC_PRIVCFGR_SPRIV_B_0X0            (0x0U<<0U)

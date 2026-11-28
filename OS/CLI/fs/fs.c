@@ -26,19 +26,20 @@
  *          fs /sdnand -unmount
  */
 
-#include    <inttypes.h>
-#include    <stdio.h>
-#include    <stdlib.h>
-#include    <string.h>
+#include <inttypes.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-#include    <ff.h>
+#include <ff.h>
 
-#include    "linker.h"
-#include    "macros.h"
-#include    "modules.h"
-#include    "serial/serial.h"
-#include    "text/text.h"
-#include    "types.h"
+#include "ffconf.h"         // for FF_MAX_SS
+#include "linker.h"
+#include "macros.h"
+#include "modules.h"
+#include "serial/serial.h"
+#include "text/text.h"
+#include "types.h"
 
 // uKOS-X specific (see the module.h)
 // ==================================
@@ -70,15 +71,24 @@ STRG_LOC_CONST(aStrHelp[])        = "fs\n"
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 
 MODULE(
-    Fs,                                         // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_FS,                                    // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Fs,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_FS,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -212,11 +222,19 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     }
 
     switch (error) {
-        case KNO_ERR:           { (void)dprintf(KSYST, "\n");                                   status = EXIT_OS_SUCCESS_CLI; break; }
-        case KERR_NO_DEVICE:    { (void)dprintf(KSYST, "ERR: The device does not exist\n");     status = EXIT_FAILURE;        break; }
-        case KERR_PAR_FS:       { (void)dprintf(KSYST, "ERR: FS problem\n");                    status = EXIT_FAILURE;        break; }
+        case KNO_ERR: {
+            (void)dprintf(KSYST, "\n"); status = EXIT_OS_SUCCESS_CLI; break;
+        }
+        case KERR_NO_DEVICE: {
+            (void)dprintf(KSYST, "ERR: The device does not exist\n"); status = EXIT_FAILURE; break;
+        }
+        case KERR_PAR_FS: {
+            (void)dprintf(KSYST, "ERR: FS problem\n"); status = EXIT_FAILURE; break;
+        }
         default:
-        case KERR_PROTOCOLE:    { (void)dprintf(KSYST, "ERR: Protocol error\n");                status = EXIT_FAILURE;        break; }
+        case KERR_PROTOCOLE: {
+            (void)dprintf(KSYST, "ERR: Protocol error\n"); status = EXIT_FAILURE; break;
+        }
     }
     return status;
 }
@@ -235,7 +253,7 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
  */
 static  kError  local_mkfs(const char_t *device) {
             FRESULT     res;
-            MKFS_PARM   *opt;
+    const   MKFS_PARM   *opt;
     static  BYTE        vWork[FF_MAX_SS];
 
 // Get the format options for a device
@@ -343,59 +361,68 @@ static  kError  local_mkdir(const char_t *device, const char_t *folder) {
 /*
  * \brief local_readFile
  *
- * - Read a file
+ * - Read a file (skip the header)
  *
  * Ex. fs /flash -read /set_up.x
  *
  */
 static  kError  local_readFile(const char_t *device, const char_t *file) {
                     uKOS_header_t   header;
-                    uint8_t         i;
                     FRESULT         res;
                     kError          status = KNO_ERR;
                     char_t          path[80];
                     char_t          line[80 + 1];
-                    UINT            br;
+            UINT            i, br;
     static          FIL             vFil;
 
-// Verify if something of coherent is in the memory
-
-    memcpy(&header, (const void *)linker_stUMemo, sizeof(header));
-
-    if ((header.oMemLocation != KMEMU) || (header.oLnApplication == 0U) || (header.oLnApplication > (uintptr_t)linker_lnUMemo)) {
-        FS_ERROR("header", "", 0);
-        return KERR_PROTOCOLE;
-    }
+// Open the file
 
     FS_PATH(path, device, file);
+
     res = f_open(&vFil, path, FA_READ);
     if (res != FR_OK) {
         FS_ERROR("f_open", path, res);
         return KERR_PAR_FS;
     }
 
-// Skip the uKOS-X header
-// ... and display all the file
+// Read and verify the uKOS-X header
 
-    f_read(&vFil, line,  (sizeof(uKOS_header_t)), &br);
+    res = f_read(&vFil, &header, sizeof(header), &br);
+    if (res != FR_OK) {
+        FS_ERROR("f_read header", path, res);
+        FS_CLOSE_FILE(vFil, status);
+        return KERR_PAR_FS;
+    }
+
+    if ((br != sizeof(header)) || (header.oMemLocation != KMEMU) || (header.oLnApplication == 0U) || (header.oLnApplication > (uintptr_t)linker_lnUMemo)) {
+        FS_ERROR("header", path, 0);
+        FS_CLOSE_FILE(vFil, status);
+        return KERR_PROTOCOLE;
+    }
+
+// Display the file
+
     (void)dprintf(KSYST, "\n");
 
     while (true) {
         res = f_read(&vFil, line, sizeof(line) - 1U, &br);
-        if ((res != FR_OK) || (br == 0U)) {
-            if (res != FR_OK) {status = KERR_PAR_FS;}
+
+        if (res != FR_OK) {
+            FS_ERROR("f_read data", path, res);
+            status = KERR_PAR_FS;
             break;
         }
 
-// Filter out the \0 of the text alignement
-// Filter out the non ascii characters
+        if (br == 0U) { break; }
+
+// Filter out the \0 of the text alignment
+// Filter out the non ASCII characters
 
         for (i = 0U; i < br; i++) {
-            if (line[i] == '\0') {
-                break;
-            }
+            if (line[i] == '\0') { break; }
 
-            if ( ((line[i] < ' ') && (line[i] != '\n')) || (line[i] >= 0x7FU)) {
+            if (((line[i] < ' ') && (line[i] != '\n')) ||
+                ((uint8_t)line[i] >= 0x7FU)) {
                 line[i] = '.';
             }
         }
@@ -404,10 +431,14 @@ static  kError  local_readFile(const char_t *device, const char_t *file) {
         (void)dprintf(KSYST, "%s", line);
     }
 
-    if (f_error(&vFil) != 0U) {
+// Close the file
+
+    res = f_close(&vFil);
+    if (res != FR_OK) {
+        FS_ERROR("f_close", path, res);
         status = KERR_PAR_FS;
     }
-    FS_CLOSE_FILE(vFil, status);
+
     return status;
 }
 
@@ -432,13 +463,14 @@ static  kError  local_writeFile(const char_t *device, const char_t *file) {
 
     memcpy(&header, (const void *)linker_stUMemo, sizeof(header));
 
-    if ((header.oMemLocation != KMEMU) || (header.oLnApplication == 0U) || (header.oLnApplication > (uintptr_t)linker_lnUMemo)) {
+    if ((header.oMemLocation != KMEMU) || (header.oLnApplication == 0U)
+        || (header.oLnApplication > (uintptr_t)linker_lnUMemo)) {
         FS_ERROR("header", "", 0);
         return KERR_PROTOCOLE;
     }
 
     FS_PATH(path, device, file);
-    res = f_open(&vFil, path, ((uint8_t)FA_WRITE | (uint8_t)FA_CREATE_ALWAYS));
+    res = f_open(&vFil, path, (BYTE)((DWORD)FA_WRITE | (DWORD)FA_CREATE_ALWAYS));
     if (res != FR_OK) {
         FS_ERROR("f_open", path, res);
         return KERR_PAR_FS;
@@ -471,6 +503,7 @@ static  kError  local_writeFile(const char_t *device, const char_t *file) {
  *
  */
 static  kError  local_directory(const char_t *device) {
+    FATFS       *fs;
     FRESULT     res;
     DIR         dir;
     FILINFO     fno;
@@ -478,6 +511,15 @@ static  kError  local_directory(const char_t *device) {
     int         nbFile = 0;
     int         nbDir = 0;
     char_t      path[80];
+    uint64_t    totalBytes;
+    uint64_t    freeBytes;
+    uint64_t    usedBytes;
+    DWORD       freeClusters;
+
+    fs = local_getFs(device);
+    if (fs == nullptr) {
+        return KERR_NO_DEVICE;
+    }
 
 // Complete the path
 // Mount and open the directory
@@ -505,7 +547,7 @@ static  kError  local_directory(const char_t *device) {
             break;
         }
 
-        if (fno.fattrib & (uint8_t)AM_DIR) {
+        if ((DWORD)fno.fattrib & (DWORD)AM_DIR) {
             (void)dprintf(KSYST, "   <DIR>   %s\n", fno.fname);
             nbDir++;
         }
@@ -514,9 +556,28 @@ static  kError  local_directory(const char_t *device) {
             nbFile++;
         }
     }
+
+// Display the total size, the used size and the free size of a device
+
+    res = f_getfree(device, &freeClusters, &fs);
+    if (res != FR_OK) {
+        FS_ERROR("f_getfree", path, res);
+        return KERR_PAR_FS;
+    }
+
+    const   uint32_t    clusterSize = (uint32_t)fs->csize * fs->ssize;
+
+    totalBytes = (uint64_t)(fs->n_fatent - 2U) * clusterSize;
+    freeBytes  = (uint64_t)freeClusters        * clusterSize;
+    usedBytes = totalBytes - freeBytes;
+
     FS_CLOSE_DIR(dir, status);
     if (status == KNO_ERR) {
-        (void)dprintf(KSYST, "%d dirs, %d files.\n", nbDir, nbFile);
+        (void)dprintf(KSYST, "%d dirs, %d files.\n\n", nbDir, nbFile);
+        (void)dprintf(KSYST, "Device: %13" PRIu64 " [Bytes] \n"
+                             "Used:   %13" PRIu64 " [Bytes] \n"
+                             "Free:   %13" PRIu64 " [Bytes] \n",
+                             totalBytes, usedBytes, freeBytes);
     }
     return status;
 }
@@ -550,6 +611,8 @@ static  void    print_date(uint16_t date, uint16_t time) {
     (void)dprintf(KSYST, "%02d-%02d-%04d   %02d:%02d:%02d", days, months, years, hours, minutes, seconds);
 }
 
+// Traversal processes depths 0–3. Depth 4 returns before opening a directory.
+// NOLINTNEXTLINE(misc-no-recursion)
 static  void    listDirectoryTree(const char *path, uint8_t depth) {
     int32_t     n;
     DIR         dir;
@@ -571,10 +634,10 @@ static  void    listDirectoryTree(const char *path, uint8_t depth) {
 
 // Directory or file
 
-        if ((file.fattrib & (uint8_t)AM_DIR) != 0) { (void)dprintf(KSYST, "  %s/\n",   name); }
+        if (((DWORD)file.fattrib & (DWORD)AM_DIR) != 0) { (void)dprintf(KSYST, "  %s/\n",   name); }
         else {                              (void)dprintf(KSYST, "     %s\n", name); }
 
-        if ((file.fattrib & (uint8_t)AM_DIR) != 0U) {
+        if (((DWORD)file.fattrib & (DWORD)AM_DIR) != 0U) {
             n = snprintf(next, sizeof(next), "%s%s/", path, name);
 
             if ((n < 0) || ((size_t)n >= sizeof(next))) {

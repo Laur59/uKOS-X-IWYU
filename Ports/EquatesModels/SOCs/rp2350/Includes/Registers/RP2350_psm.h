@@ -23,6 +23,7 @@ typedef struct {
 #ifdef __cplusplus
 #define PSM_NS  reinterpret_cast<PSM_TypeDef *>(0x40018000U)
 #define PSM_S   reinterpret_cast<PSM_TypeDef *>(0x40018000U)
+
 #else
 #define PSM_NS  ((PSM_TypeDef *)0x40018000U)
 #define PSM_S   ((PSM_TypeDef *)0x40018000U)

@@ -235,8 +235,12 @@ int32_t kern_killMutex(mutx_t *handle) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                              { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMUT; }
-    if ((handle->oState & (1U<<BMUTX_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMUT; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMUT;
+    }
+    if ((handle->oState & (1U<<BMUTX_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMUT;
+    }
 
 // Disconnect the waiting processes from the mutex list
 
@@ -248,7 +252,9 @@ int32_t kern_killMutex(mutx_t *handle) {
 
 // If the ready process has a higher priority, then preemption occurs
 
-        if (process->oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority) { preemption = true; }
+        if (process->oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority) {
+            preemption = true;
+        }
     }
 
     handle->oIdentifier = nullptr;
@@ -294,8 +300,12 @@ int32_t kern_restartMutex(mutx_t *handle) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                              { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMUT; }
-    if ((handle->oState & (1U<<BMUTX_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMUT; }
+    if (handle == nullptr)                              {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMUT;
+    }
+    if ((handle->oState & (1U<<BMUTX_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOMUT;
+    }
 
     while (handle->oList.oNbElements > 0U) {
         process = handle->oList.oFirst;
@@ -305,7 +315,9 @@ int32_t kern_restartMutex(mutx_t *handle) {
 
 // If the ready process has a higher priority, then preemption occurs
 
-        if (process->oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority) { preemption = true; }
+        if (process->oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority) {
+            preemption = true;
+        }
     }
     handle->oCounter    = 0;
     handle->oMaxCounter = KMUTX_MAX_CPT;
@@ -415,7 +427,8 @@ static  int32_t local_createMutex(const char_t *identifier, int32_t iniCounter, 
             *handle = &vKern_mutx[core][i];
 
             vKern_nbMutx[core]    = (uint16_t)(vKern_nbMutx[core] + 1U);
-            vKern_nbMaxMutx[core] = (vKern_nbMutx[core] > vKern_nbMaxMutx[core]) ? vKern_nbMutx[core] : vKern_nbMaxMutx[core];
+            vKern_nbMaxMutx[core] = (vKern_nbMutx[core] > vKern_nbMaxMutx[core]) ? vKern_nbMutx[core] :
+                                                                                   vKern_nbMaxMutx[core];
             DEBUG_KERN_TRACE("exit: OK");
             return KERR_KERN_NOERR;
         }
@@ -458,7 +471,7 @@ static  int32_t local_waitMutex(uint32_t core, mutx_t *handle, uint32_t timeout)
 //                   == KWAIT_REMAINING_TIMEOUT                     = vKern_runProc[core]->oInternal.oTimeout               = vKern_runProc[core]->oInternal.oTimeout
 //                                              == timeout value    = (timeout value / unit)                                = (timeout value / unit)
 
-    wkTimeout = (timeout == KWAIT_INFINITY)          ? (KWAIT_INFINITY)                          : (timeout / KKERN_TIC_TIME);
+    wkTimeout = (timeout == KWAIT_INFINITY) ? (KWAIT_INFINITY) : (timeout / KKERN_TIC_TIME);
     wkTimeout = (timeout == KWAIT_REMAINING_TIMEOUT) ? vKern_runProc[core]->oInternal.oTimeout : wkTimeout;
     vKern_runProc[core]->oInternal.oTimeout = wkTimeout;
 

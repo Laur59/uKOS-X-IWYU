@@ -41,6 +41,7 @@ typedef struct {
 // PROTECT Configuration
 
 #define DCNF_EXTPERI_PROTECT_SLAVE0             (0x1U<<0U)
+
 #define DCNF_EXTPERI_PROTECT_SLAVE0_ALLOWED     (0x0U<<0U)
 #define DCNF_EXTPERI_PROTECT_SLAVE0_BLOCKED     (0x1U<<0U)
 
@@ -54,6 +55,7 @@ typedef struct {
 #define DCNF_EXTRAM_PROTECT_SLAVE2              (0x1U<<2U)
 #define DCNF_EXTRAM_PROTECT_SLAVE1              (0x1U<<1U)
 #define DCNF_EXTRAM_PROTECT_SLAVE0              (0x1U<<0U)
+
 #define DCNF_EXTRAM_PROTECT_SLAVE7_ALLOWED      (0x0U<<7U)
 #define DCNF_EXTRAM_PROTECT_SLAVE7_BLOCKED      (0x1U<<7U)
 #define DCNF_EXTRAM_PROTECT_SLAVE6_ALLOWED      (0x0U<<6U)
@@ -74,5 +76,6 @@ typedef struct {
 // PROTECT Configuration
 
 #define DCNF_EXTCODE_PROTECT_SLAVE0             (0x1U<<0U)
+
 #define DCNF_EXTCODE_PROTECT_SLAVE0_ALLOWED     (0x0U<<0U)
 #define DCNF_EXTCODE_PROTECT_SLAVE0_BLOCKED     (0x1U<<0U)

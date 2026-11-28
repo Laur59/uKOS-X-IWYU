@@ -132,6 +132,7 @@ typedef struct {
 // CR Configuration
 
 #define DSI_CR_EN                   (0x1U<<0U)
+
 #define DSI_CR_EN_B_0X0             (0x0U<<0U)
 #define DSI_CR_EN_B_0X1             (0x1U<<0U)
 
@@ -152,6 +153,7 @@ typedef struct {
 #define DSI_LCOLCR_LPE              (0x1U<<8U)
 #define DSI_LCOLCR_COLC             (0xFU<<0U)
 #define DSI_LCOLCR_COLC_0           (0x1U<<0U)
+
 #define DSI_LCOLCR_LPE_B_0X0        (0x0U<<8U)
 #define DSI_LCOLCR_LPE_B_0X1        (0x1U<<8U)
 #define DSI_LCOLCR_COLC_B_0X0       (0x0U<<0U)
@@ -166,6 +168,7 @@ typedef struct {
 #define DSI_LPCR_HSP                (0x1U<<2U)
 #define DSI_LPCR_VSP                (0x1U<<1U)
 #define DSI_LPCR_DEP                (0x1U<<0U)
+
 #define DSI_LPCR_HSP_B_0X0          (0x0U<<2U)
 #define DSI_LPCR_HSP_B_0X1          (0x1U<<2U)
 #define DSI_LPCR_VSP_B_0X0          (0x0U<<1U)
@@ -188,6 +191,7 @@ typedef struct {
 #define DSI_PCR_BTAE                (0x1U<<2U)
 #define DSI_PCR_ETRXE               (0x1U<<1U)
 #define DSI_PCR_ETTXE               (0x1U<<0U)
+
 #define DSI_PCR_ETTXLPE_B_0X0       (0x0U<<5U)
 #define DSI_PCR_ETTXLPE_B_0X1       (0x1U<<5U)
 #define DSI_PCR_CRCRXE_B_0X0        (0x0U<<4U)
@@ -211,6 +215,7 @@ typedef struct {
 // MCR Configuration
 
 #define DSI_MCR_CMDM                (0x1U<<0U)
+
 #define DSI_MCR_CMDM_B_0X0          (0x0U<<0U)
 #define DSI_MCR_CMDM_B_0X1          (0x1U<<0U)
 
@@ -229,6 +234,7 @@ typedef struct {
 #define DSI_VMCR_LPVSAE             (0x1U<<8U)
 #define DSI_VMCR_VMT                (0x3U<<0U)
 #define DSI_VMCR_VMT_0              (0x1U<<0U)
+
 #define DSI_VMCR_PGO_B_0X0          (0x0U<<24U)
 #define DSI_VMCR_PGO_B_0X1          (0x1U<<24U)
 #define DSI_VMCR_PGM_B_0X0          (0x0U<<20U)
@@ -325,6 +331,7 @@ typedef struct {
 #define DSI_CMCR_GSW0TX             (0x1U<<8U)
 #define DSI_CMCR_ARE                (0x1U<<1U)
 #define DSI_CMCR_TEARE              (0x1U<<0U)
+
 #define DSI_CMCR_MRDPS_B_0X0        (0x0U<<24U)
 #define DSI_CMCR_MRDPS_B_0X1        (0x1U<<24U)
 #define DSI_CMCR_DLWTX_B_0X0        (0x0U<<19U)
@@ -389,6 +396,7 @@ typedef struct {
 #define DSI_GPSR_PWRFE              (0x1U<<2U)
 #define DSI_GPSR_CMDFF              (0x1U<<1U)
 #define DSI_GPSR_CMDFE              (0x1U<<0U)
+
 #define DSI_GPSR_PBF_B_0X0          (0x0U<<19U)
 #define DSI_GPSR_PBF_B_0X1          (0x1U<<19U)
 #define DSI_GPSR_PBE_B_0X0          (0x0U<<18U)
@@ -449,6 +457,7 @@ typedef struct {
 
 #define DSI_CLCR_ACR                (0x1U<<1U)
 #define DSI_CLCR_DPCC               (0x1U<<0U)
+
 #define DSI_CLCR_ACR_B_0X0          (0x0U<<1U)
 #define DSI_CLCR_ACR_B_0X1          (0x1U<<1U)
 #define DSI_CLCR_DPCC_B_0X0         (0x0U<<0U)
@@ -472,6 +481,7 @@ typedef struct {
 
 #define DSI_PCTLR_CKE               (0x1U<<2U)
 #define DSI_PCTLR_DEN               (0x1U<<1U)
+
 #define DSI_PCTLR_CKE_B_0X0         (0x0U<<2U)
 #define DSI_PCTLR_CKE_B_0X1         (0x1U<<2U)
 #define DSI_PCTLR_DEN_B_0X0         (0x0U<<1U)
@@ -483,6 +493,7 @@ typedef struct {
 #define DSI_PCONFR_SW_TIME_0        (0x1U<<8U)
 #define DSI_PCONFR_NL               (0x3U<<0U)
 #define DSI_PCONFR_NL_0             (0x1U<<0U)
+
 #define DSI_PCONFR_NL_B_0X0         (0x0U<<0U)
 #define DSI_PCONFR_NL_B_0X1         (0x1U<<0U)
 
@@ -492,6 +503,7 @@ typedef struct {
 #define DSI_PUCR_URDL               (0x1U<<2U)
 #define DSI_PUCR_UECL               (0x1U<<1U)
 #define DSI_PUCR_URCL               (0x1U<<0U)
+
 #define DSI_PUCR_UEDL_B_0X0         (0x0U<<3U)
 #define DSI_PUCR_UEDL_B_0X1         (0x1U<<3U)
 #define DSI_PUCR_URDL_B_0X0         (0x0U<<2U)
@@ -581,6 +593,7 @@ typedef struct {
 #define DSI_IER0_AE2IE              (0x1U<<2U)
 #define DSI_IER0_AE1IE              (0x1U<<1U)
 #define DSI_IER0_AE0IE              (0x1U<<0U)
+
 #define DSI_IER0_PE4IE_B_0X0        (0x0U<<20U)
 #define DSI_IER0_PE4IE_B_0X1        (0x1U<<20U)
 #define DSI_IER0_PE3IE_B_0X0        (0x0U<<19U)
@@ -640,6 +653,7 @@ typedef struct {
 #define DSI_IER1_ECCSEIE            (0x1U<<2U)
 #define DSI_IER1_TOLPRXIE           (0x1U<<1U)
 #define DSI_IER1_TOHSTXIE           (0x1U<<0U)
+
 #define DSI_IER1_PBUEIE_B_0X0       (0x0U<<19U)
 #define DSI_IER1_PBUEIE_B_0X1       (0x1U<<19U)
 #define DSI_IER1_GPRXEIE_B_0X0      (0x0U<<12U)
@@ -719,6 +733,7 @@ typedef struct {
 
 #define DSI_VSCR_UR                 (0x1U<<8U)
 #define DSI_VSCR_EN                 (0x1U<<0U)
+
 #define DSI_VSCR_UR_B_0X0           (0x0U<<8U)
 #define DSI_VSCR_UR_B_0X1           (0x1U<<8U)
 #define DSI_VSCR_EN_B_0X0           (0x0U<<0U)
@@ -734,6 +749,7 @@ typedef struct {
 #define DSI_LCCCR_LPE               (0x1U<<8U)
 #define DSI_LCCCR_COLC              (0xFU<<0U)
 #define DSI_LCCCR_COLC_0            (0x1U<<0U)
+
 #define DSI_LCCCR_LPE_B_0X0         (0x0U<<8U)
 #define DSI_LCCCR_LPE_B_0X1         (0x1U<<8U)
 #define DSI_LCCCR_COLC_B_0X0        (0x0U<<0U)
@@ -762,6 +778,7 @@ typedef struct {
 #define DSI_VMCCR_LPVSAE            (0x1U<<2U)
 #define DSI_VMCCR_VMT               (0x3U<<0U)
 #define DSI_VMCCR_VMT_0             (0x1U<<0U)
+
 #define DSI_VMCCR_LPCE_B_0X0        (0x0U<<9U)
 #define DSI_VMCCR_LPCE_B_0X1        (0x1U<<9U)
 #define DSI_VMCCR_FBTAAE_B_0X0      (0x0U<<8U)
@@ -847,6 +864,7 @@ typedef struct {
 #define DSI_FBSR_VPWFE              (0x1U<<2U)
 #define DSI_FBSR_VCWFF              (0x1U<<1U)
 #define DSI_FBSR_VCWFE              (0x1U<<0U)
+
 #define DSI_FBSR_APBF_B_0X0         (0x0U<<23U)
 #define DSI_FBSR_APBF_B_0X1         (0x1U<<23U)
 #define DSI_FBSR_APBE_B_0X0         (0x0U<<22U)
@@ -885,6 +903,7 @@ typedef struct {
 #define DSI_WCFGR_COLMUX            (0x7U<<1U)
 #define DSI_WCFGR_COLMUX_0          (0x1U<<1U)
 #define DSI_WCFGR_DSIM              (0x1U<<0U)
+
 #define DSI_WCFGR_VSPOL_B_0X0       (0x0U<<7U)
 #define DSI_WCFGR_VSPOL_B_0X1       (0x1U<<7U)
 #define DSI_WCFGR_AR_B_0X0          (0x0U<<6U)
@@ -908,6 +927,7 @@ typedef struct {
 #define DSI_WCR_LTDCEN              (0x1U<<2U)
 #define DSI_WCR_SHTDN               (0x1U<<1U)
 #define DSI_WCR_COLM                (0x1U<<0U)
+
 #define DSI_WCR_DSIEN_B_0X0         (0x0U<<3U)
 #define DSI_WCR_DSIEN_B_0X1         (0x1U<<3U)
 #define DSI_WCR_LTDCEN_B_0X0        (0x0U<<2U)
@@ -923,6 +943,7 @@ typedef struct {
 #define DSI_WIER_PLLLIE             (0x1U<<9U)
 #define DSI_WIER_ERIE               (0x1U<<1U)
 #define DSI_WIER_TEIE               (0x1U<<0U)
+
 #define DSI_WIER_PLLUIE_B_0X0       (0x0U<<10U)
 #define DSI_WIER_PLLUIE_B_0X1       (0x1U<<10U)
 #define DSI_WIER_PLLLIE_B_0X0       (0x0U<<9U)
@@ -940,6 +961,7 @@ typedef struct {
 #define DSI_WISR_BUSY               (0x1U<<2U)
 #define DSI_WISR_ERIF               (0x1U<<1U)
 #define DSI_WISR_TEIF               (0x1U<<0U)
+
 #define DSI_WISR_PLLUIF_B_0X0       (0x0U<<10U)
 #define DSI_WISR_PLLUIF_B_0X1       (0x1U<<10U)
 #define DSI_WISR_PLLLIF_B_0X0       (0x0U<<9U)
@@ -967,6 +989,7 @@ typedef struct {
 #define DSI_WPCR0_SWDL1             (0x1U<<8U)
 #define DSI_WPCR0_SWDL0             (0x1U<<7U)
 #define DSI_WPCR0_SWCL              (0x1U<<6U)
+
 #define DSI_WPCR0_FTXSMDL_B_0X0     (0x0U<<13U)
 #define DSI_WPCR0_FTXSMDL_B_0X1     (0x1U<<13U)
 #define DSI_WPCR0_FTXSMCL_B_0X0     (0x0U<<12U)
@@ -987,6 +1010,7 @@ typedef struct {
 #define DSI_WRPCR_NDIV              (0x1FFU<<2U)
 #define DSI_WRPCR_NDIV_0            (0x1U<<2U)
 #define DSI_WRPCR_PLLEN             (0x1U<<0U)
+
 #define DSI_WRPCR_ODF_B_0X0         (0x0U<<20U)
 #define DSI_WRPCR_ODF_B_0X1         (0x1U<<20U)
 #define DSI_WRPCR_IDF_B_0X0         (0x0U<<11U)
@@ -999,6 +1023,7 @@ typedef struct {
 // BCFGR Configuration
 
 #define DSI_BCFGR_PWRUP             (0x1U<<6U)
+
 #define DSI_BCFGR_PWRUP_B_0X0       (0x0U<<6U)
 #define DSI_BCFGR_PWRUP_B_0X1       (0x1U<<6U)
 
@@ -1006,6 +1031,7 @@ typedef struct {
 
 #define DSI_DPCBCR_BC               (0x1FU<<3U)
 #define DSI_DPCBCR_BC_0             (0x1U<<3U)
+
 #define DSI_DPCBCR_BC_B_0X0         (0x0U<<3U)
 #define DSI_DPCBCR_BC_B_0X1         (0x1U<<3U)
 #define DSI_DPCBCR_BC_B_0X2         (0x2U<<3U)
@@ -1020,12 +1046,14 @@ typedef struct {
 
 #define DSI_DPCSRCR_SRC             (0xFFU<<0U)
 #define DSI_DPCSRCR_SRC_0           (0x1U<<0U)
+
 #define DSI_DPCSRCR_SRC_B_0XE       (0xEU<<0U)
 
 // DPDL0BCR Configuration
 
 #define DSI_DPDL0BCR_BC             (0x1FU<<0U)
 #define DSI_DPDL0BCR_BC_0           (0x1U<<0U)
+
 #define DSI_DPDL0BCR_BC_B_0X0       (0x0U<<0U)
 #define DSI_DPDL0BCR_BC_B_0X1       (0x1U<<0U)
 #define DSI_DPDL0BCR_BC_B_0X2       (0x2U<<0U)
@@ -1040,12 +1068,14 @@ typedef struct {
 
 #define DSI_DPDL0SRCR_SRC           (0xFFU<<0U)
 #define DSI_DPDL0SRCR_SRC_0         (0x1U<<0U)
+
 #define DSI_DPDL0SRCR_SRC_B_0XE     (0xEU<<0U)
 
 // DPDL1BCR Configuration
 
 #define DSI_DPDL1BCR_BC             (0x1FU<<0U)
 #define DSI_DPDL1BCR_BC_0           (0x1U<<0U)
+
 #define DSI_DPDL1BCR_BC_B_0X0       (0x0U<<0U)
 #define DSI_DPDL1BCR_BC_B_0X1       (0x1U<<0U)
 #define DSI_DPDL1BCR_BC_B_0X2       (0x2U<<0U)
@@ -1060,4 +1090,5 @@ typedef struct {
 
 #define DSI_DPDL1SRCR_SRC           (0xFFU<<0U)
 #define DSI_DPDL1SRCR_SRC_0         (0x1U<<0U)
+
 #define DSI_DPDL1SRCR_SRC_B_0XE     (0xEU<<0U)

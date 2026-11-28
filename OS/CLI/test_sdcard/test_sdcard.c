@@ -42,15 +42,24 @@ static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const 
 static  int32_t     test_sdcard_clean(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Test_sdcard,                                // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_TEST_SDCARD,                           // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    test_sdcard_clean,                          // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Test_sdcard,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_TEST_SDCARD,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    test_sdcard_clean,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -93,17 +102,28 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
     (void)dprintf(KSYST, "sdcard tests.\n");
 
     PROCESS_STACKMALLOC(
-        0,                                  // Index
-        specification,                      // Specifications (just use specification_x)
-        aStrText,                           // Info string (nullptr if anonymous)
-        KKERN_SZ_STACK_XL,                  // KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
-        local_process,                      // Code of the process
-        aStrIden,                           // Identifier (nullptr if anonymous)
-        KSYST,                              // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
-        KKERN_PRIORITY_HIGH_01              // KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14. KKERN_PRIORITY_LOW_15 is reserved for the idle process
+        // Index
+        0,
+        // Specifications (just use specification_x)
+        specification,
+        // Info string (nullptr if anonymous)
+        aStrText,
+        /* KKERN_SZ_STACK_xx Stack size (number of words (machine size).
+           _XL Extra large, _LL Large, _MM Medium, _SS Small) */
+        KKERN_SZ_STACK_XL,
+        // Code of the process
+        local_process,
+        // Identifier (nullptr if anonymous)
+        aStrIden,
+        // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
+        KSYST,
+        /* KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14.
+           KKERN_PRIORITY_LOW_15 is reserved for the idle process */
+        KKERN_PRIORITY_HIGH_01
     );
 
-    status = (kern_createProcess(&specification, &vKillRequest[core], &process) == KERR_KERN_NOERR) ? EXIT_OS_SUCCESS_CLI : EXIT_OS_FAILURE;
+    status = (kern_createProcess(&specification, &vKillRequest[core], &process) == KERR_KERN_NOERR) ?
+             EXIT_OS_SUCCESS_CLI : EXIT_OS_FAILURE;
 
     if (status == EXIT_OS_FAILURE) {
         (void)dprintf(KSYST, "Error: cannot launch the process!\n\n");
@@ -149,12 +169,16 @@ static void local_process(const void *argument) {
 
     killRequest = (const bool *)argument;
 
-    wBuffer = (uint8_t *)memo_malloc(KMEMO_ALIGN_8, (KNB_SD_SECTORS * KSDCARD_SZ_SECTOR * sizeof(uint8_t)), "test_sdcard");
+    wBuffer = (uint8_t *)memo_malloc(KMEMO_ALIGN_8,
+                                     (KNB_SD_SECTORS * KSDCARD_SZ_SECTOR * sizeof(uint8_t)),
+                                     "test_sdcard");
     if (wBuffer == nullptr) {
         local_error(KERR_NOMEM, 0U, 0U, nullptr, nullptr);
     }
 
-    rBuffer = (uint8_t *)memo_malloc(KMEMO_ALIGN_8, (KNB_SD_SECTORS * KSDCARD_SZ_SECTOR * sizeof(uint8_t)), "test_sdcard");
+    rBuffer = (uint8_t *)memo_malloc(KMEMO_ALIGN_8,
+                                     (KNB_SD_SECTORS * KSDCARD_SZ_SECTOR * sizeof(uint8_t)),
+                                     "test_sdcard");
     if (rBuffer == nullptr) {
         local_error(KERR_NOMEM, 0U, 0U, wBuffer, nullptr);
     }
@@ -229,7 +253,8 @@ static void local_process(const void *argument) {
         if (status != KERR_STORAGE_NOERR) {
             local_error(KERR_WRITE, status, sector, wBuffer, rBuffer);
         }
-        (void)dprintf(KSYST, "Write time for 100 sectors:  %10"PRIu32"-us, sector nb %10"PRIu32"\n", (uint32_t)(tStamp[1] - tStamp[0]), sector);
+        (void)dprintf(KSYST, "Write time for 100 sectors:  %10"PRIu32"-us, sector nb %10"PRIu32"\n",
+                      (uint32_t)(tStamp[1] - tStamp[0]), sector);
 
         kern_suspendProcess(1U);
 
@@ -239,7 +264,8 @@ static void local_process(const void *argument) {
         if (status != KERR_STORAGE_NOERR) {
             local_error(KERR_READ, status, sector, wBuffer, rBuffer);
         }
-        (void)dprintf(KSYST, "Read  time for 100 sectors:  %10"PRIu32"-us, sector nb %10"PRIu32"\n", (uint32_t)(tStamp[1] - tStamp[0]), sector);
+        (void)dprintf(KSYST, "Read  time for 100 sectors:  %10"PRIu32"-us, sector nb %10"PRIu32"\n",
+                      (uint32_t)(tStamp[1] - tStamp[0]), sector);
 
         kern_suspendProcess(1U);
 
@@ -275,11 +301,29 @@ static void local_process(const void *argument) {
 static void local_error(uint8_t error, int32_t status, uint32_t sector, uint8_t *wBuffer, uint8_t *rBuffer) {
 
     switch (error) {
-        case KERR_NOMEM:    { (void)dprintf(KSYST, "Error: Not enough memory\n");                                                                 break; }
-        case KERR_SDCARD:   { (void)dprintf(KSYST, "Error: status = %08"PRIX32"\n",                    ((uint32_t)status & 0x7FFFFFFFU));         break; }
-        case KERR_WRITE:    { (void)dprintf(KSYST, "Error: W status = %08"PRIX32" sector %"PRIu32"\n", ((uint32_t)status & 0x7FFFFFFFU), sector); break; }
-        case KERR_READ:     { (void)dprintf(KSYST, "Error: R status = %08"PRIX32" sector %"PRIu32"\n", ((uint32_t)status & 0x7FFFFFFFU), sector); break; }
-        case KERR_MISMATCH: { (void)dprintf(KSYST, "Error: Read & write mismatch\n");                                                             break; }
+        case KERR_NOMEM:    {
+            (void)dprintf(KSYST, "Error: Not enough memory\n");
+            break;
+        }
+        case KERR_SDCARD:   {
+            (void)dprintf(KSYST, "Error: status = %08"PRIX32"\n",
+                          ((uint32_t)status & 0x7FFFFFFFU));
+            break;
+        }
+        case KERR_WRITE:    {
+            (void)dprintf(KSYST, "Error: W status = %08"PRIX32" sector %"PRIu32"\n",
+                          ((uint32_t)status & 0x7FFFFFFFU), sector);
+            break;
+        }
+        case KERR_READ:     {
+            (void)dprintf(KSYST, "Error: R status = %08"PRIX32" sector %"PRIu32"\n",
+                          ((uint32_t)status & 0x7FFFFFFFU), sector);
+            break;
+        }
+        case KERR_MISMATCH: {
+            (void)dprintf(KSYST, "Error: Read & write mismatch\n");
+            break;
+        }
         default: {
 
 // Make MISRA happy :-)

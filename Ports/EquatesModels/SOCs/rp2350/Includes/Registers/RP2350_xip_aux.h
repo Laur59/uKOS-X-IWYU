@@ -22,6 +22,7 @@ typedef struct {
 #ifdef __cplusplus
 #define XIP_AUX_NS  reinterpret_cast<XIP_AUX_TypeDef *>(0x50500000U)
 #define XIP_AUX_S   reinterpret_cast<XIP_AUX_TypeDef *>(0x50500000U)
+
 #else
 #define XIP_AUX_NS  ((XIP_AUX_TypeDef *)0x50500000U)
 #define XIP_AUX_S   ((XIP_AUX_TypeDef *)0x50500000U)
@@ -41,6 +42,7 @@ typedef struct {
 #define XIP_AUX_QMI_DIRECT_TX_DWIDTH            (0x1U<<18U)
 #define XIP_AUX_QMI_DIRECT_TX_OE                (0x1U<<19U)
 #define XIP_AUX_QMI_DIRECT_TX_NOPUSH            (0x1U<<20U)
+
 #define XIP_AUX_QMI_DIRECT_TX_IWIDTH_S          (0x0U<<16U)
 #define XIP_AUX_QMI_DIRECT_TX_IWIDTH_D          (0x1U<<16U)
 #define XIP_AUX_QMI_DIRECT_TX_IWIDTH_Q          (0x2U<<16U)

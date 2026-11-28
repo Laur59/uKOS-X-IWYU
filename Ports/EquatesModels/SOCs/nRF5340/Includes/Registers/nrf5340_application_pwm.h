@@ -85,16 +85,19 @@ typedef struct {
 // TASKS_STOP Configuration
 
 #define PWM_TASKS_STOP_TASKS_STOP                                   (0x1U<<0U)
+
 #define PWM_TASKS_STOP_TASKS_STOP_TRIGGER                           (0x1U<<0U)
 
 // TASKS_SEQSTART Configuration
 
 #define PWM_TASKS_SEQSTART_TASKS_SEQSTART                           (0x1U<<0U)
+
 #define PWM_TASKS_SEQSTART_TASKS_SEQSTART_TRIGGER                   (0x1U<<0U)
 
 // TASKS_NEXTSTEP Configuration
 
 #define PWM_TASKS_NEXTSTEP_TASKS_NEXTSTEP                           (0x1U<<0U)
+
 #define PWM_TASKS_NEXTSTEP_TASKS_NEXTSTEP_TRIGGER                   (0x1U<<0U)
 
 // SUBSCRIBE_STOP Configuration
@@ -102,6 +105,7 @@ typedef struct {
 #define PWM_SUBSCRIBE_STOP_EN                                       (0x1U<<31U)
 #define PWM_SUBSCRIBE_STOP_CHIDX                                    (0xFFU<<0U)
 #define PWM_SUBSCRIBE_STOP_CHIDX_0                                  (0x1U<<0U)
+
 #define PWM_SUBSCRIBE_STOP_EN_DISABLED                              (0x0U<<31U)
 #define PWM_SUBSCRIBE_STOP_EN_ENABLED                               (0x1U<<31U)
 
@@ -110,6 +114,7 @@ typedef struct {
 #define PWM_SUBSCRIBE_SEQSTART_EN                                   (0x1U<<31U)
 #define PWM_SUBSCRIBE_SEQSTART_CHIDX                                (0xFFU<<0U)
 #define PWM_SUBSCRIBE_SEQSTART_CHIDX_0                              (0x1U<<0U)
+
 #define PWM_SUBSCRIBE_SEQSTART_EN_DISABLED                          (0x0U<<31U)
 #define PWM_SUBSCRIBE_SEQSTART_EN_ENABLED                           (0x1U<<31U)
 
@@ -118,36 +123,42 @@ typedef struct {
 #define PWM_SUBSCRIBE_NEXTSTEP_EN                                   (0x1U<<31U)
 #define PWM_SUBSCRIBE_NEXTSTEP_CHIDX                                (0xFFU<<0U)
 #define PWM_SUBSCRIBE_NEXTSTEP_CHIDX_0                              (0x1U<<0U)
+
 #define PWM_SUBSCRIBE_NEXTSTEP_EN_DISABLED                          (0x0U<<31U)
 #define PWM_SUBSCRIBE_NEXTSTEP_EN_ENABLED                           (0x1U<<31U)
 
 // EVENTS_STOPPED Configuration
 
 #define PWM_EVENTS_STOPPED_EVENTS_STOPPED                           (0x1U<<0U)
+
 #define PWM_EVENTS_STOPPED_EVENTS_STOPPED_NOTGENERATED              (0x0U<<0U)
 #define PWM_EVENTS_STOPPED_EVENTS_STOPPED_GENERATED                 (0x1U<<0U)
 
 // EVENTS_SEQSTARTED Configuration
 
 #define PWM_EVENTS_SEQSTARTED_EVENTS_SEQSTARTED                     (0x1U<<0U)
+
 #define PWM_EVENTS_SEQSTARTED_EVENTS_SEQSTARTED_NOTGENERATED        (0x0U<<0U)
 #define PWM_EVENTS_SEQSTARTED_EVENTS_SEQSTARTED_GENERATED           (0x1U<<0U)
 
 // EVENTS_SEQEND Configuration
 
 #define PWM_EVENTS_SEQEND_EVENTS_SEQEND                             (0x1U<<0U)
+
 #define PWM_EVENTS_SEQEND_EVENTS_SEQEND_NOTGENERATED                (0x0U<<0U)
 #define PWM_EVENTS_SEQEND_EVENTS_SEQEND_GENERATED                   (0x1U<<0U)
 
 // EVENTS_PWMPERIODEND Configuration
 
 #define PWM_EVENTS_PWMPERIODEND_EVENTS_PWMPERIODEND                 (0x1U<<0U)
+
 #define PWM_EVENTS_PWMPERIODEND_EVENTS_PWMPERIODEND_NOTGENERATED    (0x0U<<0U)
 #define PWM_EVENTS_PWMPERIODEND_EVENTS_PWMPERIODEND_GENERATED       (0x1U<<0U)
 
 // EVENTS_LOOPSDONE Configuration
 
 #define PWM_EVENTS_LOOPSDONE_EVENTS_LOOPSDONE                       (0x1U<<0U)
+
 #define PWM_EVENTS_LOOPSDONE_EVENTS_LOOPSDONE_NOTGENERATED          (0x0U<<0U)
 #define PWM_EVENTS_LOOPSDONE_EVENTS_LOOPSDONE_GENERATED             (0x1U<<0U)
 
@@ -156,6 +167,7 @@ typedef struct {
 #define PWM_PUBLISH_STOPPED_EN                                      (0x1U<<31U)
 #define PWM_PUBLISH_STOPPED_CHIDX                                   (0xFFU<<0U)
 #define PWM_PUBLISH_STOPPED_CHIDX_0                                 (0x1U<<0U)
+
 #define PWM_PUBLISH_STOPPED_EN_DISABLED                             (0x0U<<31U)
 #define PWM_PUBLISH_STOPPED_EN_ENABLED                              (0x1U<<31U)
 
@@ -164,6 +176,7 @@ typedef struct {
 #define PWM_PUBLISH_SEQSTARTED_EN                                   (0x1U<<31U)
 #define PWM_PUBLISH_SEQSTARTED_CHIDX                                (0xFFU<<0U)
 #define PWM_PUBLISH_SEQSTARTED_CHIDX_0                              (0x1U<<0U)
+
 #define PWM_PUBLISH_SEQSTARTED_EN_DISABLED                          (0x0U<<31U)
 #define PWM_PUBLISH_SEQSTARTED_EN_ENABLED                           (0x1U<<31U)
 
@@ -172,6 +185,7 @@ typedef struct {
 #define PWM_PUBLISH_SEQEND_EN                                       (0x1U<<31U)
 #define PWM_PUBLISH_SEQEND_CHIDX                                    (0xFFU<<0U)
 #define PWM_PUBLISH_SEQEND_CHIDX_0                                  (0x1U<<0U)
+
 #define PWM_PUBLISH_SEQEND_EN_DISABLED                              (0x0U<<31U)
 #define PWM_PUBLISH_SEQEND_EN_ENABLED                               (0x1U<<31U)
 
@@ -180,6 +194,7 @@ typedef struct {
 #define PWM_PUBLISH_PWMPERIODEND_EN                                 (0x1U<<31U)
 #define PWM_PUBLISH_PWMPERIODEND_CHIDX                              (0xFFU<<0U)
 #define PWM_PUBLISH_PWMPERIODEND_CHIDX_0                            (0x1U<<0U)
+
 #define PWM_PUBLISH_PWMPERIODEND_EN_DISABLED                        (0x0U<<31U)
 #define PWM_PUBLISH_PWMPERIODEND_EN_ENABLED                         (0x1U<<31U)
 
@@ -188,6 +203,7 @@ typedef struct {
 #define PWM_PUBLISH_LOOPSDONE_EN                                    (0x1U<<31U)
 #define PWM_PUBLISH_LOOPSDONE_CHIDX                                 (0xFFU<<0U)
 #define PWM_PUBLISH_LOOPSDONE_CHIDX_0                               (0x1U<<0U)
+
 #define PWM_PUBLISH_LOOPSDONE_EN_DISABLED                           (0x0U<<31U)
 #define PWM_PUBLISH_LOOPSDONE_EN_ENABLED                            (0x1U<<31U)
 
@@ -198,6 +214,7 @@ typedef struct {
 #define PWM_SHORTS_LOOPSDONE_SEQSTART0                              (0x1U<<2U)
 #define PWM_SHORTS_SEQEND1_STOP                                     (0x1U<<1U)
 #define PWM_SHORTS_SEQEND0_STOP                                     (0x1U<<0U)
+
 #define PWM_SHORTS_LOOPSDONE_STOP_DISABLED                          (0x0U<<4U)
 #define PWM_SHORTS_LOOPSDONE_STOP_ENABLED                           (0x1U<<4U)
 #define PWM_SHORTS_LOOPSDONE_SEQSTART1_DISABLED                     (0x0U<<3U)
@@ -218,6 +235,7 @@ typedef struct {
 #define PWM_INTEN_SEQSTARTED1                                       (0x1U<<3U)
 #define PWM_INTEN_SEQSTARTED0                                       (0x1U<<2U)
 #define PWM_INTEN_STOPPED                                           (0x1U<<1U)
+
 #define PWM_INTEN_LOOPSDONE_DISABLED                                (0x0U<<7U)
 #define PWM_INTEN_LOOPSDONE_ENABLED                                 (0x1U<<7U)
 #define PWM_INTEN_PWMPERIODEND_DISABLED                             (0x0U<<6U)
@@ -242,6 +260,7 @@ typedef struct {
 #define PWM_INTENSET_SEQSTARTED1                                    (0x1U<<3U)
 #define PWM_INTENSET_SEQSTARTED0                                    (0x1U<<2U)
 #define PWM_INTENSET_STOPPED                                        (0x1U<<1U)
+
 #define PWM_INTENSET_LOOPSDONE_DISABLED                             (0x0U<<7U)
 #define PWM_INTENSET_LOOPSDONE_ENABLED                              (0x1U<<7U)
 #define PWM_INTENSET_LOOPSDONE_SET                                  (0x1U<<7U)
@@ -273,6 +292,7 @@ typedef struct {
 #define PWM_INTENCLR_SEQSTARTED1                                    (0x1U<<3U)
 #define PWM_INTENCLR_SEQSTARTED0                                    (0x1U<<2U)
 #define PWM_INTENCLR_STOPPED                                        (0x1U<<1U)
+
 #define PWM_INTENCLR_LOOPSDONE_DISABLED                             (0x0U<<7U)
 #define PWM_INTENCLR_LOOPSDONE_ENABLED                              (0x1U<<7U)
 #define PWM_INTENCLR_LOOPSDONE_CLEAR                                (0x1U<<7U)
@@ -298,12 +318,14 @@ typedef struct {
 // ENABLE Configuration
 
 #define PWM_ENABLE_ENABLE                                           (0x1U<<0U)
+
 #define PWM_ENABLE_ENABLE_DISABLED                                  (0x0U<<0U)
 #define PWM_ENABLE_ENABLE_ENABLED                                   (0x1U<<0U)
 
 // MODE Configuration
 
 #define PWM_MODE_UPDOWN                                             (0x1U<<0U)
+
 #define PWM_MODE_UPDOWN_UP                                          (0x0U<<0U)
 #define PWM_MODE_UPDOWN_UPANDDOWN                                   (0x1U<<0U)
 
@@ -316,6 +338,7 @@ typedef struct {
 
 #define PWM_PRESCALER_PRESCALER                                     (0x7U<<0U)
 #define PWM_PRESCALER_PRESCALER_0                                   (0x1U<<0U)
+
 #define PWM_PRESCALER_PRESCALER_DIV_1                               (0x0U<<0U)
 #define PWM_PRESCALER_PRESCALER_DIV_2                               (0x1U<<0U)
 #define PWM_PRESCALER_PRESCALER_DIV_4                               (0x2U<<0U)
@@ -330,6 +353,7 @@ typedef struct {
 #define PWM_DECODER_MODE                                            (0x1U<<8U)
 #define PWM_DECODER_LOAD                                            (0x3U<<0U)
 #define PWM_DECODER_LOAD_0                                          (0x1U<<0U)
+
 #define PWM_DECODER_MODE_REFRESHCOUNT                               (0x0U<<8U)
 #define PWM_DECODER_MODE_NEXTSTEP                                   (0x1U<<8U)
 #define PWM_DECODER_LOAD_COMMON                                     (0x0U<<0U)
@@ -341,6 +365,7 @@ typedef struct {
 
 #define PWM_LOOP_CNT                                                (0xFFFFU<<0U)
 #define PWM_LOOP_CNT_0                                              (0x1U<<0U)
+
 #define PWM_LOOP_CNT_DISABLED                                       (0x0U<<0U)
 
 // PTR Configuration
@@ -352,12 +377,14 @@ typedef struct {
 
 #define PWM_SEQ_CNT_CNT                                             (0x7FFFU<<0U)
 #define PWM_SEQ_CNT_CNT_0                                           (0x1U<<0U)
+
 #define PWM_SEQ_CNT_CNT_DISABLED                                    (0x0U<<0U)
 
 // REFRESH Configuration
 
 #define PWM_SEQ_REFRESH_CNT                                         (0xFFFFFFU<<0U)
 #define PWM_SEQ_REFRESH_CNT_0                                       (0x1U<<0U)
+
 #define PWM_SEQ_REFRESH_CNT_CONTINUOUS                              (0x0U<<0U)
 
 // ENDDELAY Configuration
@@ -371,5 +398,6 @@ typedef struct {
 #define PWM_PSEL_OUT_PORT                                           (0x1U<<5U)
 #define PWM_PSEL_OUT_PIN                                            (0x1FU<<0U)
 #define PWM_PSEL_OUT_PIN_0                                          (0x1U<<0U)
+
 #define PWM_PSEL_OUT_CONNECT_DISCONNECTED                           (0x1U<<31U)
 #define PWM_PSEL_OUT_CONNECT_CONNECTED                              (0x0U<<31U)

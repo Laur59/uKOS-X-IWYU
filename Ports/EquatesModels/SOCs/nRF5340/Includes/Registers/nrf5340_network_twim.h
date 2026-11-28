@@ -91,26 +91,31 @@ typedef struct {
 // TASKS_STARTRX Configuration
 
 #define TWIM_TASKS_STARTRX_TASKS_STARTRX                    (0x1U<<0U)
+
 #define TWIM_TASKS_STARTRX_TASKS_STARTRX_TRIGGER            (0x1U<<0U)
 
 // TASKS_STARTTX Configuration
 
 #define TWIM_TASKS_STARTTX_TASKS_STARTTX                    (0x1U<<0U)
+
 #define TWIM_TASKS_STARTTX_TASKS_STARTTX_TRIGGER            (0x1U<<0U)
 
 // TASKS_STOP Configuration
 
 #define TWIM_TASKS_STOP_TASKS_STOP                          (0x1U<<0U)
+
 #define TWIM_TASKS_STOP_TASKS_STOP_TRIGGER                  (0x1U<<0U)
 
 // TASKS_SUSPEND Configuration
 
 #define TWIM_TASKS_SUSPEND_TASKS_SUSPEND                    (0x1U<<0U)
+
 #define TWIM_TASKS_SUSPEND_TASKS_SUSPEND_TRIGGER            (0x1U<<0U)
 
 // TASKS_RESUME Configuration
 
 #define TWIM_TASKS_RESUME_TASKS_RESUME                      (0x1U<<0U)
+
 #define TWIM_TASKS_RESUME_TASKS_RESUME_TRIGGER              (0x1U<<0U)
 
 // SUBSCRIBE_STARTRX Configuration
@@ -118,6 +123,7 @@ typedef struct {
 #define TWIM_SUBSCRIBE_STARTRX_EN                           (0x1U<<31U)
 #define TWIM_SUBSCRIBE_STARTRX_CHIDX                        (0xFFU<<0U)
 #define TWIM_SUBSCRIBE_STARTRX_CHIDX_0                      (0x1U<<0U)
+
 #define TWIM_SUBSCRIBE_STARTRX_EN_DISABLED                  (0x0U<<31U)
 #define TWIM_SUBSCRIBE_STARTRX_EN_ENABLED                   (0x1U<<31U)
 
@@ -126,6 +132,7 @@ typedef struct {
 #define TWIM_SUBSCRIBE_STARTTX_EN                           (0x1U<<31U)
 #define TWIM_SUBSCRIBE_STARTTX_CHIDX                        (0xFFU<<0U)
 #define TWIM_SUBSCRIBE_STARTTX_CHIDX_0                      (0x1U<<0U)
+
 #define TWIM_SUBSCRIBE_STARTTX_EN_DISABLED                  (0x0U<<31U)
 #define TWIM_SUBSCRIBE_STARTTX_EN_ENABLED                   (0x1U<<31U)
 
@@ -134,6 +141,7 @@ typedef struct {
 #define TWIM_SUBSCRIBE_STOP_EN                              (0x1U<<31U)
 #define TWIM_SUBSCRIBE_STOP_CHIDX                           (0xFFU<<0U)
 #define TWIM_SUBSCRIBE_STOP_CHIDX_0                         (0x1U<<0U)
+
 #define TWIM_SUBSCRIBE_STOP_EN_DISABLED                     (0x0U<<31U)
 #define TWIM_SUBSCRIBE_STOP_EN_ENABLED                      (0x1U<<31U)
 
@@ -142,6 +150,7 @@ typedef struct {
 #define TWIM_SUBSCRIBE_SUSPEND_EN                           (0x1U<<31U)
 #define TWIM_SUBSCRIBE_SUSPEND_CHIDX                        (0xFFU<<0U)
 #define TWIM_SUBSCRIBE_SUSPEND_CHIDX_0                      (0x1U<<0U)
+
 #define TWIM_SUBSCRIBE_SUSPEND_EN_DISABLED                  (0x0U<<31U)
 #define TWIM_SUBSCRIBE_SUSPEND_EN_ENABLED                   (0x1U<<31U)
 
@@ -150,48 +159,56 @@ typedef struct {
 #define TWIM_SUBSCRIBE_RESUME_EN                            (0x1U<<31U)
 #define TWIM_SUBSCRIBE_RESUME_CHIDX                         (0xFFU<<0U)
 #define TWIM_SUBSCRIBE_RESUME_CHIDX_0                       (0x1U<<0U)
+
 #define TWIM_SUBSCRIBE_RESUME_EN_DISABLED                   (0x0U<<31U)
 #define TWIM_SUBSCRIBE_RESUME_EN_ENABLED                    (0x1U<<31U)
 
 // EVENTS_STOPPED Configuration
 
 #define TWIM_EVENTS_STOPPED_EVENTS_STOPPED                  (0x1U<<0U)
+
 #define TWIM_EVENTS_STOPPED_EVENTS_STOPPED_NOTGENERATED     (0x0U<<0U)
 #define TWIM_EVENTS_STOPPED_EVENTS_STOPPED_GENERATED        (0x1U<<0U)
 
 // EVENTS_ERROR Configuration
 
 #define TWIM_EVENTS_ERROR_EVENTS_ERROR                      (0x1U<<0U)
+
 #define TWIM_EVENTS_ERROR_EVENTS_ERROR_NOTGENERATED         (0x0U<<0U)
 #define TWIM_EVENTS_ERROR_EVENTS_ERROR_GENERATED            (0x1U<<0U)
 
 // EVENTS_SUSPENDED Configuration
 
 #define TWIM_EVENTS_SUSPENDED_EVENTS_SUSPENDED              (0x1U<<0U)
+
 #define TWIM_EVENTS_SUSPENDED_EVENTS_SUSPENDED_NOTGENERATED (0x0U<<0U)
 #define TWIM_EVENTS_SUSPENDED_EVENTS_SUSPENDED_GENERATED    (0x1U<<0U)
 
 // EVENTS_RXSTARTED Configuration
 
 #define TWIM_EVENTS_RXSTARTED_EVENTS_RXSTARTED              (0x1U<<0U)
+
 #define TWIM_EVENTS_RXSTARTED_EVENTS_RXSTARTED_NOTGENERATED (0x0U<<0U)
 #define TWIM_EVENTS_RXSTARTED_EVENTS_RXSTARTED_GENERATED    (0x1U<<0U)
 
 // EVENTS_TXSTARTED Configuration
 
 #define TWIM_EVENTS_TXSTARTED_EVENTS_TXSTARTED              (0x1U<<0U)
+
 #define TWIM_EVENTS_TXSTARTED_EVENTS_TXSTARTED_NOTGENERATED (0x0U<<0U)
 #define TWIM_EVENTS_TXSTARTED_EVENTS_TXSTARTED_GENERATED    (0x1U<<0U)
 
 // EVENTS_LASTRX Configuration
 
 #define TWIM_EVENTS_LASTRX_EVENTS_LASTRX                    (0x1U<<0U)
+
 #define TWIM_EVENTS_LASTRX_EVENTS_LASTRX_NOTGENERATED       (0x0U<<0U)
 #define TWIM_EVENTS_LASTRX_EVENTS_LASTRX_GENERATED          (0x1U<<0U)
 
 // EVENTS_LASTTX Configuration
 
 #define TWIM_EVENTS_LASTTX_EVENTS_LASTTX                    (0x1U<<0U)
+
 #define TWIM_EVENTS_LASTTX_EVENTS_LASTTX_NOTGENERATED       (0x0U<<0U)
 #define TWIM_EVENTS_LASTTX_EVENTS_LASTTX_GENERATED          (0x1U<<0U)
 
@@ -200,6 +217,7 @@ typedef struct {
 #define TWIM_PUBLISH_STOPPED_EN                             (0x1U<<31U)
 #define TWIM_PUBLISH_STOPPED_CHIDX                          (0xFFU<<0U)
 #define TWIM_PUBLISH_STOPPED_CHIDX_0                        (0x1U<<0U)
+
 #define TWIM_PUBLISH_STOPPED_EN_DISABLED                    (0x0U<<31U)
 #define TWIM_PUBLISH_STOPPED_EN_ENABLED                     (0x1U<<31U)
 
@@ -208,6 +226,7 @@ typedef struct {
 #define TWIM_PUBLISH_ERROR_EN                               (0x1U<<31U)
 #define TWIM_PUBLISH_ERROR_CHIDX                            (0xFFU<<0U)
 #define TWIM_PUBLISH_ERROR_CHIDX_0                          (0x1U<<0U)
+
 #define TWIM_PUBLISH_ERROR_EN_DISABLED                      (0x0U<<31U)
 #define TWIM_PUBLISH_ERROR_EN_ENABLED                       (0x1U<<31U)
 
@@ -216,6 +235,7 @@ typedef struct {
 #define TWIM_PUBLISH_SUSPENDED_EN                           (0x1U<<31U)
 #define TWIM_PUBLISH_SUSPENDED_CHIDX                        (0xFFU<<0U)
 #define TWIM_PUBLISH_SUSPENDED_CHIDX_0                      (0x1U<<0U)
+
 #define TWIM_PUBLISH_SUSPENDED_EN_DISABLED                  (0x0U<<31U)
 #define TWIM_PUBLISH_SUSPENDED_EN_ENABLED                   (0x1U<<31U)
 
@@ -224,6 +244,7 @@ typedef struct {
 #define TWIM_PUBLISH_RXSTARTED_EN                           (0x1U<<31U)
 #define TWIM_PUBLISH_RXSTARTED_CHIDX                        (0xFFU<<0U)
 #define TWIM_PUBLISH_RXSTARTED_CHIDX_0                      (0x1U<<0U)
+
 #define TWIM_PUBLISH_RXSTARTED_EN_DISABLED                  (0x0U<<31U)
 #define TWIM_PUBLISH_RXSTARTED_EN_ENABLED                   (0x1U<<31U)
 
@@ -232,6 +253,7 @@ typedef struct {
 #define TWIM_PUBLISH_TXSTARTED_EN                           (0x1U<<31U)
 #define TWIM_PUBLISH_TXSTARTED_CHIDX                        (0xFFU<<0U)
 #define TWIM_PUBLISH_TXSTARTED_CHIDX_0                      (0x1U<<0U)
+
 #define TWIM_PUBLISH_TXSTARTED_EN_DISABLED                  (0x0U<<31U)
 #define TWIM_PUBLISH_TXSTARTED_EN_ENABLED                   (0x1U<<31U)
 
@@ -240,6 +262,7 @@ typedef struct {
 #define TWIM_PUBLISH_LASTRX_EN                              (0x1U<<31U)
 #define TWIM_PUBLISH_LASTRX_CHIDX                           (0xFFU<<0U)
 #define TWIM_PUBLISH_LASTRX_CHIDX_0                         (0x1U<<0U)
+
 #define TWIM_PUBLISH_LASTRX_EN_DISABLED                     (0x0U<<31U)
 #define TWIM_PUBLISH_LASTRX_EN_ENABLED                      (0x1U<<31U)
 
@@ -248,6 +271,7 @@ typedef struct {
 #define TWIM_PUBLISH_LASTTX_EN                              (0x1U<<31U)
 #define TWIM_PUBLISH_LASTTX_CHIDX                           (0xFFU<<0U)
 #define TWIM_PUBLISH_LASTTX_CHIDX_0                         (0x1U<<0U)
+
 #define TWIM_PUBLISH_LASTTX_EN_DISABLED                     (0x0U<<31U)
 #define TWIM_PUBLISH_LASTTX_EN_ENABLED                      (0x1U<<31U)
 
@@ -258,6 +282,7 @@ typedef struct {
 #define TWIM_SHORTS_LASTTX_STOP                             (0x1U<<9U)
 #define TWIM_SHORTS_LASTTX_SUSPEND                          (0x1U<<8U)
 #define TWIM_SHORTS_LASTTX_STARTRX                          (0x1U<<7U)
+
 #define TWIM_SHORTS_LASTRX_STOP_DISABLED                    (0x0U<<12U)
 #define TWIM_SHORTS_LASTRX_STOP_ENABLED                     (0x1U<<12U)
 #define TWIM_SHORTS_LASTRX_STARTTX_DISABLED                 (0x0U<<10U)
@@ -278,6 +303,7 @@ typedef struct {
 #define TWIM_INTEN_SUSPENDED                                (0x1U<<18U)
 #define TWIM_INTEN_ERROR                                    (0x1U<<9U)
 #define TWIM_INTEN_STOPPED                                  (0x1U<<1U)
+
 #define TWIM_INTEN_LASTTX_DISABLED                          (0x0U<<24U)
 #define TWIM_INTEN_LASTTX_ENABLED                           (0x1U<<24U)
 #define TWIM_INTEN_LASTRX_DISABLED                          (0x0U<<23U)
@@ -302,6 +328,7 @@ typedef struct {
 #define TWIM_INTENSET_SUSPENDED                             (0x1U<<18U)
 #define TWIM_INTENSET_ERROR                                 (0x1U<<9U)
 #define TWIM_INTENSET_STOPPED                               (0x1U<<1U)
+
 #define TWIM_INTENSET_LASTTX_DISABLED                       (0x0U<<24U)
 #define TWIM_INTENSET_LASTTX_ENABLED                        (0x1U<<24U)
 #define TWIM_INTENSET_LASTTX_SET                            (0x1U<<24U)
@@ -333,6 +360,7 @@ typedef struct {
 #define TWIM_INTENCLR_SUSPENDED                             (0x1U<<18U)
 #define TWIM_INTENCLR_ERROR                                 (0x1U<<9U)
 #define TWIM_INTENCLR_STOPPED                               (0x1U<<1U)
+
 #define TWIM_INTENCLR_LASTTX_DISABLED                       (0x0U<<24U)
 #define TWIM_INTENCLR_LASTTX_ENABLED                        (0x1U<<24U)
 #define TWIM_INTENCLR_LASTTX_CLEAR                          (0x1U<<24U)
@@ -360,6 +388,7 @@ typedef struct {
 #define TWIM_ERRORSRC_DNACK                                 (0x1U<<2U)
 #define TWIM_ERRORSRC_ANACK                                 (0x1U<<1U)
 #define TWIM_ERRORSRC_OVERRUN                               (0x1U<<0U)
+
 #define TWIM_ERRORSRC_DNACK_NOTRECEIVED                     (0x0U<<2U)
 #define TWIM_ERRORSRC_DNACK_RECEIVED                        (0x1U<<2U)
 #define TWIM_ERRORSRC_ANACK_NOTRECEIVED                     (0x0U<<1U)
@@ -371,6 +400,7 @@ typedef struct {
 
 #define TWIM_ENABLE_ENABLE                                  (0xFU<<0U)
 #define TWIM_ENABLE_ENABLE_0                                (0x1U<<0U)
+
 #define TWIM_ENABLE_ENABLE_DISABLED                         (0x0U<<0U)
 #define TWIM_ENABLE_ENABLE_ENABLED                          (0x6U<<0U)
 
@@ -380,6 +410,7 @@ typedef struct {
 #define TWIM_PSEL_SCL_PORT                                  (0x1U<<5U)
 #define TWIM_PSEL_SCL_PIN                                   (0x1FU<<0U)
 #define TWIM_PSEL_SCL_PIN_0                                 (0x1U<<0U)
+
 #define TWIM_PSEL_SCL_CONNECT_DISCONNECTED                  (0x1U<<31U)
 #define TWIM_PSEL_SCL_CONNECT_CONNECTED                     (0x0U<<31U)
 
@@ -389,6 +420,7 @@ typedef struct {
 #define TWIM_PSEL_SDA_PORT                                  (0x1U<<5U)
 #define TWIM_PSEL_SDA_PIN                                   (0x1FU<<0U)
 #define TWIM_PSEL_SDA_PIN_0                                 (0x1U<<0U)
+
 #define TWIM_PSEL_SDA_CONNECT_DISCONNECTED                  (0x1U<<31U)
 #define TWIM_PSEL_SDA_CONNECT_CONNECTED                     (0x0U<<31U)
 
@@ -396,6 +428,7 @@ typedef struct {
 
 #define TWIM_FREQUENCY_FREQUENCY                            (0xFFFFFFFFU<<0U)
 #define TWIM_FREQUENCY_FREQUENCY_0                          (0x1U<<0U)
+
 #define TWIM_FREQUENCY_FREQUENCY_K100                       (0x1980000U<<0U)
 #define TWIM_FREQUENCY_FREQUENCY_K250                       (0x4000000U<<0U)
 #define TWIM_FREQUENCY_FREQUENCY_K400                       (0x6400000U<<0U)
@@ -420,6 +453,7 @@ typedef struct {
 
 #define TWIM_RXD_LIST_LIST                                  (0x7U<<0U)
 #define TWIM_RXD_LIST_LIST_0                                (0x1U<<0U)
+
 #define TWIM_RXD_LIST_LIST_DISABLED                         (0x0U<<0U)
 #define TWIM_RXD_LIST_LIST_ARRAYLIST                        (0x1U<<0U)
 
@@ -442,6 +476,7 @@ typedef struct {
 
 #define TWIM_TXD_LIST_LIST                                  (0x7U<<0U)
 #define TWIM_TXD_LIST_LIST_0                                (0x1U<<0U)
+
 #define TWIM_TXD_LIST_LIST_DISABLED                         (0x0U<<0U)
 #define TWIM_TXD_LIST_LIST_ARRAYLIST                        (0x1U<<0U)
 

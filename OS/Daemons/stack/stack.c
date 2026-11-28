@@ -44,15 +44,24 @@ STRG_LOC_CONST(aStrHelp[])        = "stack deamon\n"
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 
 MODULE(
-    Stack,                          // Module name (the first letter has to be upper case)
-    KID_FAM_DAEMONS,                // Family (defined in the module.h)
-    KNUM_STACK,                     // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    prgm,                           // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    KEXECUTION_CORE                 // Execution cores
+    // Module name (the first letter has to be upper case)
+    Stack,
+    // Family (defined in the module.h)
+    KID_FAM_DAEMONS,
+    // Module identifier (defined in the module.h)
+    KNUM_STACK,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    KEXECUTION_CORE
 );
 
 // Daemon specific
@@ -82,18 +91,32 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
     VAR_DECLARED_ALIGN(static uintptr_t vStack[KNB_CORES][KKERN_SZ_STACK_MM], KSTACK_ALIGNMENT);
 
     DAEMON_PRIVILEGED(
-        core,                               // Core
-        specification,                      // Specifications (just use specification_x)
-        aStrText,                           // Info string (nullptr if anonymous)
-        vStack,                             // Stack location
-        KKERN_SZ_STACK_MM,                  // KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
-        local_process,                      // Code of the process
-        aStrIden,                           // Identifier (nullptr if anonymous)
-        KSYST,                              // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
-        KKERN_PRIORITY_LOW_01               // KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14. KKERN_PRIORITY_LOW_15 is reserved for the idle process
+        // Core
+        core,
+        // Specifications (just use specification_x)
+        specification,
+        // Info string (nullptr if anonymous)
+        aStrText,
+        // Stack location
+        vStack,
+        /* KKERN_SZ_STACK_xx Stack size (number of words (machine size).
+           _XL Extra large, _LL Large, _MM Medium, _SS Small) */
+        KKERN_SZ_STACK_MM,
+        // Code of the process
+        local_process,
+        // Identifier (nullptr if anonymous)
+        aStrIden,
+        // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
+        KSYST,
+        /* KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14.
+           KKERN_PRIORITY_LOW_15 is reserved for the idle process */
+        KKERN_PRIORITY_LOW_01
     );
 
-    if (kern_createProcess(&specification, nullptr, &process) != KERR_KERN_NOERR) { LOG(KFATAL_SYSTEM, "stack: create proc"); exit(EXIT_OS_PANIC); }
+    if (kern_createProcess(&specification, nullptr, &process) != KERR_KERN_NOERR) {
+        LOG(KFATAL_SYSTEM, "stack: create proc");
+        exit(EXIT_OS_PANIC);
+    }
 
     LOG(KINFO_SYSTEM, "stack: daemon stack launched");
     return EXIT_OS_SUCCESS_CLI;
@@ -140,7 +163,9 @@ static void local_process([[maybe_unused]] const void *argument) {
 
                 #if (KDAEMONS_ALERT_STACK_INT_S == true)
                 if (j < KKERN_CRITICAL_SZ_STACK) {
-                    dprint(KSYST, "!!! Caution, process %"PRIu32" has a critical free stack room of %"PRIu32" bytes\n", i, (j * 4));
+                    dprint(KSYST,
+                           "!!! Caution, process %"PRIu32" has a critical free stack room of %"PRIu32" bytes\n",
+                           i, (j * 4));
                 }
                 #endif
             }

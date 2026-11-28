@@ -60,15 +60,24 @@ STRG_LOC_CONST(aStrHelp[])        = "crt0_r_mc\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    Crt0_r_mc,                      // Module name (the first letter has to be upper case)
-    KID_FAM_STARTUPS,               // Family (defined in the module.h)
-    KNUM_CRT0,                      // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    nullptr,                        // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                               // Execution cores
+    // Module name (the first letter has to be upper case)
+    Crt0_r_mc,
+    // Family (defined in the module.h)
+    KID_FAM_STARTUPS,
+    // Module identifier (defined in the module.h)
+    KNUM_CRT0,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Runtime specific
@@ -78,6 +87,7 @@ uint32_t    vCrt0_randomSeed;
 
 // For the stack guard, only 32 and 64-bit machines are considered
 
+// NOLINTNEXTLINE(bugprone-reserved-identifier)
 extern  uintptr_t   __stack_chk_guard;
 
 #if (UINTPTR_MAX == 0xFFFFFFFFU)
@@ -169,8 +179,11 @@ void    crt0(void) {
  *   LDFLAGS += -Wl,--wrap=__stack_chk_fail
  *
  */
+// Linker wrapper for the compiler stack protector ABI symbol
+// Linker wrap mechanism requires external linkage
 [[noreturn]]
-void    __wrap___stack_chk_fail(void) {  // NOLINT(misc-use-internal-linkage): linker wrap mechanism requires external linkage
+// NOLINTNEXTLINE(misc-use-internal-linkage, bugprone-reserved-identifier)
+void    __wrap___stack_chk_fail(void) {
 
     uint32_t    core;
 
@@ -336,4 +349,3 @@ static  void    local_panicGeneral(void) {
 
     cmns_send(KSYST, "\nPanic: system stopped!\n");
 }
-

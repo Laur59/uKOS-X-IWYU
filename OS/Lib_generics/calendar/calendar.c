@@ -7,7 +7,7 @@
 
 #include "calendar.h"
 
-#include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
@@ -36,15 +36,24 @@ STRG_LOC_CONST(aStrHelp[])        = "calendar manager\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    Calendar,                       // Module name (the first letter has to be upper case)
-    KID_FAM_GENERICS,               // Family (defined in the module.h)
-    KNUM_CALENDAR,                  // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    nullptr,                        // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                               // Execution cores
+    // Module name (the first letter has to be upper case)
+    Calendar,
+    // Family (defined in the module.h)
+    KID_FAM_GENERICS,
+    // Module identifier (defined in the module.h)
+    KNUM_CALENDAR,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Library specific
@@ -79,7 +88,7 @@ static  uint64_t    vOldTickCount[KNB_CORES] =  MCSET(0U);
 // Prototypes
 
 static  int32_t local_init(void);
-static  void    local_composeTimeZone(char_t *timeZone, const char_t *utcLocation, const char_t *dstLocation);
+static  void    local_composeTimeZone(char_t *timeZone, size_t size, const char_t *utcLocation, const char_t *dstLocation);
 
 #if (KCALENDAR_WITH_HW_RTC_S == true)
 static  void    model_rtc_readUnixTime(uint64_t *unixTime);
@@ -112,13 +121,13 @@ int32_t calendar_setUTCLocation(const char_t *utcLocation) {
     status = local_init();
     if (status != KERR_CALENDAR_NOERR) { PRIVILEGE_RESTORE; return status; }
 
-    strcpy(&calendar_tzUTCShift[core][0], &utcLocation[0]);
+    (void)snprintf(&calendar_tzUTCShift[core][0], sizeof(calendar_tzUTCShift[core]), "%s", &utcLocation[0]);
     calendar_tzUTCShift[core][3] = (calendar_tzUTCShift[core][3] == '-') ? '+' : '-';
 
 //  calendar_tzTimeZone[core][0] = '\0';
 
     memset(&calendar_tzTimeZone[core][0], '\0', KSZ_TZ_TIME_ZONE);
-    local_composeTimeZone(&calendar_tzTimeZone[core][0], &calendar_tzUTCShift[core][0], &calendar_tzDSTSpec[core][0]);
+    local_composeTimeZone(&calendar_tzTimeZone[core][0], KSZ_TZ_TIME_ZONE, &calendar_tzUTCShift[core][0], &calendar_tzDSTSpec[core][0]);
 
     setenv("TZ", &calendar_tzTimeZone[core][0], 1U);
     tzset();
@@ -242,7 +251,10 @@ static  int32_t local_init(void) {
         calendar_tzDSTSpec[core][KSZ_TZ_DST_SPEC - 1] = '\0';
 
         memset(&calendar_tzTimeZone[core][0], '\0', KSZ_TZ_TIME_ZONE);
-        local_composeTimeZone(&calendar_tzTimeZone[core][0], &calendar_tzUTCShift[core][0], &calendar_tzDSTSpec[core][0]);
+        local_composeTimeZone(&calendar_tzTimeZone[core][0],
+                              KSZ_TZ_TIME_ZONE,
+                              &calendar_tzUTCShift[core][0],
+                              &calendar_tzDSTSpec[core][0]);
 
 // Set the environment
 
@@ -270,10 +282,9 @@ static  int32_t local_init(void) {
  *                         dstLocation = CEST,M3.5.0/2,M10.5.0/2
  *
  */
-static  void    local_composeTimeZone(char_t *timeZone, const char_t *utcLocation, const char_t *dstLocation) {
+static  void    local_composeTimeZone(char_t *timeZone, size_t size, const char_t *utcLocation, const char_t *dstLocation) {
 
-    strcat(&timeZone[0], &utcLocation[0]);
-    strcat(&timeZone[0], &dstLocation[0]);
+    (void)snprintf(&timeZone[0], size, "%s%s", &utcLocation[0], &dstLocation[0]);
 }
 
 #if (KCALENDAR_WITH_HW_RTC_S == true)

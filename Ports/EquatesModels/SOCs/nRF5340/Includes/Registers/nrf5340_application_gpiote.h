@@ -51,16 +51,19 @@ typedef struct {
 // TASKS_OUT Configuration
 
 #define GPIOTE_TASKS_OUT_TASKS_OUT                  (0x1U<<0U)
+
 #define GPIOTE_TASKS_OUT_TASKS_OUT_TRIGGER          (0x1U<<0U)
 
 // TASKS_SET Configuration
 
 #define GPIOTE_TASKS_SET_TASKS_SET                  (0x1U<<0U)
+
 #define GPIOTE_TASKS_SET_TASKS_SET_TRIGGER          (0x1U<<0U)
 
 // TASKS_CLR Configuration
 
 #define GPIOTE_TASKS_CLR_TASKS_CLR                  (0x1U<<0U)
+
 #define GPIOTE_TASKS_CLR_TASKS_CLR_TRIGGER          (0x1U<<0U)
 
 // SUBSCRIBE_OUT Configuration
@@ -68,6 +71,7 @@ typedef struct {
 #define GPIOTE_SUBSCRIBE_OUT_EN                     (0x1U<<31U)
 #define GPIOTE_SUBSCRIBE_OUT_CHIDX                  (0xFFU<<0U)
 #define GPIOTE_SUBSCRIBE_OUT_CHIDX_0                (0x1U<<0U)
+
 #define GPIOTE_SUBSCRIBE_OUT_EN_DISABLED            (0x0U<<31U)
 #define GPIOTE_SUBSCRIBE_OUT_EN_ENABLED             (0x1U<<31U)
 
@@ -76,6 +80,7 @@ typedef struct {
 #define GPIOTE_SUBSCRIBE_SET_EN                     (0x1U<<31U)
 #define GPIOTE_SUBSCRIBE_SET_CHIDX                  (0xFFU<<0U)
 #define GPIOTE_SUBSCRIBE_SET_CHIDX_0                (0x1U<<0U)
+
 #define GPIOTE_SUBSCRIBE_SET_EN_DISABLED            (0x0U<<31U)
 #define GPIOTE_SUBSCRIBE_SET_EN_ENABLED             (0x1U<<31U)
 
@@ -84,18 +89,21 @@ typedef struct {
 #define GPIOTE_SUBSCRIBE_CLR_EN                     (0x1U<<31U)
 #define GPIOTE_SUBSCRIBE_CLR_CHIDX                  (0xFFU<<0U)
 #define GPIOTE_SUBSCRIBE_CLR_CHIDX_0                (0x1U<<0U)
+
 #define GPIOTE_SUBSCRIBE_CLR_EN_DISABLED            (0x0U<<31U)
 #define GPIOTE_SUBSCRIBE_CLR_EN_ENABLED             (0x1U<<31U)
 
 // EVENTS_IN Configuration
 
 #define GPIOTE_EVENTS_IN_EVENTS_IN                  (0x1U<<0U)
+
 #define GPIOTE_EVENTS_IN_EVENTS_IN_NOTGENERATED     (0x0U<<0U)
 #define GPIOTE_EVENTS_IN_EVENTS_IN_GENERATED        (0x1U<<0U)
 
 // EVENTS_PORT Configuration
 
 #define GPIOTE_EVENTS_PORT_EVENTS_PORT              (0x1U<<0U)
+
 #define GPIOTE_EVENTS_PORT_EVENTS_PORT_NOTGENERATED (0x0U<<0U)
 #define GPIOTE_EVENTS_PORT_EVENTS_PORT_GENERATED    (0x1U<<0U)
 
@@ -104,6 +112,7 @@ typedef struct {
 #define GPIOTE_PUBLISH_IN_EN                        (0x1U<<31U)
 #define GPIOTE_PUBLISH_IN_CHIDX                     (0xFFU<<0U)
 #define GPIOTE_PUBLISH_IN_CHIDX_0                   (0x1U<<0U)
+
 #define GPIOTE_PUBLISH_IN_EN_DISABLED               (0x0U<<31U)
 #define GPIOTE_PUBLISH_IN_EN_ENABLED                (0x1U<<31U)
 
@@ -112,6 +121,7 @@ typedef struct {
 #define GPIOTE_PUBLISH_PORT_EN                      (0x1U<<31U)
 #define GPIOTE_PUBLISH_PORT_CHIDX                   (0xFFU<<0U)
 #define GPIOTE_PUBLISH_PORT_CHIDX_0                 (0x1U<<0U)
+
 #define GPIOTE_PUBLISH_PORT_EN_DISABLED             (0x0U<<31U)
 #define GPIOTE_PUBLISH_PORT_EN_ENABLED              (0x1U<<31U)
 
@@ -126,6 +136,7 @@ typedef struct {
 #define GPIOTE_INTENSET_IN2                         (0x1U<<2U)
 #define GPIOTE_INTENSET_IN1                         (0x1U<<1U)
 #define GPIOTE_INTENSET_IN0                         (0x1U<<0U)
+
 #define GPIOTE_INTENSET_PORT_DISABLED               (0x0U<<31U)
 #define GPIOTE_INTENSET_PORT_ENABLED                (0x1U<<31U)
 #define GPIOTE_INTENSET_PORT_SET                    (0x1U<<31U)
@@ -165,6 +176,7 @@ typedef struct {
 #define GPIOTE_INTENCLR_IN2                         (0x1U<<2U)
 #define GPIOTE_INTENCLR_IN1                         (0x1U<<1U)
 #define GPIOTE_INTENCLR_IN0                         (0x1U<<0U)
+
 #define GPIOTE_INTENCLR_PORT_DISABLED               (0x0U<<31U)
 #define GPIOTE_INTENCLR_PORT_ENABLED                (0x1U<<31U)
 #define GPIOTE_INTENCLR_PORT_CLEAR                  (0x1U<<31U)
@@ -196,6 +208,7 @@ typedef struct {
 // LATENCY Configuration
 
 #define GPIOTE_LATENCY_LATENCY                      (0x1U<<0U)
+
 #define GPIOTE_LATENCY_LATENCY_LOWPOWER             (0x0U<<0U)
 #define GPIOTE_LATENCY_LATENCY_LOWLATENCY           (0x1U<<0U)
 
@@ -209,6 +222,7 @@ typedef struct {
 #define GPIOTE_CONFIG_PSEL_0                        (0x1U<<8U)
 #define GPIOTE_CONFIG_MODE                          (0x3U<<0U)
 #define GPIOTE_CONFIG_MODE_0                        (0x1U<<0U)
+
 #define GPIOTE_CONFIG_OUTINIT_LOW                   (0x0U<<20U)
 #define GPIOTE_CONFIG_OUTINIT_HIGH                  (0x1U<<20U)
 #define GPIOTE_CONFIG_POLARITY_NONE                 (0x0U<<16U)

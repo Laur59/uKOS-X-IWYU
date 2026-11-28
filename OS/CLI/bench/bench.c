@@ -41,15 +41,24 @@ STRG_LOC_CONST(aStrHelp[])        = "The CPU cores benches\n"
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 
 MODULE(
-    Bench,                                      // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_BENCH,                                 // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Bench,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_BENCH,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -60,12 +69,9 @@ MODULE(
  *
  */
 static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]) {
-    static  bool    (* const aBench[])(void) = { bench_00, bench_01, bench_02, bench_03, bench_04, bench_05 };
-
     int32_t     status = EXIT_OS_SUCCESS_CLI;
     priority_t  priority;
     proc_t      *process;
-    uint32_t    i;
 
     PRIVILEGE_ELEVATE;
 
@@ -77,13 +83,16 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
     kern_getPriority(process, &priority);
     kern_setPriority(process, KKERN_PRIORITY_HIGH_01);
 
-    for (i = 0U; i < (sizeof(aBench) / sizeof(aBench[0])); i++) {
-        if (!aBench[i]()) {
-            (void)dprintf(KSYST, "Not enough memory.\n");
+    if (!bench_00() ||
+        !bench_01() ||
+        !bench_02() ||
+        !bench_03() ||
+        !bench_04() ||
+        !bench_05()) {
             status = EXIT_OS_FAILURE;
-            break;
-        }
     }
+
+    if (status != EXIT_OS_SUCCESS_CLI) { (void)dprintf(KSYST, "Not enough memory.\n"); }
 
 // Give the console back with its original priority and privilege, whatever happened
 

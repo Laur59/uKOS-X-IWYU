@@ -37,15 +37,24 @@ STRG_LOC_CONST(aStrHelp[])        = "random manager\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    Random,                         // Module name (the first letter has to be upper case)
-    KID_FAM_CRYPTOGRAPHICS,         // Family (defined in the module.h)
-    KNUM_RANDOM,                    // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    nullptr,                        // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                               // Execution cores
+    // Module name (the first letter has to be upper case)
+    Random,
+    // Family (defined in the module.h)
+    KID_FAM_CRYPTOGRAPHICS,
+    // Module identifier (defined in the module.h)
+    KNUM_RANDOM,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Library specific
@@ -128,7 +137,10 @@ static  void    local_init(void) {
     if (!vInit[core]) {
         vInit[core] = true;
 
-        if (kern_createMutex(aStrIdSRandom, &vMutex_Reserve_Random[core]) != KERR_KERN_NOERR) { LOG(KFATAL_MANAGER, "rand: create mutx"); exit(EXIT_OS_PANIC); }
+        if (kern_createMutex(aStrIdSRandom, &vMutex_Reserve_Random[core]) != KERR_KERN_NOERR) {
+            LOG(KFATAL_MANAGER, "rand: create mutx");
+            exit(EXIT_OS_PANIC);
+        }
 
         model_random_soft_init();
         model_random_hard_init();

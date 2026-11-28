@@ -60,6 +60,7 @@ typedef struct {
 #define PWR_CR1_RRSTP               (0x1U<<4U)
 #define PWR_CR1_LPMS                (0x7U<<0U)
 #define PWR_CR1_LPMS_0              (0x1U<<0U)
+
 #define PWR_CR1_VOS_B_0X0           (0x0U<<9U)
 #define PWR_CR1_VOS_B_0X1           (0x1U<<9U)
 #define PWR_CR1_VOS_B_0X2           (0x2U<<9U)
@@ -84,6 +85,7 @@ typedef struct {
 #define PWR_CR2_PLS                 (0x7U<<1U)
 #define PWR_CR2_PLS_0               (0x1U<<1U)
 #define PWR_CR2_PVDE                (0x1U<<0U)
+
 #define PWR_CR2_USV_B_0X0           (0x0U<<10U)
 #define PWR_CR2_USV_B_0X1           (0x1U<<10U)
 #define PWR_CR2_IOSV_B_0X0          (0x0U<<9U)
@@ -120,6 +122,7 @@ typedef struct {
 #define PWR_CR3_EWUP3               (0x1U<<2U)
 #define PWR_CR3_EWUP2               (0x1U<<1U)
 #define PWR_CR3_EWUP1               (0x1U<<0U)
+
 #define PWR_CR3_EIWUL_B_0X0         (0x0U<<15U)
 #define PWR_CR3_EIWUL_B_0X1         (0x1U<<15U)
 #define PWR_CR3_DSIPDEN_B_0X1       (0x1U<<12U)
@@ -138,6 +141,7 @@ typedef struct {
 #define PWR_CR4_WP3                 (0x1U<<2U)
 #define PWR_CR4_WP2                 (0x1U<<1U)
 #define PWR_CR4_WP1                 (0x1U<<0U)
+
 #define PWR_CR4_EXT_SMPS_ON_B_0X0   (0x0U<<13U)
 #define PWR_CR4_EXT_SMPS_ON_B_0X1   (0x1U<<13U)
 #define PWR_CR4_VBRS_B_0X0          (0x0U<<9U)
@@ -165,6 +169,7 @@ typedef struct {
 #define PWR_SR1_WUF3                (0x1U<<2U)
 #define PWR_SR1_WUF2                (0x1U<<1U)
 #define PWR_SR1_WUF1                (0x1U<<0U)
+
 #define PWR_SR1_EXT_SMPS_RDY_B_0X0  (0x0U<<13U)
 #define PWR_SR1_EXT_SMPS_RDY_B_0X1  (0x1U<<13U)
 #define PWR_SR1_SBF_B_0X0           (0x0U<<8U)
@@ -180,6 +185,7 @@ typedef struct {
 #define PWR_SR2_VOSF                (0x1U<<10U)
 #define PWR_SR2_REGLPF              (0x1U<<9U)
 #define PWR_SR2_REGLPS              (0x1U<<8U)
+
 #define PWR_SR2_PVMO4_B_0X0         (0x0U<<15U)
 #define PWR_SR2_PVMO4_B_0X1         (0x1U<<15U)
 #define PWR_SR2_PVMO3_B_0X0         (0x0U<<14U)
@@ -520,5 +526,6 @@ typedef struct {
 // CR5 Configuration
 
 #define PWR_CR5_R1MODE              (0x1U<<8U)
+
 #define PWR_CR5_R1MODE_B_0X0        (0x0U<<8U)
 #define PWR_CR5_R1MODE_B_0X1        (0x1U<<8U)

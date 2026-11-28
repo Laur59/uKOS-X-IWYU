@@ -43,7 +43,7 @@ static inline void h3irq_EnableIRQ(uint32_t irq) {
     uint32_t old;
 
     __asm volatile ("csrrw %0, 0xBE0, %1" : "=r"(old) : "r"(window));
-    __asm volatile ("csrw  0xBE0,    %0"  :: "r"((old & 0xFFFF0000U) | (1u<<bit) | window));
+    __asm volatile ("csrw  0xBE0,    %0"  :: "r"((old & 0xFFFF0000U) | (1U<<bit) | window));
 }
 
 // h3irq_DisableIRQ

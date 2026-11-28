@@ -46,15 +46,24 @@ STRG_LOC_CONST(aStrHelp[])        = "memo manager\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    Memo,                           // Module name (the first letter has to be upper case)
-    KID_FAM_GENERICS,               // Family (defined in the module.h)
-    KNUM_MEMO,                      // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    nullptr,                        // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                               // Execution cores
+    // Module name (the first letter has to be upper case)
+    Memo,
+    // Family (defined in the module.h)
+    KID_FAM_GENERICS,
+    // Module identifier (defined in the module.h)
+    KNUM_MEMO,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Library specific
@@ -146,7 +155,7 @@ void    *memo_malloc(memoAlignement_t memoAlignement, uint32_t size, const char_
 
     nbBlocks = heapInfo->oNbBlocks;
     for (nb = 0U; nb < nbBlocks; nb++) {
-        if (curBlock->oMabSignature != (uint32_t)KMAB_SIGNATURE) {
+        if (curBlock->oMabSignature != KMAB_SIGNATURE) {
             LOG(KFATAL_MANAGER, "memo: malloc broken");
             exit(EXIT_OS_PANIC_MALLOC_BROKEN);
         }
@@ -155,18 +164,18 @@ void    *memo_malloc(memoAlignement_t memoAlignement, uint32_t size, const char_
 
 // The newBlock has to be aligned with the demanded one
 
-            startNewBlock          = (uintptr_t)curBlock + (uintptr_t)sizeof(memoMab_t) + (uintptr_t)curBlock->oSzAllocated;
-            paddedStartNewBlock    = (startNewBlock + (uintptr_t)pad) & (~(uintptr_t)pad);
-            deltaNewBlock          = paddedStartNewBlock - startNewBlock;
+            startNewBlock = (uintptr_t)curBlock + (uintptr_t)sizeof(memoMab_t) + (uintptr_t)curBlock->oSzAllocated;
+            paddedStartNewBlock = (startNewBlock + (uintptr_t)pad) & (~(uintptr_t)pad);
+            deltaNewBlock = paddedStartNewBlock - startNewBlock;
 
-            newBlock               = (memoMab_t *)paddedStartNewBlock;
-            available              = (uint32_t)(curBlock->oSzAvailable - (uint32_t)deltaNewBlock - sizeof(memoMab_t) - wkSize);
+            newBlock = (memoMab_t *)paddedStartNewBlock;
+            available = (uint32_t)(curBlock->oSzAvailable - (uint32_t)deltaNewBlock - sizeof(memoMab_t) - wkSize);
             curBlock->oSzAvailable = (uint32_t)deltaNewBlock;
 
-            newBlock->oProcess     = vKern_runProc[core];
+            newBlock->oProcess = vKern_runProc[core];
             newBlock->oSzAllocated = wkSize;
             newBlock->oSzAvailable = available;
-            newBlock->oPadBlock    = (uint32_t)deltaNewBlock;
+            newBlock->oPadBlock = (uint32_t)deltaNewBlock;
 
 // Cross link (current <--> new)
 // Adjust the number of blocks and the available memory
@@ -176,17 +185,18 @@ void    *memo_malloc(memoAlignement_t memoAlignement, uint32_t size, const char_
             newBlock->oPtrPreBlock  =  curBlock;
             nexBlock                =  curBlock->oPtrNexBlock;
             curBlock->oPtrNexBlock  =  newBlock;
-
-            newBlock->oMabSignature =  (uint32_t)KMAB_SIGNATURE;
+            newBlock->oMabSignature =  KMAB_SIGNATURE;
             newBlock->oIdentifier   =  identifier;
 
             if (nexBlock != nullptr) { nexBlock->oPtrPreBlock = newBlock; newBlock->oPtrNexBlock = nexBlock; }
             else                  {                                       newBlock->oPtrNexBlock = nullptr;  }
 
             heapInfo->oNbBlocks++;
-            heapInfo->oNbMaxBlocks  =  (heapInfo->oNbBlocks > heapInfo->oNbMaxBlocks) ? heapInfo->oNbBlocks : heapInfo->oNbMaxBlocks;
+            heapInfo->oNbMaxBlocks  =  (heapInfo->oNbBlocks > heapInfo->oNbMaxBlocks) ?
+                                       heapInfo->oNbBlocks : heapInfo->oNbMaxBlocks;
             heapInfo->oUsdMemory    += (uint32_t)(sizeof(memoMab_t) + (deltaNewBlock + wkSize));
-            heapInfo->oUsdMaxMemory =  (heapInfo->oUsdMemory > heapInfo->oUsdMaxMemory) ? heapInfo->oUsdMemory : heapInfo->oUsdMaxMemory;
+            heapInfo->oUsdMaxMemory =  (heapInfo->oUsdMemory > heapInfo->oUsdMaxMemory) ?
+                                       heapInfo->oUsdMemory : heapInfo->oUsdMaxMemory;
 
             address = ((void *)((uintptr_t)newBlock + (uintptr_t)sizeof(memoMab_t)));
 
@@ -301,7 +311,7 @@ int32_t memo_readBlocInfo(const void *address, memoMallocInf_t *allocInfo) {
 
     curBlock = (const memoMab_t *)((uintptr_t)address - (uintptr_t)sizeof(memoMab_t));
 
-    if (curBlock->oMabSignature != (uint32_t)KMAB_SIGNATURE) {
+    if (curBlock->oMabSignature != KMAB_SIGNATURE) {
         SPIN_UNLOCK(vMemo);
 
         PRIVILEGE_RESTORE;
@@ -330,7 +340,9 @@ int32_t memo_readBlocInfo(const void *address, memoMallocInf_t *allocInfo) {
  * \param[in]   *address    Ptr on the address bloc to release
  *
  */
-void    memo_free(void *address) {  // NOLINT(misc-no-recursion): intentional bounded recursion for delayed-free mechanism (max depth: 2)
+// Intentional bounded recursion for delayed-free mechanism (max depth: 2)
+// NOLINTNEXTLINE(misc-no-recursion)
+void    memo_free(void *address) {
     memoMab_t           *preBlock, *curBlock, *nexBlock;
     uintptr_t           *stHeap;
     uint32_t            core, released;
@@ -363,7 +375,7 @@ void    memo_free(void *address) {  // NOLINT(misc-no-recursion): intentional bo
 
     kern_lockMutex(vMutex[core], KWAIT_INFINITY);
 
-    if (curBlock->oMabSignature != (uint32_t)KMAB_SIGNATURE) {
+    if (curBlock->oMabSignature != KMAB_SIGNATURE) {
         kern_unlockMutex(vMutex[core]);
         SPIN_UNLOCK(vMemo);
 
@@ -442,7 +454,9 @@ void    memo_delayedFree(void *address) {
  *   has to be called at least once
  *
  */
-static  void    local_init(void) {  // NOLINT(misc-no-recursion): intentional bounded recursion for delayed-free mechanism (max depth: 2)
+// Intentional bounded recursion for delayed-free mechanism (max depth: 2)
+// NOLINTNEXTLINE(misc-no-recursion)
+static  void    local_init(void) {
             memoMab_t   *curBlock;
             uint32_t    core;
             uintptr_t   lnHeap;
@@ -455,7 +469,10 @@ static  void    local_init(void) {  // NOLINT(misc-no-recursion): intentional bo
     if (!vInit[core]) {
         vInit[core] = true;
 
-        if (kern_createMutex(aStrIdSe, &vMutex[core]) != KERR_KERN_NOERR) { LOG(KFATAL_MANAGER, "memo: create mutx"); exit(EXIT_OS_PANIC); }
+        if (kern_createMutex(aStrIdSe, &vMutex[core]) != KERR_KERN_NOERR) {
+            LOG(KFATAL_MANAGER, "memo: create mutx");
+            exit(EXIT_OS_PANIC);
+        }
 
 // Initialise the first empty bloc for each memory heap
 
@@ -465,7 +482,7 @@ static  void    local_init(void) {  // NOLINT(misc-no-recursion): intentional bo
 
             curBlock->oIdentifier   =  nullptr;
             curBlock->oProcess      =  nullptr;
-            curBlock->oMabSignature =  (uint32_t)KMAB_SIGNATURE;
+            curBlock->oMabSignature =  KMAB_SIGNATURE;
             curBlock->oSzAllocated  =  0U;
             curBlock->oSzAvailable  =  (uint32_t)(lnHeap - sizeof(memoMab_t));
             curBlock->oPtrPreBlock  =  nullptr;

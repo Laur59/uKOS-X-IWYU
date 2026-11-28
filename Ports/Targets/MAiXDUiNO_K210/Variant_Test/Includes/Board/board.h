@@ -12,8 +12,8 @@
 #define MAiXDUiNO_K210_S
 #endif
 
-// GPIOHS settings
-// ---------------
+// GPIO settings
+// -------------
 
 #define LED_GREEN_OFF       (gpiohs->output_val.u32[0] |=            (1U<<BLED_0))  //
 #define LED_GREEN_ON        (gpiohs->output_val.u32[0] &= (uint32_t)~(1U<<BLED_0))  //

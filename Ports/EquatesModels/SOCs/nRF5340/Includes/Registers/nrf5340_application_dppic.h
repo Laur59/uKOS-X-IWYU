@@ -59,11 +59,13 @@ typedef struct {
 // EN Configuration
 
 #define DPPIC_TASKS_CHG_EN_EN                   (0x1U<<0U)
+
 #define DPPIC_TASKS_CHG_EN_EN_TRIGGER           (0x1U<<0U)
 
 // DIS Configuration
 
 #define DPPIC_TASKS_CHG_DIS_DIS                 (0x1U<<0U)
+
 #define DPPIC_TASKS_CHG_DIS_DIS_TRIGGER         (0x1U<<0U)
 
 // EN Configuration
@@ -71,6 +73,7 @@ typedef struct {
 #define DPPIC_SUBSCRIBE_CHG_EN_EN               (0x1U<<31U)
 #define DPPIC_SUBSCRIBE_CHG_EN_CHIDX            (0xFFU<<0U)
 #define DPPIC_SUBSCRIBE_CHG_EN_CHIDX_0          (0x1U<<0U)
+
 #define DPPIC_SUBSCRIBE_CHG_EN_EN_DISABLED      (0x0U<<31U)
 #define DPPIC_SUBSCRIBE_CHG_EN_EN_ENABLED       (0x1U<<31U)
 
@@ -79,6 +82,7 @@ typedef struct {
 #define DPPIC_SUBSCRIBE_CHG_DIS_EN              (0x1U<<31U)
 #define DPPIC_SUBSCRIBE_CHG_DIS_CHIDX           (0xFFU<<0U)
 #define DPPIC_SUBSCRIBE_CHG_DIS_CHIDX_0         (0x1U<<0U)
+
 #define DPPIC_SUBSCRIBE_CHG_DIS_EN_DISABLED     (0x0U<<31U)
 #define DPPIC_SUBSCRIBE_CHG_DIS_EN_ENABLED      (0x1U<<31U)
 
@@ -116,6 +120,7 @@ typedef struct {
 #define DPPIC_CHEN_CH2                          (0x1U<<2U)
 #define DPPIC_CHEN_CH1                          (0x1U<<1U)
 #define DPPIC_CHEN_CH0                          (0x1U<<0U)
+
 #define DPPIC_CHEN_CH31_DISABLED                (0x0U<<31U)
 #define DPPIC_CHEN_CH31_ENABLED                 (0x1U<<31U)
 #define DPPIC_CHEN_CH30_DISABLED                (0x0U<<30U)
@@ -215,6 +220,7 @@ typedef struct {
 #define DPPIC_CHENSET_CH2                       (0x1U<<2U)
 #define DPPIC_CHENSET_CH1                       (0x1U<<1U)
 #define DPPIC_CHENSET_CH0                       (0x1U<<0U)
+
 #define DPPIC_CHENSET_CH31_DISABLED             (0x0U<<31U)
 #define DPPIC_CHENSET_CH31_ENABLED              (0x1U<<31U)
 #define DPPIC_CHENSET_CH31_SET                  (0x1U<<31U)
@@ -346,6 +352,7 @@ typedef struct {
 #define DPPIC_CHENCLR_CH2                       (0x1U<<2U)
 #define DPPIC_CHENCLR_CH1                       (0x1U<<1U)
 #define DPPIC_CHENCLR_CH0                       (0x1U<<0U)
+
 #define DPPIC_CHENCLR_CH31_DISABLED             (0x0U<<31U)
 #define DPPIC_CHENCLR_CH31_ENABLED              (0x1U<<31U)
 #define DPPIC_CHENCLR_CH31_CLEAR                (0x1U<<31U)
@@ -477,6 +484,7 @@ typedef struct {
 #define DPPIC_CHG_CH2                           (0x1U<<2U)
 #define DPPIC_CHG_CH1                           (0x1U<<1U)
 #define DPPIC_CHG_CH0                           (0x1U<<0U)
+
 #define DPPIC_CHG_CH31_EXCLUDED                 (0x0U<<31U)
 #define DPPIC_CHG_CH31_INCLUDED                 (0x1U<<31U)
 #define DPPIC_CHG_CH30_EXCLUDED                 (0x0U<<30U)

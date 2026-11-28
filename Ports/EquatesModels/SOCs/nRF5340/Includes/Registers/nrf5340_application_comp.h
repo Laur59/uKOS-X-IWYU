@@ -63,16 +63,19 @@ typedef struct {
 // TASKS_START Configuration
 
 #define COMP_TASKS_START_TASKS_START                (0x1U<<0U)
+
 #define COMP_TASKS_START_TASKS_START_TRIGGER        (0x1U<<0U)
 
 // TASKS_STOP Configuration
 
 #define COMP_TASKS_STOP_TASKS_STOP                  (0x1U<<0U)
+
 #define COMP_TASKS_STOP_TASKS_STOP_TRIGGER          (0x1U<<0U)
 
 // TASKS_SAMPLE Configuration
 
 #define COMP_TASKS_SAMPLE_TASKS_SAMPLE              (0x1U<<0U)
+
 #define COMP_TASKS_SAMPLE_TASKS_SAMPLE_TRIGGER      (0x1U<<0U)
 
 // SUBSCRIBE_START Configuration
@@ -80,6 +83,7 @@ typedef struct {
 #define COMP_SUBSCRIBE_START_EN                     (0x1U<<31U)
 #define COMP_SUBSCRIBE_START_CHIDX                  (0xFFU<<0U)
 #define COMP_SUBSCRIBE_START_CHIDX_0                (0x1U<<0U)
+
 #define COMP_SUBSCRIBE_START_EN_DISABLED            (0x0U<<31U)
 #define COMP_SUBSCRIBE_START_EN_ENABLED             (0x1U<<31U)
 
@@ -88,6 +92,7 @@ typedef struct {
 #define COMP_SUBSCRIBE_STOP_EN                      (0x1U<<31U)
 #define COMP_SUBSCRIBE_STOP_CHIDX                   (0xFFU<<0U)
 #define COMP_SUBSCRIBE_STOP_CHIDX_0                 (0x1U<<0U)
+
 #define COMP_SUBSCRIBE_STOP_EN_DISABLED             (0x0U<<31U)
 #define COMP_SUBSCRIBE_STOP_EN_ENABLED              (0x1U<<31U)
 
@@ -96,30 +101,35 @@ typedef struct {
 #define COMP_SUBSCRIBE_SAMPLE_EN                    (0x1U<<31U)
 #define COMP_SUBSCRIBE_SAMPLE_CHIDX                 (0xFFU<<0U)
 #define COMP_SUBSCRIBE_SAMPLE_CHIDX_0               (0x1U<<0U)
+
 #define COMP_SUBSCRIBE_SAMPLE_EN_DISABLED           (0x0U<<31U)
 #define COMP_SUBSCRIBE_SAMPLE_EN_ENABLED            (0x1U<<31U)
 
 // EVENTS_READY Configuration
 
 #define COMP_EVENTS_READY_EVENTS_READY              (0x1U<<0U)
+
 #define COMP_EVENTS_READY_EVENTS_READY_NOTGENERATED (0x0U<<0U)
 #define COMP_EVENTS_READY_EVENTS_READY_GENERATED    (0x1U<<0U)
 
 // EVENTS_DOWN Configuration
 
 #define COMP_EVENTS_DOWN_EVENTS_DOWN                (0x1U<<0U)
+
 #define COMP_EVENTS_DOWN_EVENTS_DOWN_NOTGENERATED   (0x0U<<0U)
 #define COMP_EVENTS_DOWN_EVENTS_DOWN_GENERATED      (0x1U<<0U)
 
 // EVENTS_UP Configuration
 
 #define COMP_EVENTS_UP_EVENTS_UP                    (0x1U<<0U)
+
 #define COMP_EVENTS_UP_EVENTS_UP_NOTGENERATED       (0x0U<<0U)
 #define COMP_EVENTS_UP_EVENTS_UP_GENERATED          (0x1U<<0U)
 
 // EVENTS_CROSS Configuration
 
 #define COMP_EVENTS_CROSS_EVENTS_CROSS              (0x1U<<0U)
+
 #define COMP_EVENTS_CROSS_EVENTS_CROSS_NOTGENERATED (0x0U<<0U)
 #define COMP_EVENTS_CROSS_EVENTS_CROSS_GENERATED    (0x1U<<0U)
 
@@ -128,6 +138,7 @@ typedef struct {
 #define COMP_PUBLISH_READY_EN                       (0x1U<<31U)
 #define COMP_PUBLISH_READY_CHIDX                    (0xFFU<<0U)
 #define COMP_PUBLISH_READY_CHIDX_0                  (0x1U<<0U)
+
 #define COMP_PUBLISH_READY_EN_DISABLED              (0x0U<<31U)
 #define COMP_PUBLISH_READY_EN_ENABLED               (0x1U<<31U)
 
@@ -136,6 +147,7 @@ typedef struct {
 #define COMP_PUBLISH_DOWN_EN                        (0x1U<<31U)
 #define COMP_PUBLISH_DOWN_CHIDX                     (0xFFU<<0U)
 #define COMP_PUBLISH_DOWN_CHIDX_0                   (0x1U<<0U)
+
 #define COMP_PUBLISH_DOWN_EN_DISABLED               (0x0U<<31U)
 #define COMP_PUBLISH_DOWN_EN_ENABLED                (0x1U<<31U)
 
@@ -144,6 +156,7 @@ typedef struct {
 #define COMP_PUBLISH_UP_EN                          (0x1U<<31U)
 #define COMP_PUBLISH_UP_CHIDX                       (0xFFU<<0U)
 #define COMP_PUBLISH_UP_CHIDX_0                     (0x1U<<0U)
+
 #define COMP_PUBLISH_UP_EN_DISABLED                 (0x0U<<31U)
 #define COMP_PUBLISH_UP_EN_ENABLED                  (0x1U<<31U)
 
@@ -152,6 +165,7 @@ typedef struct {
 #define COMP_PUBLISH_CROSS_EN                       (0x1U<<31U)
 #define COMP_PUBLISH_CROSS_CHIDX                    (0xFFU<<0U)
 #define COMP_PUBLISH_CROSS_CHIDX_0                  (0x1U<<0U)
+
 #define COMP_PUBLISH_CROSS_EN_DISABLED              (0x0U<<31U)
 #define COMP_PUBLISH_CROSS_EN_ENABLED               (0x1U<<31U)
 
@@ -162,6 +176,7 @@ typedef struct {
 #define COMP_SHORTS_DOWN_STOP                       (0x1U<<2U)
 #define COMP_SHORTS_READY_STOP                      (0x1U<<1U)
 #define COMP_SHORTS_READY_SAMPLE                    (0x1U<<0U)
+
 #define COMP_SHORTS_CROSS_STOP_DISABLED             (0x0U<<4U)
 #define COMP_SHORTS_CROSS_STOP_ENABLED              (0x1U<<4U)
 #define COMP_SHORTS_UP_STOP_DISABLED                (0x0U<<3U)
@@ -179,6 +194,7 @@ typedef struct {
 #define COMP_INTEN_UP                               (0x1U<<2U)
 #define COMP_INTEN_DOWN                             (0x1U<<1U)
 #define COMP_INTEN_READY                            (0x1U<<0U)
+
 #define COMP_INTEN_CROSS_DISABLED                   (0x0U<<3U)
 #define COMP_INTEN_CROSS_ENABLED                    (0x1U<<3U)
 #define COMP_INTEN_UP_DISABLED                      (0x0U<<2U)
@@ -194,6 +210,7 @@ typedef struct {
 #define COMP_INTENSET_UP                            (0x1U<<2U)
 #define COMP_INTENSET_DOWN                          (0x1U<<1U)
 #define COMP_INTENSET_READY                         (0x1U<<0U)
+
 #define COMP_INTENSET_CROSS_DISABLED                (0x0U<<3U)
 #define COMP_INTENSET_CROSS_ENABLED                 (0x1U<<3U)
 #define COMP_INTENSET_CROSS_SET                     (0x1U<<3U)
@@ -213,6 +230,7 @@ typedef struct {
 #define COMP_INTENCLR_UP                            (0x1U<<2U)
 #define COMP_INTENCLR_DOWN                          (0x1U<<1U)
 #define COMP_INTENCLR_READY                         (0x1U<<0U)
+
 #define COMP_INTENCLR_CROSS_DISABLED                (0x0U<<3U)
 #define COMP_INTENCLR_CROSS_ENABLED                 (0x1U<<3U)
 #define COMP_INTENCLR_CROSS_CLEAR                   (0x1U<<3U)
@@ -229,6 +247,7 @@ typedef struct {
 // RESULT Configuration
 
 #define COMP_RESULT_RESULT                          (0x1U<<0U)
+
 #define COMP_RESULT_RESULT_BELOW                    (0x0U<<0U)
 #define COMP_RESULT_RESULT_ABOVE                    (0x1U<<0U)
 
@@ -236,6 +255,7 @@ typedef struct {
 
 #define COMP_ENABLE_ENABLE                          (0x3U<<0U)
 #define COMP_ENABLE_ENABLE_0                        (0x1U<<0U)
+
 #define COMP_ENABLE_ENABLE_DISABLED                 (0x0U<<0U)
 #define COMP_ENABLE_ENABLE_ENABLED                  (0x2U<<0U)
 
@@ -243,6 +263,7 @@ typedef struct {
 
 #define COMP_PSEL_PSEL                              (0x7U<<0U)
 #define COMP_PSEL_PSEL_0                            (0x1U<<0U)
+
 #define COMP_PSEL_PSEL_ANALOGINPUT0                 (0x0U<<0U)
 #define COMP_PSEL_PSEL_ANALOGINPUT1                 (0x1U<<0U)
 #define COMP_PSEL_PSEL_ANALOGINPUT2                 (0x2U<<0U)
@@ -256,6 +277,7 @@ typedef struct {
 
 #define COMP_REFSEL_REFSEL                          (0x7U<<0U)
 #define COMP_REFSEL_REFSEL_0                        (0x1U<<0U)
+
 #define COMP_REFSEL_REFSEL_INT1V2                   (0x0U<<0U)
 #define COMP_REFSEL_REFSEL_INT1V8                   (0x1U<<0U)
 #define COMP_REFSEL_REFSEL_INT2V4                   (0x2U<<0U)
@@ -266,6 +288,7 @@ typedef struct {
 
 #define COMP_EXTREFSEL_EXTREFSEL                    (0x7U<<0U)
 #define COMP_EXTREFSEL_EXTREFSEL_0                  (0x1U<<0U)
+
 #define COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE0   (0x0U<<0U)
 #define COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE1   (0x1U<<0U)
 #define COMP_EXTREFSEL_EXTREFSEL_ANALOGREFERENCE2   (0x2U<<0U)
@@ -287,6 +310,7 @@ typedef struct {
 #define COMP_MODE_MAIN                              (0x1U<<8U)
 #define COMP_MODE_SP                                (0x3U<<0U)
 #define COMP_MODE_SP_0                              (0x1U<<0U)
+
 #define COMP_MODE_MAIN_SE                           (0x0U<<8U)
 #define COMP_MODE_MAIN_DIFF                         (0x1U<<8U)
 #define COMP_MODE_SP_LOW                            (0x0U<<0U)
@@ -296,6 +320,7 @@ typedef struct {
 // HYST Configuration
 
 #define COMP_HYST_HYST                              (0x1U<<0U)
+
 #define COMP_HYST_HYST_NOHYST                       (0x0U<<0U)
 #define COMP_HYST_HYST_HYST50MV                     (0x1U<<0U)
 
@@ -303,6 +328,7 @@ typedef struct {
 
 #define COMP_ISOURCE_ISOURCE                        (0x3U<<0U)
 #define COMP_ISOURCE_ISOURCE_0                      (0x1U<<0U)
+
 #define COMP_ISOURCE_ISOURCE_OFF                    (0x0U<<0U)
 #define COMP_ISOURCE_ISOURCE_IEN2MA5                (0x1U<<0U)
 #define COMP_ISOURCE_ISOURCE_IEN5MA                 (0x2U<<0U)

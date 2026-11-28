@@ -41,15 +41,24 @@ STRG_LOC_CONST(aStrHelp[])        = "launcher process\n"
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 
 MODULE(
-    Launcher,                       // Module name (the first letter has to be upper case)
-    KID_FAM_PROCESSES,              // Family (defined in the module.h)
-    KNUM_LAUNCHER,                  // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    prgm,                           // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    KEXECUTION_CORE                 // Execution cores
+    // Module name (the first letter has to be upper case)
+    Launcher,
+    // Family (defined in the module.h)
+    KID_FAM_PROCESSES,
+    // Module identifier (defined in the module.h)
+    KNUM_LAUNCHER,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    KEXECUTION_CORE
 );
 
 // Process specific
@@ -138,14 +147,14 @@ static void local_process([[maybe_unused]] const void *argument) {
 
     index = 0U;
     while (system_getModuleFamily((uint8_t)KID_FAM_PROCESSES, &idModule, &index, &module) == KERR_SYSTEM_NOERR) {
-        if ((idModule != (uint32_t)KID_ALIVE)    &&
-            (idModule != (uint32_t)KID_LAUNCHER) &&
+        if ((idModule != KID_ALIVE)    &&
+            (idModule != KID_LAUNCHER) &&
             (((1U << core) & module->oExecutionCore) != 0U)) {
             module->oExecution(0U, nullptr);
         }
         index++;
     }
-    if ((system_getModuleId((uint32_t)KID_ALIVE, &index, &module) == KERR_SYSTEM_NOERR) &&
+    if ((system_getModuleId(KID_ALIVE, &index, &module) == KERR_SYSTEM_NOERR) &&
         (((1U<<core) & module->oExecutionCore) != 0U)) {
         module->oExecution(argc, &vArgv_alive[core][0]);
     }
@@ -156,7 +165,7 @@ static void local_process([[maybe_unused]] const void *argument) {
 
     index = 0U;
     while (system_getModuleFamily((uint8_t)KID_FAM_DAEMONS, &idModule, &index, &module) == KERR_SYSTEM_NOERR) {
-        if ((idModule != (uint32_t)KID_IDLE) &&
+        if ((idModule != KID_IDLE) &&
             (((1U<<core) & module->oExecutionCore) != 0U)) {
             module->oExecution(0U, nullptr);
         }

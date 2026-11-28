@@ -221,24 +221,24 @@ static  void    local_printCore(void) {
     (void)snprintf(&string[0], 80U, "\nCFSR     = 0x%08"PRIX32, cfsr);
     cmns_send(KDEF0, string);
 
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(0U +  8U))) != 0U) { cmns_send(KDEF0, " IBUSERR");     }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(1U +  8U))) != 0U) { cmns_send(KDEF0, " PRECISERR");   }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(2U +  8U))) != 0U) { cmns_send(KDEF0, " IMPRECISERR"); }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(3U +  8U))) != 0U) { cmns_send(KDEF0, " UNSTKERR");    }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(4U +  8U))) != 0U) { cmns_send(KDEF0, " STKERR");      }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(5U +  8U))) != 0U) { cmns_send(KDEF0, " LSPERR");      }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(7U +  8U))) != 0U) { cmns_send(KDEF0, " BFARVALID");   }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(0U + 16U))) != 0U) { cmns_send(KDEF0, " UNDEFINSTR");  }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(1U + 16U))) != 0U) { cmns_send(KDEF0, " INVSTATE");    }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(2U + 16U))) != 0U) { cmns_send(KDEF0, " INVPC");       }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(3U + 16U))) != 0U) { cmns_send(KDEF0, " NOCP");        }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(8U + 16U))) != 0U) { cmns_send(KDEF0, " UNALIGNED");   }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(9U + 16U))) != 0U) { cmns_send(KDEF0, " DIVBYZERO");   }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(0U +  0U))) != 0U) { cmns_send(KDEF0, " IACCVIOL");    }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(1U +  0U))) != 0U) { cmns_send(KDEF0, " DACCVIOL");    }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(3U +  0U))) != 0U) { cmns_send(KDEF0, " MUNSTKERR");   }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(4U +  0U))) != 0U) { cmns_send(KDEF0, " MSTKERR");     }
-    if (((uint32_t)cfsr & (uint32_t)(1U<<(7U +  0U))) != 0U) { cmns_send(KDEF0, " MMARVALID");   }
+    if (((uint32_t)cfsr & (1U<<(0U +  8U))) != 0U) { cmns_send(KDEF0, " IBUSERR");     }
+    if (((uint32_t)cfsr & (1U<<(1U +  8U))) != 0U) { cmns_send(KDEF0, " PRECISERR");   }
+    if (((uint32_t)cfsr & (1U<<(2U +  8U))) != 0U) { cmns_send(KDEF0, " IMPRECISERR"); }
+    if (((uint32_t)cfsr & (1U<<(3U +  8U))) != 0U) { cmns_send(KDEF0, " UNSTKERR");    }
+    if (((uint32_t)cfsr & (1U<<(4U +  8U))) != 0U) { cmns_send(KDEF0, " STKERR");      }
+    if (((uint32_t)cfsr & (1U<<(5U +  8U))) != 0U) { cmns_send(KDEF0, " LSPERR");      }
+    if (((uint32_t)cfsr & (1U<<(7U +  8U))) != 0U) { cmns_send(KDEF0, " BFARVALID");   }
+    if (((uint32_t)cfsr & (1U<<(0U + 16U))) != 0U) { cmns_send(KDEF0, " UNDEFINSTR");  }
+    if (((uint32_t)cfsr & (1U<<(1U + 16U))) != 0U) { cmns_send(KDEF0, " INVSTATE");    }
+    if (((uint32_t)cfsr & (1U<<(2U + 16U))) != 0U) { cmns_send(KDEF0, " INVPC");       }
+    if (((uint32_t)cfsr & (1U<<(3U + 16U))) != 0U) { cmns_send(KDEF0, " NOCP");        }
+    if (((uint32_t)cfsr & (1U<<(8U + 16U))) != 0U) { cmns_send(KDEF0, " UNALIGNED");   }
+    if (((uint32_t)cfsr & (1U<<(9U + 16U))) != 0U) { cmns_send(KDEF0, " DIVBYZERO");   }
+    if (((uint32_t)cfsr & (1U<<(0U +  0U))) != 0U) { cmns_send(KDEF0, " IACCVIOL");    }
+    if (((uint32_t)cfsr & (1U<<(1U +  0U))) != 0U) { cmns_send(KDEF0, " DACCVIOL");    }
+    if (((uint32_t)cfsr & (1U<<(3U +  0U))) != 0U) { cmns_send(KDEF0, " MUNSTKERR");   }
+    if (((uint32_t)cfsr & (1U<<(4U +  0U))) != 0U) { cmns_send(KDEF0, " MSTKERR");     }
+    if (((uint32_t)cfsr & (1U<<(7U +  0U))) != 0U) { cmns_send(KDEF0, " MMARVALID");   }
 
     (void)snprintf(&string[0], 80U, "\nHFSR     = 0x%08"PRIX32, hfsr);       cmns_send(KDEF0, string);
     (void)snprintf(&string[0], 80U, "\nMMFAR    = 0x%08"PRIX32, mmfar);      cmns_send(KDEF0, string);

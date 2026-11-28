@@ -69,6 +69,7 @@ typedef struct {
 #define USART1_CR1_RE                       (0x1U<<2U)
 #define USART1_CR1_UESM                     (0x1U<<1U)
 #define USART1_CR1_UE                       (0x1U<<0U)
+
 #define USART1_CR1_RXFFIE_B_0X0             (0x0U<<31U)
 #define USART1_CR1_RXFFIE_B_0X1             (0x1U<<31U)
 #define USART1_CR1_TXFEIE_B_0X0             (0x0U<<30U)
@@ -136,6 +137,7 @@ typedef struct {
 #define USART1_CR1_ALTERNATE_RE             (0x1U<<2U)
 #define USART1_CR1_ALTERNATE_UESM           (0x1U<<1U)
 #define USART1_CR1_ALTERNATE_UE             (0x1U<<0U)
+
 #define USART1_CR1_ALTERNATE_FIFOEN_B_0X0   (0x0U<<29U)
 #define USART1_CR1_ALTERNATE_FIFOEN_B_0X1   (0x1U<<29U)
 #define USART1_CR1_ALTERNATE_EOBIE_B_0X0    (0x0U<<27U)
@@ -198,6 +200,7 @@ typedef struct {
 #define USART1_CR2_ADDM7                    (0x1U<<4U)
 #define USART1_CR2_DIS_NSS                  (0x1U<<3U)
 #define USART1_CR2_SLVEN                    (0x1U<<0U)
+
 #define USART1_CR2_RTOEN_B_0X0              (0x0U<<23U)
 #define USART1_CR2_RTOEN_B_0X1              (0x1U<<23U)
 #define USART1_CR2_ABRMOD_B_0X0             (0x0U<<21U)
@@ -271,6 +274,7 @@ typedef struct {
 #define USART1_CR3_IRLP                     (0x1U<<2U)
 #define USART1_CR3_IREN                     (0x1U<<1U)
 #define USART1_CR3_EIE                      (0x1U<<0U)
+
 #define USART1_CR3_TXFTCFG_B_0X0            (0x0U<<29U)
 #define USART1_CR3_TXFTCFG_B_0X1            (0x1U<<29U)
 #define USART1_CR3_TXFTCFG_B_0X2            (0x2U<<29U)
@@ -339,6 +343,7 @@ typedef struct {
 #define USART1_GTPR_GT_0                    (0x1U<<8U)
 #define USART1_GTPR_PSC                     (0xFFU<<0U)
 #define USART1_GTPR_PSC_0                   (0x1U<<0U)
+
 #define USART1_GTPR_PSC_B_0X0               (0x0U<<0U)
 #define USART1_GTPR_PSC_B_0X1               (0x1U<<0U)
 #define USART1_GTPR_PSC_B_0X2               (0x2U<<0U)
@@ -392,6 +397,7 @@ typedef struct {
 #define USART1_ISR_NE                       (0x1U<<2U)
 #define USART1_ISR_FE                       (0x1U<<1U)
 #define USART1_ISR_PE                       (0x1U<<0U)
+
 #define USART1_ISR_TXFT_B_0X0               (0x0U<<27U)
 #define USART1_ISR_TXFT_B_0X1               (0x1U<<27U)
 #define USART1_ISR_RXFT_B_0X0               (0x0U<<26U)
@@ -465,6 +471,7 @@ typedef struct {
 #define USART1_ISR_ALTERNATE_NE             (0x1U<<2U)
 #define USART1_ISR_ALTERNATE_FE             (0x1U<<1U)
 #define USART1_ISR_ALTERNATE_PE             (0x1U<<0U)
+
 #define USART1_ISR_ALTERNATE_TCBGT_B_0X0    (0x0U<<25U)
 #define USART1_ISR_ALTERNATE_TCBGT_B_0X1    (0x1U<<25U)
 #define USART1_ISR_ALTERNATE_RWU_B_0X0      (0x0U<<19U)
@@ -536,6 +543,7 @@ typedef struct {
 
 #define USART1_PRESC_PRESCALER              (0xFU<<0U)
 #define USART1_PRESC_PRESCALER_0            (0x1U<<0U)
+
 #define USART1_PRESC_PRESCALER_B_0X0        (0x0U<<0U)
 #define USART1_PRESC_PRESCALER_B_0X1        (0x1U<<0U)
 #define USART1_PRESC_PRESCALER_B_0X2        (0x2U<<0U)

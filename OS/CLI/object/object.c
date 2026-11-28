@@ -35,29 +35,39 @@
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrApplication[]) = "object       Display the structure of an object.       (c) EFr-2026";
-STRG_LOC_CONST(aStrHelp[])        = "Display the structure of an object\n"
-                                    "==================================\n\n"
+STRG_LOC_CONST(aStrHelp[])        =
+    "Display the structure of an object\n"
+    "==================================\n\n"
 
-                                    "This tool displays the information content\n"
-                                    "in the structure of an object.\n\n"
+    "This tool displays the information content\n"
+    "in the structure of an object.\n\n"
 
-                                    "Input format:  object {{core} [-proc | -sema | -mutx | -mbox | -stim | -prcs] number}\n"
-                                    "Output format: object information\n\n"
+    "Input format:  object {{core} [-proc | -sema | -mutx | -mbox | -stim | -prcs] number}\n"
+    "Output format: object information\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Object,                                     // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_OBJECT,                                // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Object,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_OBJECT,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -88,7 +98,8 @@ static  void    local_printSPreciseSignal(uint32_t core, uint16_t number);
 static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     char_t      *dummy;
     bool        equals;
-    enum        { KOBJ_ALL, KOBJ_PROC, KOBJ_SEMA, KOBJ_MUTX, KOBJ_MBOX, KOBJ_STIM, KOBJ_SIGN, KOBJ_POOL, KOBJ_PSIG } object = KOBJ_ALL;
+    enum        { KOBJ_ALL, KOBJ_PROC, KOBJ_SEMA, KOBJ_MUTX, KOBJ_MBOX, KOBJ_STIM,
+                  KOBJ_SIGN, KOBJ_POOL, KOBJ_PSIG, } object = KOBJ_ALL;
     enum        { KERR_NOT, KERR_PAR, KERR_NOB, KERR_NOC } error = KERR_NOT;
     uint32_t    core, number;
     int32_t     status;
@@ -249,21 +260,42 @@ static  void    local_printObjects(void) {
 
     for (core = 0U; core < KNB_CORES; core++) {
         (void)dprintf(KSYST, "Objects used by the core %"PRIu32"\n\n", core);
-        (void)dprintf(KSYST, "Available processes      = %3"PRIu16", max. used processes      = %3"PRIu16", used processes      = %3"PRIu16"\n", KKERN_NB_PROCESSES,       vKern_nbMaxProc[core], vKern_nbProc[core]);
-        (void)dprintf(KSYST, "Available semaphores     = %3"PRIu16", max. used semaphores     = %3"PRIu16", used semaphores     = %3"PRIu16"\n", KKERN_NB_SEMAPHORES,      vKern_nbMaxSema[core], vKern_nbSema[core]);
-        (void)dprintf(KSYST, "Available mutex          = %3"PRIu16", max. used mutex          = %3"PRIu16", used mutex          = %3"PRIu16"\n", KKERN_NB_MUTEXES,         vKern_nbMaxMutx[core], vKern_nbMutx[core]);
-        (void)dprintf(KSYST, "Available mailboxes      = %3"PRIu16", max. used mailboxes      = %3"PRIu16", used mailboxes      = %3"PRIu16"\n", KKERN_NB_MAILBOXES,       vKern_nbMaxMbox[core], vKern_nbMbox[core]);
-        (void)dprintf(KSYST, "Available signal groups  = %3"PRIu16", max. used signal groups  = %3"PRIu16", used signal groups  = %3"PRIu16"\n", KKERN_NB_SIGNALS,         vKern_nbMaxSign[core], vKern_nbSign[core]);
+        (void)dprintf(KSYST,
+                      "Available processes      = %3"PRIu16", max. used processes      = %3"PRIu16","
+                      " used processes      = %3"PRIu16"\n",
+                      KKERN_NB_PROCESSES, vKern_nbMaxProc[core], vKern_nbProc[core]);
+        (void)dprintf(KSYST,
+                      "Available semaphores     = %3"PRIu16", max. used semaphores     = %3"PRIu16","
+                      " used semaphores     = %3"PRIu16"\n",
+                      KKERN_NB_SEMAPHORES, vKern_nbMaxSema[core], vKern_nbSema[core]);
+        (void)dprintf(KSYST,
+                      "Available mutex          = %3"PRIu16", max. used mutex          = %3"PRIu16","
+                      " used mutex          = %3"PRIu16"\n",
+                      KKERN_NB_MUTEXES, vKern_nbMaxMutx[core], vKern_nbMutx[core]);
+        (void)dprintf(KSYST,
+                      "Available mailboxes      = %3"PRIu16", max. used mailboxes      = %3"PRIu16","
+                      " used mailboxes      = %3"PRIu16"\n",
+                      KKERN_NB_MAILBOXES, vKern_nbMaxMbox[core], vKern_nbMbox[core]);
+        (void)dprintf(KSYST,
+                      "Available signal groups  = %3"PRIu16", max. used signal groups  = %3"PRIu16","
+                      " used signal groups  = %3"PRIu16"\n",
+                      KKERN_NB_SIGNALS, vKern_nbMaxSign[core], vKern_nbSign[core]);
 
         #if (KKERN_NB_SOFTWARE_TIMERS > 0)
-        (void)dprintf(KSYST, "Available soft-timers    = %3"PRIu16", max. used soft-timers    = %3"PRIu16", used soft-timers    = %3"PRIu16"\n", KKERN_NB_SOFTWARE_TIMERS, vKern_nbMaxStim[core], vKern_nbStim[core]);
+        (void)dprintf(KSYST,
+                      "Available soft-timers    = %3"PRIu16", max. used soft-timers    = %3"PRIu16","
+                      " used soft-timers    = %3"PRIu16"\n",
+                      KKERN_NB_SOFTWARE_TIMERS, vKern_nbMaxStim[core], vKern_nbStim[core]);
 
         #else
         (void)dprintf(KSYST, "No soft-timer in the system\n");
         #endif
 
         #if (KKERN_NB_PRECISE_SIGNALS > 0)
-        (void)dprintf(KSYST, "Available precise signal = %3"PRIu16", max. used precise signal = %3"PRIu16", used precise signal = %3"PRIu16"\n", KKERN_NB_PRECISE_SIGNALS, vKern_nbMaxPrcs[core], vKern_nbPrcs[core]);
+        (void)dprintf(KSYST,
+                      "Available precise signal = %3"PRIu16", max. used precise signal = %3"PRIu16","
+                      " used precise signal = %3"PRIu16"\n",
+                      KKERN_NB_PRECISE_SIGNALS, vKern_nbMaxPrcs[core], vKern_nbPrcs[core]);
 
         #else
         (void)dprintf(KSYST, "No precise signal in the system\n\n");
@@ -314,52 +346,84 @@ static  void    local_printProcess(uint32_t core, uint16_t number) {
 
     serialManagerA[4] = '\0';
 
-    father = (process.oInternal.oProcFather == nullptr)                     ? "Orphan"   : process.oInternal.oProcFather->oSpecification.oIdentifier;
+    father = (process.oInternal.oProcFather == nullptr)                     ?
+             "Orphan" : process.oInternal.oProcFather->oSpecification.oIdentifier;
     mode   = (process.oSpecification.oStackMode == KPROC_STACK_STATIC)      ? "Static"   : "Dynamic";
     kind   = (process.oSpecification.oKind == KPROC_NORMAL)                 ? "Normal"   : "Daemon";
     space  = (process.oSpecification.oMode == KPROC_USER)                   ? "User"     : "Privileged";
     eleva  = ((process.oInternal.oState & (1U<<BPROC_PRIV_ELEVATED)) != 0U) ? "Elevated" : "";
 
-    state  = "Not installed";
-    state  = ((process.oInternal.oState & (1U<<BPROC_INSTALLED))   != 0U)   ? "Installed"                                   : state;
-    state  = ((process.oInternal.oState & (1U<<BPROC_RUNNING))     != 0U)   ? "Installed & running"                         : state;
-    state  = ((process.oInternal.oState & (1U<<BPROC_SUSP_TIME))   != 0U)   ? "Installed & waiting for a time"              : state;
-    state  = ((process.oInternal.oState & (1U<<BPROC_SUSP_SIGN))   != 0U)   ? "Installed & waiting for a signal"            : state;
-    state  = ((process.oInternal.oState & (1U<<BPROC_SUSP_SEMA))   != 0U)   ? "Installed & waiting for a semaphore"         : state;
-    state  = ((process.oInternal.oState & (1U<<BPROC_SUSP_MBOX_E)) != 0U)   ? "Installed & waiting for a non empty mbox"    : state;
-    state  = ((process.oInternal.oState & (1U<<BPROC_SUSP_MBOX_F)) != 0U)   ? "Installed & waiting for a non full mbox"     : state;
-    state  = ((process.oInternal.oState & (1U<<BPROC_SUSP_DEBG))   != 0U)   ? "Installed & waiting for a debug"             : state;
+    if ((process.oInternal.oState & (1U << BPROC_SUSP_DEBG)) != 0U) {
+        state = "Installed & waiting for a debug";
+    } else if ((process.oInternal.oState & (1U << BPROC_SUSP_MBOX_F)) != 0U) {
+        state = "Installed & waiting for a non full mbox";
+    } else if ((process.oInternal.oState & (1U << BPROC_SUSP_MBOX_E)) != 0U) {
+        state = "Installed & waiting for a non empty mbox";
+    } else if ((process.oInternal.oState & (1U << BPROC_SUSP_SEMA)) != 0U) {
+        state = "Installed & waiting for a semaphore";
+    } else if ((process.oInternal.oState & (1U << BPROC_SUSP_SIGN)) != 0U) {
+        state = "Installed & waiting for a signal";
+    } else if ((process.oInternal.oState & (1U << BPROC_SUSP_TIME)) != 0U) {
+        state = "Installed & waiting for a time";
+    } else if ((process.oInternal.oState & (1U << BPROC_RUNNING)) != 0U) {
+        state = "Installed & running";
+    } else if ((process.oInternal.oState & (1U << BPROC_INSTALLED)) != 0U) {
+        state = "Installed";
+    } else {
+        state = "Not installed";
+    }
 
 // Print the result
 
     (void)dprintf(KSYST, "Process %02"PRIu16":\n", number);
     (void)dprintf(KSYST, "-----------\n\n");
 
-    (void)dprintf(KSYST, "   Identifier:           %s\n",                    local_text(process.oSpecification.oIdentifier));
-    (void)dprintf(KSYST, "   Text:                 %s\n",                    local_text(process.oSpecification.oText));
-    (void)dprintf(KSYST, "   Process father:       %s\n",                    father);
-    (void)dprintf(KSYST, "   Impure data:          0x%016"PRIXPTR"\n",       (uintptr_t)process.oInternal.oLocal);
-    (void)dprintf(KSYST, "   Stack mode:           0x%04"PRIX16", %s\n",     process.oSpecification.oStackMode, mode);
-    (void)dprintf(KSYST, "   Stack start:          0x%016"PRIXPTR"\n",       (uintptr_t)process.oSpecification.oStackStart);
-    (void)dprintf(KSYST, "   Stack:                0x%016"PRIXPTR"\n",       (uintptr_t)process.oSpecification.oStack);
-    (void)dprintf(KSYST, "   Stack size:           %"PRIu32" [Bytes]\n",     (process.oSpecification.oStackSize<<2U));
-    (void)dprintf(KSYST, "   Code:                 0x%016"PRIXPTR"\n",       (uintptr_t)process.oSpecification.oCode);
-    (void)dprintf(KSYST, "   Kind:                 0x%02"PRIX8", %s\n",      process.oSpecification.oKind, kind);
-    (void)dprintf(KSYST, "   Process space:        0x%02"PRIX8", %s\n",      process.oSpecification.oMode, space);
-    (void)dprintf(KSYST, "   Process state:        0x%04"PRIX16", %s, %s\n", process.oInternal.oState, state, eleva);
-    (void)dprintf(KSYST, "   Priority:             %d\n",                    process.oSpecification.oPriority);
-    (void)dprintf(KSYST, "   Dyn. priority:        %d\n",                    process.oInternal.oDynamicPriority);
-    (void)dprintf(KSYST, "   Serial manager:       %s\n",                    &serialManagerA[0]);
-    (void)dprintf(KSYST, "   Timeout:              %"PRIu32" [ms]\n",        process.oInternal.oTimeout);
+    (void)dprintf(KSYST, "   Identifier:           %s\n",
+                  local_text(process.oSpecification.oIdentifier));
+    (void)dprintf(KSYST, "   Text:                 %s\n",
+                  local_text(process.oSpecification.oText));
+    (void)dprintf(KSYST, "   Process father:       %s\n",
+                  father);
+    (void)dprintf(KSYST, "   Impure data:          0x%016"PRIXPTR"\n",
+                  (uintptr_t)process.oInternal.oLocal);
+    (void)dprintf(KSYST, "   Stack mode:           0x%04"PRIX16", %s\n",
+                  process.oSpecification.oStackMode, mode);
+    (void)dprintf(KSYST, "   Stack start:          0x%016"PRIXPTR"\n",
+                  (uintptr_t)process.oSpecification.oStackStart);
+    (void)dprintf(KSYST, "   Stack:                0x%016"PRIXPTR"\n",
+                  (uintptr_t)process.oSpecification.oStack);
+    (void)dprintf(KSYST, "   Stack size:           %"PRIu32" [Bytes]\n",
+                  (process.oSpecification.oStackSize<<2U));
+    (void)dprintf(KSYST, "   Code:                 0x%016"PRIXPTR"\n",
+                  (uintptr_t)process.oSpecification.oCode);
+    (void)dprintf(KSYST, "   Kind:                 0x%02"PRIX8", %s\n",
+                  process.oSpecification.oKind, kind);
+    (void)dprintf(KSYST, "   Process space:        0x%02"PRIX8", %s\n",
+                  process.oSpecification.oMode, space);
+    (void)dprintf(KSYST, "   Process state:        0x%04"PRIX16", %s, %s\n",
+                  process.oInternal.oState, state, eleva);
+    (void)dprintf(KSYST, "   Priority:             %d\n",
+                  process.oSpecification.oPriority);
+    (void)dprintf(KSYST, "   Dyn. priority:        %d\n",
+                  process.oInternal.oDynamicPriority);
+    (void)dprintf(KSYST, "   Serial manager:       %s\n",
+                  &serialManagerA[0]);
+    (void)dprintf(KSYST, "   Timeout:              %"PRIu32" [ms]\n",
+                  process.oInternal.oTimeout);
 
     #if (KKERN_WITH_STATISTICS_S == true)
-    (void)dprintf(KSYST, "   Cumulate CPU:         %"PRIu64" [us]\n",        process.oStatistic.oTimePCum);
-    (void)dprintf(KSYST, "   Cumulate Kernel:      %"PRIu64" [us]\n",        process.oStatistic.oTimeKCum);
-    (void)dprintf(KSYST, "   Cumulate Ints:        %"PRIu64" [us]\n",        process.oStatistic.oTimeECum);
+    (void)dprintf(KSYST, "   Cumulate CPU:         %"PRIu64" [us]\n",
+                  process.oStatistic.oTimePCum);
+    (void)dprintf(KSYST, "   Cumulate Kernel:      %"PRIu64" [us]\n",
+                  process.oStatistic.oTimeKCum);
+    (void)dprintf(KSYST, "   Cumulate Ints:        %"PRIu64" [us]\n",
+                  process.oStatistic.oTimeECum);
     #endif
 
-    (void)dprintf(KSYST, "   Skip:                 %d\n",                    process.oInternal.oSkip);
-    (void)dprintf(KSYST, "   Nb. executions:       %"PRIu64"\n\n",           process.oStatistic.oNbExecutions);
+    (void)dprintf(KSYST, "   Skip:                 %d\n",
+                  process.oInternal.oSkip);
+    (void)dprintf(KSYST, "   Nb. executions:       %"PRIu64"\n\n",
+                  process.oStatistic.oNbExecutions);
 }
 
 /*
@@ -523,11 +587,16 @@ static  void    local_printSignalGroup(uint32_t core, uint16_t number) {
     for (i = 0U; i < KKERN_NB_PROCESSES; i++) {
         from = signalGroup.oSynchro[i].oSignalFromProcess;
 
-        (void)dprintf(KSYST, "   Process %02"PRIu16"  -->  Signal pending: 0x%08"PRIX32", Signal generate: 0x%08"PRIX32", ", i, signalGroup.oSynchro[i].oSignalBitPending, signalGroup.oSynchro[i].oSignalBitGenerate);
+        (void)dprintf(KSYST,
+                      "   Process %02"PRIu16"  -->  Signal pending: 0x%08"PRIX32", Signal generate: 0x%08"PRIX32", ",
+                      i, signalGroup.oSynchro[i].oSignalBitPending, signalGroup.oSynchro[i].oSignalBitGenerate);
 
-        if (from == KKERN_HANDLE_FROM_ISR)                     { (void)dprintf(KSYST, "From process: ISR\n");                                                                       }
-        if (from == KKERN_HANDLE_BROADCAST)                    { (void)dprintf(KSYST, "From process: Broadcast\n");                                                                 }
-        if ((from == nullptr) || (from > KKERN_HANDLE_BROADCAST)) { (void)dprintf(KSYST, "From process: 0x%016"PRIXPTR"\n", (uintptr_t)signalGroup.oSynchro[i].oSignalFromProcess); }
+        if (from == KKERN_HANDLE_FROM_ISR)  { (void)dprintf(KSYST, "From process: ISR\n"); }
+        if (from == KKERN_HANDLE_BROADCAST) { (void)dprintf(KSYST, "From process: Broadcast\n"); }
+        if ((from == nullptr) || (from > KKERN_HANDLE_BROADCAST)) {
+            (void)dprintf(KSYST, "From process: 0x%016"PRIXPTR"\n",
+                          (uintptr_t)signalGroup.oSynchro[i].oSignalFromProcess);
+        }
     }
     (void)dprintf(KSYST, "\n");
 }
@@ -620,11 +689,17 @@ static  void    local_printSPreciseSignal(uint32_t core, uint16_t number) {
     (void)dprintf(KSYST, "Precise signal %02"PRIu16":\n", number);
     (void)dprintf(KSYST, "------------------\n\n");
 
-    (void)dprintf(KSYST, "   Identifier:           %s\n",                  local_text(preciseSignal.oIdentifier));
-    (void)dprintf(KSYST, "   Precise signal state: 0x%04"PRIX16", %s\n",   preciseSignal.oState, state);
-    (void)dprintf(KSYST, "   Precise signal mode:  0x%02"PRIX8", %s\n",    preciseSignal.oMode, mode);
-    (void)dprintf(KSYST, "   Period:               %"PRIu64"\n",           preciseSignal.oPeriod);
-    (void)dprintf(KSYST, "   To process:           0x%016"PRIXPTR", %s\n", (uintptr_t)preciseSignal.oToProcess, toProcess);
-    (void)dprintf(KSYST, "   Signal:               0x%08"PRIX32"\n\n",     preciseSignal.oSignal);
+    (void)dprintf(KSYST, "   Identifier:           %s\n",
+                  local_text(preciseSignal.oIdentifier));
+    (void)dprintf(KSYST, "   Precise signal state: 0x%04"PRIX16", %s\n",
+                  preciseSignal.oState, state);
+    (void)dprintf(KSYST, "   Precise signal mode:  0x%02"PRIX8", %s\n",
+                  preciseSignal.oMode, mode);
+    (void)dprintf(KSYST, "   Period:               %"PRIu64"\n",
+                  preciseSignal.oPeriod);
+    (void)dprintf(KSYST, "   To process:           0x%016"PRIXPTR", %s\n",
+                  (uintptr_t)preciseSignal.oToProcess, toProcess);
+    (void)dprintf(KSYST, "   Signal:               0x%08"PRIX32"\n\n",
+                  preciseSignal.oSignal);
 }
 #endif

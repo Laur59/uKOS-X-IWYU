@@ -61,21 +61,31 @@ STRG_LOC_CONST(aStrHelp[])        = "system manager\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    System,                         // Module name (the first letter has to be upper case)
-    KID_FAM_GENERICS,               // Family (defined in the module.h)
-    KNUM_SYSTEM,                    // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    nullptr,                        // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                               // Execution cores
+    // Module name (the first letter has to be upper case)
+    System,
+    // Family (defined in the module.h)
+    KID_FAM_GENERICS,
+    // Module identifier (defined in the module.h)
+    KNUM_SYSTEM,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Library specific
 // ================
 
-STRG_LOC_CONST(aStrApp[]) = uKOS_KBOARD", V."uKOS_VERSION", "__DATE__"  "__TIME__"\n"uKOS_COMPILER", "VERSIONING_TOOL" "SW_VERSION"\n";
+STRG_LOC_CONST(aStrApp[]) = uKOS_KBOARD", V."uKOS_VERSION", "__DATE__"  "__TIME__"\n"
+                            uKOS_COMPILER", "VERSIONING_TOOL" "SW_VERSION"\n";
 STRG_LOC_CONST(aStrRev[]) = uKOS_VERSION_NUMBER;
 STRG_LOC_CONST(KFAMILY[]) = STRG(BOARD);
 

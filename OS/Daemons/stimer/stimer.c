@@ -49,15 +49,24 @@ STRG_LOC_CONST(aStrHelp[])        = "stim deamon\n"
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 
 MODULE(
-    Stimer,                                 // Module name (the first letter has to be upper case)
-    KID_FAM_DAEMONS,                        // Family (defined in the module.h)
-    KNUM_STIMER,                            // Module identifier (defined in the module.h)
-    nullptr,                                // Address of the initialisation code (early pre-init)
-    prgm,                                   // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                // Address of the clean code (clean the module)
-    " 1.0",                                 // Revision string (major . minor)
-    (1U<<BSHOW),                            // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    KEXECUTION_CORE                         // Execution cores
+    // Module name (the first letter has to be upper case)
+    Stimer,
+    // Family (defined in the module.h)
+    KID_FAM_DAEMONS,
+    // Module identifier (defined in the module.h)
+    KNUM_STIMER,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    KEXECUTION_CORE
 );
 
 // Daemon specific
@@ -86,18 +95,32 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
     VAR_DECLARED_ALIGN(static uintptr_t vStack[KNB_CORES][KKERN_SZ_STACK_MM], KSTACK_ALIGNMENT);
 
     DAEMON_PRIVILEGED(
-        core,                               // Core
-        specification,                      // Specifications (just use specification_x)
-        aStrText,                           // Info string (nullptr if anonymous)
-        vStack,                             // Stack location
-        KKERN_SZ_STACK_MM,                  // KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
-        local_process,                      // Code of the process
-        aStrIden,                           // Identifier (nullptr if anonymous)
-        KSYST,                              // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
-        KKERN_PRIORITY_HIGH_15              // KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14. KKERN_PRIORITY_LOW_15 is reserved for the idle process
+        // Core
+        core,
+        // Specifications (just use specification_x)
+        specification,
+        // Info string (nullptr if anonymous)
+        aStrText,
+        // Stack location
+        vStack,
+        /* KKERN_SZ_STACK_xx Stack size (number of words (machine size).
+           _XL Extra large, _LL Large, _MM Medium, _SS Small) */
+        KKERN_SZ_STACK_MM,
+        // Code of the process
+        local_process,
+        // Identifier (nullptr if anonymous)
+        aStrIden,
+        // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
+        KSYST,
+        /* KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14.
+           KKERN_PRIORITY_LOW_15 is reserved for the idle process */
+        KKERN_PRIORITY_HIGH_15
     );
 
-    if (kern_createProcess(&specification, nullptr, &vStimer_handle[core]) != KERR_KERN_NOERR) { LOG(KFATAL_SYSTEM, "stimer: create proc"); exit(EXIT_OS_PANIC); }
+    if (kern_createProcess(&specification, nullptr, &vStimer_handle[core]) != KERR_KERN_NOERR) {
+        LOG(KFATAL_SYSTEM, "stimer: create proc");
+        exit(EXIT_OS_PANIC);
+    }
 
     LOG(KINFO_SYSTEM, "stimer: daemon stim launched");
 
@@ -133,7 +156,9 @@ static  void    local_execute(uint16_t i) {
     vKern_runProc[core]->oInternal.oState &= (uint16_t)~(1U<<BPROC_LIKE_ISR);
     vKern_curStim[core] = (uint16_t)-1;
 
-    (vKern_stim[core][i].oTimerSpec.oMode == KSTIM_SINGLE_SHOT) ? (vKern_stim[core][i].oState &= (uint16_t)~((1U<<BSTIM_RUNNING) | (1U<<BSTIM_CONFIGURED))) : (vKern_stim[core][i].oState &= (uint16_t)~0x00U);
+    (vKern_stim[core][i].oTimerSpec.oMode == KSTIM_SINGLE_SHOT) ?
+                        (vKern_stim[core][i].oState &= (uint16_t)~((1U<<BSTIM_RUNNING) | (1U<<BSTIM_CONFIGURED))) :
+                        (vKern_stim[core][i].oState &= (uint16_t)~0x00U);
     vKern_stim[core][i].oState |= (1U<<BSTIM_EXECUTED);
 }
 
@@ -169,8 +194,9 @@ static void local_process([[maybe_unused]] const void *argument) {
     if (kern_getMailboxById(KMBOX_SOFTWARE_TIMER, &mailBox) == KERR_KERN_NOERR) {
         while (kern_readQueue(mailBox, &data, 0) == KERR_KERN_NOERR) {
             newSTimer         = (stim_t *)data;
-            newSTimer->oState = (newSTimer->oTimerSpec.oMode == KSTIM_STOP) ? 0                         : ((1U<<BSTIM_CONFIGURED) | (1U<<BSTIM_RUNNING));
-            nextTimeout       = (newSTimer->oInitCounter < nextTimeout)     ? newSTimer->oInitCounter : nextTimeout;
+            newSTimer->oState = (newSTimer->oTimerSpec.oMode == KSTIM_STOP) ?
+                                0U : ((1U<<BSTIM_CONFIGURED) | (1U<<BSTIM_RUNNING));
+            nextTimeout       = (newSTimer->oInitCounter < nextTimeout) ? newSTimer->oInitCounter : nextTimeout;
         }
     }
 
@@ -182,7 +208,8 @@ static void local_process([[maybe_unused]] const void *argument) {
 
         delta = ((suspendEnd - suspendStart) + (uint64_t)errorTimeout) * (uint64_t)KKERN_TIC_FREQUENCY;
         lastTimeout  = (uint32_t)(delta / (uint64_t)KKERN_TICKCOUNT_PER_SECOND);
-        errorTimeout = (uint32_t)((suspendEnd - suspendStart) + errorTimeout) % ((KKERN_TICKCOUNT_PER_SECOND + (KKERN_TIC_FREQUENCY / 2U)) / KKERN_TIC_FREQUENCY);
+        errorTimeout = (uint32_t)((suspendEnd - suspendStart) + errorTimeout) % ((KKERN_TICKCOUNT_PER_SECOND
+                     + (KKERN_TIC_FREQUENCY / 2U)) / KKERN_TIC_FREQUENCY);
 
         if (lastTimeout > 0) {
             nextTimeout = KWAIT_INFINITY;
@@ -194,39 +221,49 @@ static void local_process([[maybe_unused]] const void *argument) {
 
                 if (((vKern_stim[core][i].oState & (1U<<BSTIM_CONFIGURED)) != 0U) &&
                     ((vKern_stim[core][i].oState & (1U<<BSTIM_RE_CONFIGURED)) == 0U) &&
-                    ((vKern_stim[core][i].oTimerSpec.oMode == KSTIM_CONTINUOUS) || ((vKern_stim[core][i].oTimerSpec.oMode == KSTIM_SINGLE_SHOT) && ((vKern_stim[core][i].oState & (1U<<BSTIM_EXECUTED)) == 0U)))) {
+                    ((vKern_stim[core][i].oTimerSpec.oMode == KSTIM_CONTINUOUS) ||
+                     ((vKern_stim[core][i].oTimerSpec.oMode == KSTIM_SINGLE_SHOT) &&
+                      ((vKern_stim[core][i].oState & (1U<<BSTIM_EXECUTED)) == 0U)))) {
 
 // Verify the initial time
 // Verify the time
 
                     if (vKern_stim[core][i].oInitCounter <= lastTimeout) {
                         if (vKern_stim[core][i].oInitCounter > 0U) {
-                            vKern_stim[core][i].oCounter = (vKern_stim[core][i].oCounter > (lastTimeout - vKern_stim[core][i].oInitCounter)) ? (vKern_stim[core][i].oCounter - (lastTimeout - vKern_stim[core][i].oInitCounter)) : 0U;
+                            vKern_stim[core][i].oCounter = (vKern_stim[core][i].oCounter > (lastTimeout - vKern_stim[core][i].oInitCounter)) ?
+                                                           (vKern_stim[core][i].oCounter - (lastTimeout - vKern_stim[core][i].oInitCounter)) : 0U;
                             vKern_stim[core][i].oInitCounter = 0U;
                             if (vKern_stim[core][i].oCounter == 0U){
                                 local_execute(i);
                                 if (vKern_stim[core][i].oTimerSpec.oMode == KSTIM_CONTINUOUS) {
-                                    nextTimeout = (nextTimeout < vKern_stim[core][i].oCounter) ? nextTimeout : vKern_stim[core][i].oCounter;
+                                    nextTimeout = (nextTimeout < vKern_stim[core][i].oCounter) ?
+                                                  nextTimeout : vKern_stim[core][i].oCounter;
                                 }
                             }
                             else {
-                                nextTimeout = (nextTimeout < vKern_stim[core][i].oCounter) ? nextTimeout : vKern_stim[core][i].oCounter;
+                                nextTimeout = (nextTimeout < vKern_stim[core][i].oCounter) ?
+                                              nextTimeout : vKern_stim[core][i].oCounter;
                             }
                         }
                         else if (vKern_stim[core][i].oCounter <= lastTimeout) {
                             local_execute(i);
                             if (vKern_stim[core][i].oTimerSpec.oMode == KSTIM_CONTINUOUS) {
-                                nextTimeout = (nextTimeout < vKern_stim[core][i].oCounter) ? nextTimeout : vKern_stim[core][i].oCounter;
+                                nextTimeout = (nextTimeout < vKern_stim[core][i].oCounter) ?
+                                              nextTimeout : vKern_stim[core][i].oCounter;
                             }
                         }
                         else {
-                            vKern_stim[core][i].oCounter = (vKern_stim[core][i].oCounter < lastTimeout) ? 0U          : (vKern_stim[core][i].oCounter - lastTimeout);
-                            nextTimeout = (nextTimeout < vKern_stim[core][i].oCounter)                  ? nextTimeout : vKern_stim[core][i].oCounter;
+                            vKern_stim[core][i].oCounter = (vKern_stim[core][i].oCounter < lastTimeout) ?
+                                                           0U : (vKern_stim[core][i].oCounter - lastTimeout);
+                            nextTimeout = (nextTimeout < vKern_stim[core][i].oCounter) ?
+                                          nextTimeout : vKern_stim[core][i].oCounter;
                         }
                     }
                     else {
-                        vKern_stim[core][i].oInitCounter = (vKern_stim[core][i].oInitCounter < lastTimeout) ? 0U          : (vKern_stim[core][i].oInitCounter - lastTimeout);
-                        nextTimeout = (nextTimeout < vKern_stim[core][i].oInitCounter)                      ? nextTimeout : vKern_stim[core][i].oInitCounter;
+                        vKern_stim[core][i].oInitCounter = (vKern_stim[core][i].oInitCounter < lastTimeout) ?
+                                                           0U : (vKern_stim[core][i].oInitCounter - lastTimeout);
+                        nextTimeout = (nextTimeout < vKern_stim[core][i].oInitCounter) ?
+                                      nextTimeout : vKern_stim[core][i].oInitCounter;
                     }
                 }
             }
@@ -258,7 +295,9 @@ static void local_process([[maybe_unused]] const void *argument) {
         if (gotMailBox) {
             while (kern_readQueue(mailBox, &data, 0U) == KERR_KERN_NOERR) {
                 newSTimer         = (stim_t *)data;
-                newSTimer->oState = (newSTimer->oTimerSpec.oMode == KSTIM_STOP) ? (1U<<BSTIM_INSTALLED)     : ((1U<<BSTIM_INSTALLED) | (1U<<BSTIM_CONFIGURED) | (1U<<BSTIM_RUNNING));
+                newSTimer->oState = (newSTimer->oTimerSpec.oMode == KSTIM_STOP) ?
+                                    (1U<<BSTIM_INSTALLED) :
+                                    ((1U<<BSTIM_INSTALLED) | (1U<<BSTIM_CONFIGURED) | (1U<<BSTIM_RUNNING));
                 if (newSTimer->oInitCounter > 0U) {
                     nextTimeout   = (newSTimer->oInitCounter < nextTimeout)     ? newSTimer->oInitCounter : nextTimeout;
                 }

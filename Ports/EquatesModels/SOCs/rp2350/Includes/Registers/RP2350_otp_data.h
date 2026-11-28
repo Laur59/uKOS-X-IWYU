@@ -166,6 +166,7 @@ typedef struct {
 #ifdef __cplusplus
 #define OTP_DATA_NS reinterpret_cast<OTP_DATA_TypeDef *>(0x40130000U)
 #define OTP_DATA_S  reinterpret_cast<OTP_DATA_TypeDef *>(0x40130000U)
+
 #else
 #define OTP_DATA_NS ((OTP_DATA_TypeDef *)0x40130000U)
 #define OTP_DATA_S  ((OTP_DATA_TypeDef *)0x40130000U)
@@ -265,6 +266,7 @@ typedef struct {
 #define OTP_DATA_FLASH_DEVINFO_CS0_SIZE_0                                                                   (0x1U<<8U)
 #define OTP_DATA_FLASH_DEVINFO_CS1_SIZE                                                                     (0xFU<<12U)
 #define OTP_DATA_FLASH_DEVINFO_CS1_SIZE_0                                                                   (0x1U<<12U)
+
 #define OTP_DATA_FLASH_DEVINFO_CS0_SIZE_NONE                                                                (0x0U<<8U)
 #define OTP_DATA_FLASH_DEVINFO_CS0_SIZE_8K                                                                  (0x1U<<8U)
 #define OTP_DATA_FLASH_DEVINFO_CS0_SIZE_16K                                                                 (0x2U<<8U)
@@ -319,6 +321,7 @@ typedef struct {
 #define OTP_DATA_BOOTSEL_XOSC_CFG_STARTUP_0                                                                 (0x1U<<0U)
 #define OTP_DATA_BOOTSEL_XOSC_CFG_RANGE                                                                     (0x3U<<14U)
 #define OTP_DATA_BOOTSEL_XOSC_CFG_RANGE_0                                                                   (0x1U<<14U)
+
 #define OTP_DATA_BOOTSEL_XOSC_CFG_RANGE_1_15MHZ                                                             (0x0U<<14U)
 #define OTP_DATA_BOOTSEL_XOSC_CFG_RANGE_10_30MHZ                                                            (0x1U<<14U)
 #define OTP_DATA_BOOTSEL_XOSC_CFG_RANGE_25_60MHZ                                                            (0x2U<<14U)
@@ -328,6 +331,7 @@ typedef struct {
 
 #define OTP_DATA_USB_WHITE_LABEL_ADDR_USB_WHITE_LABEL_ADDR                                                  (0xFFFFU<<0U)
 #define OTP_DATA_USB_WHITE_LABEL_ADDR_USB_WHITE_LABEL_ADDR_0                                                (0x1U<<0U)
+
 #define OTP_DATA_USB_WHITE_LABEL_ADDR_USB_WHITE_LABEL_ADDR_INDEX_USB_DEVICE_VID_VALUE                       (0x0U<<0U)
 #define OTP_DATA_USB_WHITE_LABEL_ADDR_USB_WHITE_LABEL_ADDR_INDEX_USB_DEVICE_PID_VALUE                       (0x1U<<0U)
 #define OTP_DATA_USB_WHITE_LABEL_ADDR_USB_WHITE_LABEL_ADDR_INDEX_USB_DEVICE_BCD_DEVICE_VALUE                (0x2U<<0U)

@@ -64,15 +64,24 @@ STRG_LOC_CONST(aStrHelp[])        = "picolibc manager\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    Picolibc,                               // Module name
-    KID_FAM_GENERICS,                       // Family (defined in the module.h)
-    KNUM_PICOLIBC,                          // Module identifier (defined in the module.h)
-    NULL,                                   // Address of the initialisation code (early pre-init)
-    NULL,                                   // Address of the code (NULL for libraries)
-    NULL,                                   // Address of the clean code (clean the module)
-    " 1.0",                                 // Revision string (major . minor)
-    (1U<<BSHOW),                            // Flags (BSHOW = visible with "man")
-    0                                       // Execution cores
+    // Module name
+    Picolibc,
+    // Family (defined in the module.h)
+    KID_FAM_GENERICS,
+    // Module identifier (defined in the module.h)
+    KNUM_PICOLIBC,
+    // Address of the initialisation code (early pre-init)
+    NULL,
+    // Address of the code (NULL for libraries)
+    NULL,
+    // Address of the clean code (clean the module)
+    NULL,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man")
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Library specific

@@ -61,7 +61,7 @@ typedef struct {
     volatile            uint32_t    BPIALL;
 } SCB_TypeDef;
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 #define SCB_S   reinterpret_cast<SCB_TypeDef *>(0xE000ED00U)
 #define SCB_NS  reinterpret_cast<SCB_TypeDef *>(0xE002ED00U)
 

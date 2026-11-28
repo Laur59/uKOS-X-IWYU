@@ -188,6 +188,7 @@ typedef struct {
 #ifdef __cplusplus
 #define IO_BANK0_NS reinterpret_cast<IO_BANK0_TypeDef *>(0x40028000U)
 #define IO_BANK0_S  reinterpret_cast<IO_BANK0_TypeDef *>(0x40028000U)
+
 #else
 #define IO_BANK0_NS ((IO_BANK0_TypeDef *)0x40028000U)
 #define IO_BANK0_S  ((IO_BANK0_TypeDef *)0x40028000U)
@@ -212,6 +213,7 @@ typedef struct {
 #define IO_BANK0_GPIO0_CTRL_INOVER_0                                (0x1U<<16U)
 #define IO_BANK0_GPIO0_CTRL_IRQOVER                                 (0x3U<<28U)
 #define IO_BANK0_GPIO0_CTRL_IRQOVER_0                               (0x1U<<28U)
+
 #define IO_BANK0_GPIO0_CTRL_FUNCSEL_JTAG_TCK                        (0x0U<<0U)
 #define IO_BANK0_GPIO0_CTRL_FUNCSEL_SPI0_RX                         (0x1U<<0U)
 #define IO_BANK0_GPIO0_CTRL_FUNCSEL_UART0_TX                        (0x2U<<0U)
@@ -260,6 +262,7 @@ typedef struct {
 #define IO_BANK0_GPIO1_CTRL_INOVER_0                                (0x1U<<16U)
 #define IO_BANK0_GPIO1_CTRL_IRQOVER                                 (0x3U<<28U)
 #define IO_BANK0_GPIO1_CTRL_IRQOVER_0                               (0x1U<<28U)
+
 #define IO_BANK0_GPIO1_CTRL_FUNCSEL_JTAG_TMS                        (0x0U<<0U)
 #define IO_BANK0_GPIO1_CTRL_FUNCSEL_SPI0_SS_N                       (0x1U<<0U)
 #define IO_BANK0_GPIO1_CTRL_FUNCSEL_UART0_RX                        (0x2U<<0U)
@@ -308,6 +311,7 @@ typedef struct {
 #define IO_BANK0_GPIO2_CTRL_INOVER_0                                (0x1U<<16U)
 #define IO_BANK0_GPIO2_CTRL_IRQOVER                                 (0x3U<<28U)
 #define IO_BANK0_GPIO2_CTRL_IRQOVER_0                               (0x1U<<28U)
+
 #define IO_BANK0_GPIO2_CTRL_FUNCSEL_JTAG_TDI                        (0x0U<<0U)
 #define IO_BANK0_GPIO2_CTRL_FUNCSEL_SPI0_SCLK                       (0x1U<<0U)
 #define IO_BANK0_GPIO2_CTRL_FUNCSEL_UART0_CTS                       (0x2U<<0U)
@@ -357,6 +361,7 @@ typedef struct {
 #define IO_BANK0_GPIO3_CTRL_INOVER_0                                (0x1U<<16U)
 #define IO_BANK0_GPIO3_CTRL_IRQOVER                                 (0x3U<<28U)
 #define IO_BANK0_GPIO3_CTRL_IRQOVER_0                               (0x1U<<28U)
+
 #define IO_BANK0_GPIO3_CTRL_FUNCSEL_JTAG_TDO                        (0x0U<<0U)
 #define IO_BANK0_GPIO3_CTRL_FUNCSEL_SPI0_TX                         (0x1U<<0U)
 #define IO_BANK0_GPIO3_CTRL_FUNCSEL_UART0_RTS                       (0x2U<<0U)
@@ -406,6 +411,7 @@ typedef struct {
 #define IO_BANK0_GPIO4_CTRL_INOVER_0                                (0x1U<<16U)
 #define IO_BANK0_GPIO4_CTRL_IRQOVER                                 (0x3U<<28U)
 #define IO_BANK0_GPIO4_CTRL_IRQOVER_0                               (0x1U<<28U)
+
 #define IO_BANK0_GPIO4_CTRL_FUNCSEL_SPI0_RX                         (0x1U<<0U)
 #define IO_BANK0_GPIO4_CTRL_FUNCSEL_UART1_TX                        (0x2U<<0U)
 #define IO_BANK0_GPIO4_CTRL_FUNCSEL_I2C0_SDA                        (0x3U<<0U)
@@ -453,6 +459,7 @@ typedef struct {
 #define IO_BANK0_GPIO5_CTRL_INOVER_0                                (0x1U<<16U)
 #define IO_BANK0_GPIO5_CTRL_IRQOVER                                 (0x3U<<28U)
 #define IO_BANK0_GPIO5_CTRL_IRQOVER_0                               (0x1U<<28U)
+
 #define IO_BANK0_GPIO5_CTRL_FUNCSEL_SPI0_SS_N                       (0x1U<<0U)
 #define IO_BANK0_GPIO5_CTRL_FUNCSEL_UART1_RX                        (0x2U<<0U)
 #define IO_BANK0_GPIO5_CTRL_FUNCSEL_I2C0_SCL                        (0x3U<<0U)
@@ -500,6 +507,7 @@ typedef struct {
 #define IO_BANK0_GPIO6_CTRL_INOVER_0                                (0x1U<<16U)
 #define IO_BANK0_GPIO6_CTRL_IRQOVER                                 (0x3U<<28U)
 #define IO_BANK0_GPIO6_CTRL_IRQOVER_0                               (0x1U<<28U)
+
 #define IO_BANK0_GPIO6_CTRL_FUNCSEL_SPI0_SCLK                       (0x1U<<0U)
 #define IO_BANK0_GPIO6_CTRL_FUNCSEL_UART1_CTS                       (0x2U<<0U)
 #define IO_BANK0_GPIO6_CTRL_FUNCSEL_I2C1_SDA                        (0x3U<<0U)
@@ -547,6 +555,7 @@ typedef struct {
 #define IO_BANK0_GPIO7_CTRL_INOVER_0                                (0x1U<<16U)
 #define IO_BANK0_GPIO7_CTRL_IRQOVER                                 (0x3U<<28U)
 #define IO_BANK0_GPIO7_CTRL_IRQOVER_0                               (0x1U<<28U)
+
 #define IO_BANK0_GPIO7_CTRL_FUNCSEL_SPI0_TX                         (0x1U<<0U)
 #define IO_BANK0_GPIO7_CTRL_FUNCSEL_UART1_RTS                       (0x2U<<0U)
 #define IO_BANK0_GPIO7_CTRL_FUNCSEL_I2C1_SCL                        (0x3U<<0U)
@@ -594,6 +603,7 @@ typedef struct {
 #define IO_BANK0_GPIO8_CTRL_INOVER_0                                (0x1U<<16U)
 #define IO_BANK0_GPIO8_CTRL_IRQOVER                                 (0x3U<<28U)
 #define IO_BANK0_GPIO8_CTRL_IRQOVER_0                               (0x1U<<28U)
+
 #define IO_BANK0_GPIO8_CTRL_FUNCSEL_SPI1_RX                         (0x1U<<0U)
 #define IO_BANK0_GPIO8_CTRL_FUNCSEL_UART1_TX                        (0x2U<<0U)
 #define IO_BANK0_GPIO8_CTRL_FUNCSEL_I2C0_SDA                        (0x3U<<0U)
@@ -641,6 +651,7 @@ typedef struct {
 #define IO_BANK0_GPIO9_CTRL_INOVER_0                                (0x1U<<16U)
 #define IO_BANK0_GPIO9_CTRL_IRQOVER                                 (0x3U<<28U)
 #define IO_BANK0_GPIO9_CTRL_IRQOVER_0                               (0x1U<<28U)
+
 #define IO_BANK0_GPIO9_CTRL_FUNCSEL_SPI1_SS_N                       (0x1U<<0U)
 #define IO_BANK0_GPIO9_CTRL_FUNCSEL_UART1_RX                        (0x2U<<0U)
 #define IO_BANK0_GPIO9_CTRL_FUNCSEL_I2C0_SCL                        (0x3U<<0U)
@@ -687,6 +698,7 @@ typedef struct {
 #define IO_BANK0_GPIO10_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO10_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO10_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO10_CTRL_FUNCSEL_SPI1_SCLK                      (0x1U<<0U)
 #define IO_BANK0_GPIO10_CTRL_FUNCSEL_UART1_CTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO10_CTRL_FUNCSEL_I2C1_SDA                       (0x3U<<0U)
@@ -734,6 +746,7 @@ typedef struct {
 #define IO_BANK0_GPIO11_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO11_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO11_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO11_CTRL_FUNCSEL_SPI1_TX                        (0x1U<<0U)
 #define IO_BANK0_GPIO11_CTRL_FUNCSEL_UART1_RTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO11_CTRL_FUNCSEL_I2C1_SCL                       (0x3U<<0U)
@@ -781,6 +794,7 @@ typedef struct {
 #define IO_BANK0_GPIO12_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO12_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO12_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO12_CTRL_FUNCSEL_HSTX_0                         (0x0U<<0U)
 #define IO_BANK0_GPIO12_CTRL_FUNCSEL_SPI1_RX                        (0x1U<<0U)
 #define IO_BANK0_GPIO12_CTRL_FUNCSEL_UART0_TX                       (0x2U<<0U)
@@ -829,6 +843,7 @@ typedef struct {
 #define IO_BANK0_GPIO13_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO13_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO13_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO13_CTRL_FUNCSEL_HSTX_1                         (0x0U<<0U)
 #define IO_BANK0_GPIO13_CTRL_FUNCSEL_SPI1_SS_N                      (0x1U<<0U)
 #define IO_BANK0_GPIO13_CTRL_FUNCSEL_UART0_RX                       (0x2U<<0U)
@@ -877,6 +892,7 @@ typedef struct {
 #define IO_BANK0_GPIO14_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO14_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO14_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO14_CTRL_FUNCSEL_HSTX_2                         (0x0U<<0U)
 #define IO_BANK0_GPIO14_CTRL_FUNCSEL_SPI1_SCLK                      (0x1U<<0U)
 #define IO_BANK0_GPIO14_CTRL_FUNCSEL_UART0_CTS                      (0x2U<<0U)
@@ -926,6 +942,7 @@ typedef struct {
 #define IO_BANK0_GPIO15_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO15_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO15_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO15_CTRL_FUNCSEL_HSTX_3                         (0x0U<<0U)
 #define IO_BANK0_GPIO15_CTRL_FUNCSEL_SPI1_TX                        (0x1U<<0U)
 #define IO_BANK0_GPIO15_CTRL_FUNCSEL_UART0_RTS                      (0x2U<<0U)
@@ -975,6 +992,7 @@ typedef struct {
 #define IO_BANK0_GPIO16_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO16_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO16_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO16_CTRL_FUNCSEL_HSTX_4                         (0x0U<<0U)
 #define IO_BANK0_GPIO16_CTRL_FUNCSEL_SPI0_RX                        (0x1U<<0U)
 #define IO_BANK0_GPIO16_CTRL_FUNCSEL_UART0_TX                       (0x2U<<0U)
@@ -1022,6 +1040,7 @@ typedef struct {
 #define IO_BANK0_GPIO17_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO17_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO17_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO17_CTRL_FUNCSEL_HSTX_5                         (0x0U<<0U)
 #define IO_BANK0_GPIO17_CTRL_FUNCSEL_SPI0_SS_N                      (0x1U<<0U)
 #define IO_BANK0_GPIO17_CTRL_FUNCSEL_UART0_RX                       (0x2U<<0U)
@@ -1069,6 +1088,7 @@ typedef struct {
 #define IO_BANK0_GPIO18_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO18_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO18_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO18_CTRL_FUNCSEL_HSTX_6                         (0x0U<<0U)
 #define IO_BANK0_GPIO18_CTRL_FUNCSEL_SPI0_SCLK                      (0x1U<<0U)
 #define IO_BANK0_GPIO18_CTRL_FUNCSEL_UART0_CTS                      (0x2U<<0U)
@@ -1117,6 +1137,7 @@ typedef struct {
 #define IO_BANK0_GPIO19_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO19_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO19_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO19_CTRL_FUNCSEL_HSTX_7                         (0x0U<<0U)
 #define IO_BANK0_GPIO19_CTRL_FUNCSEL_SPI0_TX                        (0x1U<<0U)
 #define IO_BANK0_GPIO19_CTRL_FUNCSEL_UART0_RTS                      (0x2U<<0U)
@@ -1166,6 +1187,7 @@ typedef struct {
 #define IO_BANK0_GPIO20_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO20_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO20_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO20_CTRL_FUNCSEL_SPI0_RX                        (0x1U<<0U)
 #define IO_BANK0_GPIO20_CTRL_FUNCSEL_UART1_TX                       (0x2U<<0U)
 #define IO_BANK0_GPIO20_CTRL_FUNCSEL_I2C0_SDA                       (0x3U<<0U)
@@ -1213,6 +1235,7 @@ typedef struct {
 #define IO_BANK0_GPIO21_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO21_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO21_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO21_CTRL_FUNCSEL_SPI0_SS_N                      (0x1U<<0U)
 #define IO_BANK0_GPIO21_CTRL_FUNCSEL_UART1_RX                       (0x2U<<0U)
 #define IO_BANK0_GPIO21_CTRL_FUNCSEL_I2C0_SCL                       (0x3U<<0U)
@@ -1260,6 +1283,7 @@ typedef struct {
 #define IO_BANK0_GPIO22_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO22_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO22_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO22_CTRL_FUNCSEL_SPI0_SCLK                      (0x1U<<0U)
 #define IO_BANK0_GPIO22_CTRL_FUNCSEL_UART1_CTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO22_CTRL_FUNCSEL_I2C1_SDA                       (0x3U<<0U)
@@ -1308,6 +1332,7 @@ typedef struct {
 #define IO_BANK0_GPIO23_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO23_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO23_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO23_CTRL_FUNCSEL_SPI0_TX                        (0x1U<<0U)
 #define IO_BANK0_GPIO23_CTRL_FUNCSEL_UART1_RTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO23_CTRL_FUNCSEL_I2C1_SCL                       (0x3U<<0U)
@@ -1356,6 +1381,7 @@ typedef struct {
 #define IO_BANK0_GPIO24_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO24_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO24_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO24_CTRL_FUNCSEL_SPI1_RX                        (0x1U<<0U)
 #define IO_BANK0_GPIO24_CTRL_FUNCSEL_UART1_TX                       (0x2U<<0U)
 #define IO_BANK0_GPIO24_CTRL_FUNCSEL_I2C0_SDA                       (0x3U<<0U)
@@ -1403,6 +1429,7 @@ typedef struct {
 #define IO_BANK0_GPIO25_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO25_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO25_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO25_CTRL_FUNCSEL_SPI1_SS_N                      (0x1U<<0U)
 #define IO_BANK0_GPIO25_CTRL_FUNCSEL_UART1_RX                       (0x2U<<0U)
 #define IO_BANK0_GPIO25_CTRL_FUNCSEL_I2C0_SCL                       (0x3U<<0U)
@@ -1450,6 +1477,7 @@ typedef struct {
 #define IO_BANK0_GPIO26_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO26_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO26_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO26_CTRL_FUNCSEL_SPI1_SCLK                      (0x1U<<0U)
 #define IO_BANK0_GPIO26_CTRL_FUNCSEL_UART1_CTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO26_CTRL_FUNCSEL_I2C1_SDA                       (0x3U<<0U)
@@ -1497,6 +1525,7 @@ typedef struct {
 #define IO_BANK0_GPIO27_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO27_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO27_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO27_CTRL_FUNCSEL_SPI1_TX                        (0x1U<<0U)
 #define IO_BANK0_GPIO27_CTRL_FUNCSEL_UART1_RTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO27_CTRL_FUNCSEL_I2C1_SCL                       (0x3U<<0U)
@@ -1544,6 +1573,7 @@ typedef struct {
 #define IO_BANK0_GPIO28_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO28_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO28_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO28_CTRL_FUNCSEL_SPI1_RX                        (0x1U<<0U)
 #define IO_BANK0_GPIO28_CTRL_FUNCSEL_UART0_TX                       (0x2U<<0U)
 #define IO_BANK0_GPIO28_CTRL_FUNCSEL_I2C0_SDA                       (0x3U<<0U)
@@ -1590,6 +1620,7 @@ typedef struct {
 #define IO_BANK0_GPIO29_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO29_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO29_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO29_CTRL_FUNCSEL_SPI1_SS_N                      (0x1U<<0U)
 #define IO_BANK0_GPIO29_CTRL_FUNCSEL_UART0_RX                       (0x2U<<0U)
 #define IO_BANK0_GPIO29_CTRL_FUNCSEL_I2C0_SCL                       (0x3U<<0U)
@@ -1636,6 +1667,7 @@ typedef struct {
 #define IO_BANK0_GPIO30_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO30_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO30_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO30_CTRL_FUNCSEL_SPI1_SCLK                      (0x1U<<0U)
 #define IO_BANK0_GPIO30_CTRL_FUNCSEL_UART0_CTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO30_CTRL_FUNCSEL_I2C1_SDA                       (0x3U<<0U)
@@ -1683,6 +1715,7 @@ typedef struct {
 #define IO_BANK0_GPIO31_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO31_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO31_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO31_CTRL_FUNCSEL_SPI1_TX                        (0x1U<<0U)
 #define IO_BANK0_GPIO31_CTRL_FUNCSEL_UART0_RTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO31_CTRL_FUNCSEL_I2C1_SCL                       (0x3U<<0U)
@@ -1730,6 +1763,7 @@ typedef struct {
 #define IO_BANK0_GPIO32_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO32_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO32_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO32_CTRL_FUNCSEL_SPI0_RX                        (0x1U<<0U)
 #define IO_BANK0_GPIO32_CTRL_FUNCSEL_UART0_TX                       (0x2U<<0U)
 #define IO_BANK0_GPIO32_CTRL_FUNCSEL_I2C0_SDA                       (0x3U<<0U)
@@ -1776,6 +1810,7 @@ typedef struct {
 #define IO_BANK0_GPIO33_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO33_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO33_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO33_CTRL_FUNCSEL_SPI0_SS_N                      (0x1U<<0U)
 #define IO_BANK0_GPIO33_CTRL_FUNCSEL_UART0_RX                       (0x2U<<0U)
 #define IO_BANK0_GPIO33_CTRL_FUNCSEL_I2C0_SCL                       (0x3U<<0U)
@@ -1822,6 +1857,7 @@ typedef struct {
 #define IO_BANK0_GPIO34_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO34_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO34_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO34_CTRL_FUNCSEL_SPI0_SCLK                      (0x1U<<0U)
 #define IO_BANK0_GPIO34_CTRL_FUNCSEL_UART0_CTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO34_CTRL_FUNCSEL_I2C1_SDA                       (0x3U<<0U)
@@ -1869,6 +1905,7 @@ typedef struct {
 #define IO_BANK0_GPIO35_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO35_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO35_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO35_CTRL_FUNCSEL_SPI0_TX                        (0x1U<<0U)
 #define IO_BANK0_GPIO35_CTRL_FUNCSEL_UART0_RTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO35_CTRL_FUNCSEL_I2C1_SCL                       (0x3U<<0U)
@@ -1916,6 +1953,7 @@ typedef struct {
 #define IO_BANK0_GPIO36_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO36_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO36_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO36_CTRL_FUNCSEL_SPI0_RX                        (0x1U<<0U)
 #define IO_BANK0_GPIO36_CTRL_FUNCSEL_UART1_TX                       (0x2U<<0U)
 #define IO_BANK0_GPIO36_CTRL_FUNCSEL_I2C0_SDA                       (0x3U<<0U)
@@ -1962,6 +2000,7 @@ typedef struct {
 #define IO_BANK0_GPIO37_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO37_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO37_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO37_CTRL_FUNCSEL_SPI0_SS_N                      (0x1U<<0U)
 #define IO_BANK0_GPIO37_CTRL_FUNCSEL_UART1_RX                       (0x2U<<0U)
 #define IO_BANK0_GPIO37_CTRL_FUNCSEL_I2C0_SCL                       (0x3U<<0U)
@@ -2008,6 +2047,7 @@ typedef struct {
 #define IO_BANK0_GPIO38_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO38_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO38_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO38_CTRL_FUNCSEL_SPI0_SCLK                      (0x1U<<0U)
 #define IO_BANK0_GPIO38_CTRL_FUNCSEL_UART1_CTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO38_CTRL_FUNCSEL_I2C1_SDA                       (0x3U<<0U)
@@ -2055,6 +2095,7 @@ typedef struct {
 #define IO_BANK0_GPIO39_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO39_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO39_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO39_CTRL_FUNCSEL_SPI0_TX                        (0x1U<<0U)
 #define IO_BANK0_GPIO39_CTRL_FUNCSEL_UART1_RTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO39_CTRL_FUNCSEL_I2C1_SCL                       (0x3U<<0U)
@@ -2102,6 +2143,7 @@ typedef struct {
 #define IO_BANK0_GPIO40_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO40_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO40_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO40_CTRL_FUNCSEL_SPI1_RX                        (0x1U<<0U)
 #define IO_BANK0_GPIO40_CTRL_FUNCSEL_UART1_TX                       (0x2U<<0U)
 #define IO_BANK0_GPIO40_CTRL_FUNCSEL_I2C0_SDA                       (0x3U<<0U)
@@ -2148,6 +2190,7 @@ typedef struct {
 #define IO_BANK0_GPIO41_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO41_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO41_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO41_CTRL_FUNCSEL_SPI1_SS_N                      (0x1U<<0U)
 #define IO_BANK0_GPIO41_CTRL_FUNCSEL_UART1_RX                       (0x2U<<0U)
 #define IO_BANK0_GPIO41_CTRL_FUNCSEL_I2C0_SCL                       (0x3U<<0U)
@@ -2194,6 +2237,7 @@ typedef struct {
 #define IO_BANK0_GPIO42_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO42_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO42_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO42_CTRL_FUNCSEL_SPI1_SCLK                      (0x1U<<0U)
 #define IO_BANK0_GPIO42_CTRL_FUNCSEL_UART1_CTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO42_CTRL_FUNCSEL_I2C1_SDA                       (0x3U<<0U)
@@ -2241,6 +2285,7 @@ typedef struct {
 #define IO_BANK0_GPIO43_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO43_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO43_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO43_CTRL_FUNCSEL_SPI1_TX                        (0x1U<<0U)
 #define IO_BANK0_GPIO43_CTRL_FUNCSEL_UART1_RTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO43_CTRL_FUNCSEL_I2C1_SCL                       (0x3U<<0U)
@@ -2288,6 +2333,7 @@ typedef struct {
 #define IO_BANK0_GPIO44_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO44_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO44_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO44_CTRL_FUNCSEL_SPI1_RX                        (0x1U<<0U)
 #define IO_BANK0_GPIO44_CTRL_FUNCSEL_UART0_TX                       (0x2U<<0U)
 #define IO_BANK0_GPIO44_CTRL_FUNCSEL_I2C0_SDA                       (0x3U<<0U)
@@ -2334,6 +2380,7 @@ typedef struct {
 #define IO_BANK0_GPIO45_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO45_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO45_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO45_CTRL_FUNCSEL_SPI1_SS_N                      (0x1U<<0U)
 #define IO_BANK0_GPIO45_CTRL_FUNCSEL_UART0_RX                       (0x2U<<0U)
 #define IO_BANK0_GPIO45_CTRL_FUNCSEL_I2C0_SCL                       (0x3U<<0U)
@@ -2380,6 +2427,7 @@ typedef struct {
 #define IO_BANK0_GPIO46_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO46_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO46_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO46_CTRL_FUNCSEL_SPI1_SCLK                      (0x1U<<0U)
 #define IO_BANK0_GPIO46_CTRL_FUNCSEL_UART0_CTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO46_CTRL_FUNCSEL_I2C1_SDA                       (0x3U<<0U)
@@ -2427,6 +2475,7 @@ typedef struct {
 #define IO_BANK0_GPIO47_CTRL_INOVER_0                               (0x1U<<16U)
 #define IO_BANK0_GPIO47_CTRL_IRQOVER                                (0x3U<<28U)
 #define IO_BANK0_GPIO47_CTRL_IRQOVER_0                              (0x1U<<28U)
+
 #define IO_BANK0_GPIO47_CTRL_FUNCSEL_SPI1_TX                        (0x1U<<0U)
 #define IO_BANK0_GPIO47_CTRL_FUNCSEL_UART0_RTS                      (0x2U<<0U)
 #define IO_BANK0_GPIO47_CTRL_FUNCSEL_I2C1_SCL                       (0x3U<<0U)

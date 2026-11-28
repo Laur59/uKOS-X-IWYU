@@ -145,7 +145,8 @@ int32_t kern_createSignalGroup(const char_t *identifier, sign_t **handle) {
             *handle = &vKern_sign[core][i];
 
             vKern_nbSign[core]    = (uint16_t)(vKern_nbSign[core] + 1U);
-            vKern_nbMaxSign[core] = (vKern_nbSign[core] > vKern_nbMaxSign[core]) ? vKern_nbSign[core] : vKern_nbMaxSign[core];
+            vKern_nbMaxSign[core] = (vKern_nbSign[core] > vKern_nbMaxSign[core]) ? vKern_nbSign[core] :
+                                                                                   vKern_nbMaxSign[core];
             DEBUG_KERN_TRACE("exit: OK");
             INTERRUPTION_RESTORE;
             PRIVILEGE_RESTORE;
@@ -189,8 +190,12 @@ int32_t kern_createBitSignal(sign_t *handle, uint8_t *bitSignal) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                              { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
-    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
+    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
 
     for (i = 0U; i < KSIGN_NB_SIGNALS_PER_GROUP; i++) {
         if ((handle->oUsedBit & (1U<<i)) == 0U) {
@@ -262,9 +267,15 @@ int32_t kern_signalSignal(sign_t *handle, uint32_t signals, proc_t *toProcess, u
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                              { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
-    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
-    if (toProcess == nullptr)                           { DEBUG_KERN_TRACE("exit: KO 3"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
+    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
+    if (toProcess == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 3"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO;
+    }
 
     if (toProcess == KKERN_HANDLE_BROADCAST) {
 
@@ -272,19 +283,25 @@ int32_t kern_signalSignal(sign_t *handle, uint32_t signals, proc_t *toProcess, u
 // ------------------------
 
         for (i = 0U; i < KKERN_NB_PROCESSES; i++) {
-            if (((vKern_proc[core][i].oInternal.oState & (1U<<BPROC_INSTALLED)) != 0U) && (&vKern_proc[core][i] != vKern_runProc[core])) {
+            if (((vKern_proc[core][i].oInternal.oState & (1U<<BPROC_INSTALLED)) != 0U) &&
+                (&vKern_proc[core][i] != vKern_runProc[core])) {
                 handle->oSynchro[i].oSignalBitPending |= signals;
                 if ((vKern_proc[core][i].oInternal.oState & (1U<<BPROC_SUSP_SIGN)) != 0U) {
                     theSignals = handle->oSynchro[i].oSignalBitGenerate & signals;
-                    if ((theSignals != 0U) && ((handle->oSynchro[i].oSignalFromProcess == vKern_runProc[core]) || (handle->oSynchro[i].oSignalFromProcess == KKERN_HANDLE_BROADCAST) || (handle->oSynchro[i].oSignalFromProcess == KKERN_HANDLE_FROM_ISR))) {
+                    if ((theSignals != 0U) && ((handle->oSynchro[i].oSignalFromProcess == vKern_runProc[core]) ||
+                        (handle->oSynchro[i].oSignalFromProcess == KKERN_HANDLE_BROADCAST) ||
+                        (handle->oSynchro[i].oSignalFromProcess == KKERN_HANDLE_FROM_ISR))) {
                         vKern_proc[core][i].oInternal.oState &= (uint16_t)~(1U<<BPROC_SUSP_SIGN);
-                        lists_disconnectConnect(vKern_proc[core][i].oObject.oList, &vKern_listExec[core], &vKern_proc[core][i]);
+                        lists_disconnectConnect(vKern_proc[core][i].oObject.oList, &vKern_listExec[core],
+                                                &vKern_proc[core][i]);
                         vKern_proc[core][i].oInternal.oStatus = KERR_KERN_NOERR;
 
 // mode == KSIGN_SIGNALE_WITH_CONTEXT_SWITCH
 // If the ready process has a higher priority, then preemption occurs
 
-                        if ((mode == KSIGN_SIGNALE_WITH_CONTEXT_SWITCH) && (vKern_proc[core][i].oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority)) { preemption = true; }
+                        if ((mode == KSIGN_SIGNALE_WITH_CONTEXT_SWITCH) &&
+                            (vKern_proc[core][i].oInternal.oDynamicPriority
+                              < vKern_runProc[core]->oInternal.oDynamicPriority)) { preemption = true; }
                     }
                 }
             }
@@ -301,7 +318,9 @@ int32_t kern_signalSignal(sign_t *handle, uint32_t signals, proc_t *toProcess, u
             handle->oSynchro[i].oSignalBitPending |= signals;
             if ((toProcess->oInternal.oState & (1U<<BPROC_SUSP_SIGN)) != 0) {
                 theSignals = handle->oSynchro[i].oSignalBitGenerate & signals;
-                if ((theSignals != 0U) && ((handle->oSynchro[i].oSignalFromProcess == vKern_runProc[core]) || (handle->oSynchro[i].oSignalFromProcess == KKERN_HANDLE_BROADCAST) || (handle->oSynchro[i].oSignalFromProcess == KKERN_HANDLE_FROM_ISR))) {
+                if ((theSignals != 0U) && ((handle->oSynchro[i].oSignalFromProcess == vKern_runProc[core]) ||
+                    (handle->oSynchro[i].oSignalFromProcess == KKERN_HANDLE_BROADCAST) ||
+                    (handle->oSynchro[i].oSignalFromProcess == KKERN_HANDLE_FROM_ISR))) {
                     toProcess->oInternal.oState &= (uint16_t)~(1U<<BPROC_SUSP_SIGN);
                     lists_disconnectConnect(toProcess->oObject.oList, &vKern_listExec[core], toProcess);
                     toProcess->oInternal.oStatus = KERR_KERN_NOERR;
@@ -309,7 +328,8 @@ int32_t kern_signalSignal(sign_t *handle, uint32_t signals, proc_t *toProcess, u
 // mode == KSIGN_SIGNALE_WITH_CONTEXT_SWITCH
 // If the ready process has a higher priority, then preemption occurs
 
-                    preemption = ((mode == KSIGN_SIGNALE_WITH_CONTEXT_SWITCH) && (toProcess->oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority));
+                    preemption = ((mode == KSIGN_SIGNALE_WITH_CONTEXT_SWITCH) &&
+                                  (toProcess->oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority));
                 }
             }
         }
@@ -379,9 +399,15 @@ int32_t kern_waitSignal(sign_t *handle, uint32_t *signals, proc_t *fromProcess, 
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                              { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
-    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
-    if (fromProcess == nullptr)                         { DEBUG_KERN_TRACE("exit: KO 3"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
+    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
+    if (fromProcess == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 3"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO;
+    }
 
 // -------------------------- inputs --------------------------     -------------------------------------- output ---------------------------------------
 //
@@ -391,7 +417,7 @@ int32_t kern_waitSignal(sign_t *handle, uint32_t *signals, proc_t *fromProcess, 
 //                   == KWAIT_REMAINING_TIMEOUT                     = vKern_runProc[core]->oInternal.oTimeout               = vKern_runProc[core]->oInternal.oTimeout
 //                                              == timeout value    = (timeout value / unit)                                = (timeout value / unit)
 
-    wkTimeout = (timeout == KWAIT_INFINITY)          ? KWAIT_INFINITY                          : (timeout / KKERN_TIC_TIME);
+    wkTimeout = (timeout == KWAIT_INFINITY) ? KWAIT_INFINITY : (timeout / KKERN_TIC_TIME);
     wkTimeout = (timeout == KWAIT_REMAINING_TIMEOUT) ? vKern_runProc[core]->oInternal.oTimeout : wkTimeout;
     vKern_runProc[core]->oInternal.oTimeout = wkTimeout;
 
@@ -467,12 +493,17 @@ int32_t kern_getWaitingSignalMask(sign_t *handle, uint32_t *waitingSignals) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                              { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
-    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
+    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
 
     mask = 0U;
     for (i = 0U; i < KKERN_NB_PROCESSES; i++) {
-        if ((vKern_proc[core][i].oInternal.oState & ((1U<<BPROC_INSTALLED) | (1U<<BPROC_SUSP_SIGN))) == ((1U<<BPROC_INSTALLED) | (1U<<BPROC_SUSP_SIGN))) {
+        if ((vKern_proc[core][i].oInternal.oState & ((1U<<BPROC_INSTALLED) | (1U<<BPROC_SUSP_SIGN)))
+             == ((1U<<BPROC_INSTALLED) | (1U<<BPROC_SUSP_SIGN))) {
             mask |= handle->oSynchro[i].oSignalBitGenerate;
         }
     }
@@ -514,8 +545,12 @@ int32_t kern_clearPendingSignal(sign_t *handle, uint32_t toClearMask) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                              { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
-    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
+    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
 
     i = (uint16_t)(((uintptr_t)vKern_runProc[core] - (uintptr_t)&vKern_proc[core][0]) / sizeof(proc_t));
 
@@ -559,8 +594,12 @@ int32_t kern_killSignalGroup(sign_t *handle) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                              { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
-    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
+    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
 
 // Disconnect the waiting processes from the signal list
 // Do not use the "while (vKern_listSign[core].oNbElements > 0) { ... }":
@@ -581,7 +620,9 @@ int32_t kern_killSignalGroup(sign_t *handle) {
 
 // If the ready process has a higher priority, then preemption occurs
 
-                if (process->oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority) { preemption = true; }
+                if (process->oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority) {
+                    preemption = true;
+                }
             }
             process = next;
         }
@@ -635,8 +676,12 @@ int32_t kern_killBitSignal(sign_t *handle, uint8_t bitSignal) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                              { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
-    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
+    if ((handle->oState & (1U<<BSIGN_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOGRO;
+    }
 
     maskBit = (uint32_t)(1U<<bitSignal);
     handle->oUsedBit &= ~maskBit;

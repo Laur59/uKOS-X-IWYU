@@ -457,7 +457,8 @@ static  void    init_C1_init(void) {
  *   startUp running its core-1 branch on UART0).
  *
  */
-void    main_C1(void) {              // NOLINT(misc-use-internal-linkage): called from Reset_C1_Handler in first.c
+// NOLINTNEXTLINE(misc-use-internal-linkage): called from Reset_C1_Handler in first.c
+void    main_C1(void) {
     init_C1_init();
     exce_init();
     init_relocate();
@@ -466,6 +467,7 @@ void    main_C1(void) {              // NOLINT(misc-use-internal-linkage): calle
 
 #else
 
+#include "cmns.h"
 #include "core_reg.h"
 #include "first.h"
 #include "linker.h"
@@ -486,15 +488,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Init\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    Init,                           // Module name (the first letter has to be upper case)
-    KID_FAM_STARTUPS,               // Family (defined in the module.h)
-    KNUM_INIT,                      // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    nullptr,                        // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                               // Execution cores
+    // Module name (the first letter has to be upper case)
+    Init,
+    // Family (defined in the module.h)
+    KID_FAM_STARTUPS,
+    // Module identifier (defined in the module.h)
+    KNUM_INIT,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Runtime specific
@@ -510,7 +521,6 @@ static  inline  void        wfe(void) { __asm volatile ("wfe"); }
 // Prototypes
 
 extern          void        Reset_C1_Handler(void);
-extern          void        cmns_wait(uint32_t us);
 static          void        local_StackLimit_Configuration(void);
 static          void        local_GPIO_Configuration(void);
 static          void        local_PLL_Configuration(void);

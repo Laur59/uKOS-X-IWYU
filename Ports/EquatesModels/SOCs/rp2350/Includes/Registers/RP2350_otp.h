@@ -112,6 +112,7 @@ typedef struct {
 #ifdef __cplusplus
 #define OTP_NS  reinterpret_cast<OTP_TypeDef *>(0x40120000U)
 #define OTP_S   reinterpret_cast<OTP_TypeDef *>(0x40120000U)
+
 #else
 #define OTP_NS  ((OTP_TypeDef *)0x40120000U)
 #define OTP_S   ((OTP_TypeDef *)0x40120000U)
@@ -123,6 +124,7 @@ typedef struct {
 #define OTP_SW_LOCK0_SEC_0                  (0x1U<<0U)
 #define OTP_SW_LOCK0_NSEC                   (0x3U<<2U)
 #define OTP_SW_LOCK0_NSEC_0                 (0x1U<<2U)
+
 #define OTP_SW_LOCK0_SEC_READ_WRITE         (0x0U<<0U)
 #define OTP_SW_LOCK0_SEC_READ_ONLY          (0x1U<<0U)
 #define OTP_SW_LOCK0_SEC_INACCESSIBLE       (0x3U<<0U)
@@ -136,6 +138,7 @@ typedef struct {
 #define OTP_SW_LOCK1_SEC_0                  (0x1U<<0U)
 #define OTP_SW_LOCK1_NSEC                   (0x3U<<2U)
 #define OTP_SW_LOCK1_NSEC_0                 (0x1U<<2U)
+
 #define OTP_SW_LOCK1_SEC_READ_WRITE         (0x0U<<0U)
 #define OTP_SW_LOCK1_SEC_READ_ONLY          (0x1U<<0U)
 #define OTP_SW_LOCK1_SEC_INACCESSIBLE       (0x3U<<0U)
@@ -149,6 +152,7 @@ typedef struct {
 #define OTP_SW_LOCK2_SEC_0                  (0x1U<<0U)
 #define OTP_SW_LOCK2_NSEC                   (0x3U<<2U)
 #define OTP_SW_LOCK2_NSEC_0                 (0x1U<<2U)
+
 #define OTP_SW_LOCK2_SEC_READ_WRITE         (0x0U<<0U)
 #define OTP_SW_LOCK2_SEC_READ_ONLY          (0x1U<<0U)
 #define OTP_SW_LOCK2_SEC_INACCESSIBLE       (0x3U<<0U)
@@ -162,6 +166,7 @@ typedef struct {
 #define OTP_SW_LOCK3_SEC_0                  (0x1U<<0U)
 #define OTP_SW_LOCK3_NSEC                   (0x3U<<2U)
 #define OTP_SW_LOCK3_NSEC_0                 (0x1U<<2U)
+
 #define OTP_SW_LOCK3_SEC_READ_WRITE         (0x0U<<0U)
 #define OTP_SW_LOCK3_SEC_READ_ONLY          (0x1U<<0U)
 #define OTP_SW_LOCK3_SEC_INACCESSIBLE       (0x3U<<0U)
@@ -175,6 +180,7 @@ typedef struct {
 #define OTP_SW_LOCK4_SEC_0                  (0x1U<<0U)
 #define OTP_SW_LOCK4_NSEC                   (0x3U<<2U)
 #define OTP_SW_LOCK4_NSEC_0                 (0x1U<<2U)
+
 #define OTP_SW_LOCK4_SEC_READ_WRITE         (0x0U<<0U)
 #define OTP_SW_LOCK4_SEC_READ_ONLY          (0x1U<<0U)
 #define OTP_SW_LOCK4_SEC_INACCESSIBLE       (0x3U<<0U)
@@ -188,6 +194,7 @@ typedef struct {
 #define OTP_SW_LOCK5_SEC_0                  (0x1U<<0U)
 #define OTP_SW_LOCK5_NSEC                   (0x3U<<2U)
 #define OTP_SW_LOCK5_NSEC_0                 (0x1U<<2U)
+
 #define OTP_SW_LOCK5_SEC_READ_WRITE         (0x0U<<0U)
 #define OTP_SW_LOCK5_SEC_READ_ONLY          (0x1U<<0U)
 #define OTP_SW_LOCK5_SEC_INACCESSIBLE       (0x3U<<0U)
@@ -201,6 +208,7 @@ typedef struct {
 #define OTP_SW_LOCK6_SEC_0                  (0x1U<<0U)
 #define OTP_SW_LOCK6_NSEC                   (0x3U<<2U)
 #define OTP_SW_LOCK6_NSEC_0                 (0x1U<<2U)
+
 #define OTP_SW_LOCK6_SEC_READ_WRITE         (0x0U<<0U)
 #define OTP_SW_LOCK6_SEC_READ_ONLY          (0x1U<<0U)
 #define OTP_SW_LOCK6_SEC_INACCESSIBLE       (0x3U<<0U)
@@ -214,6 +222,7 @@ typedef struct {
 #define OTP_SW_LOCK7_SEC_0                  (0x1U<<0U)
 #define OTP_SW_LOCK7_NSEC                   (0x3U<<2U)
 #define OTP_SW_LOCK7_NSEC_0                 (0x1U<<2U)
+
 #define OTP_SW_LOCK7_SEC_READ_WRITE         (0x0U<<0U)
 #define OTP_SW_LOCK7_SEC_READ_ONLY          (0x1U<<0U)
 #define OTP_SW_LOCK7_SEC_INACCESSIBLE       (0x3U<<0U)
@@ -227,6 +236,7 @@ typedef struct {
 #define OTP_SW_LOCK8_SEC_0                  (0x1U<<0U)
 #define OTP_SW_LOCK8_NSEC                   (0x3U<<2U)
 #define OTP_SW_LOCK8_NSEC_0                 (0x1U<<2U)
+
 #define OTP_SW_LOCK8_SEC_READ_WRITE         (0x0U<<0U)
 #define OTP_SW_LOCK8_SEC_READ_ONLY          (0x1U<<0U)
 #define OTP_SW_LOCK8_SEC_INACCESSIBLE       (0x3U<<0U)
@@ -240,6 +250,7 @@ typedef struct {
 #define OTP_SW_LOCK9_SEC_0                  (0x1U<<0U)
 #define OTP_SW_LOCK9_NSEC                   (0x3U<<2U)
 #define OTP_SW_LOCK9_NSEC_0                 (0x1U<<2U)
+
 #define OTP_SW_LOCK9_SEC_READ_WRITE         (0x0U<<0U)
 #define OTP_SW_LOCK9_SEC_READ_ONLY          (0x1U<<0U)
 #define OTP_SW_LOCK9_SEC_INACCESSIBLE       (0x3U<<0U)
@@ -253,6 +264,7 @@ typedef struct {
 #define OTP_SW_LOCK10_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK10_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK10_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK10_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK10_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK10_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -266,6 +278,7 @@ typedef struct {
 #define OTP_SW_LOCK11_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK11_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK11_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK11_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK11_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK11_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -279,6 +292,7 @@ typedef struct {
 #define OTP_SW_LOCK12_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK12_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK12_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK12_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK12_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK12_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -292,6 +306,7 @@ typedef struct {
 #define OTP_SW_LOCK13_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK13_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK13_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK13_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK13_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK13_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -305,6 +320,7 @@ typedef struct {
 #define OTP_SW_LOCK14_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK14_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK14_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK14_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK14_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK14_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -318,6 +334,7 @@ typedef struct {
 #define OTP_SW_LOCK15_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK15_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK15_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK15_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK15_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK15_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -331,6 +348,7 @@ typedef struct {
 #define OTP_SW_LOCK16_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK16_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK16_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK16_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK16_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK16_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -344,6 +362,7 @@ typedef struct {
 #define OTP_SW_LOCK17_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK17_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK17_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK17_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK17_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK17_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -357,6 +376,7 @@ typedef struct {
 #define OTP_SW_LOCK18_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK18_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK18_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK18_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK18_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK18_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -370,6 +390,7 @@ typedef struct {
 #define OTP_SW_LOCK19_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK19_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK19_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK19_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK19_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK19_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -383,6 +404,7 @@ typedef struct {
 #define OTP_SW_LOCK20_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK20_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK20_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK20_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK20_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK20_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -396,6 +418,7 @@ typedef struct {
 #define OTP_SW_LOCK21_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK21_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK21_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK21_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK21_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK21_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -409,6 +432,7 @@ typedef struct {
 #define OTP_SW_LOCK22_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK22_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK22_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK22_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK22_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK22_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -422,6 +446,7 @@ typedef struct {
 #define OTP_SW_LOCK23_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK23_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK23_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK23_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK23_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK23_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -435,6 +460,7 @@ typedef struct {
 #define OTP_SW_LOCK24_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK24_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK24_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK24_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK24_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK24_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -448,6 +474,7 @@ typedef struct {
 #define OTP_SW_LOCK25_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK25_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK25_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK25_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK25_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK25_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -461,6 +488,7 @@ typedef struct {
 #define OTP_SW_LOCK26_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK26_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK26_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK26_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK26_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK26_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -474,6 +502,7 @@ typedef struct {
 #define OTP_SW_LOCK27_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK27_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK27_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK27_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK27_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK27_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -487,6 +516,7 @@ typedef struct {
 #define OTP_SW_LOCK28_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK28_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK28_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK28_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK28_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK28_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -500,6 +530,7 @@ typedef struct {
 #define OTP_SW_LOCK29_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK29_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK29_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK29_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK29_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK29_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -513,6 +544,7 @@ typedef struct {
 #define OTP_SW_LOCK30_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK30_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK30_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK30_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK30_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK30_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -526,6 +558,7 @@ typedef struct {
 #define OTP_SW_LOCK31_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK31_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK31_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK31_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK31_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK31_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -539,6 +572,7 @@ typedef struct {
 #define OTP_SW_LOCK32_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK32_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK32_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK32_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK32_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK32_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -552,6 +586,7 @@ typedef struct {
 #define OTP_SW_LOCK33_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK33_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK33_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK33_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK33_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK33_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -565,6 +600,7 @@ typedef struct {
 #define OTP_SW_LOCK34_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK34_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK34_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK34_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK34_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK34_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -578,6 +614,7 @@ typedef struct {
 #define OTP_SW_LOCK35_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK35_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK35_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK35_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK35_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK35_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -591,6 +628,7 @@ typedef struct {
 #define OTP_SW_LOCK36_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK36_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK36_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK36_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK36_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK36_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -604,6 +642,7 @@ typedef struct {
 #define OTP_SW_LOCK37_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK37_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK37_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK37_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK37_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK37_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -617,6 +656,7 @@ typedef struct {
 #define OTP_SW_LOCK38_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK38_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK38_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK38_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK38_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK38_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -630,6 +670,7 @@ typedef struct {
 #define OTP_SW_LOCK39_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK39_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK39_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK39_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK39_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK39_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -643,6 +684,7 @@ typedef struct {
 #define OTP_SW_LOCK40_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK40_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK40_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK40_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK40_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK40_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -656,6 +698,7 @@ typedef struct {
 #define OTP_SW_LOCK41_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK41_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK41_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK41_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK41_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK41_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -669,6 +712,7 @@ typedef struct {
 #define OTP_SW_LOCK42_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK42_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK42_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK42_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK42_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK42_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -682,6 +726,7 @@ typedef struct {
 #define OTP_SW_LOCK43_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK43_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK43_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK43_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK43_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK43_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -695,6 +740,7 @@ typedef struct {
 #define OTP_SW_LOCK44_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK44_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK44_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK44_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK44_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK44_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -708,6 +754,7 @@ typedef struct {
 #define OTP_SW_LOCK45_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK45_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK45_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK45_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK45_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK45_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -721,6 +768,7 @@ typedef struct {
 #define OTP_SW_LOCK46_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK46_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK46_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK46_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK46_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK46_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -734,6 +782,7 @@ typedef struct {
 #define OTP_SW_LOCK47_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK47_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK47_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK47_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK47_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK47_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -747,6 +796,7 @@ typedef struct {
 #define OTP_SW_LOCK48_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK48_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK48_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK48_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK48_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK48_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -760,6 +810,7 @@ typedef struct {
 #define OTP_SW_LOCK49_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK49_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK49_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK49_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK49_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK49_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -773,6 +824,7 @@ typedef struct {
 #define OTP_SW_LOCK50_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK50_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK50_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK50_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK50_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK50_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -786,6 +838,7 @@ typedef struct {
 #define OTP_SW_LOCK51_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK51_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK51_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK51_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK51_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK51_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -799,6 +852,7 @@ typedef struct {
 #define OTP_SW_LOCK52_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK52_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK52_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK52_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK52_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK52_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -812,6 +866,7 @@ typedef struct {
 #define OTP_SW_LOCK53_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK53_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK53_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK53_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK53_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK53_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -825,6 +880,7 @@ typedef struct {
 #define OTP_SW_LOCK54_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK54_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK54_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK54_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK54_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK54_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -838,6 +894,7 @@ typedef struct {
 #define OTP_SW_LOCK55_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK55_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK55_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK55_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK55_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK55_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -851,6 +908,7 @@ typedef struct {
 #define OTP_SW_LOCK56_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK56_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK56_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK56_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK56_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK56_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -864,6 +922,7 @@ typedef struct {
 #define OTP_SW_LOCK57_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK57_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK57_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK57_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK57_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK57_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -877,6 +936,7 @@ typedef struct {
 #define OTP_SW_LOCK58_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK58_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK58_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK58_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK58_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK58_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -890,6 +950,7 @@ typedef struct {
 #define OTP_SW_LOCK59_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK59_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK59_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK59_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK59_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK59_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -903,6 +964,7 @@ typedef struct {
 #define OTP_SW_LOCK60_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK60_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK60_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK60_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK60_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK60_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -916,6 +978,7 @@ typedef struct {
 #define OTP_SW_LOCK61_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK61_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK61_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK61_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK61_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK61_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -929,6 +992,7 @@ typedef struct {
 #define OTP_SW_LOCK62_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK62_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK62_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK62_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK62_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK62_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -942,6 +1006,7 @@ typedef struct {
 #define OTP_SW_LOCK63_SEC_0                 (0x1U<<0U)
 #define OTP_SW_LOCK63_NSEC                  (0x3U<<2U)
 #define OTP_SW_LOCK63_NSEC_0                (0x1U<<2U)
+
 #define OTP_SW_LOCK63_SEC_READ_WRITE        (0x0U<<0U)
 #define OTP_SW_LOCK63_SEC_READ_ONLY         (0x1U<<0U)
 #define OTP_SW_LOCK63_SEC_INACCESSIBLE      (0x3U<<0U)
@@ -1094,6 +1159,7 @@ typedef struct {
 
 #define OTP_ARCHSEL_CORE0                   (0x1U<<0U)
 #define OTP_ARCHSEL_CORE1                   (0x1U<<1U)
+
 #define OTP_ARCHSEL_CORE0_ARM               (0x0U<<0U)
 #define OTP_ARCHSEL_CORE0_RISCV             (0x1U<<0U)
 #define OTP_ARCHSEL_CORE1_ARM               (0x0U<<1U)
@@ -1103,6 +1169,7 @@ typedef struct {
 
 #define OTP_ARCHSEL_STATUS_CORE0            (0x1U<<0U)
 #define OTP_ARCHSEL_STATUS_CORE1            (0x1U<<1U)
+
 #define OTP_ARCHSEL_STATUS_CORE0_ARM        (0x0U<<0U)
 #define OTP_ARCHSEL_STATUS_CORE0_RISCV      (0x1U<<0U)
 #define OTP_ARCHSEL_STATUS_CORE1_ARM        (0x0U<<1U)

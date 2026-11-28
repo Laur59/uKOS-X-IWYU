@@ -390,6 +390,7 @@ typedef struct {
 #ifdef __cplusplus
 #define DMA_NS  reinterpret_cast<DMA_TypeDef *>(0x50000000U)
 #define DMA_S   reinterpret_cast<DMA_TypeDef *>(0x50000000U)
+
 #else
 #define DMA_NS  ((DMA_TypeDef *)0x50000000U)
 #define DMA_S   ((DMA_TypeDef *)0x50000000U)
@@ -411,6 +412,7 @@ typedef struct {
 #define DMA_CH0_TRANS_COUNT_COUNT_0                                 (0x1U<<0U)
 #define DMA_CH0_TRANS_COUNT_MODE                                    (0xFU<<28U)
 #define DMA_CH0_TRANS_COUNT_MODE_0                                  (0x1U<<28U)
+
 #define DMA_CH0_TRANS_COUNT_MODE_NORMAL                             (0x0U<<28U)
 #define DMA_CH0_TRANS_COUNT_MODE_TRIGGER_SELF                       (0x1U<<28U)
 #define DMA_CH0_TRANS_COUNT_MODE_ENDLESS                            (0xFU<<28U)
@@ -439,6 +441,7 @@ typedef struct {
 #define DMA_CH0_CTRL_TRIG_WRITE_ERROR                               (0x1U<<29U)
 #define DMA_CH0_CTRL_TRIG_READ_ERROR                                (0x1U<<30U)
 #define DMA_CH0_CTRL_TRIG_AHB_ERROR                                 (0x1U<<31U)
+
 #define DMA_CH0_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                       (0x0U<<2U)
 #define DMA_CH0_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                   (0x1U<<2U)
 #define DMA_CH0_CTRL_TRIG_DATA_SIZE_SIZE_WORD                       (0x2U<<2U)
@@ -580,6 +583,7 @@ typedef struct {
 #define DMA_CH1_TRANS_COUNT_COUNT_0                                 (0x1U<<0U)
 #define DMA_CH1_TRANS_COUNT_MODE                                    (0xFU<<28U)
 #define DMA_CH1_TRANS_COUNT_MODE_0                                  (0x1U<<28U)
+
 #define DMA_CH1_TRANS_COUNT_MODE_NORMAL                             (0x0U<<28U)
 #define DMA_CH1_TRANS_COUNT_MODE_TRIGGER_SELF                       (0x1U<<28U)
 #define DMA_CH1_TRANS_COUNT_MODE_ENDLESS                            (0xFU<<28U)
@@ -608,6 +612,7 @@ typedef struct {
 #define DMA_CH1_CTRL_TRIG_WRITE_ERROR                               (0x1U<<29U)
 #define DMA_CH1_CTRL_TRIG_READ_ERROR                                (0x1U<<30U)
 #define DMA_CH1_CTRL_TRIG_AHB_ERROR                                 (0x1U<<31U)
+
 #define DMA_CH1_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                       (0x0U<<2U)
 #define DMA_CH1_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                   (0x1U<<2U)
 #define DMA_CH1_CTRL_TRIG_DATA_SIZE_SIZE_WORD                       (0x2U<<2U)
@@ -749,6 +754,7 @@ typedef struct {
 #define DMA_CH2_TRANS_COUNT_COUNT_0                                 (0x1U<<0U)
 #define DMA_CH2_TRANS_COUNT_MODE                                    (0xFU<<28U)
 #define DMA_CH2_TRANS_COUNT_MODE_0                                  (0x1U<<28U)
+
 #define DMA_CH2_TRANS_COUNT_MODE_NORMAL                             (0x0U<<28U)
 #define DMA_CH2_TRANS_COUNT_MODE_TRIGGER_SELF                       (0x1U<<28U)
 #define DMA_CH2_TRANS_COUNT_MODE_ENDLESS                            (0xFU<<28U)
@@ -777,6 +783,7 @@ typedef struct {
 #define DMA_CH2_CTRL_TRIG_WRITE_ERROR                               (0x1U<<29U)
 #define DMA_CH2_CTRL_TRIG_READ_ERROR                                (0x1U<<30U)
 #define DMA_CH2_CTRL_TRIG_AHB_ERROR                                 (0x1U<<31U)
+
 #define DMA_CH2_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                       (0x0U<<2U)
 #define DMA_CH2_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                   (0x1U<<2U)
 #define DMA_CH2_CTRL_TRIG_DATA_SIZE_SIZE_WORD                       (0x2U<<2U)
@@ -918,6 +925,7 @@ typedef struct {
 #define DMA_CH3_TRANS_COUNT_COUNT_0                                 (0x1U<<0U)
 #define DMA_CH3_TRANS_COUNT_MODE                                    (0xFU<<28U)
 #define DMA_CH3_TRANS_COUNT_MODE_0                                  (0x1U<<28U)
+
 #define DMA_CH3_TRANS_COUNT_MODE_NORMAL                             (0x0U<<28U)
 #define DMA_CH3_TRANS_COUNT_MODE_TRIGGER_SELF                       (0x1U<<28U)
 #define DMA_CH3_TRANS_COUNT_MODE_ENDLESS                            (0xFU<<28U)
@@ -946,6 +954,7 @@ typedef struct {
 #define DMA_CH3_CTRL_TRIG_WRITE_ERROR                               (0x1U<<29U)
 #define DMA_CH3_CTRL_TRIG_READ_ERROR                                (0x1U<<30U)
 #define DMA_CH3_CTRL_TRIG_AHB_ERROR                                 (0x1U<<31U)
+
 #define DMA_CH3_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                       (0x0U<<2U)
 #define DMA_CH3_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                   (0x1U<<2U)
 #define DMA_CH3_CTRL_TRIG_DATA_SIZE_SIZE_WORD                       (0x2U<<2U)
@@ -1087,6 +1096,7 @@ typedef struct {
 #define DMA_CH4_TRANS_COUNT_COUNT_0                                 (0x1U<<0U)
 #define DMA_CH4_TRANS_COUNT_MODE                                    (0xFU<<28U)
 #define DMA_CH4_TRANS_COUNT_MODE_0                                  (0x1U<<28U)
+
 #define DMA_CH4_TRANS_COUNT_MODE_NORMAL                             (0x0U<<28U)
 #define DMA_CH4_TRANS_COUNT_MODE_TRIGGER_SELF                       (0x1U<<28U)
 #define DMA_CH4_TRANS_COUNT_MODE_ENDLESS                            (0xFU<<28U)
@@ -1115,6 +1125,7 @@ typedef struct {
 #define DMA_CH4_CTRL_TRIG_WRITE_ERROR                               (0x1U<<29U)
 #define DMA_CH4_CTRL_TRIG_READ_ERROR                                (0x1U<<30U)
 #define DMA_CH4_CTRL_TRIG_AHB_ERROR                                 (0x1U<<31U)
+
 #define DMA_CH4_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                       (0x0U<<2U)
 #define DMA_CH4_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                   (0x1U<<2U)
 #define DMA_CH4_CTRL_TRIG_DATA_SIZE_SIZE_WORD                       (0x2U<<2U)
@@ -1256,6 +1267,7 @@ typedef struct {
 #define DMA_CH5_TRANS_COUNT_COUNT_0                                 (0x1U<<0U)
 #define DMA_CH5_TRANS_COUNT_MODE                                    (0xFU<<28U)
 #define DMA_CH5_TRANS_COUNT_MODE_0                                  (0x1U<<28U)
+
 #define DMA_CH5_TRANS_COUNT_MODE_NORMAL                             (0x0U<<28U)
 #define DMA_CH5_TRANS_COUNT_MODE_TRIGGER_SELF                       (0x1U<<28U)
 #define DMA_CH5_TRANS_COUNT_MODE_ENDLESS                            (0xFU<<28U)
@@ -1284,6 +1296,7 @@ typedef struct {
 #define DMA_CH5_CTRL_TRIG_WRITE_ERROR                               (0x1U<<29U)
 #define DMA_CH5_CTRL_TRIG_READ_ERROR                                (0x1U<<30U)
 #define DMA_CH5_CTRL_TRIG_AHB_ERROR                                 (0x1U<<31U)
+
 #define DMA_CH5_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                       (0x0U<<2U)
 #define DMA_CH5_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                   (0x1U<<2U)
 #define DMA_CH5_CTRL_TRIG_DATA_SIZE_SIZE_WORD                       (0x2U<<2U)
@@ -1425,6 +1438,7 @@ typedef struct {
 #define DMA_CH6_TRANS_COUNT_COUNT_0                                 (0x1U<<0U)
 #define DMA_CH6_TRANS_COUNT_MODE                                    (0xFU<<28U)
 #define DMA_CH6_TRANS_COUNT_MODE_0                                  (0x1U<<28U)
+
 #define DMA_CH6_TRANS_COUNT_MODE_NORMAL                             (0x0U<<28U)
 #define DMA_CH6_TRANS_COUNT_MODE_TRIGGER_SELF                       (0x1U<<28U)
 #define DMA_CH6_TRANS_COUNT_MODE_ENDLESS                            (0xFU<<28U)
@@ -1453,6 +1467,7 @@ typedef struct {
 #define DMA_CH6_CTRL_TRIG_WRITE_ERROR                               (0x1U<<29U)
 #define DMA_CH6_CTRL_TRIG_READ_ERROR                                (0x1U<<30U)
 #define DMA_CH6_CTRL_TRIG_AHB_ERROR                                 (0x1U<<31U)
+
 #define DMA_CH6_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                       (0x0U<<2U)
 #define DMA_CH6_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                   (0x1U<<2U)
 #define DMA_CH6_CTRL_TRIG_DATA_SIZE_SIZE_WORD                       (0x2U<<2U)
@@ -1594,6 +1609,7 @@ typedef struct {
 #define DMA_CH7_TRANS_COUNT_COUNT_0                                 (0x1U<<0U)
 #define DMA_CH7_TRANS_COUNT_MODE                                    (0xFU<<28U)
 #define DMA_CH7_TRANS_COUNT_MODE_0                                  (0x1U<<28U)
+
 #define DMA_CH7_TRANS_COUNT_MODE_NORMAL                             (0x0U<<28U)
 #define DMA_CH7_TRANS_COUNT_MODE_TRIGGER_SELF                       (0x1U<<28U)
 #define DMA_CH7_TRANS_COUNT_MODE_ENDLESS                            (0xFU<<28U)
@@ -1622,6 +1638,7 @@ typedef struct {
 #define DMA_CH7_CTRL_TRIG_WRITE_ERROR                               (0x1U<<29U)
 #define DMA_CH7_CTRL_TRIG_READ_ERROR                                (0x1U<<30U)
 #define DMA_CH7_CTRL_TRIG_AHB_ERROR                                 (0x1U<<31U)
+
 #define DMA_CH7_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                       (0x0U<<2U)
 #define DMA_CH7_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                   (0x1U<<2U)
 #define DMA_CH7_CTRL_TRIG_DATA_SIZE_SIZE_WORD                       (0x2U<<2U)
@@ -1763,6 +1780,7 @@ typedef struct {
 #define DMA_CH8_TRANS_COUNT_COUNT_0                                 (0x1U<<0U)
 #define DMA_CH8_TRANS_COUNT_MODE                                    (0xFU<<28U)
 #define DMA_CH8_TRANS_COUNT_MODE_0                                  (0x1U<<28U)
+
 #define DMA_CH8_TRANS_COUNT_MODE_NORMAL                             (0x0U<<28U)
 #define DMA_CH8_TRANS_COUNT_MODE_TRIGGER_SELF                       (0x1U<<28U)
 #define DMA_CH8_TRANS_COUNT_MODE_ENDLESS                            (0xFU<<28U)
@@ -1791,6 +1809,7 @@ typedef struct {
 #define DMA_CH8_CTRL_TRIG_WRITE_ERROR                               (0x1U<<29U)
 #define DMA_CH8_CTRL_TRIG_READ_ERROR                                (0x1U<<30U)
 #define DMA_CH8_CTRL_TRIG_AHB_ERROR                                 (0x1U<<31U)
+
 #define DMA_CH8_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                       (0x0U<<2U)
 #define DMA_CH8_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                   (0x1U<<2U)
 #define DMA_CH8_CTRL_TRIG_DATA_SIZE_SIZE_WORD                       (0x2U<<2U)
@@ -1932,6 +1951,7 @@ typedef struct {
 #define DMA_CH9_TRANS_COUNT_COUNT_0                                 (0x1U<<0U)
 #define DMA_CH9_TRANS_COUNT_MODE                                    (0xFU<<28U)
 #define DMA_CH9_TRANS_COUNT_MODE_0                                  (0x1U<<28U)
+
 #define DMA_CH9_TRANS_COUNT_MODE_NORMAL                             (0x0U<<28U)
 #define DMA_CH9_TRANS_COUNT_MODE_TRIGGER_SELF                       (0x1U<<28U)
 #define DMA_CH9_TRANS_COUNT_MODE_ENDLESS                            (0xFU<<28U)
@@ -1960,6 +1980,7 @@ typedef struct {
 #define DMA_CH9_CTRL_TRIG_WRITE_ERROR                               (0x1U<<29U)
 #define DMA_CH9_CTRL_TRIG_READ_ERROR                                (0x1U<<30U)
 #define DMA_CH9_CTRL_TRIG_AHB_ERROR                                 (0x1U<<31U)
+
 #define DMA_CH9_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                       (0x0U<<2U)
 #define DMA_CH9_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                   (0x1U<<2U)
 #define DMA_CH9_CTRL_TRIG_DATA_SIZE_SIZE_WORD                       (0x2U<<2U)
@@ -2101,6 +2122,7 @@ typedef struct {
 #define DMA_CH10_TRANS_COUNT_COUNT_0                                (0x1U<<0U)
 #define DMA_CH10_TRANS_COUNT_MODE                                   (0xFU<<28U)
 #define DMA_CH10_TRANS_COUNT_MODE_0                                 (0x1U<<28U)
+
 #define DMA_CH10_TRANS_COUNT_MODE_NORMAL                            (0x0U<<28U)
 #define DMA_CH10_TRANS_COUNT_MODE_TRIGGER_SELF                      (0x1U<<28U)
 #define DMA_CH10_TRANS_COUNT_MODE_ENDLESS                           (0xFU<<28U)
@@ -2129,6 +2151,7 @@ typedef struct {
 #define DMA_CH10_CTRL_TRIG_WRITE_ERROR                              (0x1U<<29U)
 #define DMA_CH10_CTRL_TRIG_READ_ERROR                               (0x1U<<30U)
 #define DMA_CH10_CTRL_TRIG_AHB_ERROR                                (0x1U<<31U)
+
 #define DMA_CH10_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                      (0x0U<<2U)
 #define DMA_CH10_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                  (0x1U<<2U)
 #define DMA_CH10_CTRL_TRIG_DATA_SIZE_SIZE_WORD                      (0x2U<<2U)
@@ -2270,6 +2293,7 @@ typedef struct {
 #define DMA_CH11_TRANS_COUNT_COUNT_0                                (0x1U<<0U)
 #define DMA_CH11_TRANS_COUNT_MODE                                   (0xFU<<28U)
 #define DMA_CH11_TRANS_COUNT_MODE_0                                 (0x1U<<28U)
+
 #define DMA_CH11_TRANS_COUNT_MODE_NORMAL                            (0x0U<<28U)
 #define DMA_CH11_TRANS_COUNT_MODE_TRIGGER_SELF                      (0x1U<<28U)
 #define DMA_CH11_TRANS_COUNT_MODE_ENDLESS                           (0xFU<<28U)
@@ -2298,6 +2322,7 @@ typedef struct {
 #define DMA_CH11_CTRL_TRIG_WRITE_ERROR                              (0x1U<<29U)
 #define DMA_CH11_CTRL_TRIG_READ_ERROR                               (0x1U<<30U)
 #define DMA_CH11_CTRL_TRIG_AHB_ERROR                                (0x1U<<31U)
+
 #define DMA_CH11_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                      (0x0U<<2U)
 #define DMA_CH11_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                  (0x1U<<2U)
 #define DMA_CH11_CTRL_TRIG_DATA_SIZE_SIZE_WORD                      (0x2U<<2U)
@@ -2439,6 +2464,7 @@ typedef struct {
 #define DMA_CH12_TRANS_COUNT_COUNT_0                                (0x1U<<0U)
 #define DMA_CH12_TRANS_COUNT_MODE                                   (0xFU<<28U)
 #define DMA_CH12_TRANS_COUNT_MODE_0                                 (0x1U<<28U)
+
 #define DMA_CH12_TRANS_COUNT_MODE_NORMAL                            (0x0U<<28U)
 #define DMA_CH12_TRANS_COUNT_MODE_TRIGGER_SELF                      (0x1U<<28U)
 #define DMA_CH12_TRANS_COUNT_MODE_ENDLESS                           (0xFU<<28U)
@@ -2467,6 +2493,7 @@ typedef struct {
 #define DMA_CH12_CTRL_TRIG_WRITE_ERROR                              (0x1U<<29U)
 #define DMA_CH12_CTRL_TRIG_READ_ERROR                               (0x1U<<30U)
 #define DMA_CH12_CTRL_TRIG_AHB_ERROR                                (0x1U<<31U)
+
 #define DMA_CH12_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                      (0x0U<<2U)
 #define DMA_CH12_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                  (0x1U<<2U)
 #define DMA_CH12_CTRL_TRIG_DATA_SIZE_SIZE_WORD                      (0x2U<<2U)
@@ -2608,6 +2635,7 @@ typedef struct {
 #define DMA_CH13_TRANS_COUNT_COUNT_0                                (0x1U<<0U)
 #define DMA_CH13_TRANS_COUNT_MODE                                   (0xFU<<28U)
 #define DMA_CH13_TRANS_COUNT_MODE_0                                 (0x1U<<28U)
+
 #define DMA_CH13_TRANS_COUNT_MODE_NORMAL                            (0x0U<<28U)
 #define DMA_CH13_TRANS_COUNT_MODE_TRIGGER_SELF                      (0x1U<<28U)
 #define DMA_CH13_TRANS_COUNT_MODE_ENDLESS                           (0xFU<<28U)
@@ -2636,6 +2664,7 @@ typedef struct {
 #define DMA_CH13_CTRL_TRIG_WRITE_ERROR                              (0x1U<<29U)
 #define DMA_CH13_CTRL_TRIG_READ_ERROR                               (0x1U<<30U)
 #define DMA_CH13_CTRL_TRIG_AHB_ERROR                                (0x1U<<31U)
+
 #define DMA_CH13_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                      (0x0U<<2U)
 #define DMA_CH13_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                  (0x1U<<2U)
 #define DMA_CH13_CTRL_TRIG_DATA_SIZE_SIZE_WORD                      (0x2U<<2U)
@@ -2777,6 +2806,7 @@ typedef struct {
 #define DMA_CH14_TRANS_COUNT_COUNT_0                                (0x1U<<0U)
 #define DMA_CH14_TRANS_COUNT_MODE                                   (0xFU<<28U)
 #define DMA_CH14_TRANS_COUNT_MODE_0                                 (0x1U<<28U)
+
 #define DMA_CH14_TRANS_COUNT_MODE_NORMAL                            (0x0U<<28U)
 #define DMA_CH14_TRANS_COUNT_MODE_TRIGGER_SELF                      (0x1U<<28U)
 #define DMA_CH14_TRANS_COUNT_MODE_ENDLESS                           (0xFU<<28U)
@@ -2805,6 +2835,7 @@ typedef struct {
 #define DMA_CH14_CTRL_TRIG_WRITE_ERROR                              (0x1U<<29U)
 #define DMA_CH14_CTRL_TRIG_READ_ERROR                               (0x1U<<30U)
 #define DMA_CH14_CTRL_TRIG_AHB_ERROR                                (0x1U<<31U)
+
 #define DMA_CH14_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                      (0x0U<<2U)
 #define DMA_CH14_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                  (0x1U<<2U)
 #define DMA_CH14_CTRL_TRIG_DATA_SIZE_SIZE_WORD                      (0x2U<<2U)
@@ -2946,6 +2977,7 @@ typedef struct {
 #define DMA_CH15_TRANS_COUNT_COUNT_0                                (0x1U<<0U)
 #define DMA_CH15_TRANS_COUNT_MODE                                   (0xFU<<28U)
 #define DMA_CH15_TRANS_COUNT_MODE_0                                 (0x1U<<28U)
+
 #define DMA_CH15_TRANS_COUNT_MODE_NORMAL                            (0x0U<<28U)
 #define DMA_CH15_TRANS_COUNT_MODE_TRIGGER_SELF                      (0x1U<<28U)
 #define DMA_CH15_TRANS_COUNT_MODE_ENDLESS                           (0xFU<<28U)
@@ -2974,6 +3006,7 @@ typedef struct {
 #define DMA_CH15_CTRL_TRIG_WRITE_ERROR                              (0x1U<<29U)
 #define DMA_CH15_CTRL_TRIG_READ_ERROR                               (0x1U<<30U)
 #define DMA_CH15_CTRL_TRIG_AHB_ERROR                                (0x1U<<31U)
+
 #define DMA_CH15_CTRL_TRIG_DATA_SIZE_SIZE_BYTE                      (0x0U<<2U)
 #define DMA_CH15_CTRL_TRIG_DATA_SIZE_SIZE_HALFWORD                  (0x1U<<2U)
 #define DMA_CH15_CTRL_TRIG_DATA_SIZE_SIZE_WORD                      (0x2U<<2U)
@@ -3222,6 +3255,7 @@ typedef struct {
 #define DMA_SNIFF_CTRL_BSWAP                                        (0x1U<<9U)
 #define DMA_SNIFF_CTRL_OUT_REV                                      (0x1U<<10U)
 #define DMA_SNIFF_CTRL_OUT_INV                                      (0x1U<<11U)
+
 #define DMA_SNIFF_CTRL_CALC_CRC32                                   (0x0U<<5U)
 #define DMA_SNIFF_CTRL_CALC_CRC32R                                  (0x1U<<5U)
 #define DMA_SNIFF_CTRL_CALC_CRC16                                   (0x2U<<5U)

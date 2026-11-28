@@ -43,11 +43,13 @@ typedef struct {
 // TASKS_START Configuration
 
 #define RNG_TASKS_START_TASKS_START                     (0x1U<<0U)
+
 #define RNG_TASKS_START_TASKS_START_TRIGGER             (0x1U<<0U)
 
 // TASKS_STOP Configuration
 
 #define RNG_TASKS_STOP_TASKS_STOP                       (0x1U<<0U)
+
 #define RNG_TASKS_STOP_TASKS_STOP_TRIGGER               (0x1U<<0U)
 
 // SUBSCRIBE_START Configuration
@@ -55,6 +57,7 @@ typedef struct {
 #define RNG_SUBSCRIBE_START_EN                          (0x1U<<31U)
 #define RNG_SUBSCRIBE_START_CHIDX                       (0xFFU<<0U)
 #define RNG_SUBSCRIBE_START_CHIDX_0                     (0x1U<<0U)
+
 #define RNG_SUBSCRIBE_START_EN_DISABLED                 (0x0U<<31U)
 #define RNG_SUBSCRIBE_START_EN_ENABLED                  (0x1U<<31U)
 
@@ -63,12 +66,14 @@ typedef struct {
 #define RNG_SUBSCRIBE_STOP_EN                           (0x1U<<31U)
 #define RNG_SUBSCRIBE_STOP_CHIDX                        (0xFFU<<0U)
 #define RNG_SUBSCRIBE_STOP_CHIDX_0                      (0x1U<<0U)
+
 #define RNG_SUBSCRIBE_STOP_EN_DISABLED                  (0x0U<<31U)
 #define RNG_SUBSCRIBE_STOP_EN_ENABLED                   (0x1U<<31U)
 
 // EVENTS_VALRDY Configuration
 
 #define RNG_EVENTS_VALRDY_EVENTS_VALRDY                 (0x1U<<0U)
+
 #define RNG_EVENTS_VALRDY_EVENTS_VALRDY_NOTGENERATED    (0x0U<<0U)
 #define RNG_EVENTS_VALRDY_EVENTS_VALRDY_GENERATED       (0x1U<<0U)
 
@@ -77,18 +82,21 @@ typedef struct {
 #define RNG_PUBLISH_VALRDY_EN                           (0x1U<<31U)
 #define RNG_PUBLISH_VALRDY_CHIDX                        (0xFFU<<0U)
 #define RNG_PUBLISH_VALRDY_CHIDX_0                      (0x1U<<0U)
+
 #define RNG_PUBLISH_VALRDY_EN_DISABLED                  (0x0U<<31U)
 #define RNG_PUBLISH_VALRDY_EN_ENABLED                   (0x1U<<31U)
 
 // SHORTS Configuration
 
 #define RNG_SHORTS_VALRDY_STOP                          (0x1U<<0U)
+
 #define RNG_SHORTS_VALRDY_STOP_DISABLED                 (0x0U<<0U)
 #define RNG_SHORTS_VALRDY_STOP_ENABLED                  (0x1U<<0U)
 
 // INTENSET Configuration
 
 #define RNG_INTENSET_VALRDY                             (0x1U<<0U)
+
 #define RNG_INTENSET_VALRDY_DISABLED                    (0x0U<<0U)
 #define RNG_INTENSET_VALRDY_ENABLED                     (0x1U<<0U)
 #define RNG_INTENSET_VALRDY_SET                         (0x1U<<0U)
@@ -96,6 +104,7 @@ typedef struct {
 // INTENCLR Configuration
 
 #define RNG_INTENCLR_VALRDY                             (0x1U<<0U)
+
 #define RNG_INTENCLR_VALRDY_DISABLED                    (0x0U<<0U)
 #define RNG_INTENCLR_VALRDY_ENABLED                     (0x1U<<0U)
 #define RNG_INTENCLR_VALRDY_CLEAR                       (0x1U<<0U)
@@ -103,6 +112,7 @@ typedef struct {
 // CONFIG Configuration
 
 #define RNG_CONFIG_DERCEN                               (0x1U<<0U)
+
 #define RNG_CONFIG_DERCEN_DISABLED                      (0x0U<<0U)
 #define RNG_CONFIG_DERCEN_ENABLED                       (0x1U<<0U)
 

@@ -59,6 +59,7 @@ typedef struct {
 // TASKS_TRIGGER Configuration
 
 #define EGU_TASKS_TRIGGER_TASKS_TRIGGER                     (0x1U<<0U)
+
 #define EGU_TASKS_TRIGGER_TASKS_TRIGGER_TRIGGER             (0x1U<<0U)
 
 // SUBSCRIBE_TRIGGER Configuration
@@ -66,12 +67,14 @@ typedef struct {
 #define EGU_SUBSCRIBE_TRIGGER_EN                            (0x1U<<31U)
 #define EGU_SUBSCRIBE_TRIGGER_CHIDX                         (0xFFU<<0U)
 #define EGU_SUBSCRIBE_TRIGGER_CHIDX_0                       (0x1U<<0U)
+
 #define EGU_SUBSCRIBE_TRIGGER_EN_DISABLED                   (0x0U<<31U)
 #define EGU_SUBSCRIBE_TRIGGER_EN_ENABLED                    (0x1U<<31U)
 
 // EVENTS_TRIGGERED Configuration
 
 #define EGU_EVENTS_TRIGGERED_EVENTS_TRIGGERED               (0x1U<<0U)
+
 #define EGU_EVENTS_TRIGGERED_EVENTS_TRIGGERED_NOTGENERATED  (0x0U<<0U)
 #define EGU_EVENTS_TRIGGERED_EVENTS_TRIGGERED_GENERATED     (0x1U<<0U)
 
@@ -80,6 +83,7 @@ typedef struct {
 #define EGU_PUBLISH_TRIGGERED_EN                            (0x1U<<31U)
 #define EGU_PUBLISH_TRIGGERED_CHIDX                         (0xFFU<<0U)
 #define EGU_PUBLISH_TRIGGERED_CHIDX_0                       (0x1U<<0U)
+
 #define EGU_PUBLISH_TRIGGERED_EN_DISABLED                   (0x0U<<31U)
 #define EGU_PUBLISH_TRIGGERED_EN_ENABLED                    (0x1U<<31U)
 
@@ -101,6 +105,7 @@ typedef struct {
 #define EGU_INTEN_TRIGGERED2                                (0x1U<<2U)
 #define EGU_INTEN_TRIGGERED1                                (0x1U<<1U)
 #define EGU_INTEN_TRIGGERED0                                (0x1U<<0U)
+
 #define EGU_INTEN_TRIGGERED15_DISABLED                      (0x0U<<15U)
 #define EGU_INTEN_TRIGGERED15_ENABLED                       (0x1U<<15U)
 #define EGU_INTEN_TRIGGERED14_DISABLED                      (0x0U<<14U)
@@ -152,6 +157,7 @@ typedef struct {
 #define EGU_INTENSET_TRIGGERED2                             (0x1U<<2U)
 #define EGU_INTENSET_TRIGGERED1                             (0x1U<<1U)
 #define EGU_INTENSET_TRIGGERED0                             (0x1U<<0U)
+
 #define EGU_INTENSET_TRIGGERED15_DISABLED                   (0x0U<<15U)
 #define EGU_INTENSET_TRIGGERED15_ENABLED                    (0x1U<<15U)
 #define EGU_INTENSET_TRIGGERED15_SET                        (0x1U<<15U)
@@ -219,6 +225,7 @@ typedef struct {
 #define EGU_INTENCLR_TRIGGERED2                             (0x1U<<2U)
 #define EGU_INTENCLR_TRIGGERED1                             (0x1U<<1U)
 #define EGU_INTENCLR_TRIGGERED0                             (0x1U<<0U)
+
 #define EGU_INTENCLR_TRIGGERED15_DISABLED                   (0x0U<<15U)
 #define EGU_INTENCLR_TRIGGERED15_ENABLED                    (0x1U<<15U)
 #define EGU_INTENCLR_TRIGGERED15_CLEAR                      (0x1U<<15U)

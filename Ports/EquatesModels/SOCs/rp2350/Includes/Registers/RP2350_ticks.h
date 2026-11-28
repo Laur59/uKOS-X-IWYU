@@ -37,6 +37,7 @@ typedef struct {
 #ifdef __cplusplus
 #define TICKS_NS    reinterpret_cast<TICKS_TypeDef *>(0x40108000U)
 #define TICKS_S     reinterpret_cast<TICKS_TypeDef *>(0x40108000U)
+
 #else
 #define TICKS_NS    ((TICKS_TypeDef *)0x40108000U)
 #define TICKS_S     ((TICKS_TypeDef *)0x40108000U)

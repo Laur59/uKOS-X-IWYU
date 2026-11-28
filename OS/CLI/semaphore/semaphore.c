@@ -38,15 +38,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Show all created semaphores\n"
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 
 MODULE(
-    Semaphore,                                  // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_SEMAPHORE,                             // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Semaphore,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_SEMAPHORE,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -71,7 +80,8 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
 
     PRIVILEGE_ELEVATE;
 
-    (void)dprintf(KSYST, " #  Semaphore identifier              Counter  Synchro process identifier        Waiting process\n\n");
+    (void)dprintf(KSYST, " #  Semaphore identifier              Counter  "
+                         "Synchro process identifier        Waiting process\n\n");
 
     for (core = 0U; core < KNB_CORES; core++) {
         (void)dprintf(KSYST, "Semaphores used by the core %"PRIu32"\n\n", core);
@@ -87,8 +97,13 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
 
                 counter = vKern_sema[core][i].oCounter;
 
-                if (vKern_sema[core][i].oOwner == nullptr) { syncProcess = "";                                                                                                                         }
-                else                                    { syncProcess = (vKern_sema[core][i].oOwner == KKERN_HANDLE_FROM_ISR) ? "From ISR" : vKern_sema[core][i].oOwner->oSpecification.oIdentifier; }
+                if (vKern_sema[core][i].oOwner == nullptr) {
+                    syncProcess = "";
+                }
+                else {
+                    syncProcess = (vKern_sema[core][i].oOwner == KKERN_HANDLE_FROM_ISR) ?
+                                  "From ISR" : vKern_sema[core][i].oOwner->oSpecification.oIdentifier;
+                }
                 local_compose(syncProcess, &idSpacerS);
 
 // Scann the semaphore list and collect
@@ -122,7 +137,9 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
                 if (nbAttached > 0U) {
                     (void)dprintf(KSYST, "     %s%s  %s\n", syncProcess, idSpacerS, idBuffer[core][0]);
                     for (j = 1U; j < nbAttached; j++) {
-                        (void)dprintf(KSYST, "                                                                                 %s\n", idBuffer[core][j]);
+                        (void)dprintf(KSYST,
+                            "                                                                                 %s\n",
+                            idBuffer[core][j]);
                     }
                 }
                 else {

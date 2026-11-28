@@ -67,16 +67,24 @@ typedef struct {
 #define DMAMUX1_C0CR_SOIE           (0x1U<<8U)
 #define DMAMUX1_C0CR_DMAREQ_ID      (0x7FU<<0U)
 #define DMAMUX1_C0CR_DMAREQ_ID_0    (0x1U<<0U)
-#define DMAMUX1_C0CR_SPOL_B_0X0     (0x0U<<17U)
-#define DMAMUX1_C0CR_SPOL_B_0X1     (0x1U<<17U)
-#define DMAMUX1_C0CR_SPOL_B_0X2     (0x2U<<17U)
-#define DMAMUX1_C0CR_SPOL_B_0X3     (0x3U<<17U)
-#define DMAMUX1_C0CR_SE_B_0X0       (0x0U<<16U)
-#define DMAMUX1_C0CR_SE_B_0X1       (0x1U<<16U)
-#define DMAMUX1_C0CR_EGE_B_0X0      (0x0U<<9U)
-#define DMAMUX1_C0CR_EGE_B_0X1      (0x1U<<9U)
-#define DMAMUX1_C0CR_SOIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_C0CR_SOIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C0CR_SPOL_B_0X0 =   (0x0U<<17U),
+    DMAMUX1_C0CR_SPOL_B_0X1 =   (0x1U<<17U),
+    DMAMUX1_C0CR_SPOL_B_0X2 =   (0x2U<<17U),
+    DMAMUX1_C0CR_SPOL_B_0X3 =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C0CR_SE_B_0X0   =   (0x0U<<16U),
+    DMAMUX1_C0CR_SE_B_0X1   =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C0CR_EGE_B_0X0  =   (0x0U<<9U),
+    DMAMUX1_C0CR_EGE_B_0X1  =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C0CR_SOIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_C0CR_SOIE_B_0X1 =   (0x1U<<8U),
+};
 
 // C1CR Configuration
 
@@ -91,16 +99,24 @@ typedef struct {
 #define DMAMUX1_C1CR_SOIE           (0x1U<<8U)
 #define DMAMUX1_C1CR_DMAREQ_ID      (0x7FU<<0U)
 #define DMAMUX1_C1CR_DMAREQ_ID_0    (0x1U<<0U)
-#define DMAMUX1_C1CR_SPOL_B_0X0     (0x0U<<17U)
-#define DMAMUX1_C1CR_SPOL_B_0X1     (0x1U<<17U)
-#define DMAMUX1_C1CR_SPOL_B_0X2     (0x2U<<17U)
-#define DMAMUX1_C1CR_SPOL_B_0X3     (0x3U<<17U)
-#define DMAMUX1_C1CR_SE_B_0X0       (0x0U<<16U)
-#define DMAMUX1_C1CR_SE_B_0X1       (0x1U<<16U)
-#define DMAMUX1_C1CR_EGE_B_0X0      (0x0U<<9U)
-#define DMAMUX1_C1CR_EGE_B_0X1      (0x1U<<9U)
-#define DMAMUX1_C1CR_SOIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_C1CR_SOIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C1CR_SPOL_B_0X0 =   (0x0U<<17U),
+    DMAMUX1_C1CR_SPOL_B_0X1 =   (0x1U<<17U),
+    DMAMUX1_C1CR_SPOL_B_0X2 =   (0x2U<<17U),
+    DMAMUX1_C1CR_SPOL_B_0X3 =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C1CR_SE_B_0X0   =   (0x0U<<16U),
+    DMAMUX1_C1CR_SE_B_0X1   =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C1CR_EGE_B_0X0  =   (0x0U<<9U),
+    DMAMUX1_C1CR_EGE_B_0X1  =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C1CR_SOIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_C1CR_SOIE_B_0X1 =   (0x1U<<8U),
+};
 
 // C2CR Configuration
 
@@ -115,16 +131,24 @@ typedef struct {
 #define DMAMUX1_C2CR_SOIE           (0x1U<<8U)
 #define DMAMUX1_C2CR_DMAREQ_ID      (0x7FU<<0U)
 #define DMAMUX1_C2CR_DMAREQ_ID_0    (0x1U<<0U)
-#define DMAMUX1_C2CR_SPOL_B_0X0     (0x0U<<17U)
-#define DMAMUX1_C2CR_SPOL_B_0X1     (0x1U<<17U)
-#define DMAMUX1_C2CR_SPOL_B_0X2     (0x2U<<17U)
-#define DMAMUX1_C2CR_SPOL_B_0X3     (0x3U<<17U)
-#define DMAMUX1_C2CR_SE_B_0X0       (0x0U<<16U)
-#define DMAMUX1_C2CR_SE_B_0X1       (0x1U<<16U)
-#define DMAMUX1_C2CR_EGE_B_0X0      (0x0U<<9U)
-#define DMAMUX1_C2CR_EGE_B_0X1      (0x1U<<9U)
-#define DMAMUX1_C2CR_SOIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_C2CR_SOIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C2CR_SPOL_B_0X0 =   (0x0U<<17U),
+    DMAMUX1_C2CR_SPOL_B_0X1 =   (0x1U<<17U),
+    DMAMUX1_C2CR_SPOL_B_0X2 =   (0x2U<<17U),
+    DMAMUX1_C2CR_SPOL_B_0X3 =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C2CR_SE_B_0X0   =   (0x0U<<16U),
+    DMAMUX1_C2CR_SE_B_0X1   =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C2CR_EGE_B_0X0  =   (0x0U<<9U),
+    DMAMUX1_C2CR_EGE_B_0X1  =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C2CR_SOIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_C2CR_SOIE_B_0X1 =   (0x1U<<8U),
+};
 
 // C3CR Configuration
 
@@ -139,16 +163,24 @@ typedef struct {
 #define DMAMUX1_C3CR_SOIE           (0x1U<<8U)
 #define DMAMUX1_C3CR_DMAREQ_ID      (0x7FU<<0U)
 #define DMAMUX1_C3CR_DMAREQ_ID_0    (0x1U<<0U)
-#define DMAMUX1_C3CR_SPOL_B_0X0     (0x0U<<17U)
-#define DMAMUX1_C3CR_SPOL_B_0X1     (0x1U<<17U)
-#define DMAMUX1_C3CR_SPOL_B_0X2     (0x2U<<17U)
-#define DMAMUX1_C3CR_SPOL_B_0X3     (0x3U<<17U)
-#define DMAMUX1_C3CR_SE_B_0X0       (0x0U<<16U)
-#define DMAMUX1_C3CR_SE_B_0X1       (0x1U<<16U)
-#define DMAMUX1_C3CR_EGE_B_0X0      (0x0U<<9U)
-#define DMAMUX1_C3CR_EGE_B_0X1      (0x1U<<9U)
-#define DMAMUX1_C3CR_SOIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_C3CR_SOIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C3CR_SPOL_B_0X0 =   (0x0U<<17U),
+    DMAMUX1_C3CR_SPOL_B_0X1 =   (0x1U<<17U),
+    DMAMUX1_C3CR_SPOL_B_0X2 =   (0x2U<<17U),
+    DMAMUX1_C3CR_SPOL_B_0X3 =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C3CR_SE_B_0X0   =   (0x0U<<16U),
+    DMAMUX1_C3CR_SE_B_0X1   =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C3CR_EGE_B_0X0  =   (0x0U<<9U),
+    DMAMUX1_C3CR_EGE_B_0X1  =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C3CR_SOIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_C3CR_SOIE_B_0X1 =   (0x1U<<8U),
+};
 
 // C4CR Configuration
 
@@ -163,16 +195,24 @@ typedef struct {
 #define DMAMUX1_C4CR_SOIE           (0x1U<<8U)
 #define DMAMUX1_C4CR_DMAREQ_ID      (0x7FU<<0U)
 #define DMAMUX1_C4CR_DMAREQ_ID_0    (0x1U<<0U)
-#define DMAMUX1_C4CR_SPOL_B_0X0     (0x0U<<17U)
-#define DMAMUX1_C4CR_SPOL_B_0X1     (0x1U<<17U)
-#define DMAMUX1_C4CR_SPOL_B_0X2     (0x2U<<17U)
-#define DMAMUX1_C4CR_SPOL_B_0X3     (0x3U<<17U)
-#define DMAMUX1_C4CR_SE_B_0X0       (0x0U<<16U)
-#define DMAMUX1_C4CR_SE_B_0X1       (0x1U<<16U)
-#define DMAMUX1_C4CR_EGE_B_0X0      (0x0U<<9U)
-#define DMAMUX1_C4CR_EGE_B_0X1      (0x1U<<9U)
-#define DMAMUX1_C4CR_SOIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_C4CR_SOIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C4CR_SPOL_B_0X0 =   (0x0U<<17U),
+    DMAMUX1_C4CR_SPOL_B_0X1 =   (0x1U<<17U),
+    DMAMUX1_C4CR_SPOL_B_0X2 =   (0x2U<<17U),
+    DMAMUX1_C4CR_SPOL_B_0X3 =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C4CR_SE_B_0X0   =   (0x0U<<16U),
+    DMAMUX1_C4CR_SE_B_0X1   =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C4CR_EGE_B_0X0  =   (0x0U<<9U),
+    DMAMUX1_C4CR_EGE_B_0X1  =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C4CR_SOIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_C4CR_SOIE_B_0X1 =   (0x1U<<8U),
+};
 
 // C5CR Configuration
 
@@ -187,16 +227,24 @@ typedef struct {
 #define DMAMUX1_C5CR_SOIE           (0x1U<<8U)
 #define DMAMUX1_C5CR_DMAREQ_ID      (0x7FU<<0U)
 #define DMAMUX1_C5CR_DMAREQ_ID_0    (0x1U<<0U)
-#define DMAMUX1_C5CR_SPOL_B_0X0     (0x0U<<17U)
-#define DMAMUX1_C5CR_SPOL_B_0X1     (0x1U<<17U)
-#define DMAMUX1_C5CR_SPOL_B_0X2     (0x2U<<17U)
-#define DMAMUX1_C5CR_SPOL_B_0X3     (0x3U<<17U)
-#define DMAMUX1_C5CR_SE_B_0X0       (0x0U<<16U)
-#define DMAMUX1_C5CR_SE_B_0X1       (0x1U<<16U)
-#define DMAMUX1_C5CR_EGE_B_0X0      (0x0U<<9U)
-#define DMAMUX1_C5CR_EGE_B_0X1      (0x1U<<9U)
-#define DMAMUX1_C5CR_SOIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_C5CR_SOIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C5CR_SPOL_B_0X0 =   (0x0U<<17U),
+    DMAMUX1_C5CR_SPOL_B_0X1 =   (0x1U<<17U),
+    DMAMUX1_C5CR_SPOL_B_0X2 =   (0x2U<<17U),
+    DMAMUX1_C5CR_SPOL_B_0X3 =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C5CR_SE_B_0X0   =   (0x0U<<16U),
+    DMAMUX1_C5CR_SE_B_0X1   =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C5CR_EGE_B_0X0  =   (0x0U<<9U),
+    DMAMUX1_C5CR_EGE_B_0X1  =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C5CR_SOIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_C5CR_SOIE_B_0X1 =   (0x1U<<8U),
+};
 
 // C6CR Configuration
 
@@ -211,16 +259,24 @@ typedef struct {
 #define DMAMUX1_C6CR_SOIE           (0x1U<<8U)
 #define DMAMUX1_C6CR_DMAREQ_ID      (0x7FU<<0U)
 #define DMAMUX1_C6CR_DMAREQ_ID_0    (0x1U<<0U)
-#define DMAMUX1_C6CR_SPOL_B_0X0     (0x0U<<17U)
-#define DMAMUX1_C6CR_SPOL_B_0X1     (0x1U<<17U)
-#define DMAMUX1_C6CR_SPOL_B_0X2     (0x2U<<17U)
-#define DMAMUX1_C6CR_SPOL_B_0X3     (0x3U<<17U)
-#define DMAMUX1_C6CR_SE_B_0X0       (0x0U<<16U)
-#define DMAMUX1_C6CR_SE_B_0X1       (0x1U<<16U)
-#define DMAMUX1_C6CR_EGE_B_0X0      (0x0U<<9U)
-#define DMAMUX1_C6CR_EGE_B_0X1      (0x1U<<9U)
-#define DMAMUX1_C6CR_SOIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_C6CR_SOIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C6CR_SPOL_B_0X0 =   (0x0U<<17U),
+    DMAMUX1_C6CR_SPOL_B_0X1 =   (0x1U<<17U),
+    DMAMUX1_C6CR_SPOL_B_0X2 =   (0x2U<<17U),
+    DMAMUX1_C6CR_SPOL_B_0X3 =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C6CR_SE_B_0X0   =   (0x0U<<16U),
+    DMAMUX1_C6CR_SE_B_0X1   =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C6CR_EGE_B_0X0  =   (0x0U<<9U),
+    DMAMUX1_C6CR_EGE_B_0X1  =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C6CR_SOIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_C6CR_SOIE_B_0X1 =   (0x1U<<8U),
+};
 
 // C7CR Configuration
 
@@ -235,16 +291,24 @@ typedef struct {
 #define DMAMUX1_C7CR_SOIE           (0x1U<<8U)
 #define DMAMUX1_C7CR_DMAREQ_ID      (0x7FU<<0U)
 #define DMAMUX1_C7CR_DMAREQ_ID_0    (0x1U<<0U)
-#define DMAMUX1_C7CR_SPOL_B_0X0     (0x0U<<17U)
-#define DMAMUX1_C7CR_SPOL_B_0X1     (0x1U<<17U)
-#define DMAMUX1_C7CR_SPOL_B_0X2     (0x2U<<17U)
-#define DMAMUX1_C7CR_SPOL_B_0X3     (0x3U<<17U)
-#define DMAMUX1_C7CR_SE_B_0X0       (0x0U<<16U)
-#define DMAMUX1_C7CR_SE_B_0X1       (0x1U<<16U)
-#define DMAMUX1_C7CR_EGE_B_0X0      (0x0U<<9U)
-#define DMAMUX1_C7CR_EGE_B_0X1      (0x1U<<9U)
-#define DMAMUX1_C7CR_SOIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_C7CR_SOIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C7CR_SPOL_B_0X0 =   (0x0U<<17U),
+    DMAMUX1_C7CR_SPOL_B_0X1 =   (0x1U<<17U),
+    DMAMUX1_C7CR_SPOL_B_0X2 =   (0x2U<<17U),
+    DMAMUX1_C7CR_SPOL_B_0X3 =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C7CR_SE_B_0X0   =   (0x0U<<16U),
+    DMAMUX1_C7CR_SE_B_0X1   =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C7CR_EGE_B_0X0  =   (0x0U<<9U),
+    DMAMUX1_C7CR_EGE_B_0X1  =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C7CR_SOIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_C7CR_SOIE_B_0X1 =   (0x1U<<8U),
+};
 
 // C8CR Configuration
 
@@ -259,16 +323,24 @@ typedef struct {
 #define DMAMUX1_C8CR_SOIE           (0x1U<<8U)
 #define DMAMUX1_C8CR_DMAREQ_ID      (0x7FU<<0U)
 #define DMAMUX1_C8CR_DMAREQ_ID_0    (0x1U<<0U)
-#define DMAMUX1_C8CR_SPOL_B_0X0     (0x0U<<17U)
-#define DMAMUX1_C8CR_SPOL_B_0X1     (0x1U<<17U)
-#define DMAMUX1_C8CR_SPOL_B_0X2     (0x2U<<17U)
-#define DMAMUX1_C8CR_SPOL_B_0X3     (0x3U<<17U)
-#define DMAMUX1_C8CR_SE_B_0X0       (0x0U<<16U)
-#define DMAMUX1_C8CR_SE_B_0X1       (0x1U<<16U)
-#define DMAMUX1_C8CR_EGE_B_0X0      (0x0U<<9U)
-#define DMAMUX1_C8CR_EGE_B_0X1      (0x1U<<9U)
-#define DMAMUX1_C8CR_SOIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_C8CR_SOIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C8CR_SPOL_B_0X0 =   (0x0U<<17U),
+    DMAMUX1_C8CR_SPOL_B_0X1 =   (0x1U<<17U),
+    DMAMUX1_C8CR_SPOL_B_0X2 =   (0x2U<<17U),
+    DMAMUX1_C8CR_SPOL_B_0X3 =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C8CR_SE_B_0X0   =   (0x0U<<16U),
+    DMAMUX1_C8CR_SE_B_0X1   =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C8CR_EGE_B_0X0  =   (0x0U<<9U),
+    DMAMUX1_C8CR_EGE_B_0X1  =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C8CR_SOIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_C8CR_SOIE_B_0X1 =   (0x1U<<8U),
+};
 
 // C9CR Configuration
 
@@ -283,16 +355,24 @@ typedef struct {
 #define DMAMUX1_C9CR_SOIE           (0x1U<<8U)
 #define DMAMUX1_C9CR_DMAREQ_ID      (0x7FU<<0U)
 #define DMAMUX1_C9CR_DMAREQ_ID_0    (0x1U<<0U)
-#define DMAMUX1_C9CR_SPOL_B_0X0     (0x0U<<17U)
-#define DMAMUX1_C9CR_SPOL_B_0X1     (0x1U<<17U)
-#define DMAMUX1_C9CR_SPOL_B_0X2     (0x2U<<17U)
-#define DMAMUX1_C9CR_SPOL_B_0X3     (0x3U<<17U)
-#define DMAMUX1_C9CR_SE_B_0X0       (0x0U<<16U)
-#define DMAMUX1_C9CR_SE_B_0X1       (0x1U<<16U)
-#define DMAMUX1_C9CR_EGE_B_0X0      (0x0U<<9U)
-#define DMAMUX1_C9CR_EGE_B_0X1      (0x1U<<9U)
-#define DMAMUX1_C9CR_SOIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_C9CR_SOIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C9CR_SPOL_B_0X0 =   (0x0U<<17U),
+    DMAMUX1_C9CR_SPOL_B_0X1 =   (0x1U<<17U),
+    DMAMUX1_C9CR_SPOL_B_0X2 =   (0x2U<<17U),
+    DMAMUX1_C9CR_SPOL_B_0X3 =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C9CR_SE_B_0X0   =   (0x0U<<16U),
+    DMAMUX1_C9CR_SE_B_0X1   =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C9CR_EGE_B_0X0  =   (0x0U<<9U),
+    DMAMUX1_C9CR_EGE_B_0X1  =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C9CR_SOIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_C9CR_SOIE_B_0X1 =   (0x1U<<8U),
+};
 
 // C10CR Configuration
 
@@ -307,16 +387,24 @@ typedef struct {
 #define DMAMUX1_C10CR_SOIE          (0x1U<<8U)
 #define DMAMUX1_C10CR_DMAREQ_ID     (0x7FU<<0U)
 #define DMAMUX1_C10CR_DMAREQ_ID_0   (0x1U<<0U)
-#define DMAMUX1_C10CR_SPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_C10CR_SPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_C10CR_SPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_C10CR_SPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_C10CR_SE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_C10CR_SE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_C10CR_EGE_B_0X0     (0x0U<<9U)
-#define DMAMUX1_C10CR_EGE_B_0X1     (0x1U<<9U)
-#define DMAMUX1_C10CR_SOIE_B_0X0    (0x0U<<8U)
-#define DMAMUX1_C10CR_SOIE_B_0X1    (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C10CR_SPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_C10CR_SPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_C10CR_SPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_C10CR_SPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C10CR_SE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_C10CR_SE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C10CR_EGE_B_0X0 =   (0x0U<<9U),
+    DMAMUX1_C10CR_EGE_B_0X1 =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C10CR_SOIE_B_0X0    =   (0x0U<<8U),
+    DMAMUX1_C10CR_SOIE_B_0X1    =   (0x1U<<8U),
+};
 
 // C11CR Configuration
 
@@ -331,16 +419,24 @@ typedef struct {
 #define DMAMUX1_C11CR_SOIE          (0x1U<<8U)
 #define DMAMUX1_C11CR_DMAREQ_ID     (0x7FU<<0U)
 #define DMAMUX1_C11CR_DMAREQ_ID_0   (0x1U<<0U)
-#define DMAMUX1_C11CR_SPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_C11CR_SPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_C11CR_SPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_C11CR_SPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_C11CR_SE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_C11CR_SE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_C11CR_EGE_B_0X0     (0x0U<<9U)
-#define DMAMUX1_C11CR_EGE_B_0X1     (0x1U<<9U)
-#define DMAMUX1_C11CR_SOIE_B_0X0    (0x0U<<8U)
-#define DMAMUX1_C11CR_SOIE_B_0X1    (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C11CR_SPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_C11CR_SPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_C11CR_SPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_C11CR_SPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C11CR_SE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_C11CR_SE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C11CR_EGE_B_0X0 =   (0x0U<<9U),
+    DMAMUX1_C11CR_EGE_B_0X1 =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C11CR_SOIE_B_0X0    =   (0x0U<<8U),
+    DMAMUX1_C11CR_SOIE_B_0X1    =   (0x1U<<8U),
+};
 
 // C12CR Configuration
 
@@ -355,16 +451,24 @@ typedef struct {
 #define DMAMUX1_C12CR_SOIE          (0x1U<<8U)
 #define DMAMUX1_C12CR_DMAREQ_ID     (0x7FU<<0U)
 #define DMAMUX1_C12CR_DMAREQ_ID_0   (0x1U<<0U)
-#define DMAMUX1_C12CR_SPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_C12CR_SPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_C12CR_SPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_C12CR_SPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_C12CR_SE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_C12CR_SE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_C12CR_EGE_B_0X0     (0x0U<<9U)
-#define DMAMUX1_C12CR_EGE_B_0X1     (0x1U<<9U)
-#define DMAMUX1_C12CR_SOIE_B_0X0    (0x0U<<8U)
-#define DMAMUX1_C12CR_SOIE_B_0X1    (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C12CR_SPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_C12CR_SPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_C12CR_SPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_C12CR_SPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C12CR_SE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_C12CR_SE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C12CR_EGE_B_0X0 =   (0x0U<<9U),
+    DMAMUX1_C12CR_EGE_B_0X1 =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C12CR_SOIE_B_0X0    =   (0x0U<<8U),
+    DMAMUX1_C12CR_SOIE_B_0X1    =   (0x1U<<8U),
+};
 
 // C13CR Configuration
 
@@ -379,16 +483,24 @@ typedef struct {
 #define DMAMUX1_C13CR_SOIE          (0x1U<<8U)
 #define DMAMUX1_C13CR_DMAREQ_ID     (0x7FU<<0U)
 #define DMAMUX1_C13CR_DMAREQ_ID_0   (0x1U<<0U)
-#define DMAMUX1_C13CR_SPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_C13CR_SPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_C13CR_SPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_C13CR_SPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_C13CR_SE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_C13CR_SE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_C13CR_EGE_B_0X0     (0x0U<<9U)
-#define DMAMUX1_C13CR_EGE_B_0X1     (0x1U<<9U)
-#define DMAMUX1_C13CR_SOIE_B_0X0    (0x0U<<8U)
-#define DMAMUX1_C13CR_SOIE_B_0X1    (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C13CR_SPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_C13CR_SPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_C13CR_SPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_C13CR_SPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C13CR_SE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_C13CR_SE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C13CR_EGE_B_0X0 =   (0x0U<<9U),
+    DMAMUX1_C13CR_EGE_B_0X1 =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C13CR_SOIE_B_0X0    =   (0x0U<<8U),
+    DMAMUX1_C13CR_SOIE_B_0X1    =   (0x1U<<8U),
+};
 
 // C14CR Configuration
 
@@ -403,16 +515,24 @@ typedef struct {
 #define DMAMUX1_C14CR_SOIE          (0x1U<<8U)
 #define DMAMUX1_C14CR_DMAREQ_ID     (0x7FU<<0U)
 #define DMAMUX1_C14CR_DMAREQ_ID_0   (0x1U<<0U)
-#define DMAMUX1_C14CR_SPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_C14CR_SPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_C14CR_SPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_C14CR_SPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_C14CR_SE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_C14CR_SE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_C14CR_EGE_B_0X0     (0x0U<<9U)
-#define DMAMUX1_C14CR_EGE_B_0X1     (0x1U<<9U)
-#define DMAMUX1_C14CR_SOIE_B_0X0    (0x0U<<8U)
-#define DMAMUX1_C14CR_SOIE_B_0X1    (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C14CR_SPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_C14CR_SPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_C14CR_SPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_C14CR_SPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C14CR_SE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_C14CR_SE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C14CR_EGE_B_0X0 =   (0x0U<<9U),
+    DMAMUX1_C14CR_EGE_B_0X1 =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C14CR_SOIE_B_0X0    =   (0x0U<<8U),
+    DMAMUX1_C14CR_SOIE_B_0X1    =   (0x1U<<8U),
+};
 
 // C15CR Configuration
 
@@ -427,16 +547,24 @@ typedef struct {
 #define DMAMUX1_C15CR_SOIE          (0x1U<<8U)
 #define DMAMUX1_C15CR_DMAREQ_ID     (0x7FU<<0U)
 #define DMAMUX1_C15CR_DMAREQ_ID_0   (0x1U<<0U)
-#define DMAMUX1_C15CR_SPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_C15CR_SPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_C15CR_SPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_C15CR_SPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_C15CR_SE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_C15CR_SE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_C15CR_EGE_B_0X0     (0x0U<<9U)
-#define DMAMUX1_C15CR_EGE_B_0X1     (0x1U<<9U)
-#define DMAMUX1_C15CR_SOIE_B_0X0    (0x0U<<8U)
-#define DMAMUX1_C15CR_SOIE_B_0X1    (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_C15CR_SPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_C15CR_SPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_C15CR_SPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_C15CR_SPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_C15CR_SE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_C15CR_SE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_C15CR_EGE_B_0X0 =   (0x0U<<9U),
+    DMAMUX1_C15CR_EGE_B_0X1 =   (0x1U<<9U),
+};
+enum : uint32_t {
+    DMAMUX1_C15CR_SOIE_B_0X0    =   (0x0U<<8U),
+    DMAMUX1_C15CR_SOIE_B_0X1    =   (0x1U<<8U),
+};
 
 // CSR Configuration
 
@@ -486,14 +614,20 @@ typedef struct {
 #define DMAMUX1_RG0CR_OIE           (0x1U<<8U)
 #define DMAMUX1_RG0CR_SIG_ID        (0x7U<<0U)
 #define DMAMUX1_RG0CR_SIG_ID_0      (0x1U<<0U)
-#define DMAMUX1_RG0CR_GPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_RG0CR_GPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_RG0CR_GPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_RG0CR_GPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_RG0CR_GE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_RG0CR_GE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_RG0CR_OIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_RG0CR_OIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_RG0CR_GPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_RG0CR_GPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_RG0CR_GPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_RG0CR_GPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_RG0CR_GE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_RG0CR_GE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_RG0CR_OIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_RG0CR_OIE_B_0X1 =   (0x1U<<8U),
+};
 
 // RG1CR Configuration
 
@@ -505,14 +639,20 @@ typedef struct {
 #define DMAMUX1_RG1CR_OIE           (0x1U<<8U)
 #define DMAMUX1_RG1CR_SIG_ID        (0x7U<<0U)
 #define DMAMUX1_RG1CR_SIG_ID_0      (0x1U<<0U)
-#define DMAMUX1_RG1CR_GPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_RG1CR_GPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_RG1CR_GPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_RG1CR_GPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_RG1CR_GE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_RG1CR_GE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_RG1CR_OIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_RG1CR_OIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_RG1CR_GPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_RG1CR_GPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_RG1CR_GPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_RG1CR_GPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_RG1CR_GE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_RG1CR_GE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_RG1CR_OIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_RG1CR_OIE_B_0X1 =   (0x1U<<8U),
+};
 
 // RG2CR Configuration
 
@@ -524,14 +664,20 @@ typedef struct {
 #define DMAMUX1_RG2CR_OIE           (0x1U<<8U)
 #define DMAMUX1_RG2CR_SIG_ID        (0x7U<<0U)
 #define DMAMUX1_RG2CR_SIG_ID_0      (0x1U<<0U)
-#define DMAMUX1_RG2CR_GPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_RG2CR_GPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_RG2CR_GPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_RG2CR_GPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_RG2CR_GE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_RG2CR_GE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_RG2CR_OIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_RG2CR_OIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_RG2CR_GPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_RG2CR_GPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_RG2CR_GPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_RG2CR_GPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_RG2CR_GE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_RG2CR_GE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_RG2CR_OIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_RG2CR_OIE_B_0X1 =   (0x1U<<8U),
+};
 
 // RG3CR Configuration
 
@@ -543,14 +689,20 @@ typedef struct {
 #define DMAMUX1_RG3CR_OIE           (0x1U<<8U)
 #define DMAMUX1_RG3CR_SIG_ID        (0x7U<<0U)
 #define DMAMUX1_RG3CR_SIG_ID_0      (0x1U<<0U)
-#define DMAMUX1_RG3CR_GPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_RG3CR_GPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_RG3CR_GPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_RG3CR_GPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_RG3CR_GE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_RG3CR_GE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_RG3CR_OIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_RG3CR_OIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_RG3CR_GPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_RG3CR_GPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_RG3CR_GPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_RG3CR_GPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_RG3CR_GE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_RG3CR_GE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_RG3CR_OIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_RG3CR_OIE_B_0X1 =   (0x1U<<8U),
+};
 
 // RG4CR Configuration
 
@@ -562,14 +714,20 @@ typedef struct {
 #define DMAMUX1_RG4CR_OIE           (0x1U<<8U)
 #define DMAMUX1_RG4CR_SIG_ID        (0x7U<<0U)
 #define DMAMUX1_RG4CR_SIG_ID_0      (0x1U<<0U)
-#define DMAMUX1_RG4CR_GPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_RG4CR_GPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_RG4CR_GPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_RG4CR_GPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_RG4CR_GE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_RG4CR_GE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_RG4CR_OIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_RG4CR_OIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_RG4CR_GPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_RG4CR_GPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_RG4CR_GPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_RG4CR_GPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_RG4CR_GE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_RG4CR_GE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_RG4CR_OIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_RG4CR_OIE_B_0X1 =   (0x1U<<8U),
+};
 
 // RG5CR Configuration
 
@@ -581,14 +739,20 @@ typedef struct {
 #define DMAMUX1_RG5CR_OIE           (0x1U<<8U)
 #define DMAMUX1_RG5CR_SIG_ID        (0x7U<<0U)
 #define DMAMUX1_RG5CR_SIG_ID_0      (0x1U<<0U)
-#define DMAMUX1_RG5CR_GPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_RG5CR_GPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_RG5CR_GPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_RG5CR_GPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_RG5CR_GE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_RG5CR_GE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_RG5CR_OIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_RG5CR_OIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_RG5CR_GPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_RG5CR_GPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_RG5CR_GPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_RG5CR_GPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_RG5CR_GE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_RG5CR_GE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_RG5CR_OIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_RG5CR_OIE_B_0X1 =   (0x1U<<8U),
+};
 
 // RG6CR Configuration
 
@@ -600,14 +764,20 @@ typedef struct {
 #define DMAMUX1_RG6CR_OIE           (0x1U<<8U)
 #define DMAMUX1_RG6CR_SIG_ID        (0x7U<<0U)
 #define DMAMUX1_RG6CR_SIG_ID_0      (0x1U<<0U)
-#define DMAMUX1_RG6CR_GPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_RG6CR_GPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_RG6CR_GPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_RG6CR_GPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_RG6CR_GE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_RG6CR_GE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_RG6CR_OIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_RG6CR_OIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_RG6CR_GPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_RG6CR_GPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_RG6CR_GPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_RG6CR_GPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_RG6CR_GE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_RG6CR_GE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_RG6CR_OIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_RG6CR_OIE_B_0X1 =   (0x1U<<8U),
+};
 
 // RG7CR Configuration
 
@@ -619,14 +789,20 @@ typedef struct {
 #define DMAMUX1_RG7CR_OIE           (0x1U<<8U)
 #define DMAMUX1_RG7CR_SIG_ID        (0x7U<<0U)
 #define DMAMUX1_RG7CR_SIG_ID_0      (0x1U<<0U)
-#define DMAMUX1_RG7CR_GPOL_B_0X0    (0x0U<<17U)
-#define DMAMUX1_RG7CR_GPOL_B_0X1    (0x1U<<17U)
-#define DMAMUX1_RG7CR_GPOL_B_0X2    (0x2U<<17U)
-#define DMAMUX1_RG7CR_GPOL_B_0X3    (0x3U<<17U)
-#define DMAMUX1_RG7CR_GE_B_0X0      (0x0U<<16U)
-#define DMAMUX1_RG7CR_GE_B_0X1      (0x1U<<16U)
-#define DMAMUX1_RG7CR_OIE_B_0X0     (0x0U<<8U)
-#define DMAMUX1_RG7CR_OIE_B_0X1     (0x1U<<8U)
+enum : uint32_t {
+    DMAMUX1_RG7CR_GPOL_B_0X0    =   (0x0U<<17U),
+    DMAMUX1_RG7CR_GPOL_B_0X1    =   (0x1U<<17U),
+    DMAMUX1_RG7CR_GPOL_B_0X2    =   (0x2U<<17U),
+    DMAMUX1_RG7CR_GPOL_B_0X3    =   (0x3U<<17U),
+};
+enum : uint32_t {
+    DMAMUX1_RG7CR_GE_B_0X0  =   (0x0U<<16U),
+    DMAMUX1_RG7CR_GE_B_0X1  =   (0x1U<<16U),
+};
+enum : uint32_t {
+    DMAMUX1_RG7CR_OIE_B_0X0 =   (0x0U<<8U),
+    DMAMUX1_RG7CR_OIE_B_0X1 =   (0x1U<<8U),
+};
 
 // RGSR Configuration
 

@@ -87,6 +87,7 @@ typedef struct {
 #ifdef __cplusplus
 #define PWM_NS  reinterpret_cast<PWM_TypeDef *>(0x400A8000U)
 #define PWM_S   reinterpret_cast<PWM_TypeDef *>(0x400A8000U)
+
 #else
 #define PWM_NS  ((PWM_TypeDef *)0x400A8000U)
 #define PWM_S   ((PWM_TypeDef *)0x400A8000U)
@@ -102,6 +103,7 @@ typedef struct {
 #define PWM_CH0_CSR_DIVMODE_0           (0x1U<<4U)
 #define PWM_CH0_CSR_PH_RET              (0x1U<<6U)
 #define PWM_CH0_CSR_PH_ADV              (0x1U<<7U)
+
 #define PWM_CH0_CSR_DIVMODE_DIV         (0x0U<<4U)
 #define PWM_CH0_CSR_DIVMODE_LEVEL       (0x1U<<4U)
 #define PWM_CH0_CSR_DIVMODE_RISE        (0x2U<<4U)
@@ -141,6 +143,7 @@ typedef struct {
 #define PWM_CH1_CSR_DIVMODE_0           (0x1U<<4U)
 #define PWM_CH1_CSR_PH_RET              (0x1U<<6U)
 #define PWM_CH1_CSR_PH_ADV              (0x1U<<7U)
+
 #define PWM_CH1_CSR_DIVMODE_DIV         (0x0U<<4U)
 #define PWM_CH1_CSR_DIVMODE_LEVEL       (0x1U<<4U)
 #define PWM_CH1_CSR_DIVMODE_RISE        (0x2U<<4U)
@@ -180,6 +183,7 @@ typedef struct {
 #define PWM_CH2_CSR_DIVMODE_0           (0x1U<<4U)
 #define PWM_CH2_CSR_PH_RET              (0x1U<<6U)
 #define PWM_CH2_CSR_PH_ADV              (0x1U<<7U)
+
 #define PWM_CH2_CSR_DIVMODE_DIV         (0x0U<<4U)
 #define PWM_CH2_CSR_DIVMODE_LEVEL       (0x1U<<4U)
 #define PWM_CH2_CSR_DIVMODE_RISE        (0x2U<<4U)
@@ -219,6 +223,7 @@ typedef struct {
 #define PWM_CH3_CSR_DIVMODE_0           (0x1U<<4U)
 #define PWM_CH3_CSR_PH_RET              (0x1U<<6U)
 #define PWM_CH3_CSR_PH_ADV              (0x1U<<7U)
+
 #define PWM_CH3_CSR_DIVMODE_DIV         (0x0U<<4U)
 #define PWM_CH3_CSR_DIVMODE_LEVEL       (0x1U<<4U)
 #define PWM_CH3_CSR_DIVMODE_RISE        (0x2U<<4U)
@@ -258,6 +263,7 @@ typedef struct {
 #define PWM_CH4_CSR_DIVMODE_0           (0x1U<<4U)
 #define PWM_CH4_CSR_PH_RET              (0x1U<<6U)
 #define PWM_CH4_CSR_PH_ADV              (0x1U<<7U)
+
 #define PWM_CH4_CSR_DIVMODE_DIV         (0x0U<<4U)
 #define PWM_CH4_CSR_DIVMODE_LEVEL       (0x1U<<4U)
 #define PWM_CH4_CSR_DIVMODE_RISE        (0x2U<<4U)
@@ -297,6 +303,7 @@ typedef struct {
 #define PWM_CH5_CSR_DIVMODE_0           (0x1U<<4U)
 #define PWM_CH5_CSR_PH_RET              (0x1U<<6U)
 #define PWM_CH5_CSR_PH_ADV              (0x1U<<7U)
+
 #define PWM_CH5_CSR_DIVMODE_DIV         (0x0U<<4U)
 #define PWM_CH5_CSR_DIVMODE_LEVEL       (0x1U<<4U)
 #define PWM_CH5_CSR_DIVMODE_RISE        (0x2U<<4U)
@@ -336,6 +343,7 @@ typedef struct {
 #define PWM_CH6_CSR_DIVMODE_0           (0x1U<<4U)
 #define PWM_CH6_CSR_PH_RET              (0x1U<<6U)
 #define PWM_CH6_CSR_PH_ADV              (0x1U<<7U)
+
 #define PWM_CH6_CSR_DIVMODE_DIV         (0x0U<<4U)
 #define PWM_CH6_CSR_DIVMODE_LEVEL       (0x1U<<4U)
 #define PWM_CH6_CSR_DIVMODE_RISE        (0x2U<<4U)
@@ -375,6 +383,7 @@ typedef struct {
 #define PWM_CH7_CSR_DIVMODE_0           (0x1U<<4U)
 #define PWM_CH7_CSR_PH_RET              (0x1U<<6U)
 #define PWM_CH7_CSR_PH_ADV              (0x1U<<7U)
+
 #define PWM_CH7_CSR_DIVMODE_DIV         (0x0U<<4U)
 #define PWM_CH7_CSR_DIVMODE_LEVEL       (0x1U<<4U)
 #define PWM_CH7_CSR_DIVMODE_RISE        (0x2U<<4U)
@@ -414,6 +423,7 @@ typedef struct {
 #define PWM_CH8_CSR_DIVMODE_0           (0x1U<<4U)
 #define PWM_CH8_CSR_PH_RET              (0x1U<<6U)
 #define PWM_CH8_CSR_PH_ADV              (0x1U<<7U)
+
 #define PWM_CH8_CSR_DIVMODE_DIV         (0x0U<<4U)
 #define PWM_CH8_CSR_DIVMODE_LEVEL       (0x1U<<4U)
 #define PWM_CH8_CSR_DIVMODE_RISE        (0x2U<<4U)
@@ -453,6 +463,7 @@ typedef struct {
 #define PWM_CH9_CSR_DIVMODE_0           (0x1U<<4U)
 #define PWM_CH9_CSR_PH_RET              (0x1U<<6U)
 #define PWM_CH9_CSR_PH_ADV              (0x1U<<7U)
+
 #define PWM_CH9_CSR_DIVMODE_DIV         (0x0U<<4U)
 #define PWM_CH9_CSR_DIVMODE_LEVEL       (0x1U<<4U)
 #define PWM_CH9_CSR_DIVMODE_RISE        (0x2U<<4U)
@@ -492,6 +503,7 @@ typedef struct {
 #define PWM_CH10_CSR_DIVMODE_0          (0x1U<<4U)
 #define PWM_CH10_CSR_PH_RET             (0x1U<<6U)
 #define PWM_CH10_CSR_PH_ADV             (0x1U<<7U)
+
 #define PWM_CH10_CSR_DIVMODE_DIV        (0x0U<<4U)
 #define PWM_CH10_CSR_DIVMODE_LEVEL      (0x1U<<4U)
 #define PWM_CH10_CSR_DIVMODE_RISE       (0x2U<<4U)
@@ -531,6 +543,7 @@ typedef struct {
 #define PWM_CH11_CSR_DIVMODE_0          (0x1U<<4U)
 #define PWM_CH11_CSR_PH_RET             (0x1U<<6U)
 #define PWM_CH11_CSR_PH_ADV             (0x1U<<7U)
+
 #define PWM_CH11_CSR_DIVMODE_DIV        (0x0U<<4U)
 #define PWM_CH11_CSR_DIVMODE_LEVEL      (0x1U<<4U)
 #define PWM_CH11_CSR_DIVMODE_RISE       (0x2U<<4U)

@@ -43,15 +43,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Give a random number\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Rnd,                                        // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_RND,                                   // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Rnd,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_RND,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -123,8 +132,14 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
         }
     }
 
-    if (error) {                                         (void)dprintf(KSYST, "Protocol error.\n");              status = EXIT_OS_FAILURE;     }
-    else               { for (i = 0U; i < nbRandomNumber; i++) { (void)dprintf(KSYST, "%"PRIu32"\n", randomNumber[i]); } status = EXIT_OS_SUCCESS_CLI; }
+    if (error) {
+        (void)dprintf(KSYST, "Protocol error.\n");
+        status = EXIT_OS_FAILURE;
+    }
+    else {
+        for (i = 0U; i < nbRandomNumber; i++) { (void)dprintf(KSYST, "%"PRIu32"\n", randomNumber[i]); }
+        status = EXIT_OS_SUCCESS_CLI;
+    }
     (void)dprintf(KSYST, "\n");
     return status;
 }

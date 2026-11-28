@@ -18,7 +18,7 @@ typedef struct {
     volatile    const   uint32_t    CALIB;
 } SysTick_TypeDef;
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 #define SysTick_S   reinterpret_cast<SysTick_TypeDef *>(0xE000E010U)
 #define SysTick_NS  reinterpret_cast<SysTick_TypeDef *>(0xE002E010U)
 

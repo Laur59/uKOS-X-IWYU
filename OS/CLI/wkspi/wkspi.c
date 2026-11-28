@@ -65,15 +65,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Read/write on the spi x device (valid only 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Wkspi,                                      // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_WK_SPI,                                // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Wkspi,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_WK_SPI,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 /*
@@ -92,7 +101,8 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
                 spiManager_t    spiManager;
                 uint32_t        speed = 0U, number;
                 enum            { KCS_LOW, KCS_HIGH } mode = KCS_LOW;
-                enum            { KERR_NOT, KERR_OKX, KERR_OCS, KERR_SET, KERR_BSY, KERR_INA, KERR_GEN, KERR_UNI } error = KERR_INA;
+                enum            { KERR_NOT, KERR_OKX, KERR_OCS, KERR_SET, KERR_BSY, KERR_INA,
+                                  KERR_GEN, KERR_UNI, } error = KERR_INA;
     volatile    uint32_t        *port = nullptr;
     static      spiCnf_t        configure = {
                                     .oSpeed = 5000000U,
@@ -324,14 +334,39 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     }
 
     switch (error) {
-        case KERR_OKX: { (void)dprintf(KSYST, "spi%d written 0x%02X read 0x%02X\n\n", unit, valueW, valueR);                                      status = EXIT_OS_SUCCESS_CLI; break; }
-        case KERR_SET: { (void)dprintf(KSYST, "spi%d configured with Pol %d, Pha %d speed %"PRIi32"-Hz\n\n", unit, pol, pha, speed);              status = EXIT_OS_SUCCESS_CLI; break; }
-        case KERR_OCS: { (void)dprintf(KSYST, "spi%d CS set to %d on the pin %d of the port %s\n\n", unit, ((uint8_t)mode & 0x1U), pin, argv[3]); status = EXIT_OS_SUCCESS_CLI; break; }
-        case KERR_INA: { (void)dprintf(KSYST, "Incorrect arguments.\n\n");                                                                        status = EXIT_OS_FAILURE;     break; }
-        case KERR_GEN: { (void)dprintf(KSYST, "spi%d general problem.\n\n", unit);                                                                status = EXIT_OS_FAILURE;     break; }
-        case KERR_BSY: { (void)dprintf(KSYST, "spi%d busy\n\n", unit);                                                                            status = EXIT_OS_FAILURE;     break; }
-        case KERR_UNI: { (void)dprintf(KSYST, "spi%s does not exist.\n\n", argv[1]);                                                              status = EXIT_OS_FAILURE;     break; }
-        default:       {                                                                                                                          status = EXIT_OS_FAILURE;     break; }
+        case KERR_OKX: {
+            (void)dprintf(KSYST, "spi%d written 0x%02X read 0x%02X\n\n", unit, valueW, valueR);
+            status = EXIT_OS_SUCCESS_CLI; break;
+        }
+        case KERR_SET: {
+            (void)dprintf(KSYST, "spi%d configured with Pol %d, Pha %d speed %"PRIi32"-Hz\n\n",
+                          unit, pol, pha, speed);
+            status = EXIT_OS_SUCCESS_CLI; break;
+        }
+        case KERR_OCS: {
+            (void)dprintf(KSYST, "spi%d CS set to %d on the pin %d of the port %s\n\n",
+                          unit, ((uint8_t)mode & 0x1U), pin, argv[3]);
+            status = EXIT_OS_SUCCESS_CLI; break;
+        }
+        case KERR_INA: {
+            (void)dprintf(KSYST, "Incorrect arguments.\n\n");
+            status = EXIT_OS_FAILURE; break;
+        }
+        case KERR_GEN: {
+            (void)dprintf(KSYST, "spi%d general problem.\n\n", unit);
+            status = EXIT_OS_FAILURE; break;
+        }
+        case KERR_BSY: {
+            (void)dprintf(KSYST, "spi%d busy\n\n", unit);
+            status = EXIT_OS_FAILURE; break;
+        }
+        case KERR_UNI: {
+            (void)dprintf(KSYST, "spi%s does not exist.\n\n", argv[1]);
+            status = EXIT_OS_FAILURE; break;
+        }
+        default: {
+            status = EXIT_OS_FAILURE; break;
+        }
     }
     return status;
 }

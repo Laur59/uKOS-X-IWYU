@@ -52,15 +52,24 @@ STRG_LOC_CONST(aStrHelp[])        = "List the system modules\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    List,                                       // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_LIST,                                  // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    List,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_LIST,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -82,7 +91,8 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     static  const   uint8_t     aFamilies[] = {
                                     KID_FAM_STARTUPS, KID_FAM_DAEMONS, KID_FAM_PROCESSES,
                                     KID_FAM_CLI, KID_FAM_KERNELS,
-                                    KID_FAM_CRYPTOGRAPHICS, KID_FAM_NEURALS, KID_FAM_GENERICS, KID_FAM_STORAGE, KID_FAM_PERIPHERALS,
+                                    KID_FAM_CRYPTOGRAPHICS, KID_FAM_NEURALS, KID_FAM_GENERICS,
+                                    KID_FAM_STORAGE, KID_FAM_PERIPHERALS,
                                     KID_FAM_SERIALS, KID_FAM_COMPANY, KID_FAM_SHARED,
                                     KID_FAM_THIRD_PARTIES,
                                 };
@@ -157,7 +167,8 @@ static  bool    local_listModule(uint8_t idFamily) {
 
             bufIdent[4] = '\0';
 
-            (void)dprintf(KSYST, "%s %3d  %s  v%s   %s\n", "FLASH", index, bufIdent, module->oStrRevision, module->oStrApplication);
+            (void)dprintf(KSYST, "%s %3d  %s  v%s   %s\n", "FLASH",
+                          index, bufIdent, module->oStrRevision, module->oStrApplication);
         }
         index++;
     }

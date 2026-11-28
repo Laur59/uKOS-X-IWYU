@@ -58,6 +58,7 @@ typedef struct {
 // CTICONTROL Configuration
 
 #define CTI_CTICONTROL_GLBEN                        (0x1U<<0U)
+
 #define CTI_CTICONTROL_GLBEN_DISABLED               (0x0U<<0U)
 #define CTI_CTICONTROL_GLBEN_ENABLED                (0x1U<<0U)
 
@@ -71,6 +72,7 @@ typedef struct {
 #define CTI_CTIINTACK_UNUSED0                       (0x1U<<2U)
 #define CTI_CTIINTACK_CPURESTART                    (0x1U<<1U)
 #define CTI_CTIINTACK_DEBUGREQ                      (0x1U<<0U)
+
 #define CTI_CTIINTACK_ETMEVTIN3_ACKNOWLEDGE         (0x1U<<7U)
 #define CTI_CTIINTACK_ETMEVTIN2_ACKNOWLEDGE         (0x1U<<6U)
 #define CTI_CTIINTACK_ETMEVTIN1_ACKNOWLEDGE         (0x1U<<5U)
@@ -86,6 +88,7 @@ typedef struct {
 #define CTI_CTIAPPSET_APPSET_2                      (0x1U<<2U)
 #define CTI_CTIAPPSET_APPSET_1                      (0x1U<<1U)
 #define CTI_CTIAPPSET_APPSET_0                      (0x1U<<0U)
+
 #define CTI_CTIAPPSET_APPSET_3_INACTIVE             (0x0U<<3U)
 #define CTI_CTIAPPSET_APPSET_3_ACTIVE               (0x1U<<3U)
 #define CTI_CTIAPPSET_APPSET_3_ACTIVATE             (0x1U<<3U)
@@ -105,6 +108,7 @@ typedef struct {
 #define CTI_CTIAPPCLEAR_APPCLEAR_2                  (0x1U<<2U)
 #define CTI_CTIAPPCLEAR_APPCLEAR_1                  (0x1U<<1U)
 #define CTI_CTIAPPCLEAR_APPCLEAR_0                  (0x1U<<0U)
+
 #define CTI_CTIAPPCLEAR_APPCLEAR_3_CLEAR            (0x1U<<3U)
 #define CTI_CTIAPPCLEAR_APPCLEAR_2_CLEAR            (0x1U<<2U)
 #define CTI_CTIAPPCLEAR_APPCLEAR_1_CLEAR            (0x1U<<1U)
@@ -116,6 +120,7 @@ typedef struct {
 #define CTI_CTIAPPPULSE_APPULSE_2                   (0x1U<<2U)
 #define CTI_CTIAPPPULSE_APPULSE_1                   (0x1U<<1U)
 #define CTI_CTIAPPPULSE_APPULSE_0                   (0x1U<<0U)
+
 #define CTI_CTIAPPPULSE_APPULSE_3_GENERATE          (0x1U<<3U)
 #define CTI_CTIAPPPULSE_APPULSE_2_GENERATE          (0x1U<<2U)
 #define CTI_CTIAPPPULSE_APPULSE_1_GENERATE          (0x1U<<1U)
@@ -127,6 +132,7 @@ typedef struct {
 #define CTI_CTIINEN_TRIGINEN_2                      (0x1U<<2U)
 #define CTI_CTIINEN_TRIGINEN_1                      (0x1U<<1U)
 #define CTI_CTIINEN_TRIGINEN_0                      (0x1U<<0U)
+
 #define CTI_CTIINEN_TRIGINEN_3_DISABLED             (0x0U<<3U)
 #define CTI_CTIINEN_TRIGINEN_3_ENABLED              (0x1U<<3U)
 #define CTI_CTIINEN_TRIGINEN_2_DISABLED             (0x0U<<2U)
@@ -142,6 +148,7 @@ typedef struct {
 #define CTI_CTIOUTEN_TRIGOUTEN_2                    (0x1U<<2U)
 #define CTI_CTIOUTEN_TRIGOUTEN_1                    (0x1U<<1U)
 #define CTI_CTIOUTEN_TRIGOUTEN_0                    (0x1U<<0U)
+
 #define CTI_CTIOUTEN_TRIGOUTEN_3_DISABLED           (0x0U<<3U)
 #define CTI_CTIOUTEN_TRIGOUTEN_3_ENABLED            (0x1U<<3U)
 #define CTI_CTIOUTEN_TRIGOUTEN_2_DISABLED           (0x0U<<2U)
@@ -161,6 +168,7 @@ typedef struct {
 #define CTI_CTITRIGINSTATUS_DWTCOMPOUT1             (0x1U<<2U)
 #define CTI_CTITRIGINSTATUS_DWTCOMPOUT0             (0x1U<<1U)
 #define CTI_CTITRIGINSTATUS_CPUHALTED               (0x1U<<0U)
+
 #define CTI_CTITRIGINSTATUS_UNUSED1_ACTIVE          (0x1U<<7U)
 #define CTI_CTITRIGINSTATUS_UNUSED1_INACTIVE        (0x0U<<7U)
 #define CTI_CTITRIGINSTATUS_UNUSED0_ACTIVE          (0x1U<<6U)
@@ -188,6 +196,7 @@ typedef struct {
 #define CTI_CTITRIGOUTSTATUS_UNUSED0                (0x1U<<2U)
 #define CTI_CTITRIGOUTSTATUS_CPURESTART             (0x1U<<1U)
 #define CTI_CTITRIGOUTSTATUS_DEBUGREQ               (0x1U<<0U)
+
 #define CTI_CTITRIGOUTSTATUS_ETMEVTIN3_ACTIVE       (0x1U<<7U)
 #define CTI_CTITRIGOUTSTATUS_ETMEVTIN3_INACTIVE     (0x0U<<7U)
 #define CTI_CTITRIGOUTSTATUS_ETMEVTIN2_ACTIVE       (0x1U<<6U)
@@ -211,6 +220,7 @@ typedef struct {
 #define CTI_CTICHINSTATUS_CTICHINSTATUS_2           (0x1U<<2U)
 #define CTI_CTICHINSTATUS_CTICHINSTATUS_1           (0x1U<<1U)
 #define CTI_CTICHINSTATUS_CTICHINSTATUS_0           (0x1U<<0U)
+
 #define CTI_CTICHINSTATUS_CTICHINSTATUS_3_ACTIVE    (0x1U<<3U)
 #define CTI_CTICHINSTATUS_CTICHINSTATUS_3_INACTIVE  (0x0U<<3U)
 #define CTI_CTICHINSTATUS_CTICHINSTATUS_2_ACTIVE    (0x1U<<2U)
@@ -226,6 +236,7 @@ typedef struct {
 #define CTI_CTIGATE_CTIGATEEN_2                     (0x1U<<2U)
 #define CTI_CTIGATE_CTIGATEEN_1                     (0x1U<<1U)
 #define CTI_CTIGATE_CTIGATEEN_0                     (0x1U<<0U)
+
 #define CTI_CTIGATE_CTIGATEEN_3_ENABLED             (0x1U<<3U)
 #define CTI_CTIGATE_CTIGATEEN_3_DISABLED            (0x0U<<3U)
 #define CTI_CTIGATE_CTIGATEEN_2_ENABLED             (0x1U<<2U)
@@ -254,6 +265,7 @@ typedef struct {
 #define CTI_DEVTYPE_SUB_0                           (0x1U<<4U)
 #define CTI_DEVTYPE_MAJOR                           (0xFU<<0U)
 #define CTI_DEVTYPE_MAJOR_0                         (0x1U<<0U)
+
 #define CTI_DEVTYPE_SUB_CROSSTRIGGER                (0x1U<<4U)
 #define CTI_DEVTYPE_MAJOR_CONTROLLER                (0x4U<<0U)
 
@@ -263,12 +275,14 @@ typedef struct {
 #define CTI_PIDR4_SIZE_0                            (0x1U<<4U)
 #define CTI_PIDR4_DES_2                             (0xFU<<0U)
 #define CTI_PIDR4_DES_2_0                           (0x1U<<0U)
+
 #define CTI_PIDR4_DES_2_CODE                        (0x4U<<0U)
 
 // PIDR0 Configuration
 
 #define CTI_PIDR0_PART_0                            (0xFFU<<0U)
 #define CTI_PIDR0_PART_0_0                          (0x1U<<0U)
+
 #define CTI_PIDR0_PART_0_PARTNUMBERL                (0x21U<<0U)
 
 // PIDR1 Configuration
@@ -277,6 +291,7 @@ typedef struct {
 #define CTI_PIDR1_DES_0_0                           (0x1U<<4U)
 #define CTI_PIDR1_PART_1                            (0xFU<<0U)
 #define CTI_PIDR1_PART_1_0                          (0x1U<<0U)
+
 #define CTI_PIDR1_DES_0_ARM                         (0xBU<<4U)
 #define CTI_PIDR1_PART_1_PARTNUMBERH                (0xDU<<0U)
 
@@ -287,6 +302,7 @@ typedef struct {
 #define CTI_PIDR2_JEDEC                             (0x1U<<3U)
 #define CTI_PIDR2_DES_1                             (0x7U<<0U)
 #define CTI_PIDR2_DES_1_0                           (0x1U<<0U)
+
 #define CTI_PIDR2_REVISION_REV0P0                   (0x0U<<4U)
 #define CTI_PIDR2_DES_1_ARM                         (0x3U<<0U)
 
@@ -296,6 +312,7 @@ typedef struct {
 #define CTI_PIDR3_REVAND_0                          (0x1U<<4U)
 #define CTI_PIDR3_CMOD                              (0xFU<<0U)
 #define CTI_PIDR3_CMOD_0                            (0x1U<<0U)
+
 #define CTI_PIDR3_REVAND_NOERRATA                   (0x0U<<4U)
 #define CTI_PIDR3_CMOD_UNMODIFIED                   (0x0U<<0U)
 
@@ -303,6 +320,7 @@ typedef struct {
 
 #define CTI_CIDR0_PRMBL_0                           (0xFFU<<0U)
 #define CTI_CIDR0_PRMBL_0_0                         (0x1U<<0U)
+
 #define CTI_CIDR0_PRMBL_0_VALUE                     (0xDU<<0U)
 
 // CIDR1 Configuration
@@ -311,6 +329,7 @@ typedef struct {
 #define CTI_CIDR1_CLASS_0                           (0x1U<<4U)
 #define CTI_CIDR1_PRMBL_1                           (0xFU<<0U)
 #define CTI_CIDR1_PRMBL_1_0                         (0x1U<<0U)
+
 #define CTI_CIDR1_CLASS_CORESIGHT                   (0x9U<<4U)
 #define CTI_CIDR1_PRMBL_1_VALUE                     (0x0U<<0U)
 
@@ -318,10 +337,12 @@ typedef struct {
 
 #define CTI_CIDR2_PRMBL_2                           (0xFFU<<0U)
 #define CTI_CIDR2_PRMBL_2_0                         (0x1U<<0U)
+
 #define CTI_CIDR2_PRMBL_2_VALUE                     (0x5U<<0U)
 
 // CIDR3 Configuration
 
 #define CTI_CIDR3_PRMBL_3                           (0xFFU<<0U)
 #define CTI_CIDR3_PRMBL_3_0                         (0x1U<<0U)
+
 #define CTI_CIDR3_PRMBL_3_VALUE                     (0xB1U<<0U)

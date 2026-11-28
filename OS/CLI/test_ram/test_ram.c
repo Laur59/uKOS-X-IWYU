@@ -40,15 +40,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Minimal test of the hardware\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Test_ram,                                   // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_TEST_RAM,                              // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Test_ram,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_TEST_RAM,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -435,11 +444,38 @@ static  int32_t local_test(uint32_t argc, const char_t *argv[]) {
 static  void    local_display(int32_t error, void *add, uint32_t expe, uint32_t read) {
 
     switch (error) {
-        case KERR_NOT: { (void)dprintf(KSYST, "Test passed\n");                                                                                                                 break; }
-        case KERR_PRE: { (void)dprintf(KSYST, "Protocol error.\n\n");                                                                                                           break; }
-        case KERR_008: { (void)dprintf(KSYST, "\nMemory error: address 0x%016"PRIXPTR", Data expected 0x%02"PRIX32", Data read 0x%02"PRIX32"\n\n", (uintptr_t)add, expe, read); break; }
-        case KERR_016: { (void)dprintf(KSYST, "\nMemory error: address 0x%016"PRIXPTR", Data expected 0x%04"PRIX32", Data read 0x%04"PRIX32"\n\n", (uintptr_t)add, expe, read); break; }
-        case KERR_032: { (void)dprintf(KSYST, "\nMemory error: address 0x%016"PRIXPTR", Data expected 0x%08"PRIX32", Data read 0x%08"PRIX32"\n\n", (uintptr_t)add, expe, read); break; }
-        default:       { (void)dprintf(KSYST, "\nHardware problem.\n\n");                                                                                                       break; }
+        case KERR_NOT: {
+            (void)dprintf(KSYST, "Test passed\n");
+            break;
+        }
+        case KERR_PRE: {
+            (void)dprintf(KSYST, "Protocol error.\n\n");
+            break;
+        }
+        case KERR_008: {
+            (void)dprintf(KSYST,
+                          "\nMemory error: address 0x%016"PRIXPTR", "
+                          "Data expected 0x%02"PRIX32", Data read 0x%02"PRIX32"\n\n",
+                          (uintptr_t)add, expe, read);
+            break;
+        }
+        case KERR_016: {
+            (void)dprintf(KSYST,
+                          "\nMemory error: address 0x%016"PRIXPTR", "
+                          "Data expected 0x%04"PRIX32", Data read 0x%04"PRIX32"\n\n",
+                          (uintptr_t)add, expe, read);
+            break;
+        }
+        case KERR_032: {
+            (void)dprintf(KSYST,
+                          "\nMemory error: address 0x%016"PRIXPTR","
+                          " Data expected 0x%08"PRIX32", Data read 0x%08"PRIX32"\n\n",
+                          (uintptr_t)add, expe, read);
+            break;
+        }
+        default: {
+            (void)dprintf(KSYST, "\nHardware problem.\n\n");
+            break;
+        }
     }
 }

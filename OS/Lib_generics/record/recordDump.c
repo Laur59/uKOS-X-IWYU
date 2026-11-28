@@ -44,13 +44,15 @@ void    record_printTrace(void) {
             cmns_send(KDEF0, "      Time [us]  Parameter            Information\n\n");
 
             for (i = 0; i < vRecord_NbTraceWrites[core]; i++) {
-                (void)snprintf(&string[0], 200U, "%12"PRIu64"-us  0x%016"PRIXPTR"    ", vRecord_RTraceFifo[core]->oTimeStamp, vRecord_RTraceFifo[core]->oParameter);
+                (void)snprintf(&string[0], 200U, "%12"PRIu64"-us  0x%016"PRIXPTR"    ",
+                               vRecord_RTraceFifo[core]->oTimeStamp, vRecord_RTraceFifo[core]->oParameter);
                 cmns_send(KDEF0, &string[0]);
                 local_sendString(vRecord_RTraceFifo[core]->oMessage);
                 cmns_send(KDEF0, "\n");
 
                 vRecord_RTraceFifo[core]++;
-                vRecord_RTraceFifo[core] = (vRecord_RTraceFifo[core] == &vRecord_traceFifo[core][KRECORD_SZ_TRACE_FIFO]) ? (&vRecord_traceFifo[core][0]) : vRecord_RTraceFifo[core];
+                vRecord_RTraceFifo[core] = (vRecord_RTraceFifo[core] == &vRecord_traceFifo[core][KRECORD_SZ_TRACE_FIFO]) ?
+                                           (&vRecord_traceFifo[core][0]) : vRecord_RTraceFifo[core];
             }
             cmns_send(KDEF0, "\n");
         }
@@ -81,7 +83,8 @@ void    record_printLog(void) {
             (void)snprintf(&string[0], 200U, "Logs core %1"PRIu32"\n", core);
             cmns_send(KDEF0, &string[0U]);
 
-            cmns_send(KDEF0, "      Time [us]  Category          Process or ISR identifier            Function                              Line   Information\n\n");
+            cmns_send(KDEF0, "      Time [us]  Category          Process or ISR identifier            "
+                             "Function                              Line   Information\n\n");
 
             if (vRecord_logBuffer[core][0].oTimeStamp > 0U) {
                 while (!terminate) {
@@ -111,30 +114,47 @@ void    record_printLog(void) {
 
                     if (rOldLogBuffer != nullptr) {
                         logCategory = "Unknown         ";
-                        logCategory = (rOldLogBuffer->oLogCategory == KFATAL_SYSTEM)    ? "Fatal system    " : logCategory;
-                        logCategory = (rOldLogBuffer->oLogCategory == KFATAL_KERNEL)    ? "Fatal kernel    " : logCategory;
-                        logCategory = (rOldLogBuffer->oLogCategory == KFATAL_MANAGER)   ? "Fatal manager   " : logCategory;
-                        logCategory = (rOldLogBuffer->oLogCategory == KFATAL_USER)      ? "Fatal user      " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KFATAL_SYSTEM)    ?
+                                      "Fatal system    " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KFATAL_KERNEL)    ?
+                                      "Fatal kernel    " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KFATAL_MANAGER)   ?
+                                      "Fatal manager   " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KFATAL_USER)      ?
+                                      "Fatal user      " : logCategory;
 
-                        logCategory = (rOldLogBuffer->oLogCategory == KERROR_SYSTEM)    ? "Error system    " : logCategory;
-                        logCategory = (rOldLogBuffer->oLogCategory == KERROR_KERNEL)    ? "Error kernel    " : logCategory;
-                        logCategory = (rOldLogBuffer->oLogCategory == KERROR_MANAGER)   ? "Error manager   " : logCategory;
-                        logCategory = (rOldLogBuffer->oLogCategory == KERROR_USER)      ? "Error user      " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KERROR_SYSTEM)    ?
+                                      "Error system    " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KERROR_KERNEL)    ?
+                                      "Error kernel    " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KERROR_MANAGER)   ?
+                                      "Error manager   " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KERROR_USER)      ?
+                                      "Error user      " : logCategory;
 
-                        logCategory = (rOldLogBuffer->oLogCategory == KWARNING_SYSTEM)  ? "Warning system  " : logCategory;
-                        logCategory = (rOldLogBuffer->oLogCategory == KWARNING_KERNEL)  ? "Warning kernel  " : logCategory;
-                        logCategory = (rOldLogBuffer->oLogCategory == KWARNING_MANAGER) ? "Warning manager " : logCategory;
-                        logCategory = (rOldLogBuffer->oLogCategory == KWARNING_USER)    ? "Warning user    " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KWARNING_SYSTEM)  ?
+                                      "Warning system  " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KWARNING_KERNEL)  ?
+                                      "Warning kernel  " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KWARNING_MANAGER) ?
+                                      "Warning manager " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KWARNING_USER)    ?
+                                      "Warning user    " : logCategory;
 
-                        logCategory = (rOldLogBuffer->oLogCategory == KINFO_SYSTEM)     ? "Info system     " : logCategory;
-                        logCategory = (rOldLogBuffer->oLogCategory == KINFO_KERNEL)     ? "Info kernel     " : logCategory;
-                        logCategory = (rOldLogBuffer->oLogCategory == KINFO_MANAGER)    ? "Info manager    " : logCategory;
-                        logCategory = (rOldLogBuffer->oLogCategory == KINFO_USER)       ? "Info user       " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KINFO_SYSTEM)     ?
+                                      "Info system     " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KINFO_KERNEL)     ?
+                                      "Info kernel     " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KINFO_MANAGER)    ?
+                                      "Info manager    " : logCategory;
+                        logCategory = (rOldLogBuffer->oLogCategory == KINFO_USER)       ?
+                                      "Info user       " : logCategory;
 
                         local_compose(rOldLogBuffer->oIdentifier, &idSpacerI);
                         local_compose(rOldLogBuffer->oFunction,   &idSpacerF);
 
-                        (void)snprintf(&string[0], 200U, "%12"PRIu64"-us  %s  ", rOldLogBuffer->oTimeStamp, logCategory);
+                        (void)snprintf(&string[0], 200U, "%12"PRIu64"-us  %s  ",
+                                       rOldLogBuffer->oTimeStamp, logCategory);
                         cmns_send(KDEF0, &string[0]);
                         local_sendString(rOldLogBuffer->oIdentifier);
                         cmns_send(KDEF0, "  ");

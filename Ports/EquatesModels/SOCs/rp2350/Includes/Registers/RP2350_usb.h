@@ -65,6 +65,7 @@ typedef struct {
 #ifdef __cplusplus
 #define USB_NS  reinterpret_cast<USB_TypeDef *>(0x50110000U)
 #define USB_S   reinterpret_cast<USB_TypeDef *>(0x50110000U)
+
 #else
 #define USB_NS  ((USB_TypeDef *)0x50110000U)
 #define USB_S   ((USB_TypeDef *)0x50110000U)

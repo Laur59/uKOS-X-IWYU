@@ -79,6 +79,7 @@ typedef struct {
 #define PWR_CR1_RRSB1               (0x1U<<5U)
 #define PWR_CR1_LPMS                (0x7U<<0U)
 #define PWR_CR1_LPMS_0              (0x1U<<0U)
+
 #define PWR_CR1_SRAM5PD_B_0X0       (0x0U<<12U)
 #define PWR_CR1_SRAM5PD_B_0X1       (0x1U<<12U)
 #define PWR_CR1_SRAM4PD_B_0X0       (0x0U<<11U)
@@ -127,6 +128,7 @@ typedef struct {
 #define PWR_CR2_SRAM1PDS3           (0x1U<<2U)
 #define PWR_CR2_SRAM1PDS2           (0x1U<<1U)
 #define PWR_CR2_SRAM1PDS1           (0x1U<<0U)
+
 #define PWR_CR2_SRDRUN_B_0X0        (0x0U<<31U)
 #define PWR_CR2_SRDRUN_B_0X1        (0x1U<<31U)
 #define PWR_CR2_DSIRAMPDS_B_0X0     (0x0U<<25U)
@@ -182,6 +184,7 @@ typedef struct {
 
 #define PWR_CR3_FSTEN               (0x1U<<2U)
 #define PWR_CR3_REGSEL              (0x1U<<1U)
+
 #define PWR_CR3_FSTEN_B_0X0         (0x0U<<2U)
 #define PWR_CR3_FSTEN_B_0X1         (0x1U<<2U)
 #define PWR_CR3_REGSEL_B_0X0        (0x0U<<1U)
@@ -197,6 +200,7 @@ typedef struct {
 #define PWR_VOSR_VOSRDY             (0x1U<<15U)
 #define PWR_VOSR_BOOSTRDY           (0x1U<<14U)
 #define PWR_VOSR_USBBOOSTRDY        (0x1U<<13U)
+
 #define PWR_VOSR_USBBOOSTEN_B_0X0   (0x0U<<20U)
 #define PWR_VOSR_USBBOOSTEN_B_0X1   (0x1U<<20U)
 #define PWR_VOSR_USBPWREN_B_0X0     (0x0U<<19U)
@@ -226,6 +230,7 @@ typedef struct {
 #define PWR_SVMCR_PVDLS             (0x7U<<5U)
 #define PWR_SVMCR_PVDLS_0           (0x1U<<5U)
 #define PWR_SVMCR_PVDE              (0x1U<<4U)
+
 #define PWR_SVMCR_ASV_B_0X0         (0x0U<<30U)
 #define PWR_SVMCR_ASV_B_0X1         (0x1U<<30U)
 #define PWR_SVMCR_IO2SV_B_0X0       (0x0U<<29U)
@@ -261,6 +266,7 @@ typedef struct {
 #define PWR_WUCR1_WUPEN3            (0x1U<<2U)
 #define PWR_WUCR1_WUPEN2            (0x1U<<1U)
 #define PWR_WUCR1_WUPEN1            (0x1U<<0U)
+
 #define PWR_WUCR1_WUPEN8_B_0X0      (0x0U<<7U)
 #define PWR_WUCR1_WUPEN8_B_0X1      (0x1U<<7U)
 #define PWR_WUCR1_WUPEN7_B_0X0      (0x0U<<6U)
@@ -288,6 +294,7 @@ typedef struct {
 #define PWR_WUCR2_WUPP3             (0x1U<<2U)
 #define PWR_WUCR2_WUPP2             (0x1U<<1U)
 #define PWR_WUCR2_WUPP1             (0x1U<<0U)
+
 #define PWR_WUCR2_WUPP8_B_0X0       (0x0U<<7U)
 #define PWR_WUCR2_WUPP8_B_0X1       (0x1U<<7U)
 #define PWR_WUCR2_WUPP7_B_0X0       (0x0U<<6U)
@@ -323,6 +330,7 @@ typedef struct {
 #define PWR_WUCR3_WUSEL2_0          (0x1U<<2U)
 #define PWR_WUCR3_WUSEL1            (0x3U<<0U)
 #define PWR_WUCR3_WUSEL1_0          (0x1U<<0U)
+
 #define PWR_WUCR3_WUSEL8_B_0X0      (0x0U<<14U)
 #define PWR_WUCR3_WUSEL8_B_0X1      (0x1U<<14U)
 #define PWR_WUCR3_WUSEL8_B_0X2      (0x2U<<14U)
@@ -360,6 +368,7 @@ typedef struct {
 
 #define PWR_BDCR1_MONEN             (0x1U<<4U)
 #define PWR_BDCR1_BREN              (0x1U<<0U)
+
 #define PWR_BDCR1_MONEN_B_0X0       (0x0U<<4U)
 #define PWR_BDCR1_MONEN_B_0X1       (0x1U<<4U)
 #define PWR_BDCR1_BREN_B_0X0        (0x0U<<0U)
@@ -369,6 +378,7 @@ typedef struct {
 
 #define PWR_BDCR2_VBRS              (0x1U<<1U)
 #define PWR_BDCR2_VBE               (0x1U<<0U)
+
 #define PWR_BDCR2_VBRS_B_0X0        (0x0U<<1U)
 #define PWR_BDCR2_VBRS_B_0X1        (0x1U<<1U)
 #define PWR_BDCR2_VBE_B_0X0         (0x0U<<0U)
@@ -377,6 +387,7 @@ typedef struct {
 // DBPR Configuration
 
 #define PWR_DBPR_DBP                (0x1U<<0U)
+
 #define PWR_DBPR_DBP_B_0X0          (0x0U<<0U)
 #define PWR_DBPR_DBP_B_0X1          (0x1U<<0U)
 
@@ -384,6 +395,7 @@ typedef struct {
 
 #define PWR_UCPDR_UCPD_STBY         (0x1U<<1U)
 #define PWR_UCPDR_UCPD_DBDIS        (0x1U<<0U)
+
 #define PWR_UCPDR_UCPD_DBDIS_B_0X0  (0x0U<<0U)
 #define PWR_UCPDR_UCPD_DBDIS_B_0X1  (0x1U<<0U)
 
@@ -401,6 +413,7 @@ typedef struct {
 #define PWR_SECCFGR_WUP3SEC         (0x1U<<2U)
 #define PWR_SECCFGR_WUP2SEC         (0x1U<<1U)
 #define PWR_SECCFGR_WUP1SEC         (0x1U<<0U)
+
 #define PWR_SECCFGR_APCSEC_B_0X0    (0x0U<<15U)
 #define PWR_SECCFGR_APCSEC_B_0X1    (0x1U<<15U)
 #define PWR_SECCFGR_VBSEC_B_0X0     (0x0U<<14U)
@@ -430,6 +443,7 @@ typedef struct {
 
 #define PWR_PRIVCFGR_NSPRIV         (0x1U<<1U)
 #define PWR_PRIVCFGR_SPRIV          (0x1U<<0U)
+
 #define PWR_PRIVCFGR_NSPRIV_B_0X0   (0x0U<<1U)
 #define PWR_PRIVCFGR_NSPRIV_B_0X1   (0x1U<<1U)
 #define PWR_PRIVCFGR_SPRIV_B_0X0    (0x0U<<0U)
@@ -440,6 +454,7 @@ typedef struct {
 #define PWR_SR_SBF                  (0x1U<<2U)
 #define PWR_SR_STOPF                (0x1U<<1U)
 #define PWR_SR_CSSF                 (0x1U<<0U)
+
 #define PWR_SR_SBF_B_0X0            (0x0U<<2U)
 #define PWR_SR_SBF_B_0X1            (0x1U<<2U)
 #define PWR_SR_STOPF_B_0X0          (0x0U<<1U)
@@ -456,6 +471,7 @@ typedef struct {
 #define PWR_SVMSR_ACTVOSRDY         (0x1U<<15U)
 #define PWR_SVMSR_PVDO              (0x1U<<4U)
 #define PWR_SVMSR_REGS              (0x1U<<1U)
+
 #define PWR_SVMSR_VDDA2RDY_B_0X0    (0x0U<<27U)
 #define PWR_SVMSR_VDDA2RDY_B_0X1    (0x1U<<27U)
 #define PWR_SVMSR_VDDA1RDY_B_0X0    (0x0U<<26U)
@@ -480,6 +496,7 @@ typedef struct {
 #define PWR_BDSR_TEMPH              (0x1U<<3U)
 #define PWR_BDSR_TEMPL              (0x1U<<2U)
 #define PWR_BDSR_VBATH              (0x1U<<1U)
+
 #define PWR_BDSR_TEMPH_B_0X0        (0x0U<<3U)
 #define PWR_BDSR_TEMPH_B_0X1        (0x1U<<3U)
 #define PWR_BDSR_TEMPL_B_0X0        (0x0U<<2U)

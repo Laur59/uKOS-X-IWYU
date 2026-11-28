@@ -91,6 +91,7 @@ typedef struct {
 #define VMC_RAM_POWER_S2POWER               (0x1U<<2U)
 #define VMC_RAM_POWER_S1POWER               (0x1U<<1U)
 #define VMC_RAM_POWER_S0POWER               (0x1U<<0U)
+
 #define VMC_RAM_POWER_S15RETENTION_OFF      (0x0U<<31U)
 #define VMC_RAM_POWER_S15RETENTION_ON       (0x1U<<31U)
 #define VMC_RAM_POWER_S14RETENTION_OFF      (0x0U<<30U)
@@ -190,6 +191,7 @@ typedef struct {
 #define VMC_RAM_POWERSET_S2POWER            (0x1U<<2U)
 #define VMC_RAM_POWERSET_S1POWER            (0x1U<<1U)
 #define VMC_RAM_POWERSET_S0POWER            (0x1U<<0U)
+
 #define VMC_RAM_POWERSET_S15RETENTION_ON    (0x1U<<31U)
 #define VMC_RAM_POWERSET_S14RETENTION_ON    (0x1U<<30U)
 #define VMC_RAM_POWERSET_S13RETENTION_ON    (0x1U<<29U)
@@ -257,6 +259,7 @@ typedef struct {
 #define VMC_RAM_POWERCLR_S2POWER            (0x1U<<2U)
 #define VMC_RAM_POWERCLR_S1POWER            (0x1U<<1U)
 #define VMC_RAM_POWERCLR_S0POWER            (0x1U<<0U)
+
 #define VMC_RAM_POWERCLR_S15RETENTION_OFF   (0x1U<<31U)
 #define VMC_RAM_POWERCLR_S14RETENTION_OFF   (0x1U<<30U)
 #define VMC_RAM_POWERCLR_S13RETENTION_OFF   (0x1U<<29U)

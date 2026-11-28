@@ -92,21 +92,25 @@ typedef struct {
 // TASKS_START Configuration
 
 #define SPIM_TASKS_START_TASKS_START                            (0x1U<<0U)
+
 #define SPIM_TASKS_START_TASKS_START_TRIGGER                    (0x1U<<0U)
 
 // TASKS_STOP Configuration
 
 #define SPIM_TASKS_STOP_TASKS_STOP                              (0x1U<<0U)
+
 #define SPIM_TASKS_STOP_TASKS_STOP_TRIGGER                      (0x1U<<0U)
 
 // TASKS_SUSPEND Configuration
 
 #define SPIM_TASKS_SUSPEND_TASKS_SUSPEND                        (0x1U<<0U)
+
 #define SPIM_TASKS_SUSPEND_TASKS_SUSPEND_TRIGGER                (0x1U<<0U)
 
 // TASKS_RESUME Configuration
 
 #define SPIM_TASKS_RESUME_TASKS_RESUME                          (0x1U<<0U)
+
 #define SPIM_TASKS_RESUME_TASKS_RESUME_TRIGGER                  (0x1U<<0U)
 
 // SUBSCRIBE_START Configuration
@@ -114,6 +118,7 @@ typedef struct {
 #define SPIM_SUBSCRIBE_START_EN                                 (0x1U<<31U)
 #define SPIM_SUBSCRIBE_START_CHIDX                              (0xFFU<<0U)
 #define SPIM_SUBSCRIBE_START_CHIDX_0                            (0x1U<<0U)
+
 #define SPIM_SUBSCRIBE_START_EN_DISABLED                        (0x0U<<31U)
 #define SPIM_SUBSCRIBE_START_EN_ENABLED                         (0x1U<<31U)
 
@@ -122,6 +127,7 @@ typedef struct {
 #define SPIM_SUBSCRIBE_STOP_EN                                  (0x1U<<31U)
 #define SPIM_SUBSCRIBE_STOP_CHIDX                               (0xFFU<<0U)
 #define SPIM_SUBSCRIBE_STOP_CHIDX_0                             (0x1U<<0U)
+
 #define SPIM_SUBSCRIBE_STOP_EN_DISABLED                         (0x0U<<31U)
 #define SPIM_SUBSCRIBE_STOP_EN_ENABLED                          (0x1U<<31U)
 
@@ -130,6 +136,7 @@ typedef struct {
 #define SPIM_SUBSCRIBE_SUSPEND_EN                               (0x1U<<31U)
 #define SPIM_SUBSCRIBE_SUSPEND_CHIDX                            (0xFFU<<0U)
 #define SPIM_SUBSCRIBE_SUSPEND_CHIDX_0                          (0x1U<<0U)
+
 #define SPIM_SUBSCRIBE_SUSPEND_EN_DISABLED                      (0x0U<<31U)
 #define SPIM_SUBSCRIBE_SUSPEND_EN_ENABLED                       (0x1U<<31U)
 
@@ -138,36 +145,42 @@ typedef struct {
 #define SPIM_SUBSCRIBE_RESUME_EN                                (0x1U<<31U)
 #define SPIM_SUBSCRIBE_RESUME_CHIDX                             (0xFFU<<0U)
 #define SPIM_SUBSCRIBE_RESUME_CHIDX_0                           (0x1U<<0U)
+
 #define SPIM_SUBSCRIBE_RESUME_EN_DISABLED                       (0x0U<<31U)
 #define SPIM_SUBSCRIBE_RESUME_EN_ENABLED                        (0x1U<<31U)
 
 // EVENTS_STOPPED Configuration
 
 #define SPIM_EVENTS_STOPPED_EVENTS_STOPPED                      (0x1U<<0U)
+
 #define SPIM_EVENTS_STOPPED_EVENTS_STOPPED_NOTGENERATED         (0x0U<<0U)
 #define SPIM_EVENTS_STOPPED_EVENTS_STOPPED_GENERATED            (0x1U<<0U)
 
 // EVENTS_ENDRX Configuration
 
 #define SPIM_EVENTS_ENDRX_EVENTS_ENDRX                          (0x1U<<0U)
+
 #define SPIM_EVENTS_ENDRX_EVENTS_ENDRX_NOTGENERATED             (0x0U<<0U)
 #define SPIM_EVENTS_ENDRX_EVENTS_ENDRX_GENERATED                (0x1U<<0U)
 
 // EVENTS_END Configuration
 
 #define SPIM_EVENTS_END_EVENTS_END                              (0x1U<<0U)
+
 #define SPIM_EVENTS_END_EVENTS_END_NOTGENERATED                 (0x0U<<0U)
 #define SPIM_EVENTS_END_EVENTS_END_GENERATED                    (0x1U<<0U)
 
 // EVENTS_ENDTX Configuration
 
 #define SPIM_EVENTS_ENDTX_EVENTS_ENDTX                          (0x1U<<0U)
+
 #define SPIM_EVENTS_ENDTX_EVENTS_ENDTX_NOTGENERATED             (0x0U<<0U)
 #define SPIM_EVENTS_ENDTX_EVENTS_ENDTX_GENERATED                (0x1U<<0U)
 
 // EVENTS_STARTED Configuration
 
 #define SPIM_EVENTS_STARTED_EVENTS_STARTED                      (0x1U<<0U)
+
 #define SPIM_EVENTS_STARTED_EVENTS_STARTED_NOTGENERATED         (0x0U<<0U)
 #define SPIM_EVENTS_STARTED_EVENTS_STARTED_GENERATED            (0x1U<<0U)
 
@@ -176,6 +189,7 @@ typedef struct {
 #define SPIM_PUBLISH_STOPPED_EN                                 (0x1U<<31U)
 #define SPIM_PUBLISH_STOPPED_CHIDX                              (0xFFU<<0U)
 #define SPIM_PUBLISH_STOPPED_CHIDX_0                            (0x1U<<0U)
+
 #define SPIM_PUBLISH_STOPPED_EN_DISABLED                        (0x0U<<31U)
 #define SPIM_PUBLISH_STOPPED_EN_ENABLED                         (0x1U<<31U)
 
@@ -184,6 +198,7 @@ typedef struct {
 #define SPIM_PUBLISH_ENDRX_EN                                   (0x1U<<31U)
 #define SPIM_PUBLISH_ENDRX_CHIDX                                (0xFFU<<0U)
 #define SPIM_PUBLISH_ENDRX_CHIDX_0                              (0x1U<<0U)
+
 #define SPIM_PUBLISH_ENDRX_EN_DISABLED                          (0x0U<<31U)
 #define SPIM_PUBLISH_ENDRX_EN_ENABLED                           (0x1U<<31U)
 
@@ -192,6 +207,7 @@ typedef struct {
 #define SPIM_PUBLISH_END_EN                                     (0x1U<<31U)
 #define SPIM_PUBLISH_END_CHIDX                                  (0xFFU<<0U)
 #define SPIM_PUBLISH_END_CHIDX_0                                (0x1U<<0U)
+
 #define SPIM_PUBLISH_END_EN_DISABLED                            (0x0U<<31U)
 #define SPIM_PUBLISH_END_EN_ENABLED                             (0x1U<<31U)
 
@@ -200,6 +216,7 @@ typedef struct {
 #define SPIM_PUBLISH_ENDTX_EN                                   (0x1U<<31U)
 #define SPIM_PUBLISH_ENDTX_CHIDX                                (0xFFU<<0U)
 #define SPIM_PUBLISH_ENDTX_CHIDX_0                              (0x1U<<0U)
+
 #define SPIM_PUBLISH_ENDTX_EN_DISABLED                          (0x0U<<31U)
 #define SPIM_PUBLISH_ENDTX_EN_ENABLED                           (0x1U<<31U)
 
@@ -208,12 +225,14 @@ typedef struct {
 #define SPIM_PUBLISH_STARTED_EN                                 (0x1U<<31U)
 #define SPIM_PUBLISH_STARTED_CHIDX                              (0xFFU<<0U)
 #define SPIM_PUBLISH_STARTED_CHIDX_0                            (0x1U<<0U)
+
 #define SPIM_PUBLISH_STARTED_EN_DISABLED                        (0x0U<<31U)
 #define SPIM_PUBLISH_STARTED_EN_ENABLED                         (0x1U<<31U)
 
 // SHORTS Configuration
 
 #define SPIM_SHORTS_END_START                                   (0x1U<<17U)
+
 #define SPIM_SHORTS_END_START_DISABLED                          (0x0U<<17U)
 #define SPIM_SHORTS_END_START_ENABLED                           (0x1U<<17U)
 
@@ -224,6 +243,7 @@ typedef struct {
 #define SPIM_INTENSET_END                                       (0x1U<<6U)
 #define SPIM_INTENSET_ENDRX                                     (0x1U<<4U)
 #define SPIM_INTENSET_STOPPED                                   (0x1U<<1U)
+
 #define SPIM_INTENSET_STARTED_DISABLED                          (0x0U<<19U)
 #define SPIM_INTENSET_STARTED_ENABLED                           (0x1U<<19U)
 #define SPIM_INTENSET_STARTED_SET                               (0x1U<<19U)
@@ -247,6 +267,7 @@ typedef struct {
 #define SPIM_INTENCLR_END                                       (0x1U<<6U)
 #define SPIM_INTENCLR_ENDRX                                     (0x1U<<4U)
 #define SPIM_INTENCLR_STOPPED                                   (0x1U<<1U)
+
 #define SPIM_INTENCLR_STARTED_DISABLED                          (0x0U<<19U)
 #define SPIM_INTENCLR_STARTED_ENABLED                           (0x1U<<19U)
 #define SPIM_INTENCLR_STARTED_CLEAR                             (0x1U<<19U)
@@ -267,6 +288,7 @@ typedef struct {
 
 #define SPIM_STALLSTAT_RX                                       (0x1U<<1U)
 #define SPIM_STALLSTAT_TX                                       (0x1U<<0U)
+
 #define SPIM_STALLSTAT_RX_NOSTALL                               (0x0U<<1U)
 #define SPIM_STALLSTAT_RX_STALL                                 (0x1U<<1U)
 #define SPIM_STALLSTAT_TX_NOSTALL                               (0x0U<<0U)
@@ -276,6 +298,7 @@ typedef struct {
 
 #define SPIM_ENABLE_ENABLE                                      (0xFU<<0U)
 #define SPIM_ENABLE_ENABLE_0                                    (0x1U<<0U)
+
 #define SPIM_ENABLE_ENABLE_DISABLED                             (0x0U<<0U)
 #define SPIM_ENABLE_ENABLE_ENABLED                              (0x7U<<0U)
 
@@ -285,6 +308,7 @@ typedef struct {
 #define SPIM_PSEL_SCK_PORT                                      (0x1U<<5U)
 #define SPIM_PSEL_SCK_PIN                                       (0x1FU<<0U)
 #define SPIM_PSEL_SCK_PIN_0                                     (0x1U<<0U)
+
 #define SPIM_PSEL_SCK_CONNECT_DISCONNECTED                      (0x1U<<31U)
 #define SPIM_PSEL_SCK_CONNECT_CONNECTED                         (0x0U<<31U)
 
@@ -294,6 +318,7 @@ typedef struct {
 #define SPIM_PSEL_MOSI_PORT                                     (0x1U<<5U)
 #define SPIM_PSEL_MOSI_PIN                                      (0x1FU<<0U)
 #define SPIM_PSEL_MOSI_PIN_0                                    (0x1U<<0U)
+
 #define SPIM_PSEL_MOSI_CONNECT_DISCONNECTED                     (0x1U<<31U)
 #define SPIM_PSEL_MOSI_CONNECT_CONNECTED                        (0x0U<<31U)
 
@@ -303,6 +328,7 @@ typedef struct {
 #define SPIM_PSEL_MISO_PORT                                     (0x1U<<5U)
 #define SPIM_PSEL_MISO_PIN                                      (0x1FU<<0U)
 #define SPIM_PSEL_MISO_PIN_0                                    (0x1U<<0U)
+
 #define SPIM_PSEL_MISO_CONNECT_DISCONNECTED                     (0x1U<<31U)
 #define SPIM_PSEL_MISO_CONNECT_CONNECTED                        (0x0U<<31U)
 
@@ -312,6 +338,7 @@ typedef struct {
 #define SPIM_PSEL_CSN_PORT                                      (0x1U<<5U)
 #define SPIM_PSEL_CSN_PIN                                       (0x1FU<<0U)
 #define SPIM_PSEL_CSN_PIN_0                                     (0x1U<<0U)
+
 #define SPIM_PSEL_CSN_CONNECT_DISCONNECTED                      (0x1U<<31U)
 #define SPIM_PSEL_CSN_CONNECT_CONNECTED                         (0x0U<<31U)
 
@@ -319,6 +346,7 @@ typedef struct {
 
 #define SPIM_FREQUENCY_FREQUENCY                                (0xFFFFFFFFU<<0U)
 #define SPIM_FREQUENCY_FREQUENCY_0                              (0x1U<<0U)
+
 #define SPIM_FREQUENCY_FREQUENCY_K125                           (0x2000000U<<0U)
 #define SPIM_FREQUENCY_FREQUENCY_K250                           (0x4000000U<<0U)
 #define SPIM_FREQUENCY_FREQUENCY_K500                           (0x8000000U<<0U)
@@ -348,6 +376,7 @@ typedef struct {
 
 #define SPIM_RXD_LIST_LIST                                      (0x3U<<0U)
 #define SPIM_RXD_LIST_LIST_0                                    (0x1U<<0U)
+
 #define SPIM_RXD_LIST_LIST_DISABLED                             (0x0U<<0U)
 #define SPIM_RXD_LIST_LIST_ARRAYLIST                            (0x1U<<0U)
 
@@ -370,6 +399,7 @@ typedef struct {
 
 #define SPIM_TXD_LIST_LIST                                      (0x3U<<0U)
 #define SPIM_TXD_LIST_LIST_0                                    (0x1U<<0U)
+
 #define SPIM_TXD_LIST_LIST_DISABLED                             (0x0U<<0U)
 #define SPIM_TXD_LIST_LIST_ARRAYLIST                            (0x1U<<0U)
 
@@ -378,6 +408,7 @@ typedef struct {
 #define SPIM_CONFIG_CPOL                                        (0x1U<<2U)
 #define SPIM_CONFIG_CPHA                                        (0x1U<<1U)
 #define SPIM_CONFIG_ORDER                                       (0x1U<<0U)
+
 #define SPIM_CONFIG_CPOL_ACTIVEHIGH                             (0x0U<<2U)
 #define SPIM_CONFIG_CPOL_ACTIVELOW                              (0x1U<<2U)
 #define SPIM_CONFIG_CPHA_LEADING                                (0x0U<<1U)
@@ -398,6 +429,7 @@ typedef struct {
 // CSNPOL Configuration
 
 #define SPIM_CSNPOL_CSNPOL                                      (0x1U<<0U)
+
 #define SPIM_CSNPOL_CSNPOL_LOW                                  (0x0U<<0U)
 #define SPIM_CSNPOL_CSNPOL_HIGH                                 (0x1U<<0U)
 
@@ -407,6 +439,7 @@ typedef struct {
 #define SPIM_PSELDCX_PORT                                       (0x1U<<5U)
 #define SPIM_PSELDCX_PIN                                        (0x1FU<<0U)
 #define SPIM_PSELDCX_PIN_0                                      (0x1U<<0U)
+
 #define SPIM_PSELDCX_CONNECT_DISCONNECTED                       (0x1U<<31U)
 #define SPIM_PSELDCX_CONNECT_CONNECTED                          (0x0U<<31U)
 

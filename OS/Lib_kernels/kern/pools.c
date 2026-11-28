@@ -128,7 +128,8 @@ int32_t kern_createPool(const char_t *identifier, pool_t **handle) {
             *handle = &vKern_pool[core][i];
 
             vKern_nbPool[core]    = (uint16_t)(vKern_nbPool[core] + 1);
-            vKern_nbMaxPool[core] = (vKern_nbPool[core] > vKern_nbMaxPool[core]) ? vKern_nbPool[core] : vKern_nbMaxPool[core];
+            vKern_nbMaxPool[core] = (vKern_nbPool[core] > vKern_nbMaxPool[core]) ? vKern_nbPool[core] :
+                                                                                   vKern_nbMaxPool[core];
             DEBUG_KERN_TRACE("exit: OK");
             INTERRUPTION_RESTORE;
             PRIVILEGE_RESTORE;
@@ -177,10 +178,18 @@ int32_t kern_setPool(pool_t *handle, const pcnf_t *configure) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                                                { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPOI; }
-    if ((handle->oState & (1U<<BPOOL_INSTALLED)) == 0U)               { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPOI; }
-    if ((handle->oState & (1U<<BPOOL_CONFIGURED)) != 0U)              { DEBUG_KERN_TRACE("exit: KO 3"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_POCNF; }
-    if ((configure->oNbBlocks == 0) || (configure->oBlockSize == 0U)) { DEBUG_KERN_TRACE("exit: KO 4"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_POCNF; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPOI;
+    }
+    if ((handle->oState & (1U<<BPOOL_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPOI;
+    }
+    if ((handle->oState & (1U<<BPOOL_CONFIGURED)) != 0U) {
+        DEBUG_KERN_TRACE("exit: KO 3"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_POCNF;
+    }
+    if ((configure->oNbBlocks == 0) || (configure->oBlockSize == 0U)) {
+        DEBUG_KERN_TRACE("exit: KO 4"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_POCNF;
+    }
 
 // Consider always multiple of 4 bytes
 
@@ -190,7 +199,8 @@ int32_t kern_setPool(pool_t *handle, const pcnf_t *configure) {
 // Reserve the "array" and the "used block" vector
 // Initialise the vector
 
-    blockArray = (uint8_t *)memo_malloc(KMEMO_ALIGN_8, (uint32_t)((size_t)nbBlocks * (size_t)blockSize * sizeof(uint8_t)), "pool");
+    blockArray = (uint8_t *)memo_malloc(KMEMO_ALIGN_8,
+                                        (uint32_t)((size_t)nbBlocks * (size_t)blockSize * sizeof(uint8_t)), "pool");
     if (blockArray == nullptr) {
         DEBUG_KERN_TRACE("exit: KO 5");
         INTERRUPTION_RESTORE;
@@ -257,7 +267,9 @@ int32_t kern_setPool(pool_t *handle, const pcnf_t *configure) {
  * \return      KERR_KERN_BKFUL No more block
  *
  */
-int32_t kern_allocateBlock(pool_t *handle, void **address, uint32_t timeout) {  // NOLINT(misc-no-recursion): intentional tail recursion for retry-after-wait pattern (max depth: 2)
+// Intentional tail recursion for retry-after-wait pattern (max depth: 2)
+// NOLINTNEXTLINE(misc-no-recursion)
+int32_t kern_allocateBlock(pool_t *handle, void **address, uint32_t timeout) {
     uint32_t    core, i;
 
     DEBUG_KERN_TRACE("entry: ");
@@ -324,9 +336,15 @@ int32_t kern_deAllocateBlock(pool_t *handle, const void *address) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                               { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPOI; }
-    if ((handle->oState & (1U<<BPOOL_INSTALLED)) == 0U)  { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPOI; }
-    if ((handle->oState & (1U<<BPOOL_CONFIGURED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 3"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_PONCF; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPOI;
+    }
+    if ((handle->oState & (1U<<BPOOL_INSTALLED)) == 0U)  {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPOI;
+    }
+    if ((handle->oState & (1U<<BPOOL_CONFIGURED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 3"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_PONCF;
+    }
 
     for (i = 0U; i < handle->oNbBlocks; i++) {
         if (handle->oUsedBlocks[i] == address) {
@@ -372,8 +390,12 @@ int32_t kern_killPool(pool_t *handle) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                               { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPOI; }
-    if ((handle->oState & (1U<<BPOOL_INSTALLED)) == 0U)  { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPOI; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPOI;
+    }
+    if ((handle->oState & (1U<<BPOOL_INSTALLED)) == 0U)  {
+        DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPOI;
+    }
     if ((handle->oState & (1U<<BPOOL_CONFIGURED)) != 0U) {
         memo_free(handle->oBlockArray);
         memo_free((void *)handle->oUsedBlocks);

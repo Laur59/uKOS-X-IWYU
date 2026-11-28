@@ -27,33 +27,43 @@
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrApplication[]) = "cycle        Cycle function.                           (c) EFr-2026";
-STRG_LOC_CONST(aStrHelp[])        = "cycle\n"
-                                    "=====\n\n"
+STRG_LOC_CONST(aStrHelp[])        =
+    "cycle\n"
+    "=====\n\n"
 
-                                    "This tool launches cyclically a tool/program\n"
-                                    "or a protocol.\n"
+    "This tool launches cyclically a tool/program\n"
+    "or a protocol.\n"
 
-                                    "The -stop without parameters kill the KURT0 session\n\n"
+    "The -stop without parameters kill the KURT0 session\n\n"
 
-                                    "Input format:  cycle {nbRep {0..n, -1 infinity} time serialManager {urt0 | ...} prgmName [p0 p1 pn]}\n"
-                                    "Input format:  cycle -stop [commDevice]\n"
-                                    "Output format: [result]\n\n"
+    "Input format:  cycle {nbRep {0..n, -1 infinity} time serialManager {urt0 | ...} prgmName [p0 p1 pn]}\n"
+    "Input format:  cycle -stop [commDevice]\n"
+    "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 static  int32_t     cycle_clean(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Cycle,                                      // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_CYCLE,                                 // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    cycle_clean,                                // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Cycle,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_CYCLE,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    cycle_clean,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -63,20 +73,31 @@ typedef struct  cycle       cycle_t;
 typedef struct  cyclePack   cyclePack_t;
 
 struct  cycle {
-                serialManager_t     oSerialManager;                                 // Serial Communication Manager
-        const   char_t              *oIdentifier;                                   // Ptr on the process identifier
-        const   char_t              *oText;                                         // Ptr on the process identifier text
+        // Serial Communication Manager
+                serialManager_t     oSerialManager;
+        // Ptr on the process identifier
+        const   char_t              *oIdentifier;
+        // Ptr on the process identifier text
+        const   char_t              *oText;
         };
 
 struct  cyclePack {
-                bool                *oKillRequest;                                  // Kill request
-                int32_t             oNbRep;                                         // Number of repetitions
-                serialManager_t     oSerialManager;                                 // Serial Communication Manager
-                uint32_t            oTime;                                          // Cyclic time
-                uint32_t            oArgc;                                          // argc of the command line
-        const   char_t              **oArgv;                                        // argv of the command line
-                int32_t             (*oTool)(uint32_t argc, const char_t *argv[]);  // The tool to call cyclically
-                bool                *oReleasePack;                                  // Release the pack
+        // Kill request
+                bool                *oKillRequest;
+        // Number of repetitions
+                int32_t             oNbRep;
+        // Serial Communication Manager
+                serialManager_t     oSerialManager;
+        // Cyclic time
+                uint32_t            oTime;
+        // argc of the command line
+                uint32_t            oArgc;
+        // argv of the command line
+        const   char_t              **oArgv;
+        // The tool to call cyclically
+                int32_t             (*oTool)(uint32_t argc, const char_t *argv[]);
+        // Release the pack
+                bool                *oReleasePack;
         };
 
 // -----------------------------------------------------I-----------------------------------------I--------------I
@@ -210,14 +231,24 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
             pack.oReleasePack = &releasePack;
 
             PROCESS_STACKMALLOC(
-                0,                                          // Index
-                specification,                              // Specifications (just use specification_x)
-                aTabCycle[indexSerialManager].oText,        // Info string (nullptr if anonymous)
-                KKERN_SZ_STACK_LL,                          // KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
-                local_process,                              // Code of the process
-                aTabCycle[indexSerialManager].oIdentifier,  // Identifier (nullptr if anonymous)
-                serialManager,                              // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
-                KKERN_PRIORITY_NORMAL_01                    // KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14. KKERN_PRIORITY_LOW_15 is reserved for the idle process
+                // Index
+                0,
+                // Specifications (just use specification_x)
+                specification,
+                // Info string (nullptr if anonymous)
+                aTabCycle[indexSerialManager].oText,
+                /* KKERN_SZ_STACK_xx Stack size (number of words (machine size).
+                   _XL Extra large, _LL Large, _MM Medium, _SS Small) */
+                KKERN_SZ_STACK_LL,
+                // Code of the process
+                local_process,
+                // Identifier (nullptr if anonymous)
+                aTabCycle[indexSerialManager].oIdentifier,
+                // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
+                serialManager,
+                /* KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14.
+                   KKERN_PRIORITY_LOW_15 is reserved for the idle process */
+                KKERN_PRIORITY_NORMAL_01
             );
 
 // The stack is allocated above, before it is known whether a process will use
@@ -258,13 +289,26 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     }
 
     switch (error) {
-        case KERR_NOT: { (void)dprintf(KSYST, "Process launched.\n\n");                    status = EXIT_OS_SUCCESS_CLI; break; }
-        case KERR_TER: { (void)dprintf(KSYST, "Cycle terminated.\n\n");                    status = EXIT_OS_SUCCESS_CLI; break; }
-        case KERR_PRO: { (void)dprintf(KSYST, "Cannot create the cycle process.\n\n");     status = EXIT_OS_FAILURE;     break; }
-        case KERR_INA: { (void)dprintf(KSYST, "Incorrect arguments.\n\n");                 status = EXIT_OS_FAILURE;     break; }
-        case KERR_PNE: { (void)dprintf(KSYST, "The selected program does not exist.\n\n"); status = EXIT_OS_FAILURE;     break; }
-        case KERR_CAU: { (void)dprintf(KSYST, "Cycle already in use.\n\n");                status = EXIT_OS_FAILURE;     break; }
-        default:       {                                                                   status = EXIT_OS_FAILURE;     break; }
+        case KERR_NOT: {
+            (void)dprintf(KSYST, "Process launched.\n\n"); status = EXIT_OS_SUCCESS_CLI; break;
+        }
+        case KERR_TER: {
+            (void)dprintf(KSYST, "Cycle terminated.\n\n"); status = EXIT_OS_SUCCESS_CLI; break;
+        }
+        case KERR_PRO: {
+            (void)dprintf(KSYST, "Cannot create the cycle process.\n\n"); status = EXIT_OS_FAILURE; break;
+        }
+        case KERR_INA: {
+            (void)dprintf(KSYST, "Incorrect arguments.\n\n"); status = EXIT_OS_FAILURE; break;
+        }
+        case KERR_PNE: {
+            (void)dprintf(KSYST, "The selected program does not exist.\n\n"); status = EXIT_OS_FAILURE; break;
+        }
+        case KERR_CAU: {
+            (void)dprintf(KSYST, "Cycle already in use.\n\n"); status = EXIT_OS_FAILURE; break;
+        }
+        default: { status = EXIT_OS_FAILURE; break;
+        }
     }
 
 // Let the time to the process "local_process" to run

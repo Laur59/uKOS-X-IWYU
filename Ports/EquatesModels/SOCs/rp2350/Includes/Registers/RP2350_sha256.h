@@ -29,6 +29,7 @@ typedef struct {
 #ifdef __cplusplus
 #define SHA256_NS   reinterpret_cast<SHA256_TypeDef *>(0x400F8000U)
 #define SHA256_S    reinterpret_cast<SHA256_TypeDef *>(0x400F8000U)
+
 #else
 #define SHA256_NS   ((SHA256_TypeDef *)0x400F8000U)
 #define SHA256_S    ((SHA256_TypeDef *)0x400F8000U)
@@ -43,6 +44,7 @@ typedef struct {
 #define SHA256_CSR_DMA_SIZE             (0x3U<<8U)
 #define SHA256_CSR_DMA_SIZE_0           (0x1U<<8U)
 #define SHA256_CSR_BSWAP                (0x1U<<12U)
+
 #define SHA256_CSR_DMA_SIZE_8BIT        (0x0U<<8U)
 #define SHA256_CSR_DMA_SIZE_16BIT       (0x1U<<8U)
 #define SHA256_CSR_DMA_SIZE_32BIT       (0x2U<<8U)

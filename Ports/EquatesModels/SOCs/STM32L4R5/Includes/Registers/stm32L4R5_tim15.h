@@ -70,6 +70,7 @@ typedef struct {
 #define TIM15_CR1_URS                       (0x1U<<2U)
 #define TIM15_CR1_UDIS                      (0x1U<<1U)
 #define TIM15_CR1_CEN                       (0x1U<<0U)
+
 #define TIM15_CR1_UIFREMAP_B_0X0            (0x0U<<11U)
 #define TIM15_CR1_UIFREMAP_B_0X1            (0x1U<<11U)
 #define TIM15_CR1_CKD_B_0X0                 (0x0U<<8U)
@@ -98,6 +99,7 @@ typedef struct {
 #define TIM15_CR2_CCDS                      (0x1U<<3U)
 #define TIM15_CR2_CCUS                      (0x1U<<2U)
 #define TIM15_CR2_CCPC                      (0x1U<<0U)
+
 #define TIM15_CR2_OIS2_B_0X0                (0x0U<<10U)
 #define TIM15_CR2_OIS2_B_0X1                (0x1U<<10U)
 #define TIM15_CR2_OIS1N_B_0X0               (0x0U<<9U)
@@ -129,6 +131,7 @@ typedef struct {
 #define TIM15_SMCR_TS_0                     (0x1U<<4U)
 #define TIM15_SMCR_SMS                      (0x7U<<0U)
 #define TIM15_SMCR_SMS_0                    (0x1U<<0U)
+
 #define TIM15_SMCR_MSM_B_0X0                (0x0U<<7U)
 #define TIM15_SMCR_MSM_B_0X1                (0x1U<<7U)
 #define TIM15_SMCR_TS_B_0X0                 (0x0U<<4U)
@@ -156,6 +159,7 @@ typedef struct {
 #define TIM15_DIER_CC2IE                    (0x1U<<2U)
 #define TIM15_DIER_CC1IE                    (0x1U<<1U)
 #define TIM15_DIER_UIE                      (0x1U<<0U)
+
 #define TIM15_DIER_TDE_B_0X0                (0x0U<<14U)
 #define TIM15_DIER_TDE_B_0X1                (0x1U<<14U)
 #define TIM15_DIER_COMDE_B_0X0              (0x0U<<13U)
@@ -187,6 +191,7 @@ typedef struct {
 #define TIM15_SR_CC2IF                      (0x1U<<2U)
 #define TIM15_SR_CC1IF                      (0x1U<<1U)
 #define TIM15_SR_UIF                        (0x1U<<0U)
+
 #define TIM15_SR_CC1OF_B_0X0                (0x0U<<9U)
 #define TIM15_SR_CC1OF_B_0X1                (0x1U<<9U)
 #define TIM15_SR_BIF_B_0X0                  (0x0U<<7U)
@@ -208,6 +213,7 @@ typedef struct {
 #define TIM15_EGR_CC2G                      (0x1U<<2U)
 #define TIM15_EGR_CC1G                      (0x1U<<1U)
 #define TIM15_EGR_UG                        (0x1U<<0U)
+
 #define TIM15_EGR_BG_B_0X0                  (0x0U<<7U)
 #define TIM15_EGR_BG_B_0X1                  (0x1U<<7U)
 #define TIM15_EGR_TG_B_0X0                  (0x0U<<6U)
@@ -233,6 +239,7 @@ typedef struct {
 #define TIM15_CCMR1_IC1PSC_0                (0x1U<<2U)
 #define TIM15_CCMR1_CC1S                    (0x3U<<0U)
 #define TIM15_CCMR1_CC1S_0                  (0x1U<<0U)
+
 #define TIM15_CCMR1_CC2S_B_0X0              (0x0U<<8U)
 #define TIM15_CCMR1_CC2S_B_0X1              (0x1U<<8U)
 #define TIM15_CCMR1_CC2S_B_0X2              (0x2U<<8U)
@@ -278,6 +285,7 @@ typedef struct {
 #define TIM15_CCMR1_ALTERNATE_OC1FE         (0x1U<<2U)
 #define TIM15_CCMR1_ALTERNATE_CC1S          (0x3U<<0U)
 #define TIM15_CCMR1_ALTERNATE_CC1S_0        (0x1U<<0U)
+
 #define TIM15_CCMR1_ALTERNATE_CC2S_B_0X0    (0x0U<<8U)
 #define TIM15_CCMR1_ALTERNATE_CC2S_B_0X1    (0x1U<<8U)
 #define TIM15_CCMR1_ALTERNATE_CC2S_B_0X2    (0x2U<<8U)
@@ -308,6 +316,7 @@ typedef struct {
 #define TIM15_CCER_CC1NE                    (0x1U<<2U)
 #define TIM15_CCER_CC1P                     (0x1U<<1U)
 #define TIM15_CCER_CC1E                     (0x1U<<0U)
+
 #define TIM15_CCER_CC1NP_B_0X0              (0x0U<<3U)
 #define TIM15_CCER_CC1NP_B_0X1              (0x1U<<3U)
 #define TIM15_CCER_CC1NE_B_0X0              (0x0U<<2U)
@@ -362,6 +371,7 @@ typedef struct {
 #define TIM15_BDTR_LOCK_0                   (0x1U<<8U)
 #define TIM15_BDTR_DTG                      (0xFFU<<0U)
 #define TIM15_BDTR_DTG_0                    (0x1U<<0U)
+
 #define TIM15_BDTR_BKF_B_0X0                (0x0U<<16U)
 #define TIM15_BDTR_BKF_B_0X1                (0x1U<<16U)
 #define TIM15_BDTR_BKF_B_0X2                (0x2U<<16U)
@@ -400,6 +410,7 @@ typedef struct {
 #define TIM15_DCR_DBL_0                     (0x1U<<8U)
 #define TIM15_DCR_DBA                       (0x1FU<<0U)
 #define TIM15_DCR_DBA_0                     (0x1U<<0U)
+
 #define TIM15_DCR_DBL_B_0X0                 (0x0U<<8U)
 #define TIM15_DCR_DBL_B_0X1                 (0x1U<<8U)
 #define TIM15_DCR_DBL_B_0X2                 (0x2U<<8U)
@@ -422,6 +433,7 @@ typedef struct {
 #define TIM15_AF1_BKCMP2E                   (0x1U<<2U)
 #define TIM15_AF1_BKCMP1E                   (0x1U<<1U)
 #define TIM15_AF1_BKINE                     (0x1U<<0U)
+
 #define TIM15_AF1_BKCMP2P_B_0X0             (0x0U<<11U)
 #define TIM15_AF1_BKCMP2P_B_0X1             (0x1U<<11U)
 #define TIM15_AF1_BKCMP1P_B_0X0             (0x0U<<10U)
@@ -443,6 +455,7 @@ typedef struct {
 #define TIM15_TISEL_TI2SEL_0                (0x1U<<8U)
 #define TIM15_TISEL_TI1SEL                  (0xFU<<0U)
 #define TIM15_TISEL_TI1SEL_0                (0x1U<<0U)
+
 #define TIM15_TISEL_TI2SEL_B_0X0            (0x0U<<8U)
 #define TIM15_TISEL_TI2SEL_B_0X1            (0x1U<<8U)
 #define TIM15_TISEL_TI2SEL_B_0X2            (0x2U<<8U)

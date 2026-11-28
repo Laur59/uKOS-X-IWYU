@@ -29,6 +29,7 @@ typedef struct {
 #ifdef __cplusplus
 #define ROSC_NS reinterpret_cast<ROSC_TypeDef *>(0x400E8000U)
 #define ROSC_S  reinterpret_cast<ROSC_TypeDef *>(0x400E8000U)
+
 #else
 #define ROSC_NS ((ROSC_TypeDef *)0x400E8000U)
 #define ROSC_S  ((ROSC_TypeDef *)0x400E8000U)
@@ -40,6 +41,7 @@ typedef struct {
 #define ROSC_CTRL_FREQ_RANGE_0          (0x1U<<0U)
 #define ROSC_CTRL_ENABLE                (0xFFFU<<12U)
 #define ROSC_CTRL_ENABLE_0              (0x1U<<12U)
+
 #define ROSC_CTRL_FREQ_RANGE_LOW        (0xFA4U<<0U)
 #define ROSC_CTRL_FREQ_RANGE_MEDIUM     (0xFA5U<<0U)
 #define ROSC_CTRL_FREQ_RANGE_HIGH       (0xFA7U<<0U)
@@ -61,6 +63,7 @@ typedef struct {
 #define ROSC_FREQA_DS3_0                (0x1U<<12U)
 #define ROSC_FREQA_PASSWD               (0xFFFFU<<16U)
 #define ROSC_FREQA_PASSWD_0             (0x1U<<16U)
+
 #define ROSC_FREQA_PASSWD_PASS          (0x9696U<<16U)
 
 // FREQB Configuration
@@ -75,6 +78,7 @@ typedef struct {
 #define ROSC_FREQB_DS7_0                (0x1U<<12U)
 #define ROSC_FREQB_PASSWD               (0xFFFFU<<16U)
 #define ROSC_FREQB_PASSWD_0             (0x1U<<16U)
+
 #define ROSC_FREQB_PASSWD_PASS          (0x9696U<<16U)
 
 // RANDOM Configuration
@@ -86,6 +90,7 @@ typedef struct {
 
 #define ROSC_DORMANT_DORMANT            (0xFFFFFFFFU<<0U)
 #define ROSC_DORMANT_DORMANT_0          (0x1U<<0U)
+
 #define ROSC_DORMANT_DORMANT_DORMANT    (0x636F6D61U<<0U)
 #define ROSC_DORMANT_DORMANT_WAKE       (0x77616B65U<<0U)
 
@@ -93,6 +98,7 @@ typedef struct {
 
 #define ROSC_DIV_DIV                    (0xFFFFU<<0U)
 #define ROSC_DIV_DIV_0                  (0x1U<<0U)
+
 #define ROSC_DIV_DIV_PASS               (0xAA00U<<0U)
 
 // PHASE Configuration

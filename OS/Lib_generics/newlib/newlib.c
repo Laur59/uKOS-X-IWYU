@@ -103,15 +103,24 @@ STRG_LOC_CONST(aStrHelp[])        = "newlib manager\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    Newlib,                                 // Module name (the first letter has to be upper case)
-    KID_FAM_GENERICS,                       // Family (defined in the module.h)
-    KNUM_NEWLIB,                            // Module identifier (defined in the module.h)
-    nullptr,                                // Address of the initialisation code (early pre-init)
-    nullptr,                                // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                // Address of the clean code (clean the module)
-    " 1.0",                                 // Revision string (major . minor)
-    (1U<<BSHOW),                            // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                       // Execution cores
+    // Module name (the first letter has to be upper case)
+    Newlib,
+    // Family (defined in the module.h)
+    KID_FAM_GENERICS,
+    // Module identifier (defined in the module.h)
+    KNUM_NEWLIB,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Library specific
@@ -143,7 +152,10 @@ extern  void        crt0_exit(int number);
  * - open - Open a file
  *
  */
-int     _open_r(reent_t *reent, [[maybe_unused]] const char_t *path, [[maybe_unused]] int oflag, [[maybe_unused]] int mode) {
+int     _open_r(reent_t *reent,
+                [[maybe_unused]] const char_t *path,
+                [[maybe_unused]] int oflag,
+                [[maybe_unused]] int mode) {
 
     reent->_errno = ENODEV;
     return -1;
@@ -429,7 +441,10 @@ int     _unlink_r(reent_t *reent, [[maybe_unused]] const char_t *pathname) {
  * - lseek - Reposition read/write file offset
  *
  */
-off_t   _lseek_r([[maybe_unused]] reent_t *reent, [[maybe_unused]] int filedes, [[maybe_unused]] off_t offset, [[maybe_unused]] int whence) {
+off_t   _lseek_r([[maybe_unused]] reent_t *reent,
+                 [[maybe_unused]] int filedes,
+                 [[maybe_unused]] off_t offset,
+                 [[maybe_unused]] int whence) {
 
     return 0;
 }
@@ -476,6 +491,7 @@ int     _kill_r([[maybe_unused]] reent_t *reent, int pid, [[maybe_unused]] int s
  *
  */
 [[noreturn]]
+// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)
 void    _exit(int number) {
 
     crt0_exit(number);

@@ -42,15 +42,24 @@ STRG_LOC_CONST(aStrHelp[])        = "mcore process\n"
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 
 MODULE(
-    Mcore,                          // Module name (the first letter has to be upper case)
-    KID_FAM_DAEMONS,                // Family (defined in the module.h)
-    KNUM_MCORE,                     // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    prgm,                           // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    KEXECUTION_CORE                 // Execution cores
+    // Module name (the first letter has to be upper case)
+    Mcore,
+    // Family (defined in the module.h)
+    KID_FAM_DAEMONS,
+    // Module identifier (defined in the module.h)
+    KNUM_MCORE,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    KEXECUTION_CORE
 );
 
 // Daemon specific

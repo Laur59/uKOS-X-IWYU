@@ -28,6 +28,7 @@ typedef struct {
 #ifdef __cplusplus
 #define ADC_NS  reinterpret_cast<ADC_TypeDef *>(0x400A0000U)
 #define ADC_S   reinterpret_cast<ADC_TypeDef *>(0x400A0000U)
+
 #else
 #define ADC_NS  ((ADC_TypeDef *)0x400A0000U)
 #define ADC_S   ((ADC_TypeDef *)0x400A0000U)

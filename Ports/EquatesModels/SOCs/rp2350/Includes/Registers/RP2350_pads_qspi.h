@@ -26,6 +26,7 @@ typedef struct {
 #ifdef __cplusplus
 #define PADS_QSPI_NS    reinterpret_cast<PADS_QSPI_TypeDef *>(0x40040000U)
 #define PADS_QSPI_S     reinterpret_cast<PADS_QSPI_TypeDef *>(0x40040000U)
+
 #else
 #define PADS_QSPI_NS    ((PADS_QSPI_TypeDef *)0x40040000U)
 #define PADS_QSPI_S     ((PADS_QSPI_TypeDef *)0x40040000U)
@@ -34,6 +35,7 @@ typedef struct {
 // VOLTAGE_SELECT Configuration
 
 #define PADS_QSPI_VOLTAGE_SELECT_VOLTAGE_SELECT     (0x1U<<0U)
+
 #define PADS_QSPI_VOLTAGE_SELECT_VOLTAGE_SELECT_3V3 (0x0U<<0U)
 #define PADS_QSPI_VOLTAGE_SELECT_VOLTAGE_SELECT_1V8 (0x1U<<0U)
 
@@ -48,6 +50,7 @@ typedef struct {
 #define PADS_QSPI_GPIO_QSPI_SCLK_IE                 (0x1U<<6U)
 #define PADS_QSPI_GPIO_QSPI_SCLK_OD                 (0x1U<<7U)
 #define PADS_QSPI_GPIO_QSPI_SCLK_ISO                (0x1U<<8U)
+
 #define PADS_QSPI_GPIO_QSPI_SCLK_DRIVE_2MA          (0x0U<<4U)
 #define PADS_QSPI_GPIO_QSPI_SCLK_DRIVE_4MA          (0x1U<<4U)
 #define PADS_QSPI_GPIO_QSPI_SCLK_DRIVE_8MA          (0x2U<<4U)
@@ -64,6 +67,7 @@ typedef struct {
 #define PADS_QSPI_GPIO_QSPI_SD0_IE                  (0x1U<<6U)
 #define PADS_QSPI_GPIO_QSPI_SD0_OD                  (0x1U<<7U)
 #define PADS_QSPI_GPIO_QSPI_SD0_ISO                 (0x1U<<8U)
+
 #define PADS_QSPI_GPIO_QSPI_SD0_DRIVE_2MA           (0x0U<<4U)
 #define PADS_QSPI_GPIO_QSPI_SD0_DRIVE_4MA           (0x1U<<4U)
 #define PADS_QSPI_GPIO_QSPI_SD0_DRIVE_8MA           (0x2U<<4U)
@@ -80,6 +84,7 @@ typedef struct {
 #define PADS_QSPI_GPIO_QSPI_SD1_IE                  (0x1U<<6U)
 #define PADS_QSPI_GPIO_QSPI_SD1_OD                  (0x1U<<7U)
 #define PADS_QSPI_GPIO_QSPI_SD1_ISO                 (0x1U<<8U)
+
 #define PADS_QSPI_GPIO_QSPI_SD1_DRIVE_2MA           (0x0U<<4U)
 #define PADS_QSPI_GPIO_QSPI_SD1_DRIVE_4MA           (0x1U<<4U)
 #define PADS_QSPI_GPIO_QSPI_SD1_DRIVE_8MA           (0x2U<<4U)
@@ -96,6 +101,7 @@ typedef struct {
 #define PADS_QSPI_GPIO_QSPI_SD2_IE                  (0x1U<<6U)
 #define PADS_QSPI_GPIO_QSPI_SD2_OD                  (0x1U<<7U)
 #define PADS_QSPI_GPIO_QSPI_SD2_ISO                 (0x1U<<8U)
+
 #define PADS_QSPI_GPIO_QSPI_SD2_DRIVE_2MA           (0x0U<<4U)
 #define PADS_QSPI_GPIO_QSPI_SD2_DRIVE_4MA           (0x1U<<4U)
 #define PADS_QSPI_GPIO_QSPI_SD2_DRIVE_8MA           (0x2U<<4U)
@@ -112,6 +118,7 @@ typedef struct {
 #define PADS_QSPI_GPIO_QSPI_SD3_IE                  (0x1U<<6U)
 #define PADS_QSPI_GPIO_QSPI_SD3_OD                  (0x1U<<7U)
 #define PADS_QSPI_GPIO_QSPI_SD3_ISO                 (0x1U<<8U)
+
 #define PADS_QSPI_GPIO_QSPI_SD3_DRIVE_2MA           (0x0U<<4U)
 #define PADS_QSPI_GPIO_QSPI_SD3_DRIVE_4MA           (0x1U<<4U)
 #define PADS_QSPI_GPIO_QSPI_SD3_DRIVE_8MA           (0x2U<<4U)
@@ -128,6 +135,7 @@ typedef struct {
 #define PADS_QSPI_GPIO_QSPI_SS_IE                   (0x1U<<6U)
 #define PADS_QSPI_GPIO_QSPI_SS_OD                   (0x1U<<7U)
 #define PADS_QSPI_GPIO_QSPI_SS_ISO                  (0x1U<<8U)
+
 #define PADS_QSPI_GPIO_QSPI_SS_DRIVE_2MA            (0x0U<<4U)
 #define PADS_QSPI_GPIO_QSPI_SS_DRIVE_4MA            (0x1U<<4U)
 #define PADS_QSPI_GPIO_QSPI_SS_DRIVE_8MA            (0x2U<<4U)

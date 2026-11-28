@@ -140,7 +140,7 @@ int32_t model_sdcard_initialise(sdcard_specification_t *specification) {
     }
     if ((ocr & 0x80000000U) == 0U)                                                          { return KERR_STORAGE_CANRE; }
 
-    specification->oCapacityStatus = ((ocr & 0x40000000U) != 0U) ? ((uint8_t)KSDCARD_CT_SD2 | (uint8_t)KSDCARD_CT_BLOCK) : ((uint8_t)KSDCARD_CT_SD2);
+    specification->oCapacityStatus = ((ocr & 0x40000000U) != 0U) ? (KSDCARD_CT_SD2 | KSDCARD_CT_BLOCK) : KSDCARD_CT_SD2;
 
 // CMD2:  Read CID register
 // CMD3:  Get Relative Card Address (RCA)

@@ -325,7 +325,6 @@ extern  int32_t kern_setMailbox(mbox_t *handle, const mcnf_t *configure);
 extern  int32_t kern_killMailbox(mbox_t *handle);
 extern  int32_t kern_readMailbox(mbox_t *handle, void **message, uint32_t *size, uint32_t timeout);
 extern  int32_t kern_writeMailbox(mbox_t *handle, void *message, uint32_t size, uint32_t timeout);
-extern  int32_t kern_killMailbox(mbox_t *handle);
 
 extern  void    memo_free(void *address);
 

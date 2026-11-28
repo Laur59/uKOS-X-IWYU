@@ -30,6 +30,7 @@ typedef struct {
 #ifdef __cplusplus
 #define HSTX_CTRL_NS    reinterpret_cast<HSTX_CTRL_TypeDef *>(0x400C0000U)
 #define HSTX_CTRL_S     reinterpret_cast<HSTX_CTRL_TypeDef *>(0x400C0000U)
+
 #else
 #define HSTX_CTRL_NS    ((HSTX_CTRL_TypeDef *)0x400C0000U)
 #define HSTX_CTRL_S     ((HSTX_CTRL_TypeDef *)0x400C0000U)

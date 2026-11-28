@@ -108,6 +108,7 @@ typedef struct {
 #define GPIO_MODER_MODE1_0              (0x1U<<2U)
 #define GPIO_MODER_MODE0                (0x3U<<0U)
 #define GPIO_MODER_MODE0_0              (0x1U<<0U)
+
 #define GPIO_MODER_MODE15_B_0X0         (0x0U<<30U)
 #define GPIO_MODER_MODE15_B_0X1         (0x1U<<30U)
 #define GPIO_MODER_MODE15_B_0X2         (0x2U<<30U)
@@ -191,6 +192,7 @@ typedef struct {
 #define GPIO_OTYPER_OT2                 (0x1U<<2U)
 #define GPIO_OTYPER_OT1                 (0x1U<<1U)
 #define GPIO_OTYPER_OT0                 (0x1U<<0U)
+
 #define GPIO_OTYPER_OT15_B_0X0          (0x0U<<15U)
 #define GPIO_OTYPER_OT15_B_0X1          (0x1U<<15U)
 #define GPIO_OTYPER_OT14_B_0X0          (0x0U<<14U)
@@ -258,6 +260,7 @@ typedef struct {
 #define GPIO_OSPEEDR_OSPEED1_0          (0x1U<<2U)
 #define GPIO_OSPEEDR_OSPEED0            (0x3U<<0U)
 #define GPIO_OSPEEDR_OSPEED0_0          (0x1U<<0U)
+
 #define GPIO_OSPEEDR_OSPEED15_B_0X0     (0x0U<<30U)
 #define GPIO_OSPEEDR_OSPEED15_B_0X1     (0x1U<<30U)
 #define GPIO_OSPEEDR_OSPEED15_B_0X2     (0x2U<<30U)
@@ -357,6 +360,7 @@ typedef struct {
 #define GPIO_PUPDR_PUPD1_0              (0x1U<<2U)
 #define GPIO_PUPDR_PUPD0                (0x3U<<0U)
 #define GPIO_PUPDR_PUPD0_0              (0x1U<<0U)
+
 #define GPIO_PUPDR_PUPD15_B_0X0         (0x0U<<30U)
 #define GPIO_PUPDR_PUPD15_B_0X1         (0x1U<<30U)
 #define GPIO_PUPDR_PUPD15_B_0X2         (0x2U<<30U)
@@ -494,6 +498,7 @@ typedef struct {
 #define GPIO_BSRR_BS2                   (0x1U<<2U)
 #define GPIO_BSRR_BS1                   (0x1U<<1U)
 #define GPIO_BSRR_BS0                   (0x1U<<0U)
+
 #define GPIO_BSRR_BR15_B_0X0            (0x0U<<31U)
 #define GPIO_BSRR_BR15_B_0X1            (0x1U<<31U)
 #define GPIO_BSRR_BR14_B_0X0            (0x0U<<30U)
@@ -578,6 +583,7 @@ typedef struct {
 #define GPIO_LCKR_LCK2                  (0x1U<<2U)
 #define GPIO_LCKR_LCK1                  (0x1U<<1U)
 #define GPIO_LCKR_LCK0                  (0x1U<<0U)
+
 #define GPIO_LCKR_LCKK_B_0X0            (0x0U<<16U)
 #define GPIO_LCKR_LCKK_B_0X1            (0x1U<<16U)
 #define GPIO_LCKR_LCK15_B_0X0           (0x0U<<15U)
@@ -631,6 +637,7 @@ typedef struct {
 #define GPIO_AFRL_AFSEL1_0              (0x1U<<4U)
 #define GPIO_AFRL_AFSEL0                (0xFU<<0U)
 #define GPIO_AFRL_AFSEL0_0              (0x1U<<0U)
+
 #define GPIO_AFRL_AFSEL7_B_0X0          (0x0U<<28U)
 #define GPIO_AFRL_AFSEL7_B_0X1          (0x1U<<28U)
 #define GPIO_AFRL_AFSEL7_B_0X2          (0x2U<<28U)
@@ -778,6 +785,7 @@ typedef struct {
 #define GPIO_AFRH_AFSEL9_0              (0x1U<<4U)
 #define GPIO_AFRH_AFSEL8                (0xFU<<0U)
 #define GPIO_AFRH_AFSEL8_0              (0x1U<<0U)
+
 #define GPIO_AFRH_AFSEL15_B_0X0         (0x0U<<28U)
 #define GPIO_AFRH_AFSEL15_B_0X1         (0x1U<<28U)
 #define GPIO_AFRH_AFSEL15_B_0X2         (0x2U<<28U)
@@ -925,6 +933,7 @@ typedef struct {
 #define GPIO_BRR_BR2                    (0x1U<<2U)
 #define GPIO_BRR_BR1                    (0x1U<<1U)
 #define GPIO_BRR_BR0                    (0x1U<<0U)
+
 #define GPIO_BRR_BR15_B_0X0             (0x0U<<15U)
 #define GPIO_BRR_BR15_B_0X1             (0x1U<<15U)
 #define GPIO_BRR_BR14_B_0X0             (0x0U<<14U)
@@ -976,6 +985,7 @@ typedef struct {
 #define GPIO_HSLVR_HSLV2                (0x1U<<2U)
 #define GPIO_HSLVR_HSLV1                (0x1U<<1U)
 #define GPIO_HSLVR_HSLV0                (0x1U<<0U)
+
 #define GPIO_HSLVR_HSLV15_B_0X0         (0x0U<<15U)
 #define GPIO_HSLVR_HSLV15_B_0X1         (0x1U<<15U)
 #define GPIO_HSLVR_HSLV14_B_0X0         (0x0U<<14U)
@@ -1027,6 +1037,7 @@ typedef struct {
 #define GPIO_SECCFGR_SEC2               (0x1U<<2U)
 #define GPIO_SECCFGR_SEC1               (0x1U<<1U)
 #define GPIO_SECCFGR_SEC0               (0x1U<<0U)
+
 #define GPIO_SECCFGR_SEC15_B_0X0        (0x0U<<15U)
 #define GPIO_SECCFGR_SEC15_B_0X1        (0x1U<<15U)
 #define GPIO_SECCFGR_SEC14_B_0X0        (0x0U<<14U)

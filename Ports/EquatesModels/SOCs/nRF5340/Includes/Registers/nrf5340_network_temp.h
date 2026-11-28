@@ -60,11 +60,13 @@ typedef struct {
 // TASKS_START Configuration
 
 #define TEMP_TASKS_START_TASKS_START                    (0x1U<<0U)
+
 #define TEMP_TASKS_START_TASKS_START_TRIGGER            (0x1U<<0U)
 
 // TASKS_STOP Configuration
 
 #define TEMP_TASKS_STOP_TASKS_STOP                      (0x1U<<0U)
+
 #define TEMP_TASKS_STOP_TASKS_STOP_TRIGGER              (0x1U<<0U)
 
 // SUBSCRIBE_START Configuration
@@ -72,6 +74,7 @@ typedef struct {
 #define TEMP_SUBSCRIBE_START_EN                         (0x1U<<31U)
 #define TEMP_SUBSCRIBE_START_CHIDX                      (0xFFU<<0U)
 #define TEMP_SUBSCRIBE_START_CHIDX_0                    (0x1U<<0U)
+
 #define TEMP_SUBSCRIBE_START_EN_DISABLED                (0x0U<<31U)
 #define TEMP_SUBSCRIBE_START_EN_ENABLED                 (0x1U<<31U)
 
@@ -80,12 +83,14 @@ typedef struct {
 #define TEMP_SUBSCRIBE_STOP_EN                          (0x1U<<31U)
 #define TEMP_SUBSCRIBE_STOP_CHIDX                       (0xFFU<<0U)
 #define TEMP_SUBSCRIBE_STOP_CHIDX_0                     (0x1U<<0U)
+
 #define TEMP_SUBSCRIBE_STOP_EN_DISABLED                 (0x0U<<31U)
 #define TEMP_SUBSCRIBE_STOP_EN_ENABLED                  (0x1U<<31U)
 
 // EVENTS_DATARDY Configuration
 
 #define TEMP_EVENTS_DATARDY_EVENTS_DATARDY              (0x1U<<0U)
+
 #define TEMP_EVENTS_DATARDY_EVENTS_DATARDY_NOTGENERATED (0x0U<<0U)
 #define TEMP_EVENTS_DATARDY_EVENTS_DATARDY_GENERATED    (0x1U<<0U)
 
@@ -94,12 +99,14 @@ typedef struct {
 #define TEMP_PUBLISH_DATARDY_EN                         (0x1U<<31U)
 #define TEMP_PUBLISH_DATARDY_CHIDX                      (0xFFU<<0U)
 #define TEMP_PUBLISH_DATARDY_CHIDX_0                    (0x1U<<0U)
+
 #define TEMP_PUBLISH_DATARDY_EN_DISABLED                (0x0U<<31U)
 #define TEMP_PUBLISH_DATARDY_EN_ENABLED                 (0x1U<<31U)
 
 // INTENSET Configuration
 
 #define TEMP_INTENSET_DATARDY                           (0x1U<<0U)
+
 #define TEMP_INTENSET_DATARDY_DISABLED                  (0x0U<<0U)
 #define TEMP_INTENSET_DATARDY_ENABLED                   (0x1U<<0U)
 #define TEMP_INTENSET_DATARDY_SET                       (0x1U<<0U)
@@ -107,6 +114,7 @@ typedef struct {
 // INTENCLR Configuration
 
 #define TEMP_INTENCLR_DATARDY                           (0x1U<<0U)
+
 #define TEMP_INTENCLR_DATARDY_DISABLED                  (0x0U<<0U)
 #define TEMP_INTENCLR_DATARDY_ENABLED                   (0x1U<<0U)
 #define TEMP_INTENCLR_DATARDY_CLEAR                     (0x1U<<0U)

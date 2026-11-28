@@ -25,6 +25,7 @@ typedef struct {
 #ifdef __cplusplus
 #define SYSCFG_NS   reinterpret_cast<SYSCFG_TypeDef *>(0x40008000U)
 #define SYSCFG_S    reinterpret_cast<SYSCFG_TypeDef *>(0x40008000U)
+
 #else
 #define SYSCFG_NS   ((SYSCFG_TypeDef *)0x40008000U)
 #define SYSCFG_S    ((SYSCFG_TypeDef *)0x40008000U)

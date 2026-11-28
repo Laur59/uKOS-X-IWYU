@@ -64,6 +64,7 @@ uint32_t    vCrt0_randomSeed;
 
 // For the stack guard, only 32 and 64-bit machines are considered
 
+// NOLINTNEXTLINE(bugprone-reserved-identifier)
 extern  uintptr_t   __stack_chk_guard;
 
 #if (UINTPTR_MAX == 0xFFFFFFFFU)
@@ -190,8 +191,11 @@ void    init_relocate(void) {
  *   LDFLAGS += -Wl,--wrap=__stack_chk_fail
  *
  */
+// Linker wrapper for the compiler stack protector ABI symbol
+// Linker wrap mechanism requires external linkage
 [[noreturn]]
-void    __wrap___stack_chk_fail(void) {  // NOLINT(misc-use-internal-linkage): linker wrap mechanism requires external linkage
+// NOLINTNEXTLINE(misc-use-internal-linkage, bugprone-reserved-identifier)
+void    __wrap___stack_chk_fail(void) {
 
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;

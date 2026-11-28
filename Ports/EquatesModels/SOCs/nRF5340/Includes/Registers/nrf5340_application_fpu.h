@@ -39,36 +39,42 @@ typedef struct {
 // EVENTS_INVALIDOPERATION Configuration
 
 #define FPU_EVENTS_INVALIDOPERATION_EVENTS_INVALIDOPERATION                 (0x1U<<0U)
+
 #define FPU_EVENTS_INVALIDOPERATION_EVENTS_INVALIDOPERATION_NOTGENERATED    (0x0U<<0U)
 #define FPU_EVENTS_INVALIDOPERATION_EVENTS_INVALIDOPERATION_GENERATED       (0x1U<<0U)
 
 // EVENTS_DIVIDEBYZERO Configuration
 
 #define FPU_EVENTS_DIVIDEBYZERO_EVENTS_DIVIDEBYZERO                         (0x1U<<0U)
+
 #define FPU_EVENTS_DIVIDEBYZERO_EVENTS_DIVIDEBYZERO_NOTGENERATED            (0x0U<<0U)
 #define FPU_EVENTS_DIVIDEBYZERO_EVENTS_DIVIDEBYZERO_GENERATED               (0x1U<<0U)
 
 // EVENTS_OVERFLOW Configuration
 
 #define FPU_EVENTS_OVERFLOW_EVENTS_OVERFLOW                                 (0x1U<<0U)
+
 #define FPU_EVENTS_OVERFLOW_EVENTS_OVERFLOW_NOTGENERATED                    (0x0U<<0U)
 #define FPU_EVENTS_OVERFLOW_EVENTS_OVERFLOW_GENERATED                       (0x1U<<0U)
 
 // EVENTS_UNDERFLOW Configuration
 
 #define FPU_EVENTS_UNDERFLOW_EVENTS_UNDERFLOW                               (0x1U<<0U)
+
 #define FPU_EVENTS_UNDERFLOW_EVENTS_UNDERFLOW_NOTGENERATED                  (0x0U<<0U)
 #define FPU_EVENTS_UNDERFLOW_EVENTS_UNDERFLOW_GENERATED                     (0x1U<<0U)
 
 // EVENTS_INEXACT Configuration
 
 #define FPU_EVENTS_INEXACT_EVENTS_INEXACT                                   (0x1U<<0U)
+
 #define FPU_EVENTS_INEXACT_EVENTS_INEXACT_NOTGENERATED                      (0x0U<<0U)
 #define FPU_EVENTS_INEXACT_EVENTS_INEXACT_GENERATED                         (0x1U<<0U)
 
 // EVENTS_DENORMALINPUT Configuration
 
 #define FPU_EVENTS_DENORMALINPUT_EVENTS_DENORMALINPUT                       (0x1U<<0U)
+
 #define FPU_EVENTS_DENORMALINPUT_EVENTS_DENORMALINPUT_NOTGENERATED          (0x0U<<0U)
 #define FPU_EVENTS_DENORMALINPUT_EVENTS_DENORMALINPUT_GENERATED             (0x1U<<0U)
 
@@ -80,6 +86,7 @@ typedef struct {
 #define FPU_INTEN_OVERFLOW                                                  (0x1U<<2U)
 #define FPU_INTEN_DIVIDEBYZERO                                              (0x1U<<1U)
 #define FPU_INTEN_INVALIDOPERATION                                          (0x1U<<0U)
+
 #define FPU_INTEN_DENORMALINPUT_DISABLED                                    (0x0U<<5U)
 #define FPU_INTEN_DENORMALINPUT_ENABLED                                     (0x1U<<5U)
 #define FPU_INTEN_INEXACT_DISABLED                                          (0x0U<<4U)
@@ -101,6 +108,7 @@ typedef struct {
 #define FPU_INTENSET_OVERFLOW                                               (0x1U<<2U)
 #define FPU_INTENSET_DIVIDEBYZERO                                           (0x1U<<1U)
 #define FPU_INTENSET_INVALIDOPERATION                                       (0x1U<<0U)
+
 #define FPU_INTENSET_DENORMALINPUT_DISABLED                                 (0x0U<<5U)
 #define FPU_INTENSET_DENORMALINPUT_ENABLED                                  (0x1U<<5U)
 #define FPU_INTENSET_DENORMALINPUT_SET                                      (0x1U<<5U)
@@ -128,6 +136,7 @@ typedef struct {
 #define FPU_INTENCLR_OVERFLOW                                               (0x1U<<2U)
 #define FPU_INTENCLR_DIVIDEBYZERO                                           (0x1U<<1U)
 #define FPU_INTENCLR_INVALIDOPERATION                                       (0x1U<<0U)
+
 #define FPU_INTENCLR_DENORMALINPUT_DISABLED                                 (0x0U<<5U)
 #define FPU_INTENCLR_DENORMALINPUT_ENABLED                                  (0x1U<<5U)
 #define FPU_INTENCLR_DENORMALINPUT_CLEAR                                    (0x1U<<5U)

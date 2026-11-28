@@ -30,6 +30,7 @@ typedef struct {
 #ifdef __cplusplus
 #define WATCHDOG_NS reinterpret_cast<WATCHDOG_TypeDef *>(0x400D8000U)
 #define WATCHDOG_S  reinterpret_cast<WATCHDOG_TypeDef *>(0x400D8000U)
+
 #else
 #define WATCHDOG_NS ((WATCHDOG_TypeDef *)0x400D8000U)
 #define WATCHDOG_S  ((WATCHDOG_TypeDef *)0x400D8000U)

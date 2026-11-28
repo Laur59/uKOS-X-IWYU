@@ -31,6 +31,7 @@ typedef struct {
 #ifdef __cplusplus
 #define BOOTRAM_NS  reinterpret_cast<BOOTRAM_TypeDef *>(0x400E0000U)
 #define BOOTRAM_S   reinterpret_cast<BOOTRAM_TypeDef *>(0x400E0000U)
+
 #else
 #define BOOTRAM_NS  ((BOOTRAM_TypeDef *)0x400E0000U)
 #define BOOTRAM_S   ((BOOTRAM_TypeDef *)0x400E0000U)

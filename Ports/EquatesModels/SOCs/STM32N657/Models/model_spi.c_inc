@@ -97,15 +97,14 @@ int32_t model_spi_configure(const spiCnf_t *configure) {
 
     ratio = SPI_FREQUENCY / configure->oSpeed;
 
-    mbr = 0U * SPI_CFG1_MBR_0;
-    mbr = (ratio <= 2U)                        ? (0U * SPI_CFG1_MBR_0) : mbr;
-    mbr = ((ratio >  2U)   && (ratio <= 4U))   ? (1U * SPI_CFG1_MBR_0) : mbr;
-    mbr = ((ratio >  4U)   && (ratio <= 8U))   ? (2U * SPI_CFG1_MBR_0) : mbr;
-    mbr = ((ratio >  8U)   && (ratio <= 16U))  ? (3U * SPI_CFG1_MBR_0) : mbr;
-    mbr = ((ratio > 16U)   && (ratio <= 32U))  ? (4U * SPI_CFG1_MBR_0) : mbr;
-    mbr = ((ratio > 32U)   && (ratio <= 64U))  ? (5U * SPI_CFG1_MBR_0) : mbr;
-    mbr = ((ratio > 64U)   && (ratio <= 128U)) ? (6U * SPI_CFG1_MBR_0) : mbr;
-    mbr = (ratio > 128U)                       ? (7U * SPI_CFG1_MBR_0) : mbr;
+    if      (ratio <= 2U)   { mbr = 0U * SPI_CFG1_MBR_0; }
+    else if (ratio <= 4U)   { mbr = 1U * SPI_CFG1_MBR_0; }
+    else if (ratio <= 8U)   { mbr = 2U * SPI_CFG1_MBR_0; }
+    else if (ratio <= 16U)  { mbr = 3U * SPI_CFG1_MBR_0; }
+    else if (ratio <= 32U)  { mbr = 4U * SPI_CFG1_MBR_0; }
+    else if (ratio <= 64U)  { mbr = 5U * SPI_CFG1_MBR_0; }
+    else if (ratio <= 128U) { mbr = 6U * SPI_CFG1_MBR_0; }
+    else                    { mbr = 7U * SPI_CFG1_MBR_0; }
 
     SPI->CFG1 |= mbr;
 

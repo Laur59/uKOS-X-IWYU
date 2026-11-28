@@ -67,15 +67,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Operate with a communication device\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Wkserial,                                   // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_WK_SERIAL,                             // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Wkserial,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_WK_SERIAL,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -100,7 +109,8 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     int32_t             status;
     serialManager_t     serialManager = KDEF0;
     uint32_t            baudRate = 460800U,  size;
-    enum                { KERR_NOT, KERR_OKR, KERR_OKW, KERR_OKS, KERR_INA, KERR_BSY, KERR_ORD, KERR_EMP, KERR_GEN } error = KERR_INA;
+    enum                { KERR_NOT, KERR_OKR, KERR_OKW, KERR_OKS, KERR_INA, KERR_BSY,
+                          KERR_ORD, KERR_EMP, KERR_GEN, } error = KERR_INA;
 
     (void)dprintf(KSYST, "wkserial operations.\n");
 
@@ -177,24 +187,78 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
                         value = (uint32_t)strtoul(argv[3], &dummy, 10U);
 
                         switch (value) {
-                            case 2400U:    { baudRate = 2400U;      local_setBaudRate(serialManager, KSERIAL_BAUDRATE_2400);    break; }
-                            case 4800U:    { baudRate = 4800U;      local_setBaudRate(serialManager, KSERIAL_BAUDRATE_4800);    break; }
-                            case 9600U:    { baudRate = 9600U;      local_setBaudRate(serialManager, KSERIAL_BAUDRATE_9600);    break; }
-                            case 19200U:   { baudRate = 19200U;     local_setBaudRate(serialManager, KSERIAL_BAUDRATE_19200);   break; }
-                            case 38400U:   { baudRate = 38400U;     local_setBaudRate(serialManager, KSERIAL_BAUDRATE_38400);   break; }
-                            case 57600U:   { baudRate = 57600U;     local_setBaudRate(serialManager, KSERIAL_BAUDRATE_57600);   break; }
-                            case 115200U:  { baudRate = 115200U;    local_setBaudRate(serialManager, KSERIAL_BAUDRATE_115200);  break; }
-                            case 230400U:  { baudRate = 230400U;    local_setBaudRate(serialManager, KSERIAL_BAUDRATE_230400);  break; }
-                            case 460800U:  { baudRate = 460800U;    local_setBaudRate(serialManager, KSERIAL_BAUDRATE_460800);  break; }
-                            case 500000U:  { baudRate = 500000U;    local_setBaudRate(serialManager, KSERIAL_BAUDRATE_500000);  break; }
-                            case 921600U:  { baudRate = 921600U;    local_setBaudRate(serialManager, KSERIAL_BAUDRATE_921600);  break; }
-                            case 1000000U: { baudRate = 1000000U;   local_setBaudRate(serialManager, KSERIAL_BAUDRATE_1000000); break; }
-                            case 1500000U: { baudRate = 1500000U;   local_setBaudRate(serialManager, KSERIAL_BAUDRATE_1500000); break; }
-                            case 1843200U: { baudRate = 1843200U;   local_setBaudRate(serialManager, KSERIAL_BAUDRATE_1843200); break; }
-                            case 2000000U: { baudRate = 2000000U;   local_setBaudRate(serialManager, KSERIAL_BAUDRATE_2000000); break; }
-                            case 2500000U: { baudRate = 2500000U;   local_setBaudRate(serialManager, KSERIAL_BAUDRATE_2500000); break; }
-                            case 3000000U: { baudRate = 3000000U;   local_setBaudRate(serialManager, KSERIAL_BAUDRATE_3000000); break; }
-                            default:       { baudRate = 460800U;    local_setBaudRate(serialManager, KSERIAL_BAUDRATE_460800);  break; }
+                            case 2400U: {
+                                baudRate = 2400U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_2400); break;
+                            }
+                            case 4800U: {
+                                baudRate = 4800U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_4800); break;
+                            }
+                            case 9600U: {
+                                baudRate = 9600U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_9600); break;
+                            }
+                            case 19200U: {
+                                baudRate = 19200U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_19200); break;
+                            }
+                            case 38400U: {
+                                baudRate = 38400U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_38400); break;
+                            }
+                            case 57600U: {
+                                baudRate = 57600U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_57600); break;
+                            }
+                            case 115200U: {
+                                baudRate = 115200U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_115200); break;
+                            }
+                            case 230400U: {
+                                baudRate = 230400U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_230400); break;
+                            }
+                            case 460800U: {
+                                baudRate = 460800U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_460800); break;
+                            }
+                            case 500000U: {
+                                baudRate = 500000U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_500000); break;
+                            }
+                            case 921600U: {
+                                baudRate = 921600U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_921600); break;
+                            }
+                            case 1000000U: {
+                                baudRate = 1000000U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_1000000); break;
+                            }
+                            case 1500000U: {
+                                baudRate = 1500000U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_1500000); break;
+                            }
+                            case 1843200U: {
+                                baudRate = 1843200U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_1843200); break;
+                            }
+                            case 2000000U: {
+                                baudRate = 2000000U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_2000000); break;
+                            }
+                            case 2500000U: {
+                                baudRate = 2500000U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_2500000); break;
+                            }
+                            case 3000000U: {
+                                baudRate = 3000000U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_3000000); break;
+                            }
+                            default: {
+                                baudRate = 460800U;
+                                local_setBaudRate(serialManager, KSERIAL_BAUDRATE_460800); break;
+                            }
                         }
                         error = KERR_OKS;
                     }
@@ -216,14 +280,37 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     }
 
     switch (error) {
-        case KERR_OKW: { (void)dprintf(KSYST, "%s written 0x%02X\n\n", argv[1], (uint8_t)value); status = EXIT_OS_SUCCESS_CLI; break; }
-        case KERR_OKR: { (void)dprintf(KSYST, "%s read 0x%02X\n\n", argv[1], (uint8_t)value);    status = EXIT_OS_SUCCESS_CLI; break; }
-        case KERR_OKS: { (void)dprintf(KSYST, "%s set to %"PRIu32"-b/s\n\n", argv[1], baudRate); status = EXIT_OS_SUCCESS_CLI; break; }
-        case KERR_EMP: { (void)dprintf(KSYST, "%s receiver is empty\n\n", argv[1]);              status = EXIT_OS_FAILURE;     break; }
-        case KERR_INA: { (void)dprintf(KSYST, "Incorrect arguments.\n\n");                       status = EXIT_OS_FAILURE;     break; }
-        case KERR_GEN: { (void)dprintf(KSYST, "%s general problem\n\n", argv[1]);                status = EXIT_OS_FAILURE;     break; }
-        case KERR_BSY: { (void)dprintf(KSYST, "%s busy or not existent\n\n", argv[1]);           status = EXIT_OS_FAILURE;     break; }
-        default:       {                                                                         status = EXIT_OS_FAILURE;     break; }
+        case KERR_OKW: {
+            (void)dprintf(KSYST, "%s written 0x%02X\n\n", argv[1], (uint8_t)value);
+            status = EXIT_OS_SUCCESS_CLI; break;
+        }
+        case KERR_OKR: {
+            (void)dprintf(KSYST, "%s read 0x%02X\n\n", argv[1], (uint8_t)value);
+            status = EXIT_OS_SUCCESS_CLI; break;
+        }
+        case KERR_OKS: {
+            (void)dprintf(KSYST, "%s set to %"PRIu32"-b/s\n\n", argv[1], baudRate);
+            status = EXIT_OS_SUCCESS_CLI; break;
+        }
+        case KERR_EMP: {
+            (void)dprintf(KSYST, "%s receiver is empty\n\n", argv[1]);
+            status = EXIT_OS_FAILURE; break;
+        }
+        case KERR_INA: {
+            (void)dprintf(KSYST, "Incorrect arguments.\n\n");
+            status = EXIT_OS_FAILURE; break;
+        }
+        case KERR_GEN: {
+            (void)dprintf(KSYST, "%s general problem\n\n", argv[1]);
+            status = EXIT_OS_FAILURE; break;
+        }
+        case KERR_BSY: {
+            (void)dprintf(KSYST, "%s busy or not existent\n\n", argv[1]);
+            status = EXIT_OS_FAILURE; break;
+        }
+        default: {
+            status = EXIT_OS_FAILURE; break;
+        }
     }
     return status;
 }
@@ -243,7 +330,7 @@ static  void    local_setBaudRate(serialManager_t serialManager, uint8_t baudRat
                     .oStopBits = KSERIAL_STOPBITS_1,
                     .oParity   = KSERIAL_PARITY_NONE,
                     .oBaudRate = baudRate,
-                    .oKernSync = ((uint32_t)1U<<(uint32_t)BSERIAL_SEMAPHORE_RX),
+                    .oKernSync = (1U<<BSERIAL_SEMAPHORE_RX),
                 };
 
     kern_suspendProcess(500U);

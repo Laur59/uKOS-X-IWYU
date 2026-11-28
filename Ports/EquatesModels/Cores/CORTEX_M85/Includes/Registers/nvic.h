@@ -29,7 +29,7 @@ typedef struct {
     volatile    uint32_t    STIR;
 } NVIC_TypeDef;
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 #define NVIC_S  reinterpret_cast<NVIC_TypeDef *>(0xE000E100U)
 #define NVIC_NS reinterpret_cast<NVIC_TypeDef *>(0xE002E100U)
 

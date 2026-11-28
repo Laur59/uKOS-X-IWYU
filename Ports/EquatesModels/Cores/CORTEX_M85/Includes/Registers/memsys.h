@@ -30,7 +30,7 @@ typedef struct {
     volatile    uint32_t    DTGU_LUT[16];
 } MemSysCtrl_TypeDef;
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 #define MEMSYSCTL_S     reinterpret_cast<MemSysCtrl_TypeDef *>(0xE001E000U)
 #define MEMSYSCTL_NS    reinterpret_cast<MemSysCtrl_TypeDef *>(0xE001E000U)
 

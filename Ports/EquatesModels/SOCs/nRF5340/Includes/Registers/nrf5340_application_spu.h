@@ -446,18 +446,21 @@ typedef struct {
 // EVENTS_RAMACCERR Configuration
 
 #define SPU_EVENTS_RAMACCERR_EVENTS_RAMACCERR                           (0x1U<<0U)
+
 #define SPU_EVENTS_RAMACCERR_EVENTS_RAMACCERR_NOTGENERATED              (0x0U<<0U)
 #define SPU_EVENTS_RAMACCERR_EVENTS_RAMACCERR_GENERATED                 (0x1U<<0U)
 
 // EVENTS_FLASHACCERR Configuration
 
 #define SPU_EVENTS_FLASHACCERR_EVENTS_FLASHACCERR                       (0x1U<<0U)
+
 #define SPU_EVENTS_FLASHACCERR_EVENTS_FLASHACCERR_NOTGENERATED          (0x0U<<0U)
 #define SPU_EVENTS_FLASHACCERR_EVENTS_FLASHACCERR_GENERATED             (0x1U<<0U)
 
 // EVENTS_PERIPHACCERR Configuration
 
 #define SPU_EVENTS_PERIPHACCERR_EVENTS_PERIPHACCERR                     (0x1U<<0U)
+
 #define SPU_EVENTS_PERIPHACCERR_EVENTS_PERIPHACCERR_NOTGENERATED        (0x0U<<0U)
 #define SPU_EVENTS_PERIPHACCERR_EVENTS_PERIPHACCERR_GENERATED           (0x1U<<0U)
 
@@ -466,6 +469,7 @@ typedef struct {
 #define SPU_PUBLISH_RAMACCERR_EN                                        (0x1U<<31U)
 #define SPU_PUBLISH_RAMACCERR_CHIDX                                     (0xFFU<<0U)
 #define SPU_PUBLISH_RAMACCERR_CHIDX_0                                   (0x1U<<0U)
+
 #define SPU_PUBLISH_RAMACCERR_EN_DISABLED                               (0x0U<<31U)
 #define SPU_PUBLISH_RAMACCERR_EN_ENABLED                                (0x1U<<31U)
 
@@ -474,6 +478,7 @@ typedef struct {
 #define SPU_PUBLISH_FLASHACCERR_EN                                      (0x1U<<31U)
 #define SPU_PUBLISH_FLASHACCERR_CHIDX                                   (0xFFU<<0U)
 #define SPU_PUBLISH_FLASHACCERR_CHIDX_0                                 (0x1U<<0U)
+
 #define SPU_PUBLISH_FLASHACCERR_EN_DISABLED                             (0x0U<<31U)
 #define SPU_PUBLISH_FLASHACCERR_EN_ENABLED                              (0x1U<<31U)
 
@@ -482,6 +487,7 @@ typedef struct {
 #define SPU_PUBLISH_PERIPHACCERR_EN                                     (0x1U<<31U)
 #define SPU_PUBLISH_PERIPHACCERR_CHIDX                                  (0xFFU<<0U)
 #define SPU_PUBLISH_PERIPHACCERR_CHIDX_0                                (0x1U<<0U)
+
 #define SPU_PUBLISH_PERIPHACCERR_EN_DISABLED                            (0x0U<<31U)
 #define SPU_PUBLISH_PERIPHACCERR_EN_ENABLED                             (0x1U<<31U)
 
@@ -490,6 +496,7 @@ typedef struct {
 #define SPU_INTEN_PERIPHACCERR                                          (0x1U<<2U)
 #define SPU_INTEN_FLASHACCERR                                           (0x1U<<1U)
 #define SPU_INTEN_RAMACCERR                                             (0x1U<<0U)
+
 #define SPU_INTEN_PERIPHACCERR_DISABLED                                 (0x0U<<2U)
 #define SPU_INTEN_PERIPHACCERR_ENABLED                                  (0x1U<<2U)
 #define SPU_INTEN_FLASHACCERR_DISABLED                                  (0x0U<<1U)
@@ -502,6 +509,7 @@ typedef struct {
 #define SPU_INTENSET_PERIPHACCERR                                       (0x1U<<2U)
 #define SPU_INTENSET_FLASHACCERR                                        (0x1U<<1U)
 #define SPU_INTENSET_RAMACCERR                                          (0x1U<<0U)
+
 #define SPU_INTENSET_PERIPHACCERR_DISABLED                              (0x0U<<2U)
 #define SPU_INTENSET_PERIPHACCERR_ENABLED                               (0x1U<<2U)
 #define SPU_INTENSET_PERIPHACCERR_SET                                   (0x1U<<2U)
@@ -517,6 +525,7 @@ typedef struct {
 #define SPU_INTENCLR_PERIPHACCERR                                       (0x1U<<2U)
 #define SPU_INTENCLR_FLASHACCERR                                        (0x1U<<1U)
 #define SPU_INTENCLR_RAMACCERR                                          (0x1U<<0U)
+
 #define SPU_INTENCLR_PERIPHACCERR_DISABLED                              (0x0U<<2U)
 #define SPU_INTENCLR_PERIPHACCERR_ENABLED                               (0x1U<<2U)
 #define SPU_INTENCLR_PERIPHACCERR_CLEAR                                 (0x1U<<2U)
@@ -530,6 +539,7 @@ typedef struct {
 // CAP Configuration
 
 #define SPU_CAP_TZM                                                     (0x1U<<0U)
+
 #define SPU_CAP_TZM_NOTAVAILABLE                                        (0x0U<<0U)
 #define SPU_CAP_TZM_ENABLED                                             (0x1U<<0U)
 
@@ -540,6 +550,7 @@ typedef struct {
 #define SPU_CPULOCK_LOCKSMPU                                            (0x1U<<2U)
 #define SPU_CPULOCK_LOCKNSVTOR                                          (0x1U<<1U)
 #define SPU_CPULOCK_LOCKSVTAIRCR                                        (0x1U<<0U)
+
 #define SPU_CPULOCK_LOCKSAU_LOCKED                                      (0x1U<<4U)
 #define SPU_CPULOCK_LOCKSAU_UNLOCKED                                    (0x0U<<4U)
 #define SPU_CPULOCK_LOCKNSMPU_LOCKED                                    (0x1U<<3U)
@@ -557,6 +568,7 @@ typedef struct {
 #define SPU_EXTDOMAIN_PERM_SECATTR                                      (0x1U<<4U)
 #define SPU_EXTDOMAIN_PERM_SECUREMAPPING                                (0x3U<<0U)
 #define SPU_EXTDOMAIN_PERM_SECUREMAPPING_0                              (0x1U<<0U)
+
 #define SPU_EXTDOMAIN_PERM_LOCK_UNLOCKED                                (0x0U<<8U)
 #define SPU_EXTDOMAIN_PERM_LOCK_LOCKED                                  (0x1U<<8U)
 #define SPU_EXTDOMAIN_PERM_SECATTR_NONSECURE                            (0x0U<<4U)
@@ -599,6 +611,7 @@ typedef struct {
 #define SPU_DPPI_PERM_CHANNEL2                                          (0x1U<<2U)
 #define SPU_DPPI_PERM_CHANNEL1                                          (0x1U<<1U)
 #define SPU_DPPI_PERM_CHANNEL0                                          (0x1U<<0U)
+
 #define SPU_DPPI_PERM_CHANNEL31_SECURE                                  (0x1U<<31U)
 #define SPU_DPPI_PERM_CHANNEL31_NONSECURE                               (0x0U<<31U)
 #define SPU_DPPI_PERM_CHANNEL30_SECURE                                  (0x1U<<30U)
@@ -667,6 +680,7 @@ typedef struct {
 // LOCK Configuration
 
 #define SPU_DPPI_LOCK_LOCK                                              (0x1U<<0U)
+
 #define SPU_DPPI_LOCK_LOCK_LOCKED                                       (0x1U<<0U)
 #define SPU_DPPI_LOCK_LOCK_UNLOCKED                                     (0x0U<<0U)
 
@@ -704,6 +718,7 @@ typedef struct {
 #define SPU_GPIOPORT_PERM_PIN2                                          (0x1U<<2U)
 #define SPU_GPIOPORT_PERM_PIN1                                          (0x1U<<1U)
 #define SPU_GPIOPORT_PERM_PIN0                                          (0x1U<<0U)
+
 #define SPU_GPIOPORT_PERM_PIN31_SECURE                                  (0x1U<<31U)
 #define SPU_GPIOPORT_PERM_PIN31_NONSECURE                               (0x0U<<31U)
 #define SPU_GPIOPORT_PERM_PIN30_SECURE                                  (0x1U<<30U)
@@ -772,6 +787,7 @@ typedef struct {
 // LOCK Configuration
 
 #define SPU_GPIOPORT_LOCK_LOCK                                          (0x1U<<0U)
+
 #define SPU_GPIOPORT_LOCK_LOCK_LOCKED                                   (0x1U<<0U)
 #define SPU_GPIOPORT_LOCK_LOCK_UNLOCKED                                 (0x0U<<0U)
 
@@ -780,6 +796,7 @@ typedef struct {
 #define SPU_FLASHNSC_REGION_LOCK                                        (0x1U<<8U)
 #define SPU_FLASHNSC_REGION_REGION                                      (0x3FU<<0U)
 #define SPU_FLASHNSC_REGION_REGION_0                                    (0x1U<<0U)
+
 #define SPU_FLASHNSC_REGION_LOCK_UNLOCKED                               (0x0U<<8U)
 #define SPU_FLASHNSC_REGION_LOCK_LOCKED                                 (0x1U<<8U)
 
@@ -788,6 +805,7 @@ typedef struct {
 #define SPU_FLASHNSC_SIZE_LOCK                                          (0x1U<<8U)
 #define SPU_FLASHNSC_SIZE_SIZE                                          (0xFU<<0U)
 #define SPU_FLASHNSC_SIZE_SIZE_0                                        (0x1U<<0U)
+
 #define SPU_FLASHNSC_SIZE_LOCK_UNLOCKED                                 (0x0U<<8U)
 #define SPU_FLASHNSC_SIZE_LOCK_LOCKED                                   (0x1U<<8U)
 #define SPU_FLASHNSC_SIZE_SIZE_DISABLED                                 (0x0U<<0U)
@@ -805,6 +823,7 @@ typedef struct {
 #define SPU_RAMNSC_REGION_LOCK                                          (0x1U<<8U)
 #define SPU_RAMNSC_REGION_REGION                                        (0x3FU<<0U)
 #define SPU_RAMNSC_REGION_REGION_0                                      (0x1U<<0U)
+
 #define SPU_RAMNSC_REGION_LOCK_UNLOCKED                                 (0x0U<<8U)
 #define SPU_RAMNSC_REGION_LOCK_LOCKED                                   (0x1U<<8U)
 
@@ -813,6 +832,7 @@ typedef struct {
 #define SPU_RAMNSC_SIZE_LOCK                                            (0x1U<<8U)
 #define SPU_RAMNSC_SIZE_SIZE                                            (0xFU<<0U)
 #define SPU_RAMNSC_SIZE_SIZE_0                                          (0x1U<<0U)
+
 #define SPU_RAMNSC_SIZE_LOCK_UNLOCKED                                   (0x0U<<8U)
 #define SPU_RAMNSC_SIZE_LOCK_LOCKED                                     (0x1U<<8U)
 #define SPU_RAMNSC_SIZE_SIZE_DISABLED                                   (0x0U<<0U)
@@ -832,6 +852,7 @@ typedef struct {
 #define SPU_FLASHREGION_PERM_READ                                       (0x1U<<2U)
 #define SPU_FLASHREGION_PERM_WRITE                                      (0x1U<<1U)
 #define SPU_FLASHREGION_PERM_EXECUTE                                    (0x1U<<0U)
+
 #define SPU_FLASHREGION_PERM_LOCK_UNLOCKED                              (0x0U<<8U)
 #define SPU_FLASHREGION_PERM_LOCK_LOCKED                                (0x1U<<8U)
 #define SPU_FLASHREGION_PERM_SECATTR_NON_SECURE                         (0x0U<<4U)
@@ -850,6 +871,7 @@ typedef struct {
 #define SPU_RAMREGION_PERM_READ                                         (0x1U<<2U)
 #define SPU_RAMREGION_PERM_WRITE                                        (0x1U<<1U)
 #define SPU_RAMREGION_PERM_EXECUTE                                      (0x1U<<0U)
+
 #define SPU_RAMREGION_PERM_LOCK_UNLOCKED                                (0x0U<<8U)
 #define SPU_RAMREGION_PERM_LOCK_LOCKED                                  (0x1U<<8U)
 #define SPU_RAMREGION_PERM_SECATTR_NON_SECURE                           (0x0U<<4U)
@@ -871,6 +893,7 @@ typedef struct {
 #define SPU_PERIPHID_PERM_DMA_0                                         (0x1U<<2U)
 #define SPU_PERIPHID_PERM_SECUREMAPPING                                 (0x3U<<0U)
 #define SPU_PERIPHID_PERM_SECUREMAPPING_0                               (0x1U<<0U)
+
 #define SPU_PERIPHID_PERM_PRESENT_NOTPRESENT                            (0x0U<<31U)
 #define SPU_PERIPHID_PERM_PRESENT_ISPRESENT                             (0x1U<<31U)
 #define SPU_PERIPHID_PERM_LOCK_UNLOCKED                                 (0x0U<<8U)

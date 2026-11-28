@@ -154,8 +154,8 @@ static  int32_t model_uart_configure_C1(const urtxCnf_t *configure) {
         default:                       { BAUDRATE(UART1, UART_FREQUENCY_C1, KSERIAL_DEFAULT_BAUDRATE); break; }
     }
 
-    vWithSemaphore_RX_C1 = (configure->oKernSync & ((uint32_t)1U<<(uint32_t)BSERIAL_SEMAPHORE_RX)) != 0U;
-    vWithSemaphore_TX_C1 = (configure->oKernSync & ((uint32_t)1U<<(uint32_t)BSERIAL_SEMAPHORE_TX)) != 0U;
+    vWithSemaphore_RX_C1 = (configure->oKernSync & (1U<<BSERIAL_SEMAPHORE_RX)) != 0U;
+    vWithSemaphore_TX_C1 = (configure->oKernSync & (1U<<BSERIAL_SEMAPHORE_TX)) != 0U;
     UART_C1->UARTCR |= UART_UARTCR_UARTEN;
     RETURN_INT_RESTORE(KERR_SERIAL_NOERR);
 }

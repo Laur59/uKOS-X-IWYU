@@ -95,46 +95,55 @@ typedef struct {
 // TASKS_HFCLKSTART Configuration
 
 #define CLOCK_TASKS_HFCLKSTART_TASKS_HFCLKSTART                                 (0x1U<<0U)
+
 #define CLOCK_TASKS_HFCLKSTART_TASKS_HFCLKSTART_TRIGGER                         (0x1U<<0U)
 
 // TASKS_HFCLKSTOP Configuration
 
 #define CLOCK_TASKS_HFCLKSTOP_TASKS_HFCLKSTOP                                   (0x1U<<0U)
+
 #define CLOCK_TASKS_HFCLKSTOP_TASKS_HFCLKSTOP_TRIGGER                           (0x1U<<0U)
 
 // TASKS_LFCLKSTART Configuration
 
 #define CLOCK_TASKS_LFCLKSTART_TASKS_LFCLKSTART                                 (0x1U<<0U)
+
 #define CLOCK_TASKS_LFCLKSTART_TASKS_LFCLKSTART_TRIGGER                         (0x1U<<0U)
 
 // TASKS_LFCLKSTOP Configuration
 
 #define CLOCK_TASKS_LFCLKSTOP_TASKS_LFCLKSTOP                                   (0x1U<<0U)
+
 #define CLOCK_TASKS_LFCLKSTOP_TASKS_LFCLKSTOP_TRIGGER                           (0x1U<<0U)
 
 // TASKS_CAL Configuration
 
 #define CLOCK_TASKS_CAL_TASKS_CAL                                               (0x1U<<0U)
+
 #define CLOCK_TASKS_CAL_TASKS_CAL_TRIGGER                                       (0x1U<<0U)
 
 // TASKS_HFCLKAUDIOSTART Configuration
 
 #define CLOCK_TASKS_HFCLKAUDIOSTART_TASKS_HFCLKAUDIOSTART                       (0x1U<<0U)
+
 #define CLOCK_TASKS_HFCLKAUDIOSTART_TASKS_HFCLKAUDIOSTART_TRIGGER               (0x1U<<0U)
 
 // TASKS_HFCLKAUDIOSTOP Configuration
 
 #define CLOCK_TASKS_HFCLKAUDIOSTOP_TASKS_HFCLKAUDIOSTOP                         (0x1U<<0U)
+
 #define CLOCK_TASKS_HFCLKAUDIOSTOP_TASKS_HFCLKAUDIOSTOP_TRIGGER                 (0x1U<<0U)
 
 // TASKS_HFCLK192MSTART Configuration
 
 #define CLOCK_TASKS_HFCLK192MSTART_TASKS_HFCLK192MSTART                         (0x1U<<0U)
+
 #define CLOCK_TASKS_HFCLK192MSTART_TASKS_HFCLK192MSTART_TRIGGER                 (0x1U<<0U)
 
 // TASKS_HFCLK192MSTOP Configuration
 
 #define CLOCK_TASKS_HFCLK192MSTOP_TASKS_HFCLK192MSTOP                           (0x1U<<0U)
+
 #define CLOCK_TASKS_HFCLK192MSTOP_TASKS_HFCLK192MSTOP_TRIGGER                   (0x1U<<0U)
 
 // SUBSCRIBE_HFCLKSTART Configuration
@@ -142,6 +151,7 @@ typedef struct {
 #define CLOCK_SUBSCRIBE_HFCLKSTART_EN                                           (0x1U<<31U)
 #define CLOCK_SUBSCRIBE_HFCLKSTART_CHIDX                                        (0xFFU<<0U)
 #define CLOCK_SUBSCRIBE_HFCLKSTART_CHIDX_0                                      (0x1U<<0U)
+
 #define CLOCK_SUBSCRIBE_HFCLKSTART_EN_DISABLED                                  (0x0U<<31U)
 #define CLOCK_SUBSCRIBE_HFCLKSTART_EN_ENABLED                                   (0x1U<<31U)
 
@@ -150,6 +160,7 @@ typedef struct {
 #define CLOCK_SUBSCRIBE_HFCLKSTOP_EN                                            (0x1U<<31U)
 #define CLOCK_SUBSCRIBE_HFCLKSTOP_CHIDX                                         (0xFFU<<0U)
 #define CLOCK_SUBSCRIBE_HFCLKSTOP_CHIDX_0                                       (0x1U<<0U)
+
 #define CLOCK_SUBSCRIBE_HFCLKSTOP_EN_DISABLED                                   (0x0U<<31U)
 #define CLOCK_SUBSCRIBE_HFCLKSTOP_EN_ENABLED                                    (0x1U<<31U)
 
@@ -158,6 +169,7 @@ typedef struct {
 #define CLOCK_SUBSCRIBE_LFCLKSTART_EN                                           (0x1U<<31U)
 #define CLOCK_SUBSCRIBE_LFCLKSTART_CHIDX                                        (0xFFU<<0U)
 #define CLOCK_SUBSCRIBE_LFCLKSTART_CHIDX_0                                      (0x1U<<0U)
+
 #define CLOCK_SUBSCRIBE_LFCLKSTART_EN_DISABLED                                  (0x0U<<31U)
 #define CLOCK_SUBSCRIBE_LFCLKSTART_EN_ENABLED                                   (0x1U<<31U)
 
@@ -166,6 +178,7 @@ typedef struct {
 #define CLOCK_SUBSCRIBE_LFCLKSTOP_EN                                            (0x1U<<31U)
 #define CLOCK_SUBSCRIBE_LFCLKSTOP_CHIDX                                         (0xFFU<<0U)
 #define CLOCK_SUBSCRIBE_LFCLKSTOP_CHIDX_0                                       (0x1U<<0U)
+
 #define CLOCK_SUBSCRIBE_LFCLKSTOP_EN_DISABLED                                   (0x0U<<31U)
 #define CLOCK_SUBSCRIBE_LFCLKSTOP_EN_ENABLED                                    (0x1U<<31U)
 
@@ -174,6 +187,7 @@ typedef struct {
 #define CLOCK_SUBSCRIBE_CAL_EN                                                  (0x1U<<31U)
 #define CLOCK_SUBSCRIBE_CAL_CHIDX                                               (0xFFU<<0U)
 #define CLOCK_SUBSCRIBE_CAL_CHIDX_0                                             (0x1U<<0U)
+
 #define CLOCK_SUBSCRIBE_CAL_EN_DISABLED                                         (0x0U<<31U)
 #define CLOCK_SUBSCRIBE_CAL_EN_ENABLED                                          (0x1U<<31U)
 
@@ -182,6 +196,7 @@ typedef struct {
 #define CLOCK_SUBSCRIBE_HFCLKAUDIOSTART_EN                                      (0x1U<<31U)
 #define CLOCK_SUBSCRIBE_HFCLKAUDIOSTART_CHIDX                                   (0xFFU<<0U)
 #define CLOCK_SUBSCRIBE_HFCLKAUDIOSTART_CHIDX_0                                 (0x1U<<0U)
+
 #define CLOCK_SUBSCRIBE_HFCLKAUDIOSTART_EN_DISABLED                             (0x0U<<31U)
 #define CLOCK_SUBSCRIBE_HFCLKAUDIOSTART_EN_ENABLED                              (0x1U<<31U)
 
@@ -190,6 +205,7 @@ typedef struct {
 #define CLOCK_SUBSCRIBE_HFCLKAUDIOSTOP_EN                                       (0x1U<<31U)
 #define CLOCK_SUBSCRIBE_HFCLKAUDIOSTOP_CHIDX                                    (0xFFU<<0U)
 #define CLOCK_SUBSCRIBE_HFCLKAUDIOSTOP_CHIDX_0                                  (0x1U<<0U)
+
 #define CLOCK_SUBSCRIBE_HFCLKAUDIOSTOP_EN_DISABLED                              (0x0U<<31U)
 #define CLOCK_SUBSCRIBE_HFCLKAUDIOSTOP_EN_ENABLED                               (0x1U<<31U)
 
@@ -198,6 +214,7 @@ typedef struct {
 #define CLOCK_SUBSCRIBE_HFCLK192MSTART_EN                                       (0x1U<<31U)
 #define CLOCK_SUBSCRIBE_HFCLK192MSTART_CHIDX                                    (0xFFU<<0U)
 #define CLOCK_SUBSCRIBE_HFCLK192MSTART_CHIDX_0                                  (0x1U<<0U)
+
 #define CLOCK_SUBSCRIBE_HFCLK192MSTART_EN_DISABLED                              (0x0U<<31U)
 #define CLOCK_SUBSCRIBE_HFCLK192MSTART_EN_ENABLED                               (0x1U<<31U)
 
@@ -206,36 +223,42 @@ typedef struct {
 #define CLOCK_SUBSCRIBE_HFCLK192MSTOP_EN                                        (0x1U<<31U)
 #define CLOCK_SUBSCRIBE_HFCLK192MSTOP_CHIDX                                     (0xFFU<<0U)
 #define CLOCK_SUBSCRIBE_HFCLK192MSTOP_CHIDX_0                                   (0x1U<<0U)
+
 #define CLOCK_SUBSCRIBE_HFCLK192MSTOP_EN_DISABLED                               (0x0U<<31U)
 #define CLOCK_SUBSCRIBE_HFCLK192MSTOP_EN_ENABLED                                (0x1U<<31U)
 
 // EVENTS_HFCLKSTARTED Configuration
 
 #define CLOCK_EVENTS_HFCLKSTARTED_EVENTS_HFCLKSTARTED                           (0x1U<<0U)
+
 #define CLOCK_EVENTS_HFCLKSTARTED_EVENTS_HFCLKSTARTED_NOTGENERATED              (0x0U<<0U)
 #define CLOCK_EVENTS_HFCLKSTARTED_EVENTS_HFCLKSTARTED_GENERATED                 (0x1U<<0U)
 
 // EVENTS_LFCLKSTARTED Configuration
 
 #define CLOCK_EVENTS_LFCLKSTARTED_EVENTS_LFCLKSTARTED                           (0x1U<<0U)
+
 #define CLOCK_EVENTS_LFCLKSTARTED_EVENTS_LFCLKSTARTED_NOTGENERATED              (0x0U<<0U)
 #define CLOCK_EVENTS_LFCLKSTARTED_EVENTS_LFCLKSTARTED_GENERATED                 (0x1U<<0U)
 
 // EVENTS_DONE Configuration
 
 #define CLOCK_EVENTS_DONE_EVENTS_DONE                                           (0x1U<<0U)
+
 #define CLOCK_EVENTS_DONE_EVENTS_DONE_NOTGENERATED                              (0x0U<<0U)
 #define CLOCK_EVENTS_DONE_EVENTS_DONE_GENERATED                                 (0x1U<<0U)
 
 // EVENTS_HFCLKAUDIOSTARTED Configuration
 
 #define CLOCK_EVENTS_HFCLKAUDIOSTARTED_EVENTS_HFCLKAUDIOSTARTED                 (0x1U<<0U)
+
 #define CLOCK_EVENTS_HFCLKAUDIOSTARTED_EVENTS_HFCLKAUDIOSTARTED_NOTGENERATED    (0x0U<<0U)
 #define CLOCK_EVENTS_HFCLKAUDIOSTARTED_EVENTS_HFCLKAUDIOSTARTED_GENERATED       (0x1U<<0U)
 
 // EVENTS_HFCLK192MSTARTED Configuration
 
 #define CLOCK_EVENTS_HFCLK192MSTARTED_EVENTS_HFCLK192MSTARTED                   (0x1U<<0U)
+
 #define CLOCK_EVENTS_HFCLK192MSTARTED_EVENTS_HFCLK192MSTARTED_NOTGENERATED      (0x0U<<0U)
 #define CLOCK_EVENTS_HFCLK192MSTARTED_EVENTS_HFCLK192MSTARTED_GENERATED         (0x1U<<0U)
 
@@ -244,6 +267,7 @@ typedef struct {
 #define CLOCK_PUBLISH_HFCLKSTARTED_EN                                           (0x1U<<31U)
 #define CLOCK_PUBLISH_HFCLKSTARTED_CHIDX                                        (0xFFU<<0U)
 #define CLOCK_PUBLISH_HFCLKSTARTED_CHIDX_0                                      (0x1U<<0U)
+
 #define CLOCK_PUBLISH_HFCLKSTARTED_EN_DISABLED                                  (0x0U<<31U)
 #define CLOCK_PUBLISH_HFCLKSTARTED_EN_ENABLED                                   (0x1U<<31U)
 
@@ -252,6 +276,7 @@ typedef struct {
 #define CLOCK_PUBLISH_LFCLKSTARTED_EN                                           (0x1U<<31U)
 #define CLOCK_PUBLISH_LFCLKSTARTED_CHIDX                                        (0xFFU<<0U)
 #define CLOCK_PUBLISH_LFCLKSTARTED_CHIDX_0                                      (0x1U<<0U)
+
 #define CLOCK_PUBLISH_LFCLKSTARTED_EN_DISABLED                                  (0x0U<<31U)
 #define CLOCK_PUBLISH_LFCLKSTARTED_EN_ENABLED                                   (0x1U<<31U)
 
@@ -260,6 +285,7 @@ typedef struct {
 #define CLOCK_PUBLISH_DONE_EN                                                   (0x1U<<31U)
 #define CLOCK_PUBLISH_DONE_CHIDX                                                (0xFFU<<0U)
 #define CLOCK_PUBLISH_DONE_CHIDX_0                                              (0x1U<<0U)
+
 #define CLOCK_PUBLISH_DONE_EN_DISABLED                                          (0x0U<<31U)
 #define CLOCK_PUBLISH_DONE_EN_ENABLED                                           (0x1U<<31U)
 
@@ -268,6 +294,7 @@ typedef struct {
 #define CLOCK_PUBLISH_HFCLKAUDIOSTARTED_EN                                      (0x1U<<31U)
 #define CLOCK_PUBLISH_HFCLKAUDIOSTARTED_CHIDX                                   (0xFFU<<0U)
 #define CLOCK_PUBLISH_HFCLKAUDIOSTARTED_CHIDX_0                                 (0x1U<<0U)
+
 #define CLOCK_PUBLISH_HFCLKAUDIOSTARTED_EN_DISABLED                             (0x0U<<31U)
 #define CLOCK_PUBLISH_HFCLKAUDIOSTARTED_EN_ENABLED                              (0x1U<<31U)
 
@@ -276,6 +303,7 @@ typedef struct {
 #define CLOCK_PUBLISH_HFCLK192MSTARTED_EN                                       (0x1U<<31U)
 #define CLOCK_PUBLISH_HFCLK192MSTARTED_CHIDX                                    (0xFFU<<0U)
 #define CLOCK_PUBLISH_HFCLK192MSTARTED_CHIDX_0                                  (0x1U<<0U)
+
 #define CLOCK_PUBLISH_HFCLK192MSTARTED_EN_DISABLED                              (0x0U<<31U)
 #define CLOCK_PUBLISH_HFCLK192MSTARTED_EN_ENABLED                               (0x1U<<31U)
 
@@ -286,6 +314,7 @@ typedef struct {
 #define CLOCK_INTEN_DONE                                                        (0x1U<<7U)
 #define CLOCK_INTEN_LFCLKSTARTED                                                (0x1U<<1U)
 #define CLOCK_INTEN_HFCLKSTARTED                                                (0x1U<<0U)
+
 #define CLOCK_INTEN_HFCLK192MSTARTED_DISABLED                                   (0x0U<<9U)
 #define CLOCK_INTEN_HFCLK192MSTARTED_ENABLED                                    (0x1U<<9U)
 #define CLOCK_INTEN_HFCLKAUDIOSTARTED_DISABLED                                  (0x0U<<8U)
@@ -304,6 +333,7 @@ typedef struct {
 #define CLOCK_INTENSET_DONE                                                     (0x1U<<7U)
 #define CLOCK_INTENSET_LFCLKSTARTED                                             (0x1U<<1U)
 #define CLOCK_INTENSET_HFCLKSTARTED                                             (0x1U<<0U)
+
 #define CLOCK_INTENSET_HFCLK192MSTARTED_DISABLED                                (0x0U<<9U)
 #define CLOCK_INTENSET_HFCLK192MSTARTED_ENABLED                                 (0x1U<<9U)
 #define CLOCK_INTENSET_HFCLK192MSTARTED_SET                                     (0x1U<<9U)
@@ -327,6 +357,7 @@ typedef struct {
 #define CLOCK_INTENCLR_DONE                                                     (0x1U<<7U)
 #define CLOCK_INTENCLR_LFCLKSTARTED                                             (0x1U<<1U)
 #define CLOCK_INTENCLR_HFCLKSTARTED                                             (0x1U<<0U)
+
 #define CLOCK_INTENCLR_HFCLK192MSTARTED_DISABLED                                (0x0U<<9U)
 #define CLOCK_INTENCLR_HFCLK192MSTARTED_ENABLED                                 (0x1U<<9U)
 #define CLOCK_INTENCLR_HFCLK192MSTARTED_CLEAR                                   (0x1U<<9U)
@@ -350,6 +381,7 @@ typedef struct {
 #define CLOCK_INTPEND_DONE                                                      (0x1U<<7U)
 #define CLOCK_INTPEND_LFCLKSTARTED                                              (0x1U<<1U)
 #define CLOCK_INTPEND_HFCLKSTARTED                                              (0x1U<<0U)
+
 #define CLOCK_INTPEND_HFCLK192MSTARTED_NOTPENDING                               (0x0U<<9U)
 #define CLOCK_INTPEND_HFCLK192MSTARTED_PENDING                                  (0x1U<<9U)
 #define CLOCK_INTPEND_HFCLKAUDIOSTARTED_NOTPENDING                              (0x0U<<8U)
@@ -364,6 +396,7 @@ typedef struct {
 // HFCLKRUN Configuration
 
 #define CLOCK_HFCLKRUN_STATUS                                                   (0x1U<<0U)
+
 #define CLOCK_HFCLKRUN_STATUS_NOTTRIGGERED                                      (0x0U<<0U)
 #define CLOCK_HFCLKRUN_STATUS_TRIGGERED                                         (0x1U<<0U)
 
@@ -372,6 +405,7 @@ typedef struct {
 #define CLOCK_HFCLKSTAT_STATE                                                   (0x1U<<16U)
 #define CLOCK_HFCLKSTAT_ALWAYSRUNNING                                           (0x1U<<4U)
 #define CLOCK_HFCLKSTAT_SRC                                                     (0x1U<<0U)
+
 #define CLOCK_HFCLKSTAT_STATE_NOTRUNNING                                        (0x0U<<16U)
 #define CLOCK_HFCLKSTAT_STATE_RUNNING                                           (0x1U<<16U)
 #define CLOCK_HFCLKSTAT_ALWAYSRUNNING_NOTRUNNING                                (0x0U<<4U)
@@ -382,6 +416,7 @@ typedef struct {
 // LFCLKRUN Configuration
 
 #define CLOCK_LFCLKRUN_STATUS                                                   (0x1U<<0U)
+
 #define CLOCK_LFCLKRUN_STATUS_NOTTRIGGERED                                      (0x0U<<0U)
 #define CLOCK_LFCLKRUN_STATUS_TRIGGERED                                         (0x1U<<0U)
 
@@ -391,6 +426,7 @@ typedef struct {
 #define CLOCK_LFCLKSTAT_ALWAYSRUNNING                                           (0x1U<<4U)
 #define CLOCK_LFCLKSTAT_SRC                                                     (0x3U<<0U)
 #define CLOCK_LFCLKSTAT_SRC_0                                                   (0x1U<<0U)
+
 #define CLOCK_LFCLKSTAT_STATE_NOTRUNNING                                        (0x0U<<16U)
 #define CLOCK_LFCLKSTAT_STATE_RUNNING                                           (0x1U<<16U)
 #define CLOCK_LFCLKSTAT_ALWAYSRUNNING_NOTRUNNING                                (0x0U<<4U)
@@ -403,6 +439,7 @@ typedef struct {
 
 #define CLOCK_LFCLKSRCCOPY_SRC                                                  (0x3U<<0U)
 #define CLOCK_LFCLKSRCCOPY_SRC_0                                                (0x1U<<0U)
+
 #define CLOCK_LFCLKSRCCOPY_SRC_LFRC                                             (0x1U<<0U)
 #define CLOCK_LFCLKSRCCOPY_SRC_LFXO                                             (0x2U<<0U)
 #define CLOCK_LFCLKSRCCOPY_SRC_LFSYNT                                           (0x3U<<0U)
@@ -410,6 +447,7 @@ typedef struct {
 // HFCLKAUDIORUN Configuration
 
 #define CLOCK_HFCLKAUDIORUN_STATUS                                              (0x1U<<0U)
+
 #define CLOCK_HFCLKAUDIORUN_STATUS_NOTTRIGGERED                                 (0x0U<<0U)
 #define CLOCK_HFCLKAUDIORUN_STATUS_TRIGGERED                                    (0x1U<<0U)
 
@@ -417,6 +455,7 @@ typedef struct {
 
 #define CLOCK_HFCLKAUDIOSTAT_STATE                                              (0x1U<<16U)
 #define CLOCK_HFCLKAUDIOSTAT_ALWAYSRUNNING                                      (0x1U<<4U)
+
 #define CLOCK_HFCLKAUDIOSTAT_STATE_NOTRUNNING                                   (0x0U<<16U)
 #define CLOCK_HFCLKAUDIOSTAT_STATE_RUNNING                                      (0x1U<<16U)
 #define CLOCK_HFCLKAUDIOSTAT_ALWAYSRUNNING_NOTRUNNING                           (0x0U<<4U)
@@ -425,6 +464,7 @@ typedef struct {
 // HFCLK192MRUN Configuration
 
 #define CLOCK_HFCLK192MRUN_STATUS                                               (0x1U<<0U)
+
 #define CLOCK_HFCLK192MRUN_STATUS_NOTTRIGGERED                                  (0x0U<<0U)
 #define CLOCK_HFCLK192MRUN_STATUS_TRIGGERED                                     (0x1U<<0U)
 
@@ -433,6 +473,7 @@ typedef struct {
 #define CLOCK_HFCLK192MSTAT_STATE                                               (0x1U<<16U)
 #define CLOCK_HFCLK192MSTAT_ALWAYSRUNNING                                       (0x1U<<4U)
 #define CLOCK_HFCLK192MSTAT_SRC                                                 (0x1U<<0U)
+
 #define CLOCK_HFCLK192MSTAT_STATE_NOTRUNNING                                    (0x0U<<16U)
 #define CLOCK_HFCLK192MSTAT_STATE_RUNNING                                       (0x1U<<16U)
 #define CLOCK_HFCLK192MSTAT_ALWAYSRUNNING_NOTRUNNING                            (0x0U<<4U)
@@ -443,6 +484,7 @@ typedef struct {
 // HFCLKSRC Configuration
 
 #define CLOCK_HFCLKSRC_SRC                                                      (0x1U<<0U)
+
 #define CLOCK_HFCLKSRC_SRC_HFINT                                                (0x0U<<0U)
 #define CLOCK_HFCLKSRC_SRC_HFXO                                                 (0x1U<<0U)
 
@@ -450,6 +492,7 @@ typedef struct {
 
 #define CLOCK_LFCLKSRC_SRC                                                      (0x3U<<0U)
 #define CLOCK_LFCLKSRC_SRC_0                                                    (0x1U<<0U)
+
 #define CLOCK_LFCLKSRC_SRC_LFRC                                                 (0x1U<<0U)
 #define CLOCK_LFCLKSRC_SRC_LFXO                                                 (0x2U<<0U)
 #define CLOCK_LFCLKSRC_SRC_LFSYNT                                               (0x3U<<0U)
@@ -458,6 +501,7 @@ typedef struct {
 
 #define CLOCK_HFCLKCTRL_HCLK                                                    (0x3U<<0U)
 #define CLOCK_HFCLKCTRL_HCLK_0                                                  (0x1U<<0U)
+
 #define CLOCK_HFCLKCTRL_HCLK_DIV1                                               (0x0U<<0U)
 #define CLOCK_HFCLKCTRL_HCLK_DIV2                                               (0x1U<<0U)
 
@@ -469,30 +513,35 @@ typedef struct {
 // HFCLKALWAYSRUN Configuration
 
 #define CLOCK_HFCLKALWAYSRUN_ALWAYSRUN                                          (0x1U<<0U)
+
 #define CLOCK_HFCLKALWAYSRUN_ALWAYSRUN_AUTOMATIC                                (0x0U<<0U)
 #define CLOCK_HFCLKALWAYSRUN_ALWAYSRUN_ALWAYSRUN                                (0x1U<<0U)
 
 // LFCLKALWAYSRUN Configuration
 
 #define CLOCK_LFCLKALWAYSRUN_ALWAYSRUN                                          (0x1U<<0U)
+
 #define CLOCK_LFCLKALWAYSRUN_ALWAYSRUN_AUTOMATIC                                (0x0U<<0U)
 #define CLOCK_LFCLKALWAYSRUN_ALWAYSRUN_ALWAYSRUN                                (0x1U<<0U)
 
 // HFCLKAUDIOALWAYSRUN Configuration
 
 #define CLOCK_HFCLKAUDIOALWAYSRUN_ALWAYSRUN                                     (0x1U<<0U)
+
 #define CLOCK_HFCLKAUDIOALWAYSRUN_ALWAYSRUN_AUTOMATIC                           (0x0U<<0U)
 #define CLOCK_HFCLKAUDIOALWAYSRUN_ALWAYSRUN_ALWAYSRUN                           (0x1U<<0U)
 
 // HFCLK192MSRC Configuration
 
 #define CLOCK_HFCLK192MSRC_SRC                                                  (0x1U<<0U)
+
 #define CLOCK_HFCLK192MSRC_SRC_HFINT                                            (0x0U<<0U)
 #define CLOCK_HFCLK192MSRC_SRC_HFXO                                             (0x1U<<0U)
 
 // HFCLK192MALWAYSRUN Configuration
 
 #define CLOCK_HFCLK192MALWAYSRUN_ALWAYSRUN                                      (0x1U<<0U)
+
 #define CLOCK_HFCLK192MALWAYSRUN_ALWAYSRUN_AUTOMATIC                            (0x0U<<0U)
 #define CLOCK_HFCLK192MALWAYSRUN_ALWAYSRUN_ALWAYSRUN                            (0x1U<<0U)
 
@@ -500,6 +549,7 @@ typedef struct {
 
 #define CLOCK_HFCLK192MCTRL_HCLK192M                                            (0x3U<<0U)
 #define CLOCK_HFCLK192MCTRL_HCLK192M_0                                          (0x1U<<0U)
+
 #define CLOCK_HFCLK192MCTRL_HCLK192M_DIV1                                       (0x0U<<0U)
 #define CLOCK_HFCLK192MCTRL_HCLK192M_DIV2                                       (0x1U<<0U)
 #define CLOCK_HFCLK192MCTRL_HCLK192M_DIV4                                       (0x2U<<0U)

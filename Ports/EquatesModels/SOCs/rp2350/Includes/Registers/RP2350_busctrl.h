@@ -30,6 +30,7 @@ typedef struct {
 #ifdef __cplusplus
 #define BUSCTRL_NS  reinterpret_cast<BUSCTRL_TypeDef *>(0x40068000U)
 #define BUSCTRL_S   reinterpret_cast<BUSCTRL_TypeDef *>(0x40068000U)
+
 #else
 #define BUSCTRL_NS  ((BUSCTRL_TypeDef *)0x40068000U)
 #define BUSCTRL_S   ((BUSCTRL_TypeDef *)0x40068000U)
@@ -59,6 +60,7 @@ typedef struct {
 
 #define BUSCTRL_PERFSEL0_PERFSEL0                               (0x7FU<<0U)
 #define BUSCTRL_PERFSEL0_PERFSEL0_0                             (0x1U<<0U)
+
 #define BUSCTRL_PERFSEL0_PERFSEL0_SIOB_PROC1_STALL_UPSTREAM     (0x0U<<0U)
 #define BUSCTRL_PERFSEL0_PERFSEL0_SIOB_PROC1_STALL_DOWNSTREAM   (0x1U<<0U)
 #define BUSCTRL_PERFSEL0_PERFSEL0_SIOB_PROC1_ACCESS_CONTESTED   (0x2U<<0U)
@@ -137,6 +139,7 @@ typedef struct {
 
 #define BUSCTRL_PERFSEL1_PERFSEL1                               (0x7FU<<0U)
 #define BUSCTRL_PERFSEL1_PERFSEL1_0                             (0x1U<<0U)
+
 #define BUSCTRL_PERFSEL1_PERFSEL1_SIOB_PROC1_STALL_UPSTREAM     (0x0U<<0U)
 #define BUSCTRL_PERFSEL1_PERFSEL1_SIOB_PROC1_STALL_DOWNSTREAM   (0x1U<<0U)
 #define BUSCTRL_PERFSEL1_PERFSEL1_SIOB_PROC1_ACCESS_CONTESTED   (0x2U<<0U)
@@ -215,6 +218,7 @@ typedef struct {
 
 #define BUSCTRL_PERFSEL2_PERFSEL2                               (0x7FU<<0U)
 #define BUSCTRL_PERFSEL2_PERFSEL2_0                             (0x1U<<0U)
+
 #define BUSCTRL_PERFSEL2_PERFSEL2_SIOB_PROC1_STALL_UPSTREAM     (0x0U<<0U)
 #define BUSCTRL_PERFSEL2_PERFSEL2_SIOB_PROC1_STALL_DOWNSTREAM   (0x1U<<0U)
 #define BUSCTRL_PERFSEL2_PERFSEL2_SIOB_PROC1_ACCESS_CONTESTED   (0x2U<<0U)
@@ -293,6 +297,7 @@ typedef struct {
 
 #define BUSCTRL_PERFSEL3_PERFSEL3                               (0x7FU<<0U)
 #define BUSCTRL_PERFSEL3_PERFSEL3_0                             (0x1U<<0U)
+
 #define BUSCTRL_PERFSEL3_PERFSEL3_SIOB_PROC1_STALL_UPSTREAM     (0x0U<<0U)
 #define BUSCTRL_PERFSEL3_PERFSEL3_SIOB_PROC1_STALL_DOWNSTREAM   (0x1U<<0U)
 #define BUSCTRL_PERFSEL3_PERFSEL3_SIOB_PROC1_ACCESS_CONTESTED   (0x2U<<0U)

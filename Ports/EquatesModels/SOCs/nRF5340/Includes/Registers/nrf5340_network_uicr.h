@@ -33,6 +33,7 @@ typedef struct {
 
 #define UICR_APPROTECT_PALL                     (0xFFFFFFFFU<<0U)
 #define UICR_APPROTECT_PALL_0                   (0x1U<<0U)
+
 #define UICR_APPROTECT_PALL_UNPROTECTED         (0x50FA50FAU<<0U)
 #define UICR_APPROTECT_PALL_PROTECTED           (0x0U<<0U)
 
@@ -40,6 +41,7 @@ typedef struct {
 
 #define UICR_ERASEPROTECT_PALL                  (0xFFFFFFFFU<<0U)
 #define UICR_ERASEPROTECT_PALL_0                (0x1U<<0U)
+
 #define UICR_ERASEPROTECT_PALL_UNPROTECTED      (0xFFFFFFFFU<<0U)
 #define UICR_ERASEPROTECT_PALL_PROTECTED        (0x0U<<0U)
 

@@ -465,7 +465,7 @@ if [[ "$warnings" -gt 0 ]] || [[ "${tidy_warnings:-0}" -gt 0 ]]; then
             open "${OUTPUT_DIR}"/index.html
             ;;
         "Linux")
-            printf "%bopen Static_Analysis/html/index.html in your browswer.%b\n" "${BOLD}" "${NC}"
+            printf "%bopen %s/index.html in your browser.%b\n" "${BOLD}" "${OUTPUT_DIR}" "${NC}"
             ;;
     esac
 else

@@ -20,6 +20,7 @@ typedef struct {
 #ifdef __cplusplus
 #define TBMAN_NS    reinterpret_cast<TBMAN_TypeDef *>(0x40160000U)
 #define TBMAN_S     reinterpret_cast<TBMAN_TypeDef *>(0x40160000U)
+
 #else
 #define TBMAN_NS    ((TBMAN_TypeDef *)0x40160000U)
 #define TBMAN_S     ((TBMAN_TypeDef *)0x40160000U)

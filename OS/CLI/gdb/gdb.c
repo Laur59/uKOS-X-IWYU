@@ -37,15 +37,24 @@ STRG_LOC_CONST(aStrHelp[])        = "gdb\n"
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 
 MODULE(
-    Gdb,                                        // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_GDB,                                   // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Gdb,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_GDB,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -70,14 +79,24 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
     (void)dprintf(KSYST, "Freeze the uKernel.\n");
 
     PROCESS_STACKMALLOC(
-        0,                                  // Index
-        specification,                      // Specifications (just use specification_x)
-        vStrText,                           // Info string (nullptr if anonymous)
-        KKERN_SZ_STACK_LL,                  // KKERN_SZ_STACK_xx Stack size (number of words (machine size). _XL Extra large, _LL Large, _MM Medium, _SS Small)
-        local_process,                      // Code of the process
-        vStrIden,                           // Identifier (nullptr if anonymous)
-        KSYST,                              // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
-        KKERN_PRIORITY_NORMAL_01            // KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14. KKERN_PRIORITY_LOW_15 is reserved for the idle process
+        // Index
+        0,
+        // Specifications (just use specification_x)
+        specification,
+        // Info string (nullptr if anonymous)
+        vStrText,
+        /* KKERN_SZ_STACK_xx Stack size (number of words (machine size).
+           _XL Extra large, _LL Large, _MM Medium, _SS Small) */
+        KKERN_SZ_STACK_LL,
+        // Code of the process
+        local_process,
+        // Identifier (nullptr if anonymous)
+        vStrIden,
+        // Default Serial Communication Manager (KDEF0, KURTx, KSYST, ...)
+        KSYST,
+        /* KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14.
+           KKERN_PRIORITY_LOW_15 is reserved for the idle process */
+        KKERN_PRIORITY_NORMAL_01
     );
 
     kern_suspendProcess(1000U);

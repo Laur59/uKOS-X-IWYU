@@ -214,10 +214,14 @@ static  proc_t  *local_getNextProcess(void) {
 
 // Determine the next action
 
-                if (priorityProcess->oInternal.oDynamicPriority > process->oObject.oForward->oInternal.oDynamicPriority)     { action = KBIGGER; }
+                if (priorityProcess->oInternal.oDynamicPriority > process->oObject.oForward->oInternal.oDynamicPriority) {
+                    action = KBIGGER;
+                }
                 else {
-                    if (priorityProcess->oInternal.oDynamicPriority < process->oObject.oForward->oInternal.oDynamicPriority) { action = KLOWER;  }
-                    else                                                                                                     { action = KEQUAL;  }
+                    if (priorityProcess->oInternal.oDynamicPriority < process->oObject.oForward->oInternal.oDynamicPriority) {
+                        action = KLOWER;
+                    }
+                    else { action = KEQUAL;  }
                 }
 
                 switch (action) {
@@ -434,22 +438,30 @@ void    scheduler_callBackTrap(uint32_t message) {
 // - Mailbox (Empty & Full)
 
         case KKERN_MSG_WAIT_SEMA_SYN: {
-            if ((message & 0x0000FFFFU) >= KKERN_NB_SEMAPHORES) { LOG(KFATAL_KERNEL, "sche: sema number does not exist"); exit(EXIT_OS_PANIC); }
+            if ((message & 0x0000FFFFU) >= KKERN_NB_SEMAPHORES) {
+                LOG(KFATAL_KERNEL, "sche: sema number does not exist"); exit(EXIT_OS_PANIC);
+            }
             scheduler_changeContext(false, &vKern_sema[core][(message & 0x0000FFFFU)].oList, BPROC_SUSP_SEMA);
             break;
         }
         case KKERN_MSG_WAIT_MUTX_SYN: {
-            if ((message & 0x0000FFFFU) >= KKERN_NB_MUTEXES) { LOG(KFATAL_KERNEL, "sche: mutx number does not exist"); exit(EXIT_OS_PANIC); }
+            if ((message & 0x0000FFFFU) >= KKERN_NB_MUTEXES) {
+                LOG(KFATAL_KERNEL, "sche: mutx number does not exist"); exit(EXIT_OS_PANIC);
+            }
             scheduler_changeContext(false, &vKern_mutx[core][(message & 0x0000FFFFU)].oList, BPROC_SUSP_MUTX);
             break;
         }
         case KKERN_MSG_WAIT_MBOX_E: {
-            if ((message & 0x0000FFFFU) >= KKERN_NB_MAILBOXES) { LOG(KFATAL_KERNEL, "sche: mbox number does not exist"); exit(EXIT_OS_PANIC); }
+            if ((message & 0x0000FFFFU) >= KKERN_NB_MAILBOXES) {
+                LOG(KFATAL_KERNEL, "sche: mbox number does not exist"); exit(EXIT_OS_PANIC);
+            }
             scheduler_changeContext(false, &vKern_mbox[core][(message & 0x0000FFFFU)].oListEmpty, BPROC_SUSP_MBOX_E);
             break;
         }
         case KKERN_MSG_WAIT_MBOX_F: {
-            if ((message & 0x0000FFFFU) >= KKERN_NB_MAILBOXES) { LOG(KFATAL_KERNEL, "sche: mbox number does not exist"); exit(EXIT_OS_PANIC); }
+            if ((message & 0x0000FFFFU) >= KKERN_NB_MAILBOXES) {
+                LOG(KFATAL_KERNEL, "sche: mbox number does not exist"); exit(EXIT_OS_PANIC);
+            }
             scheduler_changeContext(false, &vKern_mbox[core][(message & 0x0000FFFFU)].oListFull, BPROC_SUSP_MBOX_F);
             break;
         }

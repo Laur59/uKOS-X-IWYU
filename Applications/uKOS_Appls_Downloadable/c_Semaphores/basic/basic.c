@@ -40,22 +40,24 @@
 #include "record/record.h"
 #include "types.h"
 
-// The Firefly_H757 CM7 has no urt0: its console is the cdc0. TinyUSB signals
+// The Firefly_H757 CM7 and Pico2_rp2350 have no urt0: their console is the cdc0. TinyUSB signals
 // per packet and nothing else reads the characters, so the process flushes
 // them or the FIFO fills up and the events stop. The event is printed because
 // the board has no LED 2, and its LED 1 is shared with the alive of the CM4.
 
-#if (defined(Firefly_H757_S))
+#if defined(Firefly_H757_S) || defined(Pico2_rp2350_S)
 #include "cdc0/cdc0.h"
 
+#define FLUSH                   cdc0_flush
 #define KSERIAL_RX              KCDC0
-#define KSEMAPHORE_RX           KCDC0_SEMAPHORE_RX
+#define SEMAPHORE               KCDC0_SEMAPHORE_RX
 
 #else
 #include "urt0/urt0.h"
 
+#define FLUSH                   urt0_flush
 #define KSERIAL_RX              KURT0
-#define KSEMAPHORE_RX           KURT0_SEMAPHORE_RX
+#define SEMAPHORE               KURT0_SEMAPHORE_RX
 #endif
 
 // uKOS-X specific (see the module.h)
@@ -79,28 +81,46 @@ STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Basic,                              // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                        // Family (defined in the module.h)
-    KNUM_ROMABLE_0,                     // Module identifier (defined in the module.h)
-    nullptr,                            // Address of the initialisation code (early pre-init)
-    prgm,                               // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                            // Address of the clean code (clean the module)
-    " 1.0",                             // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)), // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                   // Execution cores
+    // Module name (the first letter has to be upper case)
+    Basic,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_ROMABLE_0,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 #else
 MODULE(
-    UserAppl,                           // Module name (the first letter has to be upper case)
-    KID_FAM_APPLICATIONS,               // Family (defined in the module.h)
-    KNUM_APPLICATION,                   // Module identifier (defined in the module.h)
-    nullptr,                            // Address of the initialisation code (early pre-init)
-    aStart,                             // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                            // Address of the clean code (clean the module)
-    " 1.0",                             // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)), // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                   // Execution cores
+    // Module name (the first letter has to be upper case)
+    UserAppl,
+    // Family (defined in the module.h)
+    KID_FAM_APPLICATIONS,
+    // Module identifier (defined in the module.h)
+    KNUM_APPLICATION,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    aStart,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 #endif
 
@@ -122,7 +142,8 @@ static void aProcess_0([[maybe_unused]] const void *argument) {
     int32_t     status;
     sema_t      *semaphore;
 
-    while (kern_getSemaphoreById(KSEMAPHORE_RX, &semaphore) != KERR_KERN_NOERR) { kern_suspendProcess(1U); }
+    while (kern_getSemaphoreById(SEMAPHORE, &semaphore) != KERR_KERN_NOERR) { kern_suspendProcess(1U); }
+    FLUSH();
 
     while (true) {
         status = kern_waitSemaphore(semaphore, 500U);
@@ -132,14 +153,16 @@ static void aProcess_0([[maybe_unused]] const void *argument) {
 
         if (status == KERR_KERN_NOERR) {
 
-// We got an event after xx-ms
-// To maintain the sampling rate @ 500-ms, we should wait (500-xx)-ms
-// Thanks to the kern_suspendProcess(KWAIT_REMAINING_TIMEOUT);
+// An event occurred after xx ms.
+// To maintain a sampling interval of 500 ms, we must wait another (500 - xx) ms.
+// This is achieved by calling kern_suspendProcess(KWAIT_REMAINING_TIMEOUT).
+// IMPORTANT: No code that could suspend the process may be executed
+// between kern_waitSemaphore() and kern_suspendProcess(KWAIT_REMAINING_TIMEOUT)!
 
             kern_suspendProcess(KWAIT_REMAINING_TIMEOUT);
+            FLUSH();
 
             #if (defined(Firefly_H757_S))
-            serial_flush(KSERIAL_RX);
             (void)dprintf(KSERIAL_RX, "RX event\n");
             #endif
 

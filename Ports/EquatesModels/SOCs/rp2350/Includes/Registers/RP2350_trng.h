@@ -46,6 +46,7 @@ typedef struct {
 #ifdef __cplusplus
 #define TRNG_NS reinterpret_cast<TRNG_TypeDef *>(0x400F0000U)
 #define TRNG_S  reinterpret_cast<TRNG_TypeDef *>(0x400F0000U)
+
 #else
 #define TRNG_NS ((TRNG_TypeDef *)0x400F0000U)
 #define TRNG_S  ((TRNG_TypeDef *)0x400F0000U)

@@ -60,21 +60,25 @@ typedef struct {
 // TASKS_KSGEN Configuration
 
 #define CCM_TASKS_KSGEN_TASKS_KSGEN                         (0x1U<<0U)
+
 #define CCM_TASKS_KSGEN_TASKS_KSGEN_TRIGGER                 (0x1U<<0U)
 
 // TASKS_CRYPT Configuration
 
 #define CCM_TASKS_CRYPT_TASKS_CRYPT                         (0x1U<<0U)
+
 #define CCM_TASKS_CRYPT_TASKS_CRYPT_TRIGGER                 (0x1U<<0U)
 
 // TASKS_STOP Configuration
 
 #define CCM_TASKS_STOP_TASKS_STOP                           (0x1U<<0U)
+
 #define CCM_TASKS_STOP_TASKS_STOP_TRIGGER                   (0x1U<<0U)
 
 // TASKS_RATEOVERRIDE Configuration
 
 #define CCM_TASKS_RATEOVERRIDE_TASKS_RATEOVERRIDE           (0x1U<<0U)
+
 #define CCM_TASKS_RATEOVERRIDE_TASKS_RATEOVERRIDE_TRIGGER   (0x1U<<0U)
 
 // SUBSCRIBE_KSGEN Configuration
@@ -82,6 +86,7 @@ typedef struct {
 #define CCM_SUBSCRIBE_KSGEN_EN                              (0x1U<<31U)
 #define CCM_SUBSCRIBE_KSGEN_CHIDX                           (0xFFU<<0U)
 #define CCM_SUBSCRIBE_KSGEN_CHIDX_0                         (0x1U<<0U)
+
 #define CCM_SUBSCRIBE_KSGEN_EN_DISABLED                     (0x0U<<31U)
 #define CCM_SUBSCRIBE_KSGEN_EN_ENABLED                      (0x1U<<31U)
 
@@ -90,6 +95,7 @@ typedef struct {
 #define CCM_SUBSCRIBE_CRYPT_EN                              (0x1U<<31U)
 #define CCM_SUBSCRIBE_CRYPT_CHIDX                           (0xFFU<<0U)
 #define CCM_SUBSCRIBE_CRYPT_CHIDX_0                         (0x1U<<0U)
+
 #define CCM_SUBSCRIBE_CRYPT_EN_DISABLED                     (0x0U<<31U)
 #define CCM_SUBSCRIBE_CRYPT_EN_ENABLED                      (0x1U<<31U)
 
@@ -98,6 +104,7 @@ typedef struct {
 #define CCM_SUBSCRIBE_STOP_EN                               (0x1U<<31U)
 #define CCM_SUBSCRIBE_STOP_CHIDX                            (0xFFU<<0U)
 #define CCM_SUBSCRIBE_STOP_CHIDX_0                          (0x1U<<0U)
+
 #define CCM_SUBSCRIBE_STOP_EN_DISABLED                      (0x0U<<31U)
 #define CCM_SUBSCRIBE_STOP_EN_ENABLED                       (0x1U<<31U)
 
@@ -106,24 +113,28 @@ typedef struct {
 #define CCM_SUBSCRIBE_RATEOVERRIDE_EN                       (0x1U<<31U)
 #define CCM_SUBSCRIBE_RATEOVERRIDE_CHIDX                    (0xFFU<<0U)
 #define CCM_SUBSCRIBE_RATEOVERRIDE_CHIDX_0                  (0x1U<<0U)
+
 #define CCM_SUBSCRIBE_RATEOVERRIDE_EN_DISABLED              (0x0U<<31U)
 #define CCM_SUBSCRIBE_RATEOVERRIDE_EN_ENABLED               (0x1U<<31U)
 
 // EVENTS_ENDKSGEN Configuration
 
 #define CCM_EVENTS_ENDKSGEN_EVENTS_ENDKSGEN                 (0x1U<<0U)
+
 #define CCM_EVENTS_ENDKSGEN_EVENTS_ENDKSGEN_NOTGENERATED    (0x0U<<0U)
 #define CCM_EVENTS_ENDKSGEN_EVENTS_ENDKSGEN_GENERATED       (0x1U<<0U)
 
 // EVENTS_ENDCRYPT Configuration
 
 #define CCM_EVENTS_ENDCRYPT_EVENTS_ENDCRYPT                 (0x1U<<0U)
+
 #define CCM_EVENTS_ENDCRYPT_EVENTS_ENDCRYPT_NOTGENERATED    (0x0U<<0U)
 #define CCM_EVENTS_ENDCRYPT_EVENTS_ENDCRYPT_GENERATED       (0x1U<<0U)
 
 // EVENTS_ERROR Configuration
 
 #define CCM_EVENTS_ERROR_EVENTS_ERROR                       (0x1U<<0U)
+
 #define CCM_EVENTS_ERROR_EVENTS_ERROR_NOTGENERATED          (0x0U<<0U)
 #define CCM_EVENTS_ERROR_EVENTS_ERROR_GENERATED             (0x1U<<0U)
 
@@ -132,6 +143,7 @@ typedef struct {
 #define CCM_PUBLISH_ENDKSGEN_EN                             (0x1U<<31U)
 #define CCM_PUBLISH_ENDKSGEN_CHIDX                          (0xFFU<<0U)
 #define CCM_PUBLISH_ENDKSGEN_CHIDX_0                        (0x1U<<0U)
+
 #define CCM_PUBLISH_ENDKSGEN_EN_DISABLED                    (0x0U<<31U)
 #define CCM_PUBLISH_ENDKSGEN_EN_ENABLED                     (0x1U<<31U)
 
@@ -140,6 +152,7 @@ typedef struct {
 #define CCM_PUBLISH_ENDCRYPT_EN                             (0x1U<<31U)
 #define CCM_PUBLISH_ENDCRYPT_CHIDX                          (0xFFU<<0U)
 #define CCM_PUBLISH_ENDCRYPT_CHIDX_0                        (0x1U<<0U)
+
 #define CCM_PUBLISH_ENDCRYPT_EN_DISABLED                    (0x0U<<31U)
 #define CCM_PUBLISH_ENDCRYPT_EN_ENABLED                     (0x1U<<31U)
 
@@ -148,12 +161,14 @@ typedef struct {
 #define CCM_PUBLISH_ERROR_EN                                (0x1U<<31U)
 #define CCM_PUBLISH_ERROR_CHIDX                             (0xFFU<<0U)
 #define CCM_PUBLISH_ERROR_CHIDX_0                           (0x1U<<0U)
+
 #define CCM_PUBLISH_ERROR_EN_DISABLED                       (0x0U<<31U)
 #define CCM_PUBLISH_ERROR_EN_ENABLED                        (0x1U<<31U)
 
 // SHORTS Configuration
 
 #define CCM_SHORTS_ENDKSGEN_CRYPT                           (0x1U<<0U)
+
 #define CCM_SHORTS_ENDKSGEN_CRYPT_DISABLED                  (0x0U<<0U)
 #define CCM_SHORTS_ENDKSGEN_CRYPT_ENABLED                   (0x1U<<0U)
 
@@ -162,6 +177,7 @@ typedef struct {
 #define CCM_INTENSET_ERROR                                  (0x1U<<2U)
 #define CCM_INTENSET_ENDCRYPT                               (0x1U<<1U)
 #define CCM_INTENSET_ENDKSGEN                               (0x1U<<0U)
+
 #define CCM_INTENSET_ERROR_DISABLED                         (0x0U<<2U)
 #define CCM_INTENSET_ERROR_ENABLED                          (0x1U<<2U)
 #define CCM_INTENSET_ERROR_SET                              (0x1U<<2U)
@@ -177,6 +193,7 @@ typedef struct {
 #define CCM_INTENCLR_ERROR                                  (0x1U<<2U)
 #define CCM_INTENCLR_ENDCRYPT                               (0x1U<<1U)
 #define CCM_INTENCLR_ENDKSGEN                               (0x1U<<0U)
+
 #define CCM_INTENCLR_ERROR_DISABLED                         (0x0U<<2U)
 #define CCM_INTENCLR_ERROR_ENABLED                          (0x1U<<2U)
 #define CCM_INTENCLR_ERROR_CLEAR                            (0x1U<<2U)
@@ -190,6 +207,7 @@ typedef struct {
 // MICSTATUS Configuration
 
 #define CCM_MICSTATUS_MICSTATUS                             (0x1U<<0U)
+
 #define CCM_MICSTATUS_MICSTATUS_CHECKFAILED                 (0x0U<<0U)
 #define CCM_MICSTATUS_MICSTATUS_CHECKPASSED                 (0x1U<<0U)
 
@@ -197,6 +215,7 @@ typedef struct {
 
 #define CCM_ENABLE_ENABLE                                   (0x3U<<0U)
 #define CCM_ENABLE_ENABLE_0                                 (0x1U<<0U)
+
 #define CCM_ENABLE_ENABLE_DISABLED                          (0x0U<<0U)
 #define CCM_ENABLE_ENABLE_ENABLED                           (0x2U<<0U)
 
@@ -206,6 +225,7 @@ typedef struct {
 #define CCM_MODE_DATARATE                                   (0x3U<<16U)
 #define CCM_MODE_DATARATE_0                                 (0x1U<<16U)
 #define CCM_MODE_MODE                                       (0x1U<<0U)
+
 #define CCM_MODE_LENGTH_DEFAULT                             (0x0U<<24U)
 #define CCM_MODE_LENGTH_EXTENDED                            (0x1U<<24U)
 #define CCM_MODE_DATARATE_1MBIT                             (0x0U<<16U)
@@ -244,6 +264,7 @@ typedef struct {
 
 #define CCM_RATEOVERRIDE_RATEOVERRIDE                       (0x3U<<0U)
 #define CCM_RATEOVERRIDE_RATEOVERRIDE_0                     (0x1U<<0U)
+
 #define CCM_RATEOVERRIDE_RATEOVERRIDE_1MBIT                 (0x0U<<0U)
 #define CCM_RATEOVERRIDE_RATEOVERRIDE_2MBIT                 (0x1U<<0U)
 #define CCM_RATEOVERRIDE_RATEOVERRIDE_125KBPS               (0x2U<<0U)

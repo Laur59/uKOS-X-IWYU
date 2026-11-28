@@ -65,26 +65,31 @@ typedef struct {
 // TASKS_START Configuration
 
 #define RTC_TASKS_START_TASKS_START                     (0x1U<<0U)
+
 #define RTC_TASKS_START_TASKS_START_TRIGGER             (0x1U<<0U)
 
 // TASKS_STOP Configuration
 
 #define RTC_TASKS_STOP_TASKS_STOP                       (0x1U<<0U)
+
 #define RTC_TASKS_STOP_TASKS_STOP_TRIGGER               (0x1U<<0U)
 
 // TASKS_CLEAR Configuration
 
 #define RTC_TASKS_CLEAR_TASKS_CLEAR                     (0x1U<<0U)
+
 #define RTC_TASKS_CLEAR_TASKS_CLEAR_TRIGGER             (0x1U<<0U)
 
 // TASKS_TRIGOVRFLW Configuration
 
 #define RTC_TASKS_TRIGOVRFLW_TASKS_TRIGOVRFLW           (0x1U<<0U)
+
 #define RTC_TASKS_TRIGOVRFLW_TASKS_TRIGOVRFLW_TRIGGER   (0x1U<<0U)
 
 // TASKS_CAPTURE Configuration
 
 #define RTC_TASKS_CAPTURE_TASKS_CAPTURE                 (0x1U<<0U)
+
 #define RTC_TASKS_CAPTURE_TASKS_CAPTURE_TRIGGER         (0x1U<<0U)
 
 // SUBSCRIBE_START Configuration
@@ -92,6 +97,7 @@ typedef struct {
 #define RTC_SUBSCRIBE_START_EN                          (0x1U<<31U)
 #define RTC_SUBSCRIBE_START_CHIDX                       (0xFFU<<0U)
 #define RTC_SUBSCRIBE_START_CHIDX_0                     (0x1U<<0U)
+
 #define RTC_SUBSCRIBE_START_EN_DISABLED                 (0x0U<<31U)
 #define RTC_SUBSCRIBE_START_EN_ENABLED                  (0x1U<<31U)
 
@@ -100,6 +106,7 @@ typedef struct {
 #define RTC_SUBSCRIBE_STOP_EN                           (0x1U<<31U)
 #define RTC_SUBSCRIBE_STOP_CHIDX                        (0xFFU<<0U)
 #define RTC_SUBSCRIBE_STOP_CHIDX_0                      (0x1U<<0U)
+
 #define RTC_SUBSCRIBE_STOP_EN_DISABLED                  (0x0U<<31U)
 #define RTC_SUBSCRIBE_STOP_EN_ENABLED                   (0x1U<<31U)
 
@@ -108,6 +115,7 @@ typedef struct {
 #define RTC_SUBSCRIBE_CLEAR_EN                          (0x1U<<31U)
 #define RTC_SUBSCRIBE_CLEAR_CHIDX                       (0xFFU<<0U)
 #define RTC_SUBSCRIBE_CLEAR_CHIDX_0                     (0x1U<<0U)
+
 #define RTC_SUBSCRIBE_CLEAR_EN_DISABLED                 (0x0U<<31U)
 #define RTC_SUBSCRIBE_CLEAR_EN_ENABLED                  (0x1U<<31U)
 
@@ -116,6 +124,7 @@ typedef struct {
 #define RTC_SUBSCRIBE_TRIGOVRFLW_EN                     (0x1U<<31U)
 #define RTC_SUBSCRIBE_TRIGOVRFLW_CHIDX                  (0xFFU<<0U)
 #define RTC_SUBSCRIBE_TRIGOVRFLW_CHIDX_0                (0x1U<<0U)
+
 #define RTC_SUBSCRIBE_TRIGOVRFLW_EN_DISABLED            (0x0U<<31U)
 #define RTC_SUBSCRIBE_TRIGOVRFLW_EN_ENABLED             (0x1U<<31U)
 
@@ -124,24 +133,28 @@ typedef struct {
 #define RTC_SUBSCRIBE_CAPTURE_EN                        (0x1U<<31U)
 #define RTC_SUBSCRIBE_CAPTURE_CHIDX                     (0xFFU<<0U)
 #define RTC_SUBSCRIBE_CAPTURE_CHIDX_0                   (0x1U<<0U)
+
 #define RTC_SUBSCRIBE_CAPTURE_EN_DISABLED               (0x0U<<31U)
 #define RTC_SUBSCRIBE_CAPTURE_EN_ENABLED                (0x1U<<31U)
 
 // EVENTS_TICK Configuration
 
 #define RTC_EVENTS_TICK_EVENTS_TICK                     (0x1U<<0U)
+
 #define RTC_EVENTS_TICK_EVENTS_TICK_NOTGENERATED        (0x0U<<0U)
 #define RTC_EVENTS_TICK_EVENTS_TICK_GENERATED           (0x1U<<0U)
 
 // EVENTS_OVRFLW Configuration
 
 #define RTC_EVENTS_OVRFLW_EVENTS_OVRFLW                 (0x1U<<0U)
+
 #define RTC_EVENTS_OVRFLW_EVENTS_OVRFLW_NOTGENERATED    (0x0U<<0U)
 #define RTC_EVENTS_OVRFLW_EVENTS_OVRFLW_GENERATED       (0x1U<<0U)
 
 // EVENTS_COMPARE Configuration
 
 #define RTC_EVENTS_COMPARE_EVENTS_COMPARE               (0x1U<<0U)
+
 #define RTC_EVENTS_COMPARE_EVENTS_COMPARE_NOTGENERATED  (0x0U<<0U)
 #define RTC_EVENTS_COMPARE_EVENTS_COMPARE_GENERATED     (0x1U<<0U)
 
@@ -150,6 +163,7 @@ typedef struct {
 #define RTC_PUBLISH_TICK_EN                             (0x1U<<31U)
 #define RTC_PUBLISH_TICK_CHIDX                          (0xFFU<<0U)
 #define RTC_PUBLISH_TICK_CHIDX_0                        (0x1U<<0U)
+
 #define RTC_PUBLISH_TICK_EN_DISABLED                    (0x0U<<31U)
 #define RTC_PUBLISH_TICK_EN_ENABLED                     (0x1U<<31U)
 
@@ -158,6 +172,7 @@ typedef struct {
 #define RTC_PUBLISH_OVRFLW_EN                           (0x1U<<31U)
 #define RTC_PUBLISH_OVRFLW_CHIDX                        (0xFFU<<0U)
 #define RTC_PUBLISH_OVRFLW_CHIDX_0                      (0x1U<<0U)
+
 #define RTC_PUBLISH_OVRFLW_EN_DISABLED                  (0x0U<<31U)
 #define RTC_PUBLISH_OVRFLW_EN_ENABLED                   (0x1U<<31U)
 
@@ -166,6 +181,7 @@ typedef struct {
 #define RTC_PUBLISH_COMPARE_EN                          (0x1U<<31U)
 #define RTC_PUBLISH_COMPARE_CHIDX                       (0xFFU<<0U)
 #define RTC_PUBLISH_COMPARE_CHIDX_0                     (0x1U<<0U)
+
 #define RTC_PUBLISH_COMPARE_EN_DISABLED                 (0x0U<<31U)
 #define RTC_PUBLISH_COMPARE_EN_ENABLED                  (0x1U<<31U)
 
@@ -175,6 +191,7 @@ typedef struct {
 #define RTC_SHORTS_COMPARE2_CLEAR                       (0x1U<<2U)
 #define RTC_SHORTS_COMPARE1_CLEAR                       (0x1U<<1U)
 #define RTC_SHORTS_COMPARE0_CLEAR                       (0x1U<<0U)
+
 #define RTC_SHORTS_COMPARE3_CLEAR_DISABLED              (0x0U<<3U)
 #define RTC_SHORTS_COMPARE3_CLEAR_ENABLED               (0x1U<<3U)
 #define RTC_SHORTS_COMPARE2_CLEAR_DISABLED              (0x0U<<2U)
@@ -192,6 +209,7 @@ typedef struct {
 #define RTC_INTENSET_COMPARE0                           (0x1U<<16U)
 #define RTC_INTENSET_OVRFLW                             (0x1U<<1U)
 #define RTC_INTENSET_TICK                               (0x1U<<0U)
+
 #define RTC_INTENSET_COMPARE3_DISABLED                  (0x0U<<19U)
 #define RTC_INTENSET_COMPARE3_ENABLED                   (0x1U<<19U)
 #define RTC_INTENSET_COMPARE3_SET                       (0x1U<<19U)
@@ -219,6 +237,7 @@ typedef struct {
 #define RTC_INTENCLR_COMPARE0                           (0x1U<<16U)
 #define RTC_INTENCLR_OVRFLW                             (0x1U<<1U)
 #define RTC_INTENCLR_TICK                               (0x1U<<0U)
+
 #define RTC_INTENCLR_COMPARE3_DISABLED                  (0x0U<<19U)
 #define RTC_INTENCLR_COMPARE3_ENABLED                   (0x1U<<19U)
 #define RTC_INTENCLR_COMPARE3_CLEAR                     (0x1U<<19U)
@@ -246,6 +265,7 @@ typedef struct {
 #define RTC_EVTEN_COMPARE0                              (0x1U<<16U)
 #define RTC_EVTEN_OVRFLW                                (0x1U<<1U)
 #define RTC_EVTEN_TICK                                  (0x1U<<0U)
+
 #define RTC_EVTEN_COMPARE3_DISABLED                     (0x0U<<19U)
 #define RTC_EVTEN_COMPARE3_ENABLED                      (0x1U<<19U)
 #define RTC_EVTEN_COMPARE2_DISABLED                     (0x0U<<18U)
@@ -267,6 +287,7 @@ typedef struct {
 #define RTC_EVTENSET_COMPARE0                           (0x1U<<16U)
 #define RTC_EVTENSET_OVRFLW                             (0x1U<<1U)
 #define RTC_EVTENSET_TICK                               (0x1U<<0U)
+
 #define RTC_EVTENSET_COMPARE3_DISABLED                  (0x0U<<19U)
 #define RTC_EVTENSET_COMPARE3_ENABLED                   (0x1U<<19U)
 #define RTC_EVTENSET_COMPARE3_SET                       (0x1U<<19U)
@@ -294,6 +315,7 @@ typedef struct {
 #define RTC_EVTENCLR_COMPARE0                           (0x1U<<16U)
 #define RTC_EVTENCLR_OVRFLW                             (0x1U<<1U)
 #define RTC_EVTENCLR_TICK                               (0x1U<<0U)
+
 #define RTC_EVTENCLR_COMPARE3_DISABLED                  (0x0U<<19U)
 #define RTC_EVTENCLR_COMPARE3_ENABLED                   (0x1U<<19U)
 #define RTC_EVTENCLR_COMPARE3_CLEAR                     (0x1U<<19U)

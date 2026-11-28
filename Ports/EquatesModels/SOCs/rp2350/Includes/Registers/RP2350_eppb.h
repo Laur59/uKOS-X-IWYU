@@ -22,6 +22,7 @@ typedef struct {
 #ifdef __cplusplus
 #define EPPB_NS reinterpret_cast<EPPB_TypeDef *>(0xE0080000U)
 #define EPPB_S  reinterpret_cast<EPPB_TypeDef *>(0xE0080000U)
+
 #else
 #define EPPB_NS ((EPPB_TypeDef *)0xE0080000U)
 #define EPPB_S  ((EPPB_TypeDef *)0xE0080000U)

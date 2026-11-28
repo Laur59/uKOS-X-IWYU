@@ -40,15 +40,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Dump the log buffer\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Dumplog,                                    // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_DUMP_LOG,                              // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Dumplog,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_DUMP_LOG,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -104,7 +113,9 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 
 // Reserve the necessary memory
 
-    logBuffer = (recordLogging_t *)memo_malloc(KMEMO_ALIGN_8, (KRECORD_SZ_LOG_BUF * sizeof(recordLogging_t)), "dumplog");
+    logBuffer = (recordLogging_t *)memo_malloc(KMEMO_ALIGN_8,
+                                               (KRECORD_SZ_LOG_BUF * sizeof(recordLogging_t)),
+                                               "dumplog");
     if (logBuffer == nullptr) {
         (void)dprintf(KSYST, "Not enough memory.\n");
         PRIVILEGE_RESTORE;
@@ -134,7 +145,8 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     }
 
     (void)dprintf(KSYST, "Log provided by the core %"PRIu32"\n\n", core);
-    (void)dprintf(KSYST, "      Time [us]  Category          Process or ISR identifier            Function                              Line   Information\n\n");
+    (void)dprintf(KSYST, "      Time [us]  Category          Process or ISR identifier"
+                         "            Function                              Line   Information\n\n");
 
     if (logBuffer->oTimeStamp > 0U) {
         while (!terminate) {
@@ -188,14 +200,16 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
                 local_compose(rOldLogBuffer->oIdentifier, &idSpacerI);
                 local_compose(rOldLogBuffer->oFunction,   &idSpacerF);
 
-                (void)dprintf(KSYST, "%12"PRIu64"-us  %s  %s  %s  %s  %s  %5"PRIu32"   %s\n", rOldLogBuffer->oTimeStamp,    \
-                                                                                              category,                     \
-                                                                                              rOldLogBuffer->oIdentifier,   \
-                                                                                              idSpacerI,                    \
-                                                                                              rOldLogBuffer->oFunction,     \
-                                                                                              idSpacerF,                    \
-                                                                                              rOldLogBuffer->oLineNumber,   \
-                                                                                              rOldLogBuffer->oMessage);
+                (void)dprintf(KSYST,
+                              "%12"PRIu64"-us  %s  %s  %s  %s  %s  %5"PRIu32"   %s\n",
+                              rOldLogBuffer->oTimeStamp,
+                              category,
+                              rOldLogBuffer->oIdentifier,
+                              idSpacerI,
+                              rOldLogBuffer->oFunction,
+                              idSpacerF,
+                              rOldLogBuffer->oLineNumber,
+                              rOldLogBuffer->oMessage);
 
                 rOldLogBuffer->oMark = true;
             }

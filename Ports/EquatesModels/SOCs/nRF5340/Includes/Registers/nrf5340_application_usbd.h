@@ -184,46 +184,55 @@ typedef struct {
 // TASKS_STARTEPIN Configuration
 
 #define USBD_TASKS_STARTEPIN_TASKS_STARTEPIN                        (0x1U<<0U)
+
 #define USBD_TASKS_STARTEPIN_TASKS_STARTEPIN_TRIGGER                (0x1U<<0U)
 
 // TASKS_STARTISOIN Configuration
 
 #define USBD_TASKS_STARTISOIN_TASKS_STARTISOIN                      (0x1U<<0U)
+
 #define USBD_TASKS_STARTISOIN_TASKS_STARTISOIN_TRIGGER              (0x1U<<0U)
 
 // TASKS_STARTEPOUT Configuration
 
 #define USBD_TASKS_STARTEPOUT_TASKS_STARTEPOUT                      (0x1U<<0U)
+
 #define USBD_TASKS_STARTEPOUT_TASKS_STARTEPOUT_TRIGGER              (0x1U<<0U)
 
 // TASKS_STARTISOOUT Configuration
 
 #define USBD_TASKS_STARTISOOUT_TASKS_STARTISOOUT                    (0x1U<<0U)
+
 #define USBD_TASKS_STARTISOOUT_TASKS_STARTISOOUT_TRIGGER            (0x1U<<0U)
 
 // TASKS_EP0RCVOUT Configuration
 
 #define USBD_TASKS_EP0RCVOUT_TASKS_EP0RCVOUT                        (0x1U<<0U)
+
 #define USBD_TASKS_EP0RCVOUT_TASKS_EP0RCVOUT_TRIGGER                (0x1U<<0U)
 
 // TASKS_EP0STATUS Configuration
 
 #define USBD_TASKS_EP0STATUS_TASKS_EP0STATUS                        (0x1U<<0U)
+
 #define USBD_TASKS_EP0STATUS_TASKS_EP0STATUS_TRIGGER                (0x1U<<0U)
 
 // TASKS_EP0STALL Configuration
 
 #define USBD_TASKS_EP0STALL_TASKS_EP0STALL                          (0x1U<<0U)
+
 #define USBD_TASKS_EP0STALL_TASKS_EP0STALL_TRIGGER                  (0x1U<<0U)
 
 // TASKS_DPDMDRIVE Configuration
 
 #define USBD_TASKS_DPDMDRIVE_TASKS_DPDMDRIVE                        (0x1U<<0U)
+
 #define USBD_TASKS_DPDMDRIVE_TASKS_DPDMDRIVE_TRIGGER                (0x1U<<0U)
 
 // TASKS_DPDMNODRIVE Configuration
 
 #define USBD_TASKS_DPDMNODRIVE_TASKS_DPDMNODRIVE                    (0x1U<<0U)
+
 #define USBD_TASKS_DPDMNODRIVE_TASKS_DPDMNODRIVE_TRIGGER            (0x1U<<0U)
 
 // SUBSCRIBE_STARTEPIN Configuration
@@ -231,6 +240,7 @@ typedef struct {
 #define USBD_SUBSCRIBE_STARTEPIN_EN                                 (0x1U<<31U)
 #define USBD_SUBSCRIBE_STARTEPIN_CHIDX                              (0xFFU<<0U)
 #define USBD_SUBSCRIBE_STARTEPIN_CHIDX_0                            (0x1U<<0U)
+
 #define USBD_SUBSCRIBE_STARTEPIN_EN_DISABLED                        (0x0U<<31U)
 #define USBD_SUBSCRIBE_STARTEPIN_EN_ENABLED                         (0x1U<<31U)
 
@@ -239,6 +249,7 @@ typedef struct {
 #define USBD_SUBSCRIBE_STARTISOIN_EN                                (0x1U<<31U)
 #define USBD_SUBSCRIBE_STARTISOIN_CHIDX                             (0xFFU<<0U)
 #define USBD_SUBSCRIBE_STARTISOIN_CHIDX_0                           (0x1U<<0U)
+
 #define USBD_SUBSCRIBE_STARTISOIN_EN_DISABLED                       (0x0U<<31U)
 #define USBD_SUBSCRIBE_STARTISOIN_EN_ENABLED                        (0x1U<<31U)
 
@@ -247,6 +258,7 @@ typedef struct {
 #define USBD_SUBSCRIBE_STARTEPOUT_EN                                (0x1U<<31U)
 #define USBD_SUBSCRIBE_STARTEPOUT_CHIDX                             (0xFFU<<0U)
 #define USBD_SUBSCRIBE_STARTEPOUT_CHIDX_0                           (0x1U<<0U)
+
 #define USBD_SUBSCRIBE_STARTEPOUT_EN_DISABLED                       (0x0U<<31U)
 #define USBD_SUBSCRIBE_STARTEPOUT_EN_ENABLED                        (0x1U<<31U)
 
@@ -255,6 +267,7 @@ typedef struct {
 #define USBD_SUBSCRIBE_STARTISOOUT_EN                               (0x1U<<31U)
 #define USBD_SUBSCRIBE_STARTISOOUT_CHIDX                            (0xFFU<<0U)
 #define USBD_SUBSCRIBE_STARTISOOUT_CHIDX_0                          (0x1U<<0U)
+
 #define USBD_SUBSCRIBE_STARTISOOUT_EN_DISABLED                      (0x0U<<31U)
 #define USBD_SUBSCRIBE_STARTISOOUT_EN_ENABLED                       (0x1U<<31U)
 
@@ -263,6 +276,7 @@ typedef struct {
 #define USBD_SUBSCRIBE_EP0RCVOUT_EN                                 (0x1U<<31U)
 #define USBD_SUBSCRIBE_EP0RCVOUT_CHIDX                              (0xFFU<<0U)
 #define USBD_SUBSCRIBE_EP0RCVOUT_CHIDX_0                            (0x1U<<0U)
+
 #define USBD_SUBSCRIBE_EP0RCVOUT_EN_DISABLED                        (0x0U<<31U)
 #define USBD_SUBSCRIBE_EP0RCVOUT_EN_ENABLED                         (0x1U<<31U)
 
@@ -271,6 +285,7 @@ typedef struct {
 #define USBD_SUBSCRIBE_EP0STATUS_EN                                 (0x1U<<31U)
 #define USBD_SUBSCRIBE_EP0STATUS_CHIDX                              (0xFFU<<0U)
 #define USBD_SUBSCRIBE_EP0STATUS_CHIDX_0                            (0x1U<<0U)
+
 #define USBD_SUBSCRIBE_EP0STATUS_EN_DISABLED                        (0x0U<<31U)
 #define USBD_SUBSCRIBE_EP0STATUS_EN_ENABLED                         (0x1U<<31U)
 
@@ -279,6 +294,7 @@ typedef struct {
 #define USBD_SUBSCRIBE_EP0STALL_EN                                  (0x1U<<31U)
 #define USBD_SUBSCRIBE_EP0STALL_CHIDX                               (0xFFU<<0U)
 #define USBD_SUBSCRIBE_EP0STALL_CHIDX_0                             (0x1U<<0U)
+
 #define USBD_SUBSCRIBE_EP0STALL_EN_DISABLED                         (0x0U<<31U)
 #define USBD_SUBSCRIBE_EP0STALL_EN_ENABLED                          (0x1U<<31U)
 
@@ -287,6 +303,7 @@ typedef struct {
 #define USBD_SUBSCRIBE_DPDMDRIVE_EN                                 (0x1U<<31U)
 #define USBD_SUBSCRIBE_DPDMDRIVE_CHIDX                              (0xFFU<<0U)
 #define USBD_SUBSCRIBE_DPDMDRIVE_CHIDX_0                            (0x1U<<0U)
+
 #define USBD_SUBSCRIBE_DPDMDRIVE_EN_DISABLED                        (0x0U<<31U)
 #define USBD_SUBSCRIBE_DPDMDRIVE_EN_ENABLED                         (0x1U<<31U)
 
@@ -295,72 +312,84 @@ typedef struct {
 #define USBD_SUBSCRIBE_DPDMNODRIVE_EN                               (0x1U<<31U)
 #define USBD_SUBSCRIBE_DPDMNODRIVE_CHIDX                            (0xFFU<<0U)
 #define USBD_SUBSCRIBE_DPDMNODRIVE_CHIDX_0                          (0x1U<<0U)
+
 #define USBD_SUBSCRIBE_DPDMNODRIVE_EN_DISABLED                      (0x0U<<31U)
 #define USBD_SUBSCRIBE_DPDMNODRIVE_EN_ENABLED                       (0x1U<<31U)
 
 // EVENTS_USBRESET Configuration
 
 #define USBD_EVENTS_USBRESET_EVENTS_USBRESET                        (0x1U<<0U)
+
 #define USBD_EVENTS_USBRESET_EVENTS_USBRESET_NOTGENERATED           (0x0U<<0U)
 #define USBD_EVENTS_USBRESET_EVENTS_USBRESET_GENERATED              (0x1U<<0U)
 
 // EVENTS_STARTED Configuration
 
 #define USBD_EVENTS_STARTED_EVENTS_STARTED                          (0x1U<<0U)
+
 #define USBD_EVENTS_STARTED_EVENTS_STARTED_NOTGENERATED             (0x0U<<0U)
 #define USBD_EVENTS_STARTED_EVENTS_STARTED_GENERATED                (0x1U<<0U)
 
 // EVENTS_ENDEPIN Configuration
 
 #define USBD_EVENTS_ENDEPIN_EVENTS_ENDEPIN                          (0x1U<<0U)
+
 #define USBD_EVENTS_ENDEPIN_EVENTS_ENDEPIN_NOTGENERATED             (0x0U<<0U)
 #define USBD_EVENTS_ENDEPIN_EVENTS_ENDEPIN_GENERATED                (0x1U<<0U)
 
 // EVENTS_EP0DATADONE Configuration
 
 #define USBD_EVENTS_EP0DATADONE_EVENTS_EP0DATADONE                  (0x1U<<0U)
+
 #define USBD_EVENTS_EP0DATADONE_EVENTS_EP0DATADONE_NOTGENERATED     (0x0U<<0U)
 #define USBD_EVENTS_EP0DATADONE_EVENTS_EP0DATADONE_GENERATED        (0x1U<<0U)
 
 // EVENTS_ENDISOIN Configuration
 
 #define USBD_EVENTS_ENDISOIN_EVENTS_ENDISOIN                        (0x1U<<0U)
+
 #define USBD_EVENTS_ENDISOIN_EVENTS_ENDISOIN_NOTGENERATED           (0x0U<<0U)
 #define USBD_EVENTS_ENDISOIN_EVENTS_ENDISOIN_GENERATED              (0x1U<<0U)
 
 // EVENTS_ENDEPOUT Configuration
 
 #define USBD_EVENTS_ENDEPOUT_EVENTS_ENDEPOUT                        (0x1U<<0U)
+
 #define USBD_EVENTS_ENDEPOUT_EVENTS_ENDEPOUT_NOTGENERATED           (0x0U<<0U)
 #define USBD_EVENTS_ENDEPOUT_EVENTS_ENDEPOUT_GENERATED              (0x1U<<0U)
 
 // EVENTS_ENDISOOUT Configuration
 
 #define USBD_EVENTS_ENDISOOUT_EVENTS_ENDISOOUT                      (0x1U<<0U)
+
 #define USBD_EVENTS_ENDISOOUT_EVENTS_ENDISOOUT_NOTGENERATED         (0x0U<<0U)
 #define USBD_EVENTS_ENDISOOUT_EVENTS_ENDISOOUT_GENERATED            (0x1U<<0U)
 
 // EVENTS_SOF Configuration
 
 #define USBD_EVENTS_SOF_EVENTS_SOF                                  (0x1U<<0U)
+
 #define USBD_EVENTS_SOF_EVENTS_SOF_NOTGENERATED                     (0x0U<<0U)
 #define USBD_EVENTS_SOF_EVENTS_SOF_GENERATED                        (0x1U<<0U)
 
 // EVENTS_USBEVENT Configuration
 
 #define USBD_EVENTS_USBEVENT_EVENTS_USBEVENT                        (0x1U<<0U)
+
 #define USBD_EVENTS_USBEVENT_EVENTS_USBEVENT_NOTGENERATED           (0x0U<<0U)
 #define USBD_EVENTS_USBEVENT_EVENTS_USBEVENT_GENERATED              (0x1U<<0U)
 
 // EVENTS_EP0SETUP Configuration
 
 #define USBD_EVENTS_EP0SETUP_EVENTS_EP0SETUP                        (0x1U<<0U)
+
 #define USBD_EVENTS_EP0SETUP_EVENTS_EP0SETUP_NOTGENERATED           (0x0U<<0U)
 #define USBD_EVENTS_EP0SETUP_EVENTS_EP0SETUP_GENERATED              (0x1U<<0U)
 
 // EVENTS_EPDATA Configuration
 
 #define USBD_EVENTS_EPDATA_EVENTS_EPDATA                            (0x1U<<0U)
+
 #define USBD_EVENTS_EPDATA_EVENTS_EPDATA_NOTGENERATED               (0x0U<<0U)
 #define USBD_EVENTS_EPDATA_EVENTS_EPDATA_GENERATED                  (0x1U<<0U)
 
@@ -369,6 +398,7 @@ typedef struct {
 #define USBD_PUBLISH_USBRESET_EN                                    (0x1U<<31U)
 #define USBD_PUBLISH_USBRESET_CHIDX                                 (0xFFU<<0U)
 #define USBD_PUBLISH_USBRESET_CHIDX_0                               (0x1U<<0U)
+
 #define USBD_PUBLISH_USBRESET_EN_DISABLED                           (0x0U<<31U)
 #define USBD_PUBLISH_USBRESET_EN_ENABLED                            (0x1U<<31U)
 
@@ -377,6 +407,7 @@ typedef struct {
 #define USBD_PUBLISH_STARTED_EN                                     (0x1U<<31U)
 #define USBD_PUBLISH_STARTED_CHIDX                                  (0xFFU<<0U)
 #define USBD_PUBLISH_STARTED_CHIDX_0                                (0x1U<<0U)
+
 #define USBD_PUBLISH_STARTED_EN_DISABLED                            (0x0U<<31U)
 #define USBD_PUBLISH_STARTED_EN_ENABLED                             (0x1U<<31U)
 
@@ -385,6 +416,7 @@ typedef struct {
 #define USBD_PUBLISH_ENDEPIN_EN                                     (0x1U<<31U)
 #define USBD_PUBLISH_ENDEPIN_CHIDX                                  (0xFFU<<0U)
 #define USBD_PUBLISH_ENDEPIN_CHIDX_0                                (0x1U<<0U)
+
 #define USBD_PUBLISH_ENDEPIN_EN_DISABLED                            (0x0U<<31U)
 #define USBD_PUBLISH_ENDEPIN_EN_ENABLED                             (0x1U<<31U)
 
@@ -393,6 +425,7 @@ typedef struct {
 #define USBD_PUBLISH_EP0DATADONE_EN                                 (0x1U<<31U)
 #define USBD_PUBLISH_EP0DATADONE_CHIDX                              (0xFFU<<0U)
 #define USBD_PUBLISH_EP0DATADONE_CHIDX_0                            (0x1U<<0U)
+
 #define USBD_PUBLISH_EP0DATADONE_EN_DISABLED                        (0x0U<<31U)
 #define USBD_PUBLISH_EP0DATADONE_EN_ENABLED                         (0x1U<<31U)
 
@@ -401,6 +434,7 @@ typedef struct {
 #define USBD_PUBLISH_ENDISOIN_EN                                    (0x1U<<31U)
 #define USBD_PUBLISH_ENDISOIN_CHIDX                                 (0xFFU<<0U)
 #define USBD_PUBLISH_ENDISOIN_CHIDX_0                               (0x1U<<0U)
+
 #define USBD_PUBLISH_ENDISOIN_EN_DISABLED                           (0x0U<<31U)
 #define USBD_PUBLISH_ENDISOIN_EN_ENABLED                            (0x1U<<31U)
 
@@ -409,6 +443,7 @@ typedef struct {
 #define USBD_PUBLISH_ENDEPOUT_EN                                    (0x1U<<31U)
 #define USBD_PUBLISH_ENDEPOUT_CHIDX                                 (0xFFU<<0U)
 #define USBD_PUBLISH_ENDEPOUT_CHIDX_0                               (0x1U<<0U)
+
 #define USBD_PUBLISH_ENDEPOUT_EN_DISABLED                           (0x0U<<31U)
 #define USBD_PUBLISH_ENDEPOUT_EN_ENABLED                            (0x1U<<31U)
 
@@ -417,6 +452,7 @@ typedef struct {
 #define USBD_PUBLISH_ENDISOOUT_EN                                   (0x1U<<31U)
 #define USBD_PUBLISH_ENDISOOUT_CHIDX                                (0xFFU<<0U)
 #define USBD_PUBLISH_ENDISOOUT_CHIDX_0                              (0x1U<<0U)
+
 #define USBD_PUBLISH_ENDISOOUT_EN_DISABLED                          (0x0U<<31U)
 #define USBD_PUBLISH_ENDISOOUT_EN_ENABLED                           (0x1U<<31U)
 
@@ -425,6 +461,7 @@ typedef struct {
 #define USBD_PUBLISH_SOF_EN                                         (0x1U<<31U)
 #define USBD_PUBLISH_SOF_CHIDX                                      (0xFFU<<0U)
 #define USBD_PUBLISH_SOF_CHIDX_0                                    (0x1U<<0U)
+
 #define USBD_PUBLISH_SOF_EN_DISABLED                                (0x0U<<31U)
 #define USBD_PUBLISH_SOF_EN_ENABLED                                 (0x1U<<31U)
 
@@ -433,6 +470,7 @@ typedef struct {
 #define USBD_PUBLISH_USBEVENT_EN                                    (0x1U<<31U)
 #define USBD_PUBLISH_USBEVENT_CHIDX                                 (0xFFU<<0U)
 #define USBD_PUBLISH_USBEVENT_CHIDX_0                               (0x1U<<0U)
+
 #define USBD_PUBLISH_USBEVENT_EN_DISABLED                           (0x0U<<31U)
 #define USBD_PUBLISH_USBEVENT_EN_ENABLED                            (0x1U<<31U)
 
@@ -441,6 +479,7 @@ typedef struct {
 #define USBD_PUBLISH_EP0SETUP_EN                                    (0x1U<<31U)
 #define USBD_PUBLISH_EP0SETUP_CHIDX                                 (0xFFU<<0U)
 #define USBD_PUBLISH_EP0SETUP_CHIDX_0                               (0x1U<<0U)
+
 #define USBD_PUBLISH_EP0SETUP_EN_DISABLED                           (0x0U<<31U)
 #define USBD_PUBLISH_EP0SETUP_EN_ENABLED                            (0x1U<<31U)
 
@@ -449,6 +488,7 @@ typedef struct {
 #define USBD_PUBLISH_EPDATA_EN                                      (0x1U<<31U)
 #define USBD_PUBLISH_EPDATA_CHIDX                                   (0xFFU<<0U)
 #define USBD_PUBLISH_EPDATA_CHIDX_0                                 (0x1U<<0U)
+
 #define USBD_PUBLISH_EPDATA_EN_DISABLED                             (0x0U<<31U)
 #define USBD_PUBLISH_EPDATA_EN_ENABLED                              (0x1U<<31U)
 
@@ -459,6 +499,7 @@ typedef struct {
 #define USBD_SHORTS_EP0DATADONE_EP0STATUS                           (0x1U<<2U)
 #define USBD_SHORTS_EP0DATADONE_STARTEPOUT0                         (0x1U<<1U)
 #define USBD_SHORTS_EP0DATADONE_STARTEPIN0                          (0x1U<<0U)
+
 #define USBD_SHORTS_ENDEPOUT0_EP0RCVOUT_DISABLED                    (0x0U<<4U)
 #define USBD_SHORTS_ENDEPOUT0_EP0RCVOUT_ENABLED                     (0x1U<<4U)
 #define USBD_SHORTS_ENDEPOUT0_EP0STATUS_DISABLED                    (0x0U<<3U)
@@ -497,6 +538,7 @@ typedef struct {
 #define USBD_INTEN_ENDEPIN0                                         (0x1U<<2U)
 #define USBD_INTEN_STARTED                                          (0x1U<<1U)
 #define USBD_INTEN_USBRESET                                         (0x1U<<0U)
+
 #define USBD_INTEN_EPDATA_DISABLED                                  (0x0U<<24U)
 #define USBD_INTEN_EPDATA_ENABLED                                   (0x1U<<24U)
 #define USBD_INTEN_EP0SETUP_DISABLED                                (0x0U<<23U)
@@ -575,6 +617,7 @@ typedef struct {
 #define USBD_INTENSET_ENDEPIN0                                      (0x1U<<2U)
 #define USBD_INTENSET_STARTED                                       (0x1U<<1U)
 #define USBD_INTENSET_USBRESET                                      (0x1U<<0U)
+
 #define USBD_INTENSET_EPDATA_DISABLED                               (0x0U<<24U)
 #define USBD_INTENSET_EPDATA_ENABLED                                (0x1U<<24U)
 #define USBD_INTENSET_EPDATA_SET                                    (0x1U<<24U)
@@ -678,6 +721,7 @@ typedef struct {
 #define USBD_INTENCLR_ENDEPIN0                                      (0x1U<<2U)
 #define USBD_INTENCLR_STARTED                                       (0x1U<<1U)
 #define USBD_INTENCLR_USBRESET                                      (0x1U<<0U)
+
 #define USBD_INTENCLR_EPDATA_DISABLED                               (0x0U<<24U)
 #define USBD_INTENCLR_EPDATA_ENABLED                                (0x1U<<24U)
 #define USBD_INTENCLR_EPDATA_CLEAR                                  (0x1U<<24U)
@@ -761,6 +805,7 @@ typedef struct {
 #define USBD_EVENTCAUSE_RESUME                                      (0x1U<<9U)
 #define USBD_EVENTCAUSE_SUSPEND                                     (0x1U<<8U)
 #define USBD_EVENTCAUSE_ISOOUTCRC                                   (0x1U<<0U)
+
 #define USBD_EVENTCAUSE_READY_NOTDETECTED                           (0x0U<<11U)
 #define USBD_EVENTCAUSE_READY_READY                                 (0x1U<<11U)
 #define USBD_EVENTCAUSE_USBWUALLOWED_NOTALLOWED                     (0x0U<<10U)
@@ -776,6 +821,7 @@ typedef struct {
 
 #define USBD_HALTED_EPIN_GETSTATUS                                  (0xFFFFU<<0U)
 #define USBD_HALTED_EPIN_GETSTATUS_0                                (0x1U<<0U)
+
 #define USBD_HALTED_EPIN_GETSTATUS_NOTHALTED                        (0x0U<<0U)
 #define USBD_HALTED_EPIN_GETSTATUS_HALTED                           (0x1U<<0U)
 
@@ -783,6 +829,7 @@ typedef struct {
 
 #define USBD_HALTED_EPOUT_GETSTATUS                                 (0xFFFFU<<0U)
 #define USBD_HALTED_EPOUT_GETSTATUS_0                               (0x1U<<0U)
+
 #define USBD_HALTED_EPOUT_GETSTATUS_NOTHALTED                       (0x0U<<0U)
 #define USBD_HALTED_EPOUT_GETSTATUS_HALTED                          (0x1U<<0U)
 
@@ -806,6 +853,7 @@ typedef struct {
 #define USBD_EPSTATUS_EPIN2                                         (0x1U<<2U)
 #define USBD_EPSTATUS_EPIN1                                         (0x1U<<1U)
 #define USBD_EPSTATUS_EPIN0                                         (0x1U<<0U)
+
 #define USBD_EPSTATUS_EPOUT8_NODATA                                 (0x0U<<24U)
 #define USBD_EPSTATUS_EPOUT8_DATADONE                               (0x1U<<24U)
 #define USBD_EPSTATUS_EPOUT7_NODATA                                 (0x0U<<23U)
@@ -859,6 +907,7 @@ typedef struct {
 #define USBD_EPDATASTATUS_EPIN3                                     (0x1U<<3U)
 #define USBD_EPDATASTATUS_EPIN2                                     (0x1U<<2U)
 #define USBD_EPDATASTATUS_EPIN1                                     (0x1U<<1U)
+
 #define USBD_EPDATASTATUS_EPOUT7_NOTSTARTED                         (0x0U<<23U)
 #define USBD_EPDATASTATUS_EPOUT7_STARTED                            (0x1U<<23U)
 #define USBD_EPDATASTATUS_EPOUT6_NOTSTARTED                         (0x0U<<22U)
@@ -900,6 +949,7 @@ typedef struct {
 #define USBD_BMREQUESTTYPE_TYPE_0                                   (0x1U<<5U)
 #define USBD_BMREQUESTTYPE_RECIPIENT                                (0x1FU<<0U)
 #define USBD_BMREQUESTTYPE_RECIPIENT_0                              (0x1U<<0U)
+
 #define USBD_BMREQUESTTYPE_DIRECTION_HOSTTODEVICE                   (0x0U<<7U)
 #define USBD_BMREQUESTTYPE_DIRECTION_DEVICETOHOST                   (0x1U<<7U)
 #define USBD_BMREQUESTTYPE_TYPE_STANDARD                            (0x0U<<5U)
@@ -914,6 +964,7 @@ typedef struct {
 
 #define USBD_BREQUEST_BREQUEST                                      (0xFFU<<0U)
 #define USBD_BREQUEST_BREQUEST_0                                    (0x1U<<0U)
+
 #define USBD_BREQUEST_BREQUEST_STD_GET_STATUS                       (0x0U<<0U)
 #define USBD_BREQUEST_BREQUEST_STD_CLEAR_FEATURE                    (0x1U<<0U)
 #define USBD_BREQUEST_BREQUEST_STD_SET_FEATURE                      (0x3U<<0U)
@@ -966,18 +1017,21 @@ typedef struct {
 #define USBD_SIZE_ISOOUT_ZERO                                       (0x1U<<16U)
 #define USBD_SIZE_ISOOUT_SIZE                                       (0x3FFU<<0U)
 #define USBD_SIZE_ISOOUT_SIZE_0                                     (0x1U<<0U)
+
 #define USBD_SIZE_ISOOUT_ZERO_NORMAL                                (0x0U<<16U)
 #define USBD_SIZE_ISOOUT_ZERO_ZERODATA                              (0x1U<<16U)
 
 // ENABLE Configuration
 
 #define USBD_ENABLE_ENABLE                                          (0x1U<<0U)
+
 #define USBD_ENABLE_ENABLE_DISABLED                                 (0x0U<<0U)
 #define USBD_ENABLE_ENABLE_ENABLED                                  (0x1U<<0U)
 
 // USBPULLUP Configuration
 
 #define USBD_USBPULLUP_CONNECT                                      (0x1U<<0U)
+
 #define USBD_USBPULLUP_CONNECT_DISABLED                             (0x0U<<0U)
 #define USBD_USBPULLUP_CONNECT_ENABLED                              (0x1U<<0U)
 
@@ -985,6 +1039,7 @@ typedef struct {
 
 #define USBD_DPDMVALUE_STATE                                        (0x1FU<<0U)
 #define USBD_DPDMVALUE_STATE_0                                      (0x1U<<0U)
+
 #define USBD_DPDMVALUE_STATE_RESUME                                 (0x1U<<0U)
 #define USBD_DPDMVALUE_STATE_J                                      (0x2U<<0U)
 #define USBD_DPDMVALUE_STATE_K                                      (0x4U<<0U)
@@ -996,6 +1051,7 @@ typedef struct {
 #define USBD_DTOGGLE_IO                                             (0x1U<<7U)
 #define USBD_DTOGGLE_EP                                             (0x7U<<0U)
 #define USBD_DTOGGLE_EP_0                                           (0x1U<<0U)
+
 #define USBD_DTOGGLE_VALUE_NOP                                      (0x0U<<8U)
 #define USBD_DTOGGLE_VALUE_DATA0                                    (0x1U<<8U)
 #define USBD_DTOGGLE_VALUE_DATA1                                    (0x2U<<8U)
@@ -1013,6 +1069,7 @@ typedef struct {
 #define USBD_EPINEN_IN2                                             (0x1U<<2U)
 #define USBD_EPINEN_IN1                                             (0x1U<<1U)
 #define USBD_EPINEN_IN0                                             (0x1U<<0U)
+
 #define USBD_EPINEN_ISOIN_DISABLE                                   (0x0U<<8U)
 #define USBD_EPINEN_ISOIN_ENABLE                                    (0x1U<<8U)
 #define USBD_EPINEN_IN7_DISABLE                                     (0x0U<<7U)
@@ -1043,6 +1100,7 @@ typedef struct {
 #define USBD_EPOUTEN_OUT2                                           (0x1U<<2U)
 #define USBD_EPOUTEN_OUT1                                           (0x1U<<1U)
 #define USBD_EPOUTEN_OUT0                                           (0x1U<<0U)
+
 #define USBD_EPOUTEN_ISOOUT_DISABLE                                 (0x0U<<8U)
 #define USBD_EPOUTEN_ISOOUT_ENABLE                                  (0x1U<<8U)
 #define USBD_EPOUTEN_OUT7_DISABLE                                   (0x0U<<7U)
@@ -1068,6 +1126,7 @@ typedef struct {
 #define USBD_EPSTALL_IO                                             (0x1U<<7U)
 #define USBD_EPSTALL_EP                                             (0x7U<<0U)
 #define USBD_EPSTALL_EP_0                                           (0x1U<<0U)
+
 #define USBD_EPSTALL_STALL_UNSTALL                                  (0x0U<<8U)
 #define USBD_EPSTALL_STALL_STALL                                    (0x1U<<8U)
 #define USBD_EPSTALL_IO_OUT                                         (0x0U<<7U)
@@ -1077,6 +1136,7 @@ typedef struct {
 
 #define USBD_ISOSPLIT_SPLIT                                         (0xFFFFU<<0U)
 #define USBD_ISOSPLIT_SPLIT_0                                       (0x1U<<0U)
+
 #define USBD_ISOSPLIT_SPLIT_ONEDIR                                  (0x0U<<0U)
 #define USBD_ISOSPLIT_SPLIT_HALFIN                                  (0x80U<<0U)
 
@@ -1088,12 +1148,14 @@ typedef struct {
 // LOWPOWER Configuration
 
 #define USBD_LOWPOWER_LOWPOWER                                      (0x1U<<0U)
+
 #define USBD_LOWPOWER_LOWPOWER_FORCENORMAL                          (0x0U<<0U)
 #define USBD_LOWPOWER_LOWPOWER_LOWPOWER                             (0x1U<<0U)
 
 // ISOINCONFIG Configuration
 
 #define USBD_ISOINCONFIG_RESPONSE                                   (0x1U<<0U)
+
 #define USBD_ISOINCONFIG_RESPONSE_NORESP                            (0x0U<<0U)
 #define USBD_ISOINCONFIG_RESPONSE_ZERODATA                          (0x1U<<0U)
 

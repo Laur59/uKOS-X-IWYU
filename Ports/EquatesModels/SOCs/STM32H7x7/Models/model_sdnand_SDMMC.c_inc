@@ -137,7 +137,7 @@ int32_t model_sdnand_initialise(sdnand_specification_t *specification) {
     }
     if ((ocr & 0x80000000U) == 0U)                                                          { return KERR_STORAGE_CANRE; }
 
-    specification->oCapacityStatus = ((ocr & 0x40000000U) != 0U) ? ((uint8_t)KSDNAND_CT_SD2 | (uint8_t)KSDNAND_CT_BLOCK) : ((uint8_t)KSDNAND_CT_SD2);
+    specification->oCapacityStatus = ((ocr & 0x40000000U) != 0U) ? (KSDNAND_CT_SD2 | KSDNAND_CT_BLOCK) : KSDNAND_CT_SD2;
 
 // CMD2:  Read CID register
 // CMD3:  Get Relative Card Address (RCA)

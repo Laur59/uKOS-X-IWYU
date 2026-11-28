@@ -21,6 +21,7 @@ typedef struct {
 #ifdef __cplusplus
 #define HSTX_FIFO_NS    reinterpret_cast<HSTX_FIFO_TypeDef *>(0x50600000U)
 #define HSTX_FIFO_S     reinterpret_cast<HSTX_FIFO_TypeDef *>(0x50600000U)
+
 #else
 #define HSTX_FIFO_NS    ((HSTX_FIFO_TypeDef *)0x50600000U)
 #define HSTX_FIFO_S     ((HSTX_FIFO_TypeDef *)0x50600000U)

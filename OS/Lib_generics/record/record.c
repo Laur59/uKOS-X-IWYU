@@ -38,15 +38,24 @@ STRG_LOC_CONST(aStrHelp[])        = "record manager\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    Record,                         // Module name (the first letter has to be upper case)
-    KID_FAM_GENERICS,               // Family (defined in the module.h)
-    KNUM_RECORD,                    // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    nullptr,                        // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                               // Execution cores
+    // Module name (the first letter has to be upper case)
+    Record,
+    // Family (defined in the module.h)
+    KID_FAM_GENERICS,
+    // Module identifier (defined in the module.h)
+    KNUM_RECORD,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Library specific
@@ -57,12 +66,12 @@ typedef enum : uint8_t {
             KSCANN,
 } recordAction_t;
 
-recordLogging_t     vRecord_logBuffer[KNB_CORES][KRECORD_SZ_LOG_BUF];               // Buffer for log
-recordTracing_t     vRecord_traceFifo[KNB_CORES][KRECORD_SZ_TRACE_FIFO];            // Fifo for the trace
-recordTracing_t     *vRecord_RTraceFifo[KNB_CORES];                                 // Ptr (R) for the trace
-recordTracing_t     *vRecord_WTraceFifo[KNB_CORES];                                 // Ptr (W) for the trace
-uint32_t            vRecord_NbTraceWrites[KNB_CORES] = MCSET(0U);                   // Number of writes in the fifo trace
-uint32_t            vRecord_NbLogWrites[KNB_CORES]   = MCSET(0U);                   // Number of writes in the buffer log
+recordLogging_t     vRecord_logBuffer[KNB_CORES][KRECORD_SZ_LOG_BUF];           // Buffer for log
+recordTracing_t     vRecord_traceFifo[KNB_CORES][KRECORD_SZ_TRACE_FIFO];        // Fifo for the trace
+recordTracing_t     *vRecord_RTraceFifo[KNB_CORES];                             // Ptr (R) for the trace
+recordTracing_t     *vRecord_WTraceFifo[KNB_CORES];                             // Ptr (W) for the trace
+uint32_t            vRecord_NbTraceWrites[KNB_CORES] = MCSET(0U);               // Number of writes in the fifo trace
+uint32_t            vRecord_NbLogWrites[KNB_CORES]   = MCSET(0U);               // Number of writes in the buffer log
 
 // Prototypes
 
@@ -107,11 +116,13 @@ int32_t record_trace(const char_t *message, uintptr_t parameter) {
     vRecord_WTraceFifo[core]->oProcess   = (IS_EXCEPTION) ? nullptr : vKern_runProc[core];
     vRecord_WTraceFifo[core]++;
 
-    vRecord_NbTraceWrites[core] = (vRecord_NbTraceWrites[core] == KRECORD_SZ_TRACE_FIFO) ? (KRECORD_SZ_TRACE_FIFO) : (vRecord_NbTraceWrites[core] + 1);
+    vRecord_NbTraceWrites[core] = (vRecord_NbTraceWrites[core] == KRECORD_SZ_TRACE_FIFO) ?
+                                  (KRECORD_SZ_TRACE_FIFO) : (vRecord_NbTraceWrites[core] + 1);
 
-    vRollOver[core]          = (vRecord_WTraceFifo[core] == &vRecord_traceFifo[core][KRECORD_SZ_TRACE_FIFO]) ? true                          : vRollOver[core];
-    vRecord_WTraceFifo[core] = (vRecord_WTraceFifo[core] == &vRecord_traceFifo[core][KRECORD_SZ_TRACE_FIFO]) ? (&vRecord_traceFifo[core][0]) : vRecord_WTraceFifo[core];
-    vRecord_RTraceFifo[core] = vRollOver[core]                                                               ? vRecord_WTraceFifo[core] : (&vRecord_traceFifo[core][0]);
+    vRollOver[core] = (vRecord_WTraceFifo[core] == &vRecord_traceFifo[core][KRECORD_SZ_TRACE_FIFO]) ? true : vRollOver[core];
+    vRecord_WTraceFifo[core] = (vRecord_WTraceFifo[core] == &vRecord_traceFifo[core][KRECORD_SZ_TRACE_FIFO]) ?
+                               (&vRecord_traceFifo[core][0]) : vRecord_WTraceFifo[core];
+    vRecord_RTraceFifo[core] = vRollOver[core] ? vRecord_WTraceFifo[core] : (&vRecord_traceFifo[core][0]);
     INTERRUPTION_RESTORE;
     PRIVILEGE_RESTORE;
     return KERR_RECORD_NOERR;
@@ -139,7 +150,10 @@ int32_t record_trace(const char_t *message, uintptr_t parameter) {
  * \return      KERR_RECORD_SYCNA   System call not available
  *
  */
-int32_t record_log(recordLogCategory_t logCategory, uint32_t lineNumber, const char_t *function, const char_t *message) {
+int32_t record_log(recordLogCategory_t logCategory,
+                   uint32_t lineNumber,
+                   const char_t *function,
+                   const char_t *message) {
             int32_t     status;
             recordLogCategory_t lessPrioCategory;
             uint32_t        core, i, index;
@@ -205,7 +219,8 @@ int32_t record_log(recordLogCategory_t logCategory, uint32_t lineNumber, const c
     vRecord_logBuffer[core][i].oFunction    = function;
     vRecord_logBuffer[core][i].oMessage     = message;
     vRecord_logBuffer[core][i].oLineNumber  = lineNumber;
-    vRecord_logBuffer[core][i].oIdentifier  = (IS_EXCEPTION) ? "From ISR" : vKern_runProc[core]->oSpecification.oIdentifier;
+    vRecord_logBuffer[core][i].oIdentifier  = (IS_EXCEPTION) ?
+                                              "From ISR" : vKern_runProc[core]->oSpecification.oIdentifier;
 
     vRecord_NbLogWrites[core] += (vRecord_NbLogWrites[core] < KRECORD_SZ_LOG_BUF) ? 1U : 0U;
     INTERRUPTION_RESTORE;

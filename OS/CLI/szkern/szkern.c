@@ -56,15 +56,24 @@ STRG_LOC_CONST(aStrHelp[])        = "Give the uKernel memory footprint\n"
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 
 MODULE(
-    Szkern,                                     // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_SZ_KERN,                               // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Szkern,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_SZ_KERN,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -95,7 +104,8 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
     szTEXT   = (int32_t)((uintptr_t)local_linker_enTEXT_KERN_p   - (uintptr_t)local_linker_stTEXT_KERN_p);
     szRODATA = (int32_t)((uintptr_t)local_linker_enRODATA_KERN_p - (uintptr_t)local_linker_stRODATA_KERN_p);
     szDATA   = (int32_t)((uintptr_t)local_linker_enDATA_KERN_p   - (uintptr_t)local_linker_stDATA_KERN_p);
-    szBSS    = (int32_t)((uintptr_t)local_linker_enBSS_KERN_p    - (uintptr_t)local_linker_stBSS_KERN_p) + (int32_t)(nbDeamons * (KKERN_SZ_STACK_SS * sizeof(uintptr_t)));
+    szBSS    = (int32_t)((uintptr_t)local_linker_enBSS_KERN_p    - (uintptr_t)local_linker_stBSS_KERN_p)
+             + (int32_t)(nbDeamons * (KKERN_SZ_STACK_SS * sizeof(uintptr_t)));
 
     szTEXT_f   = (float64_t)szTEXT   / 1024.0;
     szRODATA_f = (float64_t)szRODATA / 1024.0;
@@ -111,32 +121,54 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
     (void)dprintf(KSYST, "uKernel objects - statistics off\n\n");
     #endif
 
-// %u throughout: the counts are unsigned int already; nbDeamons (uint16_t) and
-// the sizeof values (size_t) are cast. %d and PRIu16 matched none of them
+// %u throughout, on values cast to unsigned int: the counts are unsigned int
+// constants by default but plain int where a variant overrides them (-D),
+// nbDeamons is a uint16_t and sizeof a size_t. %d and PRIu16 matched none of
+// them in every configuration
 
-    (void)dprintf(KSYST, "Number of daemons          %3u\n", (unsigned int)nbDeamons);
-    (void)dprintf(KSYST, "Number of processes        %3u, object size %4u [Bytes]\n", KKERN_NB_PROCESSES - nbDeamons, (unsigned int)sizeof(proc_t));
-    (void)dprintf(KSYST, "Number of mailboxes        %3u, object size %4u [Bytes]\n", KKERN_NB_MAILBOXES,             (unsigned int)sizeof(mbox_t));
-    (void)dprintf(KSYST, "Number of semaphores       %3u, object size %4u [Bytes]\n", KKERN_NB_SEMAPHORES,            (unsigned int)sizeof(sema_t));
-    (void)dprintf(KSYST, "Number of mutex            %3u, object size %4u [Bytes]\n", KKERN_NB_MUTEXES,               (unsigned int)sizeof(mutx_t));
-    (void)dprintf(KSYST, "Number of signals (x32)    %3u, object size %4u [Bytes]\n", KKERN_NB_SIGNALS,               (unsigned int)sizeof(sign_t));
+    (void)dprintf(KSYST, "Number of daemons          %3u\n",
+                  (unsigned int)nbDeamons);
+    (void)dprintf(KSYST, "Number of processes        %3u, object size %4u [Bytes]\n",
+                  KKERN_NB_PROCESSES - nbDeamons, (unsigned int)sizeof(proc_t));
+    (void)dprintf(KSYST, "Number of mailboxes        %3u, object size %4u [Bytes]\n",
+                  KKERN_NB_MAILBOXES,             (unsigned int)sizeof(mbox_t));
+    (void)dprintf(KSYST, "Number of semaphores       %3u, object size %4u [Bytes]\n",
+                  KKERN_NB_SEMAPHORES,            (unsigned int)sizeof(sema_t));
+    (void)dprintf(KSYST, "Number of mutex            %3u, object size %4u [Bytes]\n",
+                  KKERN_NB_MUTEXES,               (unsigned int)sizeof(mutx_t));
+    (void)dprintf(KSYST, "Number of signals (x32)    %3u, object size %4u [Bytes]\n",
+                  KKERN_NB_SIGNALS,               (unsigned int)sizeof(sign_t));
 
     #if (KKERN_NB_SOFTWARE_TIMERS > 0)
-    (void)dprintf(KSYST, "Number of software timers  %3u, object size %4u [Bytes]\n", KKERN_NB_SOFTWARE_TIMERS,       (unsigned int)sizeof(stim_t));
+    (void)dprintf(KSYST,
+                  "Number of software timers  %3u, object size %4u [Bytes]\n",
+                  KKERN_NB_SOFTWARE_TIMERS,       (unsigned int)sizeof(stim_t));
     #endif
 
     #if (KKERN_NB_POOLS > 0)
-    (void)dprintf(KSYST, "Number of pools            %3u, object size %4u [Bytes]\n", KKERN_NB_POOLS,                 (unsigned int)sizeof(pool_t));
+    (void)dprintf(KSYST,
+                  "Number of pools            %3u, object size %4u [Bytes]\n",
+                  KKERN_NB_POOLS,                 (unsigned int)sizeof(pool_t));
     #endif
 
     #if (KKERN_NB_PRECISE_SIGNALS > 0)
-    (void)dprintf(KSYST, "Number of precise signals  %3u, object size %4u [Bytes]\n", KKERN_NB_PRECISE_SIGNALS,       (unsigned int)sizeof(prcs_t));
+    (void)dprintf(KSYST,
+                  "Number of precise signals  %3u, object size %4u [Bytes]\n",
+                  KKERN_NB_PRECISE_SIGNALS,       (unsigned int)sizeof(prcs_t));
     #endif
 
     (void)dprintf(KSYST, "\nuKernel memory footprint including the daemons stacks\n");
-    (void)dprintf(KSYST, "Section text:      addr = 0x%016"PRIXPTR", size = 0x%08"PRIX32" %5.2f [KBytes]\n",   (uintptr_t)local_linker_stTEXT_KERN_p,   szTEXT,   szTEXT_f);
-    (void)dprintf(KSYST, "Section rodata:    addr = 0x%016"PRIXPTR", size = 0x%08"PRIX32" %5.2f [KBytes]\n",   (uintptr_t)local_linker_stRODATA_KERN_p, szRODATA, szRODATA_f);
-    (void)dprintf(KSYST, "Section data:      addr = 0x%016"PRIXPTR", size = 0x%08"PRIX32" %5.2f [KBytes]\n",   (uintptr_t)local_linker_stDATA_KERN_p,   szDATA,   szDATA_f);
-    (void)dprintf(KSYST, "Section bss:       addr = 0x%016"PRIXPTR", size = 0x%08"PRIX32" %5.2f [KBytes]\n\n", (uintptr_t)local_linker_stBSS_KERN_p,    szBSS,    szBSS_f);
+    (void)dprintf(KSYST,
+                  "Section text:      addr = 0x%016"PRIXPTR", size = 0x%08"PRIX32" %5.2f [KBytes]\n",
+                  (uintptr_t)local_linker_stTEXT_KERN_p,   szTEXT,   szTEXT_f);
+    (void)dprintf(KSYST,
+                  "Section rodata:    addr = 0x%016"PRIXPTR", size = 0x%08"PRIX32" %5.2f [KBytes]\n",
+                  (uintptr_t)local_linker_stRODATA_KERN_p, szRODATA, szRODATA_f);
+    (void)dprintf(KSYST,
+                  "Section data:      addr = 0x%016"PRIXPTR", size = 0x%08"PRIX32" %5.2f [KBytes]\n",
+                  (uintptr_t)local_linker_stDATA_KERN_p,   szDATA,   szDATA_f);
+    (void)dprintf(KSYST,
+                  "Section bss:       addr = 0x%016"PRIXPTR", size = 0x%08"PRIX32" %5.2f [KBytes]\n\n",
+                  (uintptr_t)local_linker_stBSS_KERN_p,    szBSS,    szBSS_f);
     return EXIT_OS_SUCCESS_CLI;
 }

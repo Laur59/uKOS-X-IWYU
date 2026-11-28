@@ -52,6 +52,7 @@ typedef struct {
 #ifdef __cplusplus
 #define IO_QSPI_NS  reinterpret_cast<IO_QSPI_TypeDef *>(0x40030000U)
 #define IO_QSPI_S   reinterpret_cast<IO_QSPI_TypeDef *>(0x40030000U)
+
 #else
 #define IO_QSPI_NS  ((IO_QSPI_TypeDef *)0x40030000U)
 #define IO_QSPI_S   ((IO_QSPI_TypeDef *)0x40030000U)
@@ -76,6 +77,7 @@ typedef struct {
 #define IO_QSPI_USBPHY_DP_CTRL_INOVER_0                             (0x1U<<16U)
 #define IO_QSPI_USBPHY_DP_CTRL_IRQOVER                              (0x3U<<28U)
 #define IO_QSPI_USBPHY_DP_CTRL_IRQOVER_0                            (0x1U<<28U)
+
 #define IO_QSPI_USBPHY_DP_CTRL_FUNCSEL_UART1_TX                     (0x2U<<0U)
 #define IO_QSPI_USBPHY_DP_CTRL_FUNCSEL_I2C0_SDA                     (0x3U<<0U)
 #define IO_QSPI_USBPHY_DP_CTRL_FUNCSEL_SIOB_PROC_56                 (0x5U<<0U)
@@ -116,6 +118,7 @@ typedef struct {
 #define IO_QSPI_USBPHY_DM_CTRL_INOVER_0                             (0x1U<<16U)
 #define IO_QSPI_USBPHY_DM_CTRL_IRQOVER                              (0x3U<<28U)
 #define IO_QSPI_USBPHY_DM_CTRL_IRQOVER_0                            (0x1U<<28U)
+
 #define IO_QSPI_USBPHY_DM_CTRL_FUNCSEL_UART1_RX                     (0x2U<<0U)
 #define IO_QSPI_USBPHY_DM_CTRL_FUNCSEL_I2C0_SCL                     (0x3U<<0U)
 #define IO_QSPI_USBPHY_DM_CTRL_FUNCSEL_SIOB_PROC_57                 (0x5U<<0U)
@@ -156,6 +159,7 @@ typedef struct {
 #define IO_QSPI_GPIO_QSPI_SCLK_CTRL_INOVER_0                        (0x1U<<16U)
 #define IO_QSPI_GPIO_QSPI_SCLK_CTRL_IRQOVER                         (0x3U<<28U)
 #define IO_QSPI_GPIO_QSPI_SCLK_CTRL_IRQOVER_0                       (0x1U<<28U)
+
 #define IO_QSPI_GPIO_QSPI_SCLK_CTRL_FUNCSEL_XIP_SCLK                (0x0U<<0U)
 #define IO_QSPI_GPIO_QSPI_SCLK_CTRL_FUNCSEL_UART1_CTS               (0x2U<<0U)
 #define IO_QSPI_GPIO_QSPI_SCLK_CTRL_FUNCSEL_I2C1_SDA                (0x3U<<0U)
@@ -198,6 +202,7 @@ typedef struct {
 #define IO_QSPI_GPIO_QSPI_SS_CTRL_INOVER_0                          (0x1U<<16U)
 #define IO_QSPI_GPIO_QSPI_SS_CTRL_IRQOVER                           (0x3U<<28U)
 #define IO_QSPI_GPIO_QSPI_SS_CTRL_IRQOVER_0                         (0x1U<<28U)
+
 #define IO_QSPI_GPIO_QSPI_SS_CTRL_FUNCSEL_XIP_SS_N_0                (0x0U<<0U)
 #define IO_QSPI_GPIO_QSPI_SS_CTRL_FUNCSEL_UART1_RTS                 (0x2U<<0U)
 #define IO_QSPI_GPIO_QSPI_SS_CTRL_FUNCSEL_I2C1_SCL                  (0x3U<<0U)
@@ -240,6 +245,7 @@ typedef struct {
 #define IO_QSPI_GPIO_QSPI_SD0_CTRL_INOVER_0                         (0x1U<<16U)
 #define IO_QSPI_GPIO_QSPI_SD0_CTRL_IRQOVER                          (0x3U<<28U)
 #define IO_QSPI_GPIO_QSPI_SD0_CTRL_IRQOVER_0                        (0x1U<<28U)
+
 #define IO_QSPI_GPIO_QSPI_SD0_CTRL_FUNCSEL_XIP_SD0                  (0x0U<<0U)
 #define IO_QSPI_GPIO_QSPI_SD0_CTRL_FUNCSEL_UART0_TX                 (0x2U<<0U)
 #define IO_QSPI_GPIO_QSPI_SD0_CTRL_FUNCSEL_I2C0_SDA                 (0x3U<<0U)
@@ -281,6 +287,7 @@ typedef struct {
 #define IO_QSPI_GPIO_QSPI_SD1_CTRL_INOVER_0                         (0x1U<<16U)
 #define IO_QSPI_GPIO_QSPI_SD1_CTRL_IRQOVER                          (0x3U<<28U)
 #define IO_QSPI_GPIO_QSPI_SD1_CTRL_IRQOVER_0                        (0x1U<<28U)
+
 #define IO_QSPI_GPIO_QSPI_SD1_CTRL_FUNCSEL_XIP_SD1                  (0x0U<<0U)
 #define IO_QSPI_GPIO_QSPI_SD1_CTRL_FUNCSEL_UART0_RX                 (0x2U<<0U)
 #define IO_QSPI_GPIO_QSPI_SD1_CTRL_FUNCSEL_I2C0_SCL                 (0x3U<<0U)
@@ -322,6 +329,7 @@ typedef struct {
 #define IO_QSPI_GPIO_QSPI_SD2_CTRL_INOVER_0                         (0x1U<<16U)
 #define IO_QSPI_GPIO_QSPI_SD2_CTRL_IRQOVER                          (0x3U<<28U)
 #define IO_QSPI_GPIO_QSPI_SD2_CTRL_IRQOVER_0                        (0x1U<<28U)
+
 #define IO_QSPI_GPIO_QSPI_SD2_CTRL_FUNCSEL_XIP_SD2                  (0x0U<<0U)
 #define IO_QSPI_GPIO_QSPI_SD2_CTRL_FUNCSEL_UART0_CTS                (0x2U<<0U)
 #define IO_QSPI_GPIO_QSPI_SD2_CTRL_FUNCSEL_I2C1_SDA                 (0x3U<<0U)
@@ -364,6 +372,7 @@ typedef struct {
 #define IO_QSPI_GPIO_QSPI_SD3_CTRL_INOVER_0                         (0x1U<<16U)
 #define IO_QSPI_GPIO_QSPI_SD3_CTRL_IRQOVER                          (0x3U<<28U)
 #define IO_QSPI_GPIO_QSPI_SD3_CTRL_IRQOVER_0                        (0x1U<<28U)
+
 #define IO_QSPI_GPIO_QSPI_SD3_CTRL_FUNCSEL_XIP_SD3                  (0x0U<<0U)
 #define IO_QSPI_GPIO_QSPI_SD3_CTRL_FUNCSEL_UART0_RTS                (0x2U<<0U)
 #define IO_QSPI_GPIO_QSPI_SD3_CTRL_FUNCSEL_I2C1_SCL                 (0x3U<<0U)

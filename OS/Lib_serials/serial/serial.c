@@ -61,15 +61,24 @@ STRG_LOC_CONST(aStrHelp[])        = "serial manager\n"
                                     "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 MODULE(
-    Serial,                         // Module name (the first letter has to be upper case)
-    KID_FAM_SERIALS,                // Family (defined in the module.h)
-    KNUM_SERIAL,                    // Module identifier (defined in the module.h)
-    nullptr,                        // Address of the initialisation code (early pre-init)
-    nullptr,                        // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                        // Address of the clean code (clean the module)
-    " 1.0",                         // Revision string (major . minor)
-    (1U<<BSHOW),                    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                               // Execution cores
+    // Module name (the first letter has to be upper case)
+    Serial,
+    // Family (defined in the module.h)
+    KID_FAM_SERIALS,
+    // Module identifier (defined in the module.h)
+    KNUM_SERIAL,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    nullptr,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    (1U<<BSHOW),
+    // Execution cores
+    0
 );
 
 // Library specific
@@ -455,8 +464,8 @@ int32_t serial_read(serialManager_t serialManager, uint8_t *buffer, uint32_t *si
  * int32_t    status;
  * char_t     *identifier[2];
  *
- *    status = serial_getIdSemaphore(KURT0, BSERIAL_SEMAPHORE_RX, &identifier[0];
- *    status = serial_getIdSemaphore(KURT0, BSERIAL_SEMAPHORE_TX, &identifier[1];
+ *    status = serial_getIdSemaphore(KURT0, BSERIAL_SEMAPHORE_RX, &identifier[0]);
+ *    status = serial_getIdSemaphore(KURT0, BSERIAL_SEMAPHORE_TX, &identifier[1]);
  *
  *    (void)dprintf(KSYST, "Semaphore ids: %s, ...%s\n", identifier[0], identifier[1]);
  * \endcode

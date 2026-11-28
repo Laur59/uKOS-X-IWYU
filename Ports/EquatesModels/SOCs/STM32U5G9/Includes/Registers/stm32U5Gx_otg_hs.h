@@ -681,6 +681,7 @@ typedef struct {
 #define OTG_HS_HCSPLT0_HUBADDR_0            (0x1U<<7U)
 #define OTG_HS_HCSPLT0_PRTADDR              (0x7FU<<0U)
 #define OTG_HS_HCSPLT0_PRTADDR_0            (0x1U<<0U)
+
 #define OTG_HS_HCSPLT0_XACTPOS_B_0X3        (0x3U<<14U)
 #define OTG_HS_HCSPLT0_XACTPOS_B_0X2        (0x2U<<14U)
 #define OTG_HS_HCSPLT0_XACTPOS_B_0X0        (0x0U<<14U)
@@ -753,6 +754,7 @@ typedef struct {
 #define OTG_HS_HCSPLT1_HUBADDR_0            (0x1U<<7U)
 #define OTG_HS_HCSPLT1_PRTADDR              (0x7FU<<0U)
 #define OTG_HS_HCSPLT1_PRTADDR_0            (0x1U<<0U)
+
 #define OTG_HS_HCSPLT1_XACTPOS_B_0X3        (0x3U<<14U)
 #define OTG_HS_HCSPLT1_XACTPOS_B_0X2        (0x2U<<14U)
 #define OTG_HS_HCSPLT1_XACTPOS_B_0X0        (0x0U<<14U)
@@ -825,6 +827,7 @@ typedef struct {
 #define OTG_HS_HCSPLT2_HUBADDR_0            (0x1U<<7U)
 #define OTG_HS_HCSPLT2_PRTADDR              (0x7FU<<0U)
 #define OTG_HS_HCSPLT2_PRTADDR_0            (0x1U<<0U)
+
 #define OTG_HS_HCSPLT2_XACTPOS_B_0X3        (0x3U<<14U)
 #define OTG_HS_HCSPLT2_XACTPOS_B_0X2        (0x2U<<14U)
 #define OTG_HS_HCSPLT2_XACTPOS_B_0X0        (0x0U<<14U)
@@ -897,6 +900,7 @@ typedef struct {
 #define OTG_HS_HCSPLT3_HUBADDR_0            (0x1U<<7U)
 #define OTG_HS_HCSPLT3_PRTADDR              (0x7FU<<0U)
 #define OTG_HS_HCSPLT3_PRTADDR_0            (0x1U<<0U)
+
 #define OTG_HS_HCSPLT3_XACTPOS_B_0X3        (0x3U<<14U)
 #define OTG_HS_HCSPLT3_XACTPOS_B_0X2        (0x2U<<14U)
 #define OTG_HS_HCSPLT3_XACTPOS_B_0X0        (0x0U<<14U)
@@ -969,6 +973,7 @@ typedef struct {
 #define OTG_HS_HCSPLT4_HUBADDR_0            (0x1U<<7U)
 #define OTG_HS_HCSPLT4_PRTADDR              (0x7FU<<0U)
 #define OTG_HS_HCSPLT4_PRTADDR_0            (0x1U<<0U)
+
 #define OTG_HS_HCSPLT4_XACTPOS_B_0X3        (0x3U<<14U)
 #define OTG_HS_HCSPLT4_XACTPOS_B_0X2        (0x2U<<14U)
 #define OTG_HS_HCSPLT4_XACTPOS_B_0X0        (0x0U<<14U)
@@ -1041,6 +1046,7 @@ typedef struct {
 #define OTG_HS_HCSPLT5_HUBADDR_0            (0x1U<<7U)
 #define OTG_HS_HCSPLT5_PRTADDR              (0x7FU<<0U)
 #define OTG_HS_HCSPLT5_PRTADDR_0            (0x1U<<0U)
+
 #define OTG_HS_HCSPLT5_XACTPOS_B_0X3        (0x3U<<14U)
 #define OTG_HS_HCSPLT5_XACTPOS_B_0X2        (0x2U<<14U)
 #define OTG_HS_HCSPLT5_XACTPOS_B_0X0        (0x0U<<14U)
@@ -1113,6 +1119,7 @@ typedef struct {
 #define OTG_HS_HCSPLT6_HUBADDR_0            (0x1U<<7U)
 #define OTG_HS_HCSPLT6_PRTADDR              (0x7FU<<0U)
 #define OTG_HS_HCSPLT6_PRTADDR_0            (0x1U<<0U)
+
 #define OTG_HS_HCSPLT6_XACTPOS_B_0X3        (0x3U<<14U)
 #define OTG_HS_HCSPLT6_XACTPOS_B_0X2        (0x2U<<14U)
 #define OTG_HS_HCSPLT6_XACTPOS_B_0X0        (0x0U<<14U)
@@ -1185,6 +1192,7 @@ typedef struct {
 #define OTG_HS_HCSPLT7_HUBADDR_0            (0x1U<<7U)
 #define OTG_HS_HCSPLT7_PRTADDR              (0x7FU<<0U)
 #define OTG_HS_HCSPLT7_PRTADDR_0            (0x1U<<0U)
+
 #define OTG_HS_HCSPLT7_XACTPOS_B_0X3        (0x3U<<14U)
 #define OTG_HS_HCSPLT7_XACTPOS_B_0X2        (0x2U<<14U)
 #define OTG_HS_HCSPLT7_XACTPOS_B_0X0        (0x0U<<14U)
@@ -1257,6 +1265,7 @@ typedef struct {
 #define OTG_HS_HCSPLT8_HUBADDR_0            (0x1U<<7U)
 #define OTG_HS_HCSPLT8_PRTADDR              (0x7FU<<0U)
 #define OTG_HS_HCSPLT8_PRTADDR_0            (0x1U<<0U)
+
 #define OTG_HS_HCSPLT8_XACTPOS_B_0X3        (0x3U<<14U)
 #define OTG_HS_HCSPLT8_XACTPOS_B_0X2        (0x2U<<14U)
 #define OTG_HS_HCSPLT8_XACTPOS_B_0X0        (0x0U<<14U)
@@ -1329,6 +1338,7 @@ typedef struct {
 #define OTG_HS_HCSPLT9_HUBADDR_0            (0x1U<<7U)
 #define OTG_HS_HCSPLT9_PRTADDR              (0x7FU<<0U)
 #define OTG_HS_HCSPLT9_PRTADDR_0            (0x1U<<0U)
+
 #define OTG_HS_HCSPLT9_XACTPOS_B_0X3        (0x3U<<14U)
 #define OTG_HS_HCSPLT9_XACTPOS_B_0X2        (0x2U<<14U)
 #define OTG_HS_HCSPLT9_XACTPOS_B_0X0        (0x0U<<14U)
@@ -1401,6 +1411,7 @@ typedef struct {
 #define OTG_HS_HCSPLT10_HUBADDR_0           (0x1U<<7U)
 #define OTG_HS_HCSPLT10_PRTADDR             (0x7FU<<0U)
 #define OTG_HS_HCSPLT10_PRTADDR_0           (0x1U<<0U)
+
 #define OTG_HS_HCSPLT10_XACTPOS_B_0X3       (0x3U<<14U)
 #define OTG_HS_HCSPLT10_XACTPOS_B_0X2       (0x2U<<14U)
 #define OTG_HS_HCSPLT10_XACTPOS_B_0X0       (0x0U<<14U)
@@ -1473,6 +1484,7 @@ typedef struct {
 #define OTG_HS_HCSPLT11_HUBADDR_0           (0x1U<<7U)
 #define OTG_HS_HCSPLT11_PRTADDR             (0x7FU<<0U)
 #define OTG_HS_HCSPLT11_PRTADDR_0           (0x1U<<0U)
+
 #define OTG_HS_HCSPLT11_XACTPOS_B_0X3       (0x3U<<14U)
 #define OTG_HS_HCSPLT11_XACTPOS_B_0X2       (0x2U<<14U)
 #define OTG_HS_HCSPLT11_XACTPOS_B_0X0       (0x0U<<14U)
@@ -1545,6 +1557,7 @@ typedef struct {
 #define OTG_HS_HCSPLT12_HUBADDR_0           (0x1U<<7U)
 #define OTG_HS_HCSPLT12_PRTADDR             (0x7FU<<0U)
 #define OTG_HS_HCSPLT12_PRTADDR_0           (0x1U<<0U)
+
 #define OTG_HS_HCSPLT12_XACTPOS_B_0X3       (0x3U<<14U)
 #define OTG_HS_HCSPLT12_XACTPOS_B_0X2       (0x2U<<14U)
 #define OTG_HS_HCSPLT12_XACTPOS_B_0X0       (0x0U<<14U)
@@ -1617,6 +1630,7 @@ typedef struct {
 #define OTG_HS_HCSPLT13_HUBADDR_0           (0x1U<<7U)
 #define OTG_HS_HCSPLT13_PRTADDR             (0x7FU<<0U)
 #define OTG_HS_HCSPLT13_PRTADDR_0           (0x1U<<0U)
+
 #define OTG_HS_HCSPLT13_XACTPOS_B_0X3       (0x3U<<14U)
 #define OTG_HS_HCSPLT13_XACTPOS_B_0X2       (0x2U<<14U)
 #define OTG_HS_HCSPLT13_XACTPOS_B_0X0       (0x0U<<14U)
@@ -1689,6 +1703,7 @@ typedef struct {
 #define OTG_HS_HCSPLT14_HUBADDR_0           (0x1U<<7U)
 #define OTG_HS_HCSPLT14_PRTADDR             (0x7FU<<0U)
 #define OTG_HS_HCSPLT14_PRTADDR_0           (0x1U<<0U)
+
 #define OTG_HS_HCSPLT14_XACTPOS_B_0X3       (0x3U<<14U)
 #define OTG_HS_HCSPLT14_XACTPOS_B_0X2       (0x2U<<14U)
 #define OTG_HS_HCSPLT14_XACTPOS_B_0X0       (0x0U<<14U)
@@ -1761,6 +1776,7 @@ typedef struct {
 #define OTG_HS_HCSPLT15_HUBADDR_0           (0x1U<<7U)
 #define OTG_HS_HCSPLT15_PRTADDR             (0x7FU<<0U)
 #define OTG_HS_HCSPLT15_PRTADDR_0           (0x1U<<0U)
+
 #define OTG_HS_HCSPLT15_XACTPOS_B_0X3       (0x3U<<14U)
 #define OTG_HS_HCSPLT15_XACTPOS_B_0X2       (0x2U<<14U)
 #define OTG_HS_HCSPLT15_XACTPOS_B_0X0       (0x0U<<14U)

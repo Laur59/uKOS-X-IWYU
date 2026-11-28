@@ -26,7 +26,7 @@
  * @{
  */
 
-typedef enum {
+typedef enum : uint32_t {
             KSDCARD = (((uint32_t)'s'<<24U) | ((uint32_t)'d'<<16U) | ((uint32_t)'c'<<8U) | (uint32_t)'d'),    // sdcard manager
             KSDNAND = (((uint32_t)'s'<<24U) | ((uint32_t)'d'<<16U) | ((uint32_t)'n'<<8U) | (uint32_t)'d'),  // sdnand manager
             KFLASH  = (((uint32_t)'s'<<24U) | ((uint32_t)'f'<<16U) | ((uint32_t)'l'<<8U) | (uint32_t)'h')     // flash manager

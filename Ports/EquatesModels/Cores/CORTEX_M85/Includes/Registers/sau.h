@@ -21,7 +21,7 @@ typedef struct {
     volatile    uint32_t    SFAR;
 } SAU_TypeDef;
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 #define SAU_S   reinterpret_cast<SAU_TypeDef *>(0xE000EDD0U)
 #define SAU_NS  reinterpret_cast<SAU_TypeDef *>(0xE000EDD0U)
 

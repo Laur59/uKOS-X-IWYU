@@ -76,10 +76,30 @@ int32_t kern_stopProcess(proc_t *handle) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                                        { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO; }
-    if ((handle->oInternal.oState & (1U<<BPROC_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO; }
-    if ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) != 0U) { DEBUG_KERN_TRACE("exit: KO 3"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_DBGER; }
-    if ((handle->oInternal.oState & (1U<<BPROC_SUSP_SEMA)) != 0U) { DEBUG_KERN_TRACE("exit: KO 4"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_DBNOS; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1");
+        INTERRUPTION_RESTORE;
+        PRIVILEGE_RESTORE;
+        return KERR_KERN_NOPRO;
+    }
+    if ((handle->oInternal.oState & (1U<<BPROC_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2");
+        INTERRUPTION_RESTORE;
+        PRIVILEGE_RESTORE;
+        return KERR_KERN_NOPRO;
+    }
+    if ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) != 0U) {
+        DEBUG_KERN_TRACE("exit: KO 3");
+        INTERRUPTION_RESTORE;
+        PRIVILEGE_RESTORE;
+        return KERR_KERN_DBGER;
+    }
+    if ((handle->oInternal.oState & (1U<<BPROC_SUSP_SEMA)) != 0U) {
+        DEBUG_KERN_TRACE("exit: KO 4");
+        INTERRUPTION_RESTORE;
+        PRIVILEGE_RESTORE;
+        return KERR_KERN_DBNOS;
+    }
 
     handle->oInternal.oListDebg  = handle->oObject.oList;
     handle->oInternal.oStateDebg = handle->oInternal.oState;
@@ -126,9 +146,24 @@ int32_t kern_reactivateProcess(proc_t *handle) {
     PRIVILEGE_ELEVATE;
     INTERRUPTION_OFF;
     vKern_runProc[core]->oStatistic.oNbKernCalls++;
-    if (handle == nullptr)                                        { DEBUG_KERN_TRACE("exit: KO 1"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO; }
-    if ((handle->oInternal.oState & (1U<<BPROC_INSTALLED)) == 0U) { DEBUG_KERN_TRACE("exit: KO 2"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_NOPRO; }
-    if ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) == 0U) { DEBUG_KERN_TRACE("exit: KO 3"); INTERRUPTION_RESTORE; PRIVILEGE_RESTORE; return KERR_KERN_DBGER; }
+    if (handle == nullptr) {
+        DEBUG_KERN_TRACE("exit: KO 1");
+        INTERRUPTION_RESTORE;
+        PRIVILEGE_RESTORE;
+        return KERR_KERN_NOPRO;
+    }
+    if ((handle->oInternal.oState & (1U<<BPROC_INSTALLED)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 2");
+        INTERRUPTION_RESTORE;
+        PRIVILEGE_RESTORE;
+        return KERR_KERN_NOPRO;
+    }
+    if ((handle->oInternal.oState & (1U<<BPROC_SUSP_DEBG)) == 0U) {
+        DEBUG_KERN_TRACE("exit: KO 3");
+        INTERRUPTION_RESTORE;
+        PRIVILEGE_RESTORE;
+        return KERR_KERN_DBGER;
+    }
 
     handle->oInternal.oState = handle->oInternal.oStateDebg;
     lists_disconnectConnect(handle->oObject.oList, handle->oInternal.oListDebg, handle);
@@ -136,7 +171,8 @@ int32_t kern_reactivateProcess(proc_t *handle) {
 // If the ready process has a higher priority, then preemption occurs
 
     handle->oInternal.oDynamicPriority = handle->oSpecification.oPriority;
-    preemption = ((handle->oInternal.oListDebg == &vKern_listExec[core]) && (handle->oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority));
+    preemption = ((handle->oInternal.oListDebg == &vKern_listExec[core]) &&
+                  (handle->oInternal.oDynamicPriority < vKern_runProc[core]->oInternal.oDynamicPriority));
 
     DEBUG_KERN_TRACE("exit: OK");
     INTERRUPTION_RESTORE;

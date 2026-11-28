@@ -118,23 +118,23 @@ static  bool    local_readRegister(uint16_t command, uint16_t *value) {
  */
 static  bool    local_readSubRegister(uint16_t command, uint16_t subCommand, uint16_t *value) {
     uint8_t     buffer[3];
-    bool        status;
+    bool        status_1, status_2;
 
     buffer[0] = (uint8_t)(command>>8U);
     buffer[1] = (uint8_t)subCommand;
     buffer[2] = (uint8_t)(subCommand>>8U);
 
     RESERVE(I2C0, KMODE_READ_WRITE);
-    status = (i2c_write(KI2C0, KI2C_ADD_BQ27510G3, &buffer[0], 3U) != KERR_I2C_NOERR);
+    status_1 = (i2c_write(KI2C0, KI2C_ADD_BQ27510G3, &buffer[0], 3U) != KERR_I2C_NOERR);
     kern_suspendProcess(10U);
 
     buffer[0] = (uint8_t)(command>>8U);
-    status |= (bool)(i2c_read(KI2C0, KI2C_ADD_BQ27510G3, &buffer[0], 2U) != KERR_I2C_NOERR);
+    status_2 = (i2c_read(KI2C0, KI2C_ADD_BQ27510G3, &buffer[0], 2U) != KERR_I2C_NOERR);
     kern_suspendProcess(10U);
     I2C0_release(KMODE_READ_WRITE);
 
     *value = (uint16_t)(((uint32_t)buffer[1]<<8U) | (uint32_t)buffer[0]);
-    return status;
+    return (status_1 || status_2);
 }
 
 #include "model_bq27510g3.c_inc"

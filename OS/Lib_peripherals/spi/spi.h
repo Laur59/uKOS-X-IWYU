@@ -27,7 +27,7 @@
 #include "spi_common.h"
 #include "types.h"
 
-typedef enum {
+typedef enum : uint32_t {
             KSPI0 = (((uint32_t)'s'<<24U) | ((uint32_t)'p'<<16U) | ((uint32_t)'i'<<8U) | (uint32_t)'0'),    // spi0 manager
             KSPI1 = (((uint32_t)'s'<<24U) | ((uint32_t)'p'<<16U) | ((uint32_t)'i'<<8U) | (uint32_t)'1'),    // spi1 manager
             KSPI2 = (((uint32_t)'s'<<24U) | ((uint32_t)'p'<<16U) | ((uint32_t)'i'<<8U) | (uint32_t)'2'),    // spi2 manager

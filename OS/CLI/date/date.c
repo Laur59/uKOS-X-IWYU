@@ -26,37 +26,47 @@
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrApplication[]) = "date         Set / display date and time.              (c) EFr-2026";
-STRG_LOC_CONST(aStrHelp[])        = "Set/display the date\n"
-                                    "====================\n\n"
+STRG_LOC_CONST(aStrHelp[])        =
+    "Set/display the date\n"
+    "====================\n\n"
 
-                                    "This tool displays the current date and time from the\n"
-                                    "OS system clock.\n\n"
+    "This tool displays the current date and time from the\n"
+    "OS system clock.\n\n"
 
-                                    "Input format:  date\n"
-                                    "               date -rtc\n"
-                                    "               date -gmt [GMT[+/-n]]\n"
-                                    "               date [dd mm yyyy hh MM ss]\n"
-                                    "               Ex. date -gmt GMT+1 (for utc + 1h)\n"
-                                    "               Ex. date -gmt GMT-1:45 (for utc - 1h45m)\n"
-                                    "               Ex. date 31 3 2025 18 00 22\n"
-                                    "               Ranges: dd 1..31, mm 1..12, yyyy 1970..9999,\n"
-                                    "                       hh 0..23, MM 0..59, ss 0..59\n"
-                                    "Output format: From timer: Epoch = 1743444022204019, Local time:  Mon Mar 31 18:00:22 2025\n\n"
+    "Input format:  date\n"
+    "               date -rtc\n"
+    "               date -gmt [GMT[+/-n]]\n"
+    "               date [dd mm yyyy hh MM ss]\n"
+    "               Ex. date -gmt GMT+1 (for utc + 1h)\n"
+    "               Ex. date -gmt GMT-1:45 (for utc - 1h45m)\n"
+    "               Ex. date 31 3 2025 18 00 22\n"
+    "               Ranges: dd 1..31, mm 1..12, yyyy 1970..9999,\n"
+    "                       hh 0..23, MM 0..59, ss 0..59\n"
+    "Output format: From timer: Epoch = 1743444022204019, Local time:  Mon Mar 31 18:00:22 2025\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Date,                                       // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_DATE,                                  // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.1",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Date,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_DATE,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.1",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // Local prototypes
@@ -82,8 +92,10 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 //
 // Examples:
 //
-// date: 0 parameter -> display UTC (from the timer)    date                        -> "Thu 10.01.1970 00:01:01  Epoch = 61"
-// date: 1 parameter -> display UTC (from the RTC)      date -rtc                   -> "Thu 10.01.1970 00:01:01  Epoch = 61"
+// date: 0 parameter -> display UTC (from the timer)    date
+//                   -> "Thu 10.01.1970 00:01:01  Epoch = 61"
+// date: 1 parameter -> display UTC (from the RTC)      date -rtc
+//                   -> "Thu 10.01.1970 00:01:01  Epoch = 61"
 // date: 2 parameters -> set the GMT                    date -gmt "GMT+1, GMT+5:45"
 // date: 6 parameters -> set the date                   date "2 4 2025 10 28 00"
 
@@ -164,7 +176,7 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 // mktime() reads more of the structure than the six fields above, so start
 // from a cleared one rather than from whatever the stack held
 
-            (void)memset(&currentTime, 0, sizeof currentTime);
+            (void)memset(&currentTime, 0, sizeof(currentTime));
             currentTime.tm_mday  = mday;
             currentTime.tm_mon   = mon - 1;
             currentTime.tm_year  = year - 1900;
@@ -281,7 +293,7 @@ static  bool local_checkLocation(const char_t *location) {
 static  bool local_showTime(const char_t *origin, uint64_t unixTime) {
     time_t          seconds;
     tm_t            utcTime, localTime;
-    const char_t    *ascii;
+    char_t  ascii[32];
 
     seconds = (time_t)(unixTime / (uint64_t)CLOCKS_PER_SEC);
 
@@ -289,11 +301,7 @@ static  bool local_showTime(const char_t *origin, uint64_t unixTime) {
         return false;
     }
 
-    ascii = asctime(&utcTime);
-    if (ascii == nullptr) {
-        return false;
-    }
-
+    (void)strftime(ascii, sizeof(ascii), "%a %b %e %H:%M:%S %Y\n", &utcTime);
     (void)dprintf(KSYST, "%s Epoch = %"PRIu64", UTC time:    %s", origin, unixTime, ascii);
 
 // asctime() hands back a pointer to its own static buffer, so the second
@@ -303,11 +311,7 @@ static  bool local_showTime(const char_t *origin, uint64_t unixTime) {
         return false;
     }
 
-    ascii = asctime(&localTime);
-    if (ascii == nullptr) {
-        return false;
-    }
-
+    (void)strftime(ascii, sizeof(ascii), "%a %b %e %H:%M:%S %Y\n", &localTime);
     (void)dprintf(KSYST, "%s Epoch = %"PRIu64", Local time:  %s", origin, unixTime, ascii);
     return true;
 }

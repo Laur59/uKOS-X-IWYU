@@ -32,6 +32,7 @@
  */
 
 ENTRY(aStart)
+EXTERN(aStart)                                  /* Lets PROVIDE define it for data-only apps */
 
 MEMORY {
     prgm_code (rx)  : ORIGIN = 0x90000000, LENGTH = 8M

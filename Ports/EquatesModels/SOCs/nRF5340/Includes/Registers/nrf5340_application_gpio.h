@@ -76,6 +76,7 @@ typedef struct {
 #define GPIO_OUT_PIN2                           (0x1U<<2U)
 #define GPIO_OUT_PIN1                           (0x1U<<1U)
 #define GPIO_OUT_PIN0                           (0x1U<<0U)
+
 #define GPIO_OUT_PIN31_LOW                      (0x0U<<31U)
 #define GPIO_OUT_PIN31_HIGH                     (0x1U<<31U)
 #define GPIO_OUT_PIN30_LOW                      (0x0U<<30U)
@@ -175,6 +176,7 @@ typedef struct {
 #define GPIO_OUTSET_PIN2                        (0x1U<<2U)
 #define GPIO_OUTSET_PIN1                        (0x1U<<1U)
 #define GPIO_OUTSET_PIN0                        (0x1U<<0U)
+
 #define GPIO_OUTSET_PIN31_LOW                   (0x0U<<31U)
 #define GPIO_OUTSET_PIN31_HIGH                  (0x1U<<31U)
 #define GPIO_OUTSET_PIN31_SET                   (0x1U<<31U)
@@ -306,6 +308,7 @@ typedef struct {
 #define GPIO_OUTCLR_PIN2                        (0x1U<<2U)
 #define GPIO_OUTCLR_PIN1                        (0x1U<<1U)
 #define GPIO_OUTCLR_PIN0                        (0x1U<<0U)
+
 #define GPIO_OUTCLR_PIN31_LOW                   (0x0U<<31U)
 #define GPIO_OUTCLR_PIN31_HIGH                  (0x1U<<31U)
 #define GPIO_OUTCLR_PIN31_CLEAR                 (0x1U<<31U)
@@ -437,6 +440,7 @@ typedef struct {
 #define GPIO_IN_PIN2                            (0x1U<<2U)
 #define GPIO_IN_PIN1                            (0x1U<<1U)
 #define GPIO_IN_PIN0                            (0x1U<<0U)
+
 #define GPIO_IN_PIN31_LOW                       (0x0U<<31U)
 #define GPIO_IN_PIN31_HIGH                      (0x1U<<31U)
 #define GPIO_IN_PIN30_LOW                       (0x0U<<30U)
@@ -536,6 +540,7 @@ typedef struct {
 #define GPIO_DIR_PIN2                           (0x1U<<2U)
 #define GPIO_DIR_PIN1                           (0x1U<<1U)
 #define GPIO_DIR_PIN0                           (0x1U<<0U)
+
 #define GPIO_DIR_PIN31_INPUT                    (0x0U<<31U)
 #define GPIO_DIR_PIN31_OUTPUT                   (0x1U<<31U)
 #define GPIO_DIR_PIN30_INPUT                    (0x0U<<30U)
@@ -635,6 +640,7 @@ typedef struct {
 #define GPIO_DIRSET_PIN2                        (0x1U<<2U)
 #define GPIO_DIRSET_PIN1                        (0x1U<<1U)
 #define GPIO_DIRSET_PIN0                        (0x1U<<0U)
+
 #define GPIO_DIRSET_PIN31_INPUT                 (0x0U<<31U)
 #define GPIO_DIRSET_PIN31_OUTPUT                (0x1U<<31U)
 #define GPIO_DIRSET_PIN31_SET                   (0x1U<<31U)
@@ -766,6 +772,7 @@ typedef struct {
 #define GPIO_DIRCLR_PIN2                        (0x1U<<2U)
 #define GPIO_DIRCLR_PIN1                        (0x1U<<1U)
 #define GPIO_DIRCLR_PIN0                        (0x1U<<0U)
+
 #define GPIO_DIRCLR_PIN31_INPUT                 (0x0U<<31U)
 #define GPIO_DIRCLR_PIN31_OUTPUT                (0x1U<<31U)
 #define GPIO_DIRCLR_PIN31_CLEAR                 (0x1U<<31U)
@@ -897,6 +904,7 @@ typedef struct {
 #define GPIO_LATCH_PIN2                         (0x1U<<2U)
 #define GPIO_LATCH_PIN1                         (0x1U<<1U)
 #define GPIO_LATCH_PIN0                         (0x1U<<0U)
+
 #define GPIO_LATCH_PIN31_NOTLATCHED             (0x0U<<31U)
 #define GPIO_LATCH_PIN31_LATCHED                (0x1U<<31U)
 #define GPIO_LATCH_PIN30_NOTLATCHED             (0x0U<<30U)
@@ -965,12 +973,14 @@ typedef struct {
 // DETECTMODE Configuration
 
 #define GPIO_DETECTMODE_DETECTMODE              (0x1U<<0U)
+
 #define GPIO_DETECTMODE_DETECTMODE_DEFAULT      (0x0U<<0U)
 #define GPIO_DETECTMODE_DETECTMODE_LDETECT      (0x1U<<0U)
 
 // DETECTMODE_SEC Configuration
 
 #define GPIO_DETECTMODE_SEC_DETECTMODE          (0x1U<<0U)
+
 #define GPIO_DETECTMODE_SEC_DETECTMODE_DEFAULT  (0x0U<<0U)
 #define GPIO_DETECTMODE_SEC_DETECTMODE_LDETECT  (0x1U<<0U)
 
@@ -986,6 +996,7 @@ typedef struct {
 #define GPIO_PIN_CNF_PULL_0                     (0x1U<<2U)
 #define GPIO_PIN_CNF_INPUT                      (0x1U<<1U)
 #define GPIO_PIN_CNF_DIR                        (0x1U<<0U)
+
 #define GPIO_PIN_CNF_MCUSEL_APPMCU              (0x0U<<28U)
 #define GPIO_PIN_CNF_MCUSEL_NETWORKMCU          (0x1U<<28U)
 #define GPIO_PIN_CNF_MCUSEL_PERIPHERAL          (0x3U<<28U)

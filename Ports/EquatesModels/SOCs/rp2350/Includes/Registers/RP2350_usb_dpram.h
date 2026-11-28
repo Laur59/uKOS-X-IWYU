@@ -83,6 +83,7 @@ typedef struct {
 #ifdef __cplusplus
 #define USB_DPRAM_NS    reinterpret_cast<USB_DPRAM_TypeDef *>(0x50100000U)
 #define USB_DPRAM_S     reinterpret_cast<USB_DPRAM_TypeDef *>(0x50100000U)
+
 #else
 #define USB_DPRAM_NS    ((USB_DPRAM_TypeDef *)0x50100000U)
 #define USB_DPRAM_S     ((USB_DPRAM_TypeDef *)0x50100000U)
@@ -116,6 +117,7 @@ typedef struct {
 #define USB_DPRAM_EP1_IN_CONTROL_INTERRUPT_PER_BUFF                         (0x1U<<29U)
 #define USB_DPRAM_EP1_IN_CONTROL_DOUBLE_BUFFERED                            (0x1U<<30U)
 #define USB_DPRAM_EP1_IN_CONTROL_ENABLE                                     (0x1U<<31U)
+
 #define USB_DPRAM_EP1_IN_CONTROL_ENDPOINT_TYPE_CONTROL                      (0x0U<<26U)
 #define USB_DPRAM_EP1_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                  (0x1U<<26U)
 #define USB_DPRAM_EP1_IN_CONTROL_ENDPOINT_TYPE_BULK                         (0x2U<<26U)
@@ -133,6 +135,7 @@ typedef struct {
 #define USB_DPRAM_EP1_OUT_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP1_OUT_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP1_OUT_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP1_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP1_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP1_OUT_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -150,6 +153,7 @@ typedef struct {
 #define USB_DPRAM_EP2_IN_CONTROL_INTERRUPT_PER_BUFF                         (0x1U<<29U)
 #define USB_DPRAM_EP2_IN_CONTROL_DOUBLE_BUFFERED                            (0x1U<<30U)
 #define USB_DPRAM_EP2_IN_CONTROL_ENABLE                                     (0x1U<<31U)
+
 #define USB_DPRAM_EP2_IN_CONTROL_ENDPOINT_TYPE_CONTROL                      (0x0U<<26U)
 #define USB_DPRAM_EP2_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                  (0x1U<<26U)
 #define USB_DPRAM_EP2_IN_CONTROL_ENDPOINT_TYPE_BULK                         (0x2U<<26U)
@@ -167,6 +171,7 @@ typedef struct {
 #define USB_DPRAM_EP2_OUT_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP2_OUT_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP2_OUT_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP2_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP2_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP2_OUT_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -184,6 +189,7 @@ typedef struct {
 #define USB_DPRAM_EP3_IN_CONTROL_INTERRUPT_PER_BUFF                         (0x1U<<29U)
 #define USB_DPRAM_EP3_IN_CONTROL_DOUBLE_BUFFERED                            (0x1U<<30U)
 #define USB_DPRAM_EP3_IN_CONTROL_ENABLE                                     (0x1U<<31U)
+
 #define USB_DPRAM_EP3_IN_CONTROL_ENDPOINT_TYPE_CONTROL                      (0x0U<<26U)
 #define USB_DPRAM_EP3_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                  (0x1U<<26U)
 #define USB_DPRAM_EP3_IN_CONTROL_ENDPOINT_TYPE_BULK                         (0x2U<<26U)
@@ -201,6 +207,7 @@ typedef struct {
 #define USB_DPRAM_EP3_OUT_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP3_OUT_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP3_OUT_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP3_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP3_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP3_OUT_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -218,6 +225,7 @@ typedef struct {
 #define USB_DPRAM_EP4_IN_CONTROL_INTERRUPT_PER_BUFF                         (0x1U<<29U)
 #define USB_DPRAM_EP4_IN_CONTROL_DOUBLE_BUFFERED                            (0x1U<<30U)
 #define USB_DPRAM_EP4_IN_CONTROL_ENABLE                                     (0x1U<<31U)
+
 #define USB_DPRAM_EP4_IN_CONTROL_ENDPOINT_TYPE_CONTROL                      (0x0U<<26U)
 #define USB_DPRAM_EP4_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                  (0x1U<<26U)
 #define USB_DPRAM_EP4_IN_CONTROL_ENDPOINT_TYPE_BULK                         (0x2U<<26U)
@@ -235,6 +243,7 @@ typedef struct {
 #define USB_DPRAM_EP4_OUT_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP4_OUT_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP4_OUT_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP4_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP4_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP4_OUT_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -252,6 +261,7 @@ typedef struct {
 #define USB_DPRAM_EP5_IN_CONTROL_INTERRUPT_PER_BUFF                         (0x1U<<29U)
 #define USB_DPRAM_EP5_IN_CONTROL_DOUBLE_BUFFERED                            (0x1U<<30U)
 #define USB_DPRAM_EP5_IN_CONTROL_ENABLE                                     (0x1U<<31U)
+
 #define USB_DPRAM_EP5_IN_CONTROL_ENDPOINT_TYPE_CONTROL                      (0x0U<<26U)
 #define USB_DPRAM_EP5_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                  (0x1U<<26U)
 #define USB_DPRAM_EP5_IN_CONTROL_ENDPOINT_TYPE_BULK                         (0x2U<<26U)
@@ -269,6 +279,7 @@ typedef struct {
 #define USB_DPRAM_EP5_OUT_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP5_OUT_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP5_OUT_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP5_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP5_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP5_OUT_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -286,6 +297,7 @@ typedef struct {
 #define USB_DPRAM_EP6_IN_CONTROL_INTERRUPT_PER_BUFF                         (0x1U<<29U)
 #define USB_DPRAM_EP6_IN_CONTROL_DOUBLE_BUFFERED                            (0x1U<<30U)
 #define USB_DPRAM_EP6_IN_CONTROL_ENABLE                                     (0x1U<<31U)
+
 #define USB_DPRAM_EP6_IN_CONTROL_ENDPOINT_TYPE_CONTROL                      (0x0U<<26U)
 #define USB_DPRAM_EP6_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                  (0x1U<<26U)
 #define USB_DPRAM_EP6_IN_CONTROL_ENDPOINT_TYPE_BULK                         (0x2U<<26U)
@@ -303,6 +315,7 @@ typedef struct {
 #define USB_DPRAM_EP6_OUT_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP6_OUT_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP6_OUT_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP6_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP6_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP6_OUT_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -320,6 +333,7 @@ typedef struct {
 #define USB_DPRAM_EP7_IN_CONTROL_INTERRUPT_PER_BUFF                         (0x1U<<29U)
 #define USB_DPRAM_EP7_IN_CONTROL_DOUBLE_BUFFERED                            (0x1U<<30U)
 #define USB_DPRAM_EP7_IN_CONTROL_ENABLE                                     (0x1U<<31U)
+
 #define USB_DPRAM_EP7_IN_CONTROL_ENDPOINT_TYPE_CONTROL                      (0x0U<<26U)
 #define USB_DPRAM_EP7_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                  (0x1U<<26U)
 #define USB_DPRAM_EP7_IN_CONTROL_ENDPOINT_TYPE_BULK                         (0x2U<<26U)
@@ -337,6 +351,7 @@ typedef struct {
 #define USB_DPRAM_EP7_OUT_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP7_OUT_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP7_OUT_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP7_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP7_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP7_OUT_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -354,6 +369,7 @@ typedef struct {
 #define USB_DPRAM_EP8_IN_CONTROL_INTERRUPT_PER_BUFF                         (0x1U<<29U)
 #define USB_DPRAM_EP8_IN_CONTROL_DOUBLE_BUFFERED                            (0x1U<<30U)
 #define USB_DPRAM_EP8_IN_CONTROL_ENABLE                                     (0x1U<<31U)
+
 #define USB_DPRAM_EP8_IN_CONTROL_ENDPOINT_TYPE_CONTROL                      (0x0U<<26U)
 #define USB_DPRAM_EP8_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                  (0x1U<<26U)
 #define USB_DPRAM_EP8_IN_CONTROL_ENDPOINT_TYPE_BULK                         (0x2U<<26U)
@@ -371,6 +387,7 @@ typedef struct {
 #define USB_DPRAM_EP8_OUT_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP8_OUT_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP8_OUT_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP8_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP8_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP8_OUT_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -388,6 +405,7 @@ typedef struct {
 #define USB_DPRAM_EP9_IN_CONTROL_INTERRUPT_PER_BUFF                         (0x1U<<29U)
 #define USB_DPRAM_EP9_IN_CONTROL_DOUBLE_BUFFERED                            (0x1U<<30U)
 #define USB_DPRAM_EP9_IN_CONTROL_ENABLE                                     (0x1U<<31U)
+
 #define USB_DPRAM_EP9_IN_CONTROL_ENDPOINT_TYPE_CONTROL                      (0x0U<<26U)
 #define USB_DPRAM_EP9_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                  (0x1U<<26U)
 #define USB_DPRAM_EP9_IN_CONTROL_ENDPOINT_TYPE_BULK                         (0x2U<<26U)
@@ -405,6 +423,7 @@ typedef struct {
 #define USB_DPRAM_EP9_OUT_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP9_OUT_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP9_OUT_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP9_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP9_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP9_OUT_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -422,6 +441,7 @@ typedef struct {
 #define USB_DPRAM_EP10_IN_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP10_IN_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP10_IN_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP10_IN_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP10_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP10_IN_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -439,6 +459,7 @@ typedef struct {
 #define USB_DPRAM_EP10_OUT_CONTROL_INTERRUPT_PER_BUFF                       (0x1U<<29U)
 #define USB_DPRAM_EP10_OUT_CONTROL_DOUBLE_BUFFERED                          (0x1U<<30U)
 #define USB_DPRAM_EP10_OUT_CONTROL_ENABLE                                   (0x1U<<31U)
+
 #define USB_DPRAM_EP10_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                    (0x0U<<26U)
 #define USB_DPRAM_EP10_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                (0x1U<<26U)
 #define USB_DPRAM_EP10_OUT_CONTROL_ENDPOINT_TYPE_BULK                       (0x2U<<26U)
@@ -456,6 +477,7 @@ typedef struct {
 #define USB_DPRAM_EP11_IN_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP11_IN_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP11_IN_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP11_IN_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP11_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP11_IN_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -473,6 +495,7 @@ typedef struct {
 #define USB_DPRAM_EP11_OUT_CONTROL_INTERRUPT_PER_BUFF                       (0x1U<<29U)
 #define USB_DPRAM_EP11_OUT_CONTROL_DOUBLE_BUFFERED                          (0x1U<<30U)
 #define USB_DPRAM_EP11_OUT_CONTROL_ENABLE                                   (0x1U<<31U)
+
 #define USB_DPRAM_EP11_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                    (0x0U<<26U)
 #define USB_DPRAM_EP11_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                (0x1U<<26U)
 #define USB_DPRAM_EP11_OUT_CONTROL_ENDPOINT_TYPE_BULK                       (0x2U<<26U)
@@ -490,6 +513,7 @@ typedef struct {
 #define USB_DPRAM_EP12_IN_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP12_IN_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP12_IN_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP12_IN_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP12_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP12_IN_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -507,6 +531,7 @@ typedef struct {
 #define USB_DPRAM_EP12_OUT_CONTROL_INTERRUPT_PER_BUFF                       (0x1U<<29U)
 #define USB_DPRAM_EP12_OUT_CONTROL_DOUBLE_BUFFERED                          (0x1U<<30U)
 #define USB_DPRAM_EP12_OUT_CONTROL_ENABLE                                   (0x1U<<31U)
+
 #define USB_DPRAM_EP12_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                    (0x0U<<26U)
 #define USB_DPRAM_EP12_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                (0x1U<<26U)
 #define USB_DPRAM_EP12_OUT_CONTROL_ENDPOINT_TYPE_BULK                       (0x2U<<26U)
@@ -524,6 +549,7 @@ typedef struct {
 #define USB_DPRAM_EP13_IN_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP13_IN_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP13_IN_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP13_IN_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP13_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP13_IN_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -541,6 +567,7 @@ typedef struct {
 #define USB_DPRAM_EP13_OUT_CONTROL_INTERRUPT_PER_BUFF                       (0x1U<<29U)
 #define USB_DPRAM_EP13_OUT_CONTROL_DOUBLE_BUFFERED                          (0x1U<<30U)
 #define USB_DPRAM_EP13_OUT_CONTROL_ENABLE                                   (0x1U<<31U)
+
 #define USB_DPRAM_EP13_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                    (0x0U<<26U)
 #define USB_DPRAM_EP13_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                (0x1U<<26U)
 #define USB_DPRAM_EP13_OUT_CONTROL_ENDPOINT_TYPE_BULK                       (0x2U<<26U)
@@ -558,6 +585,7 @@ typedef struct {
 #define USB_DPRAM_EP14_IN_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP14_IN_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP14_IN_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP14_IN_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP14_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP14_IN_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -575,6 +603,7 @@ typedef struct {
 #define USB_DPRAM_EP14_OUT_CONTROL_INTERRUPT_PER_BUFF                       (0x1U<<29U)
 #define USB_DPRAM_EP14_OUT_CONTROL_DOUBLE_BUFFERED                          (0x1U<<30U)
 #define USB_DPRAM_EP14_OUT_CONTROL_ENABLE                                   (0x1U<<31U)
+
 #define USB_DPRAM_EP14_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                    (0x0U<<26U)
 #define USB_DPRAM_EP14_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                (0x1U<<26U)
 #define USB_DPRAM_EP14_OUT_CONTROL_ENDPOINT_TYPE_BULK                       (0x2U<<26U)
@@ -592,6 +621,7 @@ typedef struct {
 #define USB_DPRAM_EP15_IN_CONTROL_INTERRUPT_PER_BUFF                        (0x1U<<29U)
 #define USB_DPRAM_EP15_IN_CONTROL_DOUBLE_BUFFERED                           (0x1U<<30U)
 #define USB_DPRAM_EP15_IN_CONTROL_ENABLE                                    (0x1U<<31U)
+
 #define USB_DPRAM_EP15_IN_CONTROL_ENDPOINT_TYPE_CONTROL                     (0x0U<<26U)
 #define USB_DPRAM_EP15_IN_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                 (0x1U<<26U)
 #define USB_DPRAM_EP15_IN_CONTROL_ENDPOINT_TYPE_BULK                        (0x2U<<26U)
@@ -609,6 +639,7 @@ typedef struct {
 #define USB_DPRAM_EP15_OUT_CONTROL_INTERRUPT_PER_BUFF                       (0x1U<<29U)
 #define USB_DPRAM_EP15_OUT_CONTROL_DOUBLE_BUFFERED                          (0x1U<<30U)
 #define USB_DPRAM_EP15_OUT_CONTROL_ENABLE                                   (0x1U<<31U)
+
 #define USB_DPRAM_EP15_OUT_CONTROL_ENDPOINT_TYPE_CONTROL                    (0x0U<<26U)
 #define USB_DPRAM_EP15_OUT_CONTROL_ENDPOINT_TYPE_ISOCHRONOUS                (0x1U<<26U)
 #define USB_DPRAM_EP15_OUT_CONTROL_ENDPOINT_TYPE_BULK                       (0x2U<<26U)
@@ -632,6 +663,7 @@ typedef struct {
 #define USB_DPRAM_EP0_IN_BUFFER_CONTROL_PID_1                               (0x1U<<29U)
 #define USB_DPRAM_EP0_IN_BUFFER_CONTROL_LAST_1                              (0x1U<<30U)
 #define USB_DPRAM_EP0_IN_BUFFER_CONTROL_FULL_1                              (0x1U<<31U)
+
 #define USB_DPRAM_EP0_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128        (0x0U<<27U)
 #define USB_DPRAM_EP0_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256        (0x1U<<27U)
 #define USB_DPRAM_EP0_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512        (0x2U<<27U)
@@ -655,6 +687,7 @@ typedef struct {
 #define USB_DPRAM_EP0_OUT_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP0_OUT_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP0_OUT_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP0_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP0_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP0_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -678,6 +711,7 @@ typedef struct {
 #define USB_DPRAM_EP1_IN_BUFFER_CONTROL_PID_1                               (0x1U<<29U)
 #define USB_DPRAM_EP1_IN_BUFFER_CONTROL_LAST_1                              (0x1U<<30U)
 #define USB_DPRAM_EP1_IN_BUFFER_CONTROL_FULL_1                              (0x1U<<31U)
+
 #define USB_DPRAM_EP1_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128        (0x0U<<27U)
 #define USB_DPRAM_EP1_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256        (0x1U<<27U)
 #define USB_DPRAM_EP1_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512        (0x2U<<27U)
@@ -701,6 +735,7 @@ typedef struct {
 #define USB_DPRAM_EP1_OUT_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP1_OUT_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP1_OUT_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP1_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP1_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP1_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -724,6 +759,7 @@ typedef struct {
 #define USB_DPRAM_EP2_IN_BUFFER_CONTROL_PID_1                               (0x1U<<29U)
 #define USB_DPRAM_EP2_IN_BUFFER_CONTROL_LAST_1                              (0x1U<<30U)
 #define USB_DPRAM_EP2_IN_BUFFER_CONTROL_FULL_1                              (0x1U<<31U)
+
 #define USB_DPRAM_EP2_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128        (0x0U<<27U)
 #define USB_DPRAM_EP2_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256        (0x1U<<27U)
 #define USB_DPRAM_EP2_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512        (0x2U<<27U)
@@ -747,6 +783,7 @@ typedef struct {
 #define USB_DPRAM_EP2_OUT_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP2_OUT_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP2_OUT_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP2_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP2_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP2_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -770,6 +807,7 @@ typedef struct {
 #define USB_DPRAM_EP3_IN_BUFFER_CONTROL_PID_1                               (0x1U<<29U)
 #define USB_DPRAM_EP3_IN_BUFFER_CONTROL_LAST_1                              (0x1U<<30U)
 #define USB_DPRAM_EP3_IN_BUFFER_CONTROL_FULL_1                              (0x1U<<31U)
+
 #define USB_DPRAM_EP3_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128        (0x0U<<27U)
 #define USB_DPRAM_EP3_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256        (0x1U<<27U)
 #define USB_DPRAM_EP3_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512        (0x2U<<27U)
@@ -793,6 +831,7 @@ typedef struct {
 #define USB_DPRAM_EP3_OUT_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP3_OUT_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP3_OUT_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP3_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP3_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP3_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -816,6 +855,7 @@ typedef struct {
 #define USB_DPRAM_EP4_IN_BUFFER_CONTROL_PID_1                               (0x1U<<29U)
 #define USB_DPRAM_EP4_IN_BUFFER_CONTROL_LAST_1                              (0x1U<<30U)
 #define USB_DPRAM_EP4_IN_BUFFER_CONTROL_FULL_1                              (0x1U<<31U)
+
 #define USB_DPRAM_EP4_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128        (0x0U<<27U)
 #define USB_DPRAM_EP4_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256        (0x1U<<27U)
 #define USB_DPRAM_EP4_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512        (0x2U<<27U)
@@ -839,6 +879,7 @@ typedef struct {
 #define USB_DPRAM_EP4_OUT_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP4_OUT_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP4_OUT_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP4_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP4_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP4_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -862,6 +903,7 @@ typedef struct {
 #define USB_DPRAM_EP5_IN_BUFFER_CONTROL_PID_1                               (0x1U<<29U)
 #define USB_DPRAM_EP5_IN_BUFFER_CONTROL_LAST_1                              (0x1U<<30U)
 #define USB_DPRAM_EP5_IN_BUFFER_CONTROL_FULL_1                              (0x1U<<31U)
+
 #define USB_DPRAM_EP5_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128        (0x0U<<27U)
 #define USB_DPRAM_EP5_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256        (0x1U<<27U)
 #define USB_DPRAM_EP5_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512        (0x2U<<27U)
@@ -885,6 +927,7 @@ typedef struct {
 #define USB_DPRAM_EP5_OUT_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP5_OUT_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP5_OUT_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP5_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP5_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP5_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -908,6 +951,7 @@ typedef struct {
 #define USB_DPRAM_EP6_IN_BUFFER_CONTROL_PID_1                               (0x1U<<29U)
 #define USB_DPRAM_EP6_IN_BUFFER_CONTROL_LAST_1                              (0x1U<<30U)
 #define USB_DPRAM_EP6_IN_BUFFER_CONTROL_FULL_1                              (0x1U<<31U)
+
 #define USB_DPRAM_EP6_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128        (0x0U<<27U)
 #define USB_DPRAM_EP6_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256        (0x1U<<27U)
 #define USB_DPRAM_EP6_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512        (0x2U<<27U)
@@ -931,6 +975,7 @@ typedef struct {
 #define USB_DPRAM_EP6_OUT_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP6_OUT_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP6_OUT_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP6_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP6_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP6_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -954,6 +999,7 @@ typedef struct {
 #define USB_DPRAM_EP7_IN_BUFFER_CONTROL_PID_1                               (0x1U<<29U)
 #define USB_DPRAM_EP7_IN_BUFFER_CONTROL_LAST_1                              (0x1U<<30U)
 #define USB_DPRAM_EP7_IN_BUFFER_CONTROL_FULL_1                              (0x1U<<31U)
+
 #define USB_DPRAM_EP7_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128        (0x0U<<27U)
 #define USB_DPRAM_EP7_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256        (0x1U<<27U)
 #define USB_DPRAM_EP7_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512        (0x2U<<27U)
@@ -977,6 +1023,7 @@ typedef struct {
 #define USB_DPRAM_EP7_OUT_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP7_OUT_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP7_OUT_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP7_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP7_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP7_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -1000,6 +1047,7 @@ typedef struct {
 #define USB_DPRAM_EP8_IN_BUFFER_CONTROL_PID_1                               (0x1U<<29U)
 #define USB_DPRAM_EP8_IN_BUFFER_CONTROL_LAST_1                              (0x1U<<30U)
 #define USB_DPRAM_EP8_IN_BUFFER_CONTROL_FULL_1                              (0x1U<<31U)
+
 #define USB_DPRAM_EP8_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128        (0x0U<<27U)
 #define USB_DPRAM_EP8_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256        (0x1U<<27U)
 #define USB_DPRAM_EP8_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512        (0x2U<<27U)
@@ -1023,6 +1071,7 @@ typedef struct {
 #define USB_DPRAM_EP8_OUT_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP8_OUT_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP8_OUT_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP8_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP8_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP8_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -1046,6 +1095,7 @@ typedef struct {
 #define USB_DPRAM_EP9_IN_BUFFER_CONTROL_PID_1                               (0x1U<<29U)
 #define USB_DPRAM_EP9_IN_BUFFER_CONTROL_LAST_1                              (0x1U<<30U)
 #define USB_DPRAM_EP9_IN_BUFFER_CONTROL_FULL_1                              (0x1U<<31U)
+
 #define USB_DPRAM_EP9_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128        (0x0U<<27U)
 #define USB_DPRAM_EP9_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256        (0x1U<<27U)
 #define USB_DPRAM_EP9_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512        (0x2U<<27U)
@@ -1069,6 +1119,7 @@ typedef struct {
 #define USB_DPRAM_EP9_OUT_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP9_OUT_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP9_OUT_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP9_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP9_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP9_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -1092,6 +1143,7 @@ typedef struct {
 #define USB_DPRAM_EP10_IN_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP10_IN_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP10_IN_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP10_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP10_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP10_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -1115,6 +1167,7 @@ typedef struct {
 #define USB_DPRAM_EP10_OUT_BUFFER_CONTROL_PID_1                             (0x1U<<29U)
 #define USB_DPRAM_EP10_OUT_BUFFER_CONTROL_LAST_1                            (0x1U<<30U)
 #define USB_DPRAM_EP10_OUT_BUFFER_CONTROL_FULL_1                            (0x1U<<31U)
+
 #define USB_DPRAM_EP10_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128      (0x0U<<27U)
 #define USB_DPRAM_EP10_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256      (0x1U<<27U)
 #define USB_DPRAM_EP10_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512      (0x2U<<27U)
@@ -1138,6 +1191,7 @@ typedef struct {
 #define USB_DPRAM_EP11_IN_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP11_IN_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP11_IN_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP11_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP11_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP11_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -1161,6 +1215,7 @@ typedef struct {
 #define USB_DPRAM_EP11_OUT_BUFFER_CONTROL_PID_1                             (0x1U<<29U)
 #define USB_DPRAM_EP11_OUT_BUFFER_CONTROL_LAST_1                            (0x1U<<30U)
 #define USB_DPRAM_EP11_OUT_BUFFER_CONTROL_FULL_1                            (0x1U<<31U)
+
 #define USB_DPRAM_EP11_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128      (0x0U<<27U)
 #define USB_DPRAM_EP11_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256      (0x1U<<27U)
 #define USB_DPRAM_EP11_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512      (0x2U<<27U)
@@ -1184,6 +1239,7 @@ typedef struct {
 #define USB_DPRAM_EP12_IN_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP12_IN_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP12_IN_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP12_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP12_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP12_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -1207,6 +1263,7 @@ typedef struct {
 #define USB_DPRAM_EP12_OUT_BUFFER_CONTROL_PID_1                             (0x1U<<29U)
 #define USB_DPRAM_EP12_OUT_BUFFER_CONTROL_LAST_1                            (0x1U<<30U)
 #define USB_DPRAM_EP12_OUT_BUFFER_CONTROL_FULL_1                            (0x1U<<31U)
+
 #define USB_DPRAM_EP12_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128      (0x0U<<27U)
 #define USB_DPRAM_EP12_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256      (0x1U<<27U)
 #define USB_DPRAM_EP12_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512      (0x2U<<27U)
@@ -1230,6 +1287,7 @@ typedef struct {
 #define USB_DPRAM_EP13_IN_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP13_IN_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP13_IN_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP13_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP13_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP13_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -1253,6 +1311,7 @@ typedef struct {
 #define USB_DPRAM_EP13_OUT_BUFFER_CONTROL_PID_1                             (0x1U<<29U)
 #define USB_DPRAM_EP13_OUT_BUFFER_CONTROL_LAST_1                            (0x1U<<30U)
 #define USB_DPRAM_EP13_OUT_BUFFER_CONTROL_FULL_1                            (0x1U<<31U)
+
 #define USB_DPRAM_EP13_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128      (0x0U<<27U)
 #define USB_DPRAM_EP13_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256      (0x1U<<27U)
 #define USB_DPRAM_EP13_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512      (0x2U<<27U)
@@ -1276,6 +1335,7 @@ typedef struct {
 #define USB_DPRAM_EP14_IN_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP14_IN_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP14_IN_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP14_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP14_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP14_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -1299,6 +1359,7 @@ typedef struct {
 #define USB_DPRAM_EP14_OUT_BUFFER_CONTROL_PID_1                             (0x1U<<29U)
 #define USB_DPRAM_EP14_OUT_BUFFER_CONTROL_LAST_1                            (0x1U<<30U)
 #define USB_DPRAM_EP14_OUT_BUFFER_CONTROL_FULL_1                            (0x1U<<31U)
+
 #define USB_DPRAM_EP14_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128      (0x0U<<27U)
 #define USB_DPRAM_EP14_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256      (0x1U<<27U)
 #define USB_DPRAM_EP14_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512      (0x2U<<27U)
@@ -1322,6 +1383,7 @@ typedef struct {
 #define USB_DPRAM_EP15_IN_BUFFER_CONTROL_PID_1                              (0x1U<<29U)
 #define USB_DPRAM_EP15_IN_BUFFER_CONTROL_LAST_1                             (0x1U<<30U)
 #define USB_DPRAM_EP15_IN_BUFFER_CONTROL_FULL_1                             (0x1U<<31U)
+
 #define USB_DPRAM_EP15_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128       (0x0U<<27U)
 #define USB_DPRAM_EP15_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256       (0x1U<<27U)
 #define USB_DPRAM_EP15_IN_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512       (0x2U<<27U)
@@ -1345,6 +1407,7 @@ typedef struct {
 #define USB_DPRAM_EP15_OUT_BUFFER_CONTROL_PID_1                             (0x1U<<29U)
 #define USB_DPRAM_EP15_OUT_BUFFER_CONTROL_LAST_1                            (0x1U<<30U)
 #define USB_DPRAM_EP15_OUT_BUFFER_CONTROL_FULL_1                            (0x1U<<31U)
+
 #define USB_DPRAM_EP15_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_128      (0x0U<<27U)
 #define USB_DPRAM_EP15_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_256      (0x1U<<27U)
 #define USB_DPRAM_EP15_OUT_BUFFER_CONTROL_DOUBLE_BUFFER_ISO_OFFSET_512      (0x2U<<27U)

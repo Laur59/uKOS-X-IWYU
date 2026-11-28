@@ -47,15 +47,24 @@ STRG_LOC_CONST(aStrHelp[])        = "memo_malloc tests\n"
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Test_malloc,                                // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                // Family (defined in the module.h)
-    KNUM_TEST_MALLOC,                           // Module identifier (defined in the module.h)
-    nullptr,                                    // Address of the initialisation code (early pre-init)
-    prgm,                                       // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                    // Address of the clean code (clean the module)
-    " 1.0",                                     // Revision string (major . minor)
-    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),         // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                           // Execution cores
+    // Module name (the first letter has to be upper case)
+    Test_malloc,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_TEST_MALLOC,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -95,16 +104,56 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 
     (void)dprintf(KSYST, "Random test of the memo_malloc.\n");
 
-    vParameter[0].oProcessName = (const char_t *)"Process: 0 "; vParameter[0].oTabPtr = nullptr; vParameter[0].oNbSamples = 0U;
-    vParameter[1].oProcessName = (const char_t *)"Process: 1 "; vParameter[1].oTabPtr = nullptr; vParameter[1].oNbSamples = 0U;
-    vParameter[2].oProcessName = (const char_t *)"Process: 2 "; vParameter[2].oTabPtr = nullptr; vParameter[2].oNbSamples = 0U;
-    vParameter[3].oProcessName = (const char_t *)"Process: 3 "; vParameter[3].oTabPtr = nullptr; vParameter[3].oNbSamples = 0U;
-    vParameter[4].oProcessName = (const char_t *)"Process: 4 "; vParameter[4].oTabPtr = nullptr; vParameter[4].oNbSamples = 0U;
-    vParameter[5].oProcessName = (const char_t *)"Process: 5 "; vParameter[5].oTabPtr = nullptr; vParameter[5].oNbSamples = 0U;
-    vParameter[6].oProcessName = (const char_t *)"Process: 6 "; vParameter[6].oTabPtr = nullptr; vParameter[6].oNbSamples = 0U;
-    vParameter[7].oProcessName = (const char_t *)"Process: 7 "; vParameter[7].oTabPtr = nullptr; vParameter[7].oNbSamples = 0U;
-    vParameter[8].oProcessName = (const char_t *)"Process: 8 "; vParameter[8].oTabPtr = nullptr; vParameter[8].oNbSamples = 0U;
-    vParameter[9].oProcessName = (const char_t *)"Process: 9 "; vParameter[9].oTabPtr = nullptr; vParameter[9].oNbSamples = 0U;
+    vParameter[0] = (testMallocPack_t){
+        .oProcessName = (const char_t *)"Process: 0 ",
+        .oTabPtr      = nullptr,
+        .oNbSamples   = 0U,
+    };
+    vParameter[1] = (testMallocPack_t){
+        .oProcessName = (const char_t *)"Process: 1 ",
+        .oTabPtr      = nullptr,
+        .oNbSamples   = 0U,
+    };
+    vParameter[2] = (testMallocPack_t){
+        .oProcessName = (const char_t *)"Process: 2 ",
+        .oTabPtr      = nullptr,
+        .oNbSamples   = 0U,
+    };
+    vParameter[3] = (testMallocPack_t){
+        .oProcessName = (const char_t *)"Process: 3 ",
+        .oTabPtr      = nullptr,
+        .oNbSamples   = 0U,
+    };
+    vParameter[4] = (testMallocPack_t){
+        .oProcessName = (const char_t *)"Process: 4 ",
+        .oTabPtr      = nullptr,
+        .oNbSamples   = 0U,
+    };
+    vParameter[5] = (testMallocPack_t){
+        .oProcessName = (const char_t *)"Process: 5 ",
+        .oTabPtr      = nullptr,
+        .oNbSamples   = 0U,
+    };
+    vParameter[6] = (testMallocPack_t){
+        .oProcessName = (const char_t *)"Process: 6 ",
+        .oTabPtr      = nullptr,
+        .oNbSamples   = 0U,
+    };
+    vParameter[7] = (testMallocPack_t){
+        .oProcessName = (const char_t *)"Process: 7 ",
+        .oTabPtr      = nullptr,
+        .oNbSamples   = 0U,
+    };
+    vParameter[8] = (testMallocPack_t){
+        .oProcessName = (const char_t *)"Process: 8 ",
+        .oTabPtr      = nullptr,
+        .oNbSamples   = 0U,
+    };
+    vParameter[9] = (testMallocPack_t){
+        .oProcessName = (const char_t *)"Process: 9 ",
+        .oTabPtr      = nullptr,
+        .oNbSamples   = 0U,
+    };
 
 // Analyse the command line
 // ------------------------
@@ -168,7 +217,9 @@ static  bool    local_reserve(uint32_t number, uint32_t nbSamples) {
     uint32_t    i;
 
     vParameter[number].oNbSamples = nbSamples;
-    vParameter[number].oTabPtr    = (uint8_t **)memo_malloc(KMEMO_ALIGN_16, (nbSamples * sizeof(uint8_t *)), "test_malloc");
+    vParameter[number].oTabPtr    = (uint8_t **)memo_malloc(KMEMO_ALIGN_16,
+                                                            (nbSamples * sizeof(uint8_t *)),
+                                                            "test_malloc");
     if (vParameter[number].oTabPtr == nullptr) {
         if (number > 0U) {
             for (i = 0U; i < number; i++) {

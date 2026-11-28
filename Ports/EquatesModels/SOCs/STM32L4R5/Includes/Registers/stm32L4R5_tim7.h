@@ -45,6 +45,7 @@ typedef struct {
 #define TIM7_CR1_URS            (0x1U<<2U)
 #define TIM7_CR1_UDIS           (0x1U<<1U)
 #define TIM7_CR1_CEN            (0x1U<<0U)
+
 #define TIM7_CR1_UIFREMAP_B_0X0 (0x0U<<11U)
 #define TIM7_CR1_UIFREMAP_B_0X1 (0x1U<<11U)
 #define TIM7_CR1_ARPE_B_0X0     (0x0U<<7U)
@@ -62,6 +63,7 @@ typedef struct {
 
 #define TIM7_CR2_MMS            (0x7U<<4U)
 #define TIM7_CR2_MMS_0          (0x1U<<4U)
+
 #define TIM7_CR2_MMS_B_0X0      (0x0U<<4U)
 #define TIM7_CR2_MMS_B_0X1      (0x1U<<4U)
 #define TIM7_CR2_MMS_B_0X2      (0x2U<<4U)
@@ -70,6 +72,7 @@ typedef struct {
 
 #define TIM7_DIER_UDE           (0x1U<<8U)
 #define TIM7_DIER_UIE           (0x1U<<0U)
+
 #define TIM7_DIER_UDE_B_0X0     (0x0U<<8U)
 #define TIM7_DIER_UDE_B_0X1     (0x1U<<8U)
 #define TIM7_DIER_UIE_B_0X0     (0x0U<<0U)
@@ -78,12 +81,14 @@ typedef struct {
 // SR Configuration
 
 #define TIM7_SR_UIF             (0x1U<<0U)
+
 #define TIM7_SR_UIF_B_0X0       (0x0U<<0U)
 #define TIM7_SR_UIF_B_0X1       (0x1U<<0U)
 
 // EGR Configuration
 
 #define TIM7_EGR_UG             (0x1U<<0U)
+
 #define TIM7_EGR_UG_B_0X0       (0x0U<<0U)
 #define TIM7_EGR_UG_B_0X1       (0x1U<<0U)
 

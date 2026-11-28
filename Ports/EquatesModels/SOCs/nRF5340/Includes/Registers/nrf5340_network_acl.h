@@ -69,6 +69,7 @@ typedef struct {
 
 #define ACL_ACL_PERM_READ           (0x1U<<2U)
 #define ACL_ACL_PERM_WRITE          (0x1U<<1U)
+
 #define ACL_ACL_PERM_READ_ENABLE    (0x0U<<2U)
 #define ACL_ACL_PERM_READ_DISABLE   (0x1U<<2U)
 #define ACL_ACL_PERM_WRITE_ENABLE   (0x0U<<1U)

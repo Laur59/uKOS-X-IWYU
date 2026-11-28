@@ -49,6 +49,7 @@ typedef struct {
 #define OPAMP_OPAMP1_CSR_OPAMODE_0          (0x1U<<2U)
 #define OPAMP_OPAMP1_CSR_OPALPM             (0x1U<<1U)
 #define OPAMP_OPAMP1_CSR_OPAEN              (0x1U<<0U)
+
 #define OPAMP_OPAMP1_CSR_OPA_RANGE_B_0X0    (0x0U<<31U)
 #define OPAMP_OPAMP1_CSR_OPA_RANGE_B_0X1    (0x1U<<31U)
 #define OPAMP_OPAMP1_CSR_OPAHSM_B_0X0       (0x0U<<30U)
@@ -104,6 +105,7 @@ typedef struct {
 #define OPAMP_OPAMP2_CRS_OPAMODE_0          (0x1U<<2U)
 #define OPAMP_OPAMP2_CRS_OPALPM             (0x1U<<1U)
 #define OPAMP_OPAMP2_CRS_OPAEN              (0x1U<<0U)
+
 #define OPAMP_OPAMP2_CRS_OPAHSM_B_0X0       (0x0U<<30U)
 #define OPAMP_OPAMP2_CRS_OPAHSM_B_0X1       (0x1U<<30U)
 #define OPAMP_OPAMP2_CRS_USERTRIM_B_0X0     (0x0U<<14U)

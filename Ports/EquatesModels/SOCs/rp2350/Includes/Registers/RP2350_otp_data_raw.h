@@ -331,6 +331,7 @@ typedef struct {
 #ifdef __cplusplus
 #define OTP_DATA_RAW_NS reinterpret_cast<OTP_DATA_RAW_TypeDef *>(0x40134000U)
 #define OTP_DATA_RAW_S  reinterpret_cast<OTP_DATA_RAW_TypeDef *>(0x40134000U)
+
 #else
 #define OTP_DATA_RAW_NS ((OTP_DATA_RAW_TypeDef *)0x40134000U)
 #define OTP_DATA_RAW_S  ((OTP_DATA_RAW_TypeDef *)0x40134000U)
@@ -600,6 +601,7 @@ typedef struct {
 #define OTP_DATA_RAW_FLASH_DEVINFO_CS0_SIZE_0                                                                   (0x1U<<8U)
 #define OTP_DATA_RAW_FLASH_DEVINFO_CS1_SIZE                                                                     (0xFU<<12U)
 #define OTP_DATA_RAW_FLASH_DEVINFO_CS1_SIZE_0                                                                   (0x1U<<12U)
+
 #define OTP_DATA_RAW_FLASH_DEVINFO_CS0_SIZE_NONE                                                                (0x0U<<8U)
 #define OTP_DATA_RAW_FLASH_DEVINFO_CS0_SIZE_8K                                                                  (0x1U<<8U)
 #define OTP_DATA_RAW_FLASH_DEVINFO_CS0_SIZE_16K                                                                 (0x2U<<8U)
@@ -654,6 +656,7 @@ typedef struct {
 #define OTP_DATA_RAW_BOOTSEL_XOSC_CFG_STARTUP_0                                                                 (0x1U<<0U)
 #define OTP_DATA_RAW_BOOTSEL_XOSC_CFG_RANGE                                                                     (0x3U<<14U)
 #define OTP_DATA_RAW_BOOTSEL_XOSC_CFG_RANGE_0                                                                   (0x1U<<14U)
+
 #define OTP_DATA_RAW_BOOTSEL_XOSC_CFG_RANGE_1_15MHZ                                                             (0x0U<<14U)
 #define OTP_DATA_RAW_BOOTSEL_XOSC_CFG_RANGE_10_30MHZ                                                            (0x1U<<14U)
 #define OTP_DATA_RAW_BOOTSEL_XOSC_CFG_RANGE_25_60MHZ                                                            (0x2U<<14U)
@@ -694,6 +697,7 @@ typedef struct {
 
 #define OTP_DATA_RAW_USB_WHITE_LABEL_ADDR_USB_WHITE_LABEL_ADDR                                                  (0xFFFFU<<0U)
 #define OTP_DATA_RAW_USB_WHITE_LABEL_ADDR_USB_WHITE_LABEL_ADDR_0                                                (0x1U<<0U)
+
 #define OTP_DATA_RAW_USB_WHITE_LABEL_ADDR_USB_WHITE_LABEL_ADDR_INDEX_USB_DEVICE_VID_VALUE                       (0x0U<<0U)
 #define OTP_DATA_RAW_USB_WHITE_LABEL_ADDR_USB_WHITE_LABEL_ADDR_INDEX_USB_DEVICE_PID_VALUE                       (0x1U<<0U)
 #define OTP_DATA_RAW_USB_WHITE_LABEL_ADDR_USB_WHITE_LABEL_ADDR_INDEX_USB_DEVICE_BCD_DEVICE_VALUE                (0x2U<<0U)
@@ -1338,6 +1342,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE0_LOCK0_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE0_LOCK0_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE0_LOCK0_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE0_LOCK0_NO_KEY_STATE_READ_ONLY                                                         (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE0_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                      (0x1U<<6U)
 
@@ -1353,6 +1358,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE0_LOCK1_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE0_LOCK1_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE0_LOCK1_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE0_LOCK1_LOCK_S_READ_WRITE                                                              (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE0_LOCK1_LOCK_S_READ_ONLY                                                               (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE0_LOCK1_LOCK_S_RESERVED                                                                (0x2U<<0U)
@@ -1377,6 +1383,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE1_LOCK0_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE1_LOCK0_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE1_LOCK0_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE1_LOCK0_NO_KEY_STATE_READ_ONLY                                                         (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE1_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                      (0x1U<<6U)
 
@@ -1392,6 +1399,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE1_LOCK1_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE1_LOCK1_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE1_LOCK1_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE1_LOCK1_LOCK_S_READ_WRITE                                                              (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE1_LOCK1_LOCK_S_READ_ONLY                                                               (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE1_LOCK1_LOCK_S_RESERVED                                                                (0x2U<<0U)
@@ -1416,6 +1424,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE2_LOCK0_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE2_LOCK0_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE2_LOCK0_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE2_LOCK0_NO_KEY_STATE_READ_ONLY                                                         (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE2_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                      (0x1U<<6U)
 
@@ -1431,6 +1440,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE2_LOCK1_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE2_LOCK1_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE2_LOCK1_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE2_LOCK1_LOCK_S_READ_WRITE                                                              (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE2_LOCK1_LOCK_S_READ_ONLY                                                               (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE2_LOCK1_LOCK_S_RESERVED                                                                (0x2U<<0U)
@@ -1455,6 +1465,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE3_LOCK0_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE3_LOCK0_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE3_LOCK0_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE3_LOCK0_NO_KEY_STATE_READ_ONLY                                                         (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE3_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                      (0x1U<<6U)
 
@@ -1470,6 +1481,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE3_LOCK1_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE3_LOCK1_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE3_LOCK1_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE3_LOCK1_LOCK_S_READ_WRITE                                                              (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE3_LOCK1_LOCK_S_READ_ONLY                                                               (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE3_LOCK1_LOCK_S_RESERVED                                                                (0x2U<<0U)
@@ -1494,6 +1506,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE4_LOCK0_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE4_LOCK0_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE4_LOCK0_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE4_LOCK0_NO_KEY_STATE_READ_ONLY                                                         (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE4_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                      (0x1U<<6U)
 
@@ -1509,6 +1522,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE4_LOCK1_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE4_LOCK1_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE4_LOCK1_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE4_LOCK1_LOCK_S_READ_WRITE                                                              (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE4_LOCK1_LOCK_S_READ_ONLY                                                               (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE4_LOCK1_LOCK_S_RESERVED                                                                (0x2U<<0U)
@@ -1533,6 +1547,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE5_LOCK0_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE5_LOCK0_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE5_LOCK0_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE5_LOCK0_NO_KEY_STATE_READ_ONLY                                                         (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE5_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                      (0x1U<<6U)
 
@@ -1548,6 +1563,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE5_LOCK1_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE5_LOCK1_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE5_LOCK1_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE5_LOCK1_LOCK_S_READ_WRITE                                                              (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE5_LOCK1_LOCK_S_READ_ONLY                                                               (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE5_LOCK1_LOCK_S_RESERVED                                                                (0x2U<<0U)
@@ -1572,6 +1588,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE6_LOCK0_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE6_LOCK0_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE6_LOCK0_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE6_LOCK0_NO_KEY_STATE_READ_ONLY                                                         (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE6_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                      (0x1U<<6U)
 
@@ -1587,6 +1604,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE6_LOCK1_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE6_LOCK1_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE6_LOCK1_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE6_LOCK1_LOCK_S_READ_WRITE                                                              (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE6_LOCK1_LOCK_S_READ_ONLY                                                               (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE6_LOCK1_LOCK_S_RESERVED                                                                (0x2U<<0U)
@@ -1611,6 +1629,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE7_LOCK0_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE7_LOCK0_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE7_LOCK0_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE7_LOCK0_NO_KEY_STATE_READ_ONLY                                                         (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE7_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                      (0x1U<<6U)
 
@@ -1626,6 +1645,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE7_LOCK1_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE7_LOCK1_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE7_LOCK1_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE7_LOCK1_LOCK_S_READ_WRITE                                                              (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE7_LOCK1_LOCK_S_READ_ONLY                                                               (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE7_LOCK1_LOCK_S_RESERVED                                                                (0x2U<<0U)
@@ -1650,6 +1670,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE8_LOCK0_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE8_LOCK0_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE8_LOCK0_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE8_LOCK0_NO_KEY_STATE_READ_ONLY                                                         (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE8_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                      (0x1U<<6U)
 
@@ -1665,6 +1686,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE8_LOCK1_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE8_LOCK1_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE8_LOCK1_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE8_LOCK1_LOCK_S_READ_WRITE                                                              (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE8_LOCK1_LOCK_S_READ_ONLY                                                               (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE8_LOCK1_LOCK_S_RESERVED                                                                (0x2U<<0U)
@@ -1689,6 +1711,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE9_LOCK0_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE9_LOCK0_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE9_LOCK0_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE9_LOCK0_NO_KEY_STATE_READ_ONLY                                                         (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE9_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                      (0x1U<<6U)
 
@@ -1704,6 +1727,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE9_LOCK1_R1_0                                                                           (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE9_LOCK1_R2                                                                             (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE9_LOCK1_R2_0                                                                           (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE9_LOCK1_LOCK_S_READ_WRITE                                                              (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE9_LOCK1_LOCK_S_READ_ONLY                                                               (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE9_LOCK1_LOCK_S_RESERVED                                                                (0x2U<<0U)
@@ -1728,6 +1752,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE10_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE10_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE10_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE10_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE10_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -1743,6 +1768,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE10_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE10_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE10_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE10_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE10_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE10_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -1767,6 +1793,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE11_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE11_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE11_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE11_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE11_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -1782,6 +1809,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE11_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE11_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE11_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE11_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE11_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE11_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -1806,6 +1834,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE12_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE12_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE12_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE12_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE12_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -1821,6 +1850,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE12_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE12_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE12_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE12_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE12_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE12_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -1845,6 +1875,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE13_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE13_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE13_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE13_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE13_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -1860,6 +1891,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE13_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE13_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE13_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE13_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE13_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE13_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -1884,6 +1916,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE14_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE14_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE14_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE14_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE14_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -1899,6 +1932,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE14_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE14_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE14_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE14_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE14_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE14_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -1923,6 +1957,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE15_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE15_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE15_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE15_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE15_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -1938,6 +1973,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE15_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE15_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE15_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE15_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE15_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE15_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -1962,6 +1998,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE16_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE16_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE16_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE16_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE16_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -1977,6 +2014,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE16_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE16_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE16_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE16_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE16_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE16_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2001,6 +2039,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE17_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE17_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE17_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE17_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE17_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2016,6 +2055,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE17_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE17_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE17_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE17_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE17_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE17_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2040,6 +2080,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE18_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE18_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE18_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE18_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE18_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2055,6 +2096,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE18_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE18_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE18_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE18_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE18_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE18_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2079,6 +2121,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE19_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE19_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE19_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE19_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE19_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2094,6 +2137,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE19_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE19_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE19_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE19_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE19_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE19_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2118,6 +2162,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE20_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE20_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE20_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE20_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE20_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2133,6 +2178,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE20_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE20_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE20_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE20_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE20_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE20_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2157,6 +2203,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE21_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE21_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE21_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE21_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE21_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2172,6 +2219,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE21_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE21_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE21_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE21_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE21_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE21_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2196,6 +2244,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE22_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE22_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE22_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE22_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE22_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2211,6 +2260,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE22_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE22_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE22_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE22_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE22_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE22_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2235,6 +2285,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE23_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE23_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE23_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE23_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE23_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2250,6 +2301,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE23_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE23_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE23_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE23_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE23_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE23_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2274,6 +2326,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE24_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE24_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE24_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE24_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE24_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2289,6 +2342,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE24_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE24_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE24_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE24_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE24_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE24_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2313,6 +2367,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE25_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE25_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE25_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE25_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE25_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2328,6 +2383,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE25_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE25_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE25_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE25_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE25_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE25_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2352,6 +2408,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE26_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE26_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE26_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE26_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE26_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2367,6 +2424,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE26_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE26_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE26_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE26_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE26_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE26_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2391,6 +2449,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE27_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE27_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE27_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE27_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE27_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2406,6 +2465,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE27_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE27_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE27_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE27_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE27_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE27_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2430,6 +2490,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE28_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE28_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE28_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE28_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE28_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2445,6 +2506,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE28_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE28_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE28_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE28_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE28_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE28_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2469,6 +2531,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE29_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE29_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE29_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE29_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE29_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2484,6 +2547,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE29_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE29_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE29_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE29_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE29_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE29_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2508,6 +2572,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE30_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE30_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE30_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE30_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE30_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2523,6 +2588,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE30_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE30_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE30_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE30_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE30_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE30_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2547,6 +2613,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE31_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE31_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE31_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE31_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE31_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2562,6 +2629,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE31_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE31_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE31_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE31_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE31_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE31_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2586,6 +2654,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE32_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE32_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE32_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE32_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE32_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2601,6 +2670,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE32_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE32_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE32_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE32_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE32_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE32_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2625,6 +2695,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE33_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE33_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE33_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE33_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE33_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2640,6 +2711,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE33_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE33_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE33_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE33_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE33_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE33_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2664,6 +2736,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE34_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE34_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE34_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE34_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE34_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2679,6 +2752,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE34_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE34_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE34_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE34_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE34_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE34_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2703,6 +2777,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE35_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE35_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE35_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE35_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE35_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2718,6 +2793,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE35_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE35_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE35_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE35_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE35_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE35_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2742,6 +2818,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE36_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE36_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE36_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE36_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE36_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2757,6 +2834,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE36_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE36_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE36_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE36_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE36_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE36_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2781,6 +2859,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE37_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE37_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE37_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE37_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE37_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2796,6 +2875,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE37_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE37_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE37_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE37_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE37_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE37_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2820,6 +2900,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE38_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE38_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE38_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE38_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE38_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2835,6 +2916,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE38_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE38_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE38_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE38_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE38_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE38_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2859,6 +2941,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE39_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE39_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE39_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE39_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE39_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2874,6 +2957,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE39_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE39_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE39_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE39_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE39_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE39_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2898,6 +2982,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE40_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE40_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE40_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE40_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE40_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2913,6 +2998,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE40_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE40_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE40_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE40_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE40_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE40_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2937,6 +3023,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE41_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE41_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE41_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE41_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE41_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2952,6 +3039,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE41_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE41_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE41_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE41_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE41_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE41_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -2976,6 +3064,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE42_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE42_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE42_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE42_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE42_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -2991,6 +3080,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE42_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE42_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE42_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE42_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE42_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE42_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3015,6 +3105,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE43_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE43_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE43_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE43_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE43_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3030,6 +3121,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE43_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE43_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE43_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE43_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE43_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE43_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3054,6 +3146,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE44_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE44_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE44_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE44_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE44_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3069,6 +3162,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE44_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE44_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE44_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE44_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE44_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE44_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3093,6 +3187,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE45_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE45_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE45_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE45_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE45_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3108,6 +3203,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE45_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE45_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE45_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE45_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE45_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE45_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3132,6 +3228,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE46_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE46_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE46_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE46_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE46_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3147,6 +3244,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE46_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE46_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE46_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE46_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE46_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE46_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3171,6 +3269,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE47_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE47_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE47_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE47_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE47_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3186,6 +3285,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE47_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE47_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE47_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE47_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE47_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE47_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3210,6 +3310,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE48_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE48_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE48_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE48_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE48_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3225,6 +3326,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE48_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE48_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE48_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE48_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE48_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE48_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3249,6 +3351,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE49_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE49_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE49_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE49_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE49_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3264,6 +3367,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE49_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE49_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE49_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE49_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE49_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE49_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3288,6 +3392,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE50_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE50_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE50_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE50_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE50_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3303,6 +3408,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE50_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE50_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE50_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE50_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE50_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE50_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3327,6 +3433,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE51_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE51_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE51_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE51_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE51_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3342,6 +3449,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE51_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE51_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE51_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE51_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE51_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE51_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3366,6 +3474,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE52_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE52_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE52_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE52_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE52_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3381,6 +3490,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE52_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE52_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE52_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE52_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE52_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE52_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3405,6 +3515,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE53_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE53_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE53_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE53_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE53_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3420,6 +3531,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE53_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE53_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE53_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE53_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE53_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE53_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3444,6 +3556,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE54_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE54_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE54_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE54_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE54_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3459,6 +3572,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE54_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE54_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE54_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE54_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE54_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE54_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3483,6 +3597,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE55_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE55_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE55_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE55_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE55_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3498,6 +3613,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE55_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE55_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE55_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE55_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE55_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE55_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3522,6 +3638,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE56_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE56_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE56_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE56_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE56_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3537,6 +3654,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE56_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE56_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE56_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE56_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE56_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE56_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3561,6 +3679,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE57_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE57_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE57_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE57_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE57_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3576,6 +3695,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE57_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE57_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE57_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE57_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE57_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE57_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3600,6 +3720,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE58_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE58_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE58_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE58_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE58_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3615,6 +3736,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE58_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE58_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE58_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE58_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE58_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE58_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3639,6 +3761,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE59_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE59_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE59_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE59_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE59_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3654,6 +3777,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE59_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE59_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE59_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE59_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE59_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE59_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3678,6 +3802,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE60_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE60_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE60_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE60_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE60_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3693,6 +3818,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE60_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE60_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE60_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE60_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE60_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE60_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3717,6 +3843,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE61_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE61_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE61_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE61_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE61_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3732,6 +3859,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE61_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE61_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE61_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE61_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE61_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE61_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3756,6 +3884,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE62_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE62_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE62_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE62_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE62_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3771,6 +3900,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE62_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE62_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE62_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE62_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE62_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE62_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)
@@ -3796,6 +3926,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE63_LOCK0_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE63_LOCK0_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE63_LOCK0_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE63_LOCK0_NO_KEY_STATE_READ_ONLY                                                        (0x0U<<6U)
 #define OTP_DATA_RAW_PAGE63_LOCK0_NO_KEY_STATE_INACCESSIBLE                                                     (0x1U<<6U)
 
@@ -3811,6 +3942,7 @@ typedef struct {
 #define OTP_DATA_RAW_PAGE63_LOCK1_R1_0                                                                          (0x1U<<8U)
 #define OTP_DATA_RAW_PAGE63_LOCK1_R2                                                                            (0xFFU<<16U)
 #define OTP_DATA_RAW_PAGE63_LOCK1_R2_0                                                                          (0x1U<<16U)
+
 #define OTP_DATA_RAW_PAGE63_LOCK1_LOCK_S_READ_WRITE                                                             (0x0U<<0U)
 #define OTP_DATA_RAW_PAGE63_LOCK1_LOCK_S_READ_ONLY                                                              (0x1U<<0U)
 #define OTP_DATA_RAW_PAGE63_LOCK1_LOCK_S_RESERVED                                                               (0x2U<<0U)

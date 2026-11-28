@@ -74,11 +74,13 @@ typedef struct {
 // TASKS_ACQUIRE Configuration
 
 #define SPIS_TASKS_ACQUIRE_TASKS_ACQUIRE                    (0x1U<<0U)
+
 #define SPIS_TASKS_ACQUIRE_TASKS_ACQUIRE_TRIGGER            (0x1U<<0U)
 
 // TASKS_RELEASE Configuration
 
 #define SPIS_TASKS_RELEASE_TASKS_RELEASE                    (0x1U<<0U)
+
 #define SPIS_TASKS_RELEASE_TASKS_RELEASE_TRIGGER            (0x1U<<0U)
 
 // SUBSCRIBE_ACQUIRE Configuration
@@ -86,6 +88,7 @@ typedef struct {
 #define SPIS_SUBSCRIBE_ACQUIRE_EN                           (0x1U<<31U)
 #define SPIS_SUBSCRIBE_ACQUIRE_CHIDX                        (0xFFU<<0U)
 #define SPIS_SUBSCRIBE_ACQUIRE_CHIDX_0                      (0x1U<<0U)
+
 #define SPIS_SUBSCRIBE_ACQUIRE_EN_DISABLED                  (0x0U<<31U)
 #define SPIS_SUBSCRIBE_ACQUIRE_EN_ENABLED                   (0x1U<<31U)
 
@@ -94,24 +97,28 @@ typedef struct {
 #define SPIS_SUBSCRIBE_RELEASE_EN                           (0x1U<<31U)
 #define SPIS_SUBSCRIBE_RELEASE_CHIDX                        (0xFFU<<0U)
 #define SPIS_SUBSCRIBE_RELEASE_CHIDX_0                      (0x1U<<0U)
+
 #define SPIS_SUBSCRIBE_RELEASE_EN_DISABLED                  (0x0U<<31U)
 #define SPIS_SUBSCRIBE_RELEASE_EN_ENABLED                   (0x1U<<31U)
 
 // EVENTS_END Configuration
 
 #define SPIS_EVENTS_END_EVENTS_END                          (0x1U<<0U)
+
 #define SPIS_EVENTS_END_EVENTS_END_NOTGENERATED             (0x0U<<0U)
 #define SPIS_EVENTS_END_EVENTS_END_GENERATED                (0x1U<<0U)
 
 // EVENTS_ENDRX Configuration
 
 #define SPIS_EVENTS_ENDRX_EVENTS_ENDRX                      (0x1U<<0U)
+
 #define SPIS_EVENTS_ENDRX_EVENTS_ENDRX_NOTGENERATED         (0x0U<<0U)
 #define SPIS_EVENTS_ENDRX_EVENTS_ENDRX_GENERATED            (0x1U<<0U)
 
 // EVENTS_ACQUIRED Configuration
 
 #define SPIS_EVENTS_ACQUIRED_EVENTS_ACQUIRED                (0x1U<<0U)
+
 #define SPIS_EVENTS_ACQUIRED_EVENTS_ACQUIRED_NOTGENERATED   (0x0U<<0U)
 #define SPIS_EVENTS_ACQUIRED_EVENTS_ACQUIRED_GENERATED      (0x1U<<0U)
 
@@ -120,6 +127,7 @@ typedef struct {
 #define SPIS_PUBLISH_END_EN                                 (0x1U<<31U)
 #define SPIS_PUBLISH_END_CHIDX                              (0xFFU<<0U)
 #define SPIS_PUBLISH_END_CHIDX_0                            (0x1U<<0U)
+
 #define SPIS_PUBLISH_END_EN_DISABLED                        (0x0U<<31U)
 #define SPIS_PUBLISH_END_EN_ENABLED                         (0x1U<<31U)
 
@@ -128,6 +136,7 @@ typedef struct {
 #define SPIS_PUBLISH_ENDRX_EN                               (0x1U<<31U)
 #define SPIS_PUBLISH_ENDRX_CHIDX                            (0xFFU<<0U)
 #define SPIS_PUBLISH_ENDRX_CHIDX_0                          (0x1U<<0U)
+
 #define SPIS_PUBLISH_ENDRX_EN_DISABLED                      (0x0U<<31U)
 #define SPIS_PUBLISH_ENDRX_EN_ENABLED                       (0x1U<<31U)
 
@@ -136,12 +145,14 @@ typedef struct {
 #define SPIS_PUBLISH_ACQUIRED_EN                            (0x1U<<31U)
 #define SPIS_PUBLISH_ACQUIRED_CHIDX                         (0xFFU<<0U)
 #define SPIS_PUBLISH_ACQUIRED_CHIDX_0                       (0x1U<<0U)
+
 #define SPIS_PUBLISH_ACQUIRED_EN_DISABLED                   (0x0U<<31U)
 #define SPIS_PUBLISH_ACQUIRED_EN_ENABLED                    (0x1U<<31U)
 
 // SHORTS Configuration
 
 #define SPIS_SHORTS_END_ACQUIRE                             (0x1U<<2U)
+
 #define SPIS_SHORTS_END_ACQUIRE_DISABLED                    (0x0U<<2U)
 #define SPIS_SHORTS_END_ACQUIRE_ENABLED                     (0x1U<<2U)
 
@@ -150,6 +161,7 @@ typedef struct {
 #define SPIS_INTENSET_ACQUIRED                              (0x1U<<10U)
 #define SPIS_INTENSET_ENDRX                                 (0x1U<<4U)
 #define SPIS_INTENSET_END                                   (0x1U<<1U)
+
 #define SPIS_INTENSET_ACQUIRED_DISABLED                     (0x0U<<10U)
 #define SPIS_INTENSET_ACQUIRED_ENABLED                      (0x1U<<10U)
 #define SPIS_INTENSET_ACQUIRED_SET                          (0x1U<<10U)
@@ -165,6 +177,7 @@ typedef struct {
 #define SPIS_INTENCLR_ACQUIRED                              (0x1U<<10U)
 #define SPIS_INTENCLR_ENDRX                                 (0x1U<<4U)
 #define SPIS_INTENCLR_END                                   (0x1U<<1U)
+
 #define SPIS_INTENCLR_ACQUIRED_DISABLED                     (0x0U<<10U)
 #define SPIS_INTENCLR_ACQUIRED_ENABLED                      (0x1U<<10U)
 #define SPIS_INTENCLR_ACQUIRED_CLEAR                        (0x1U<<10U)
@@ -179,6 +192,7 @@ typedef struct {
 
 #define SPIS_SEMSTAT_SEMSTAT                                (0x3U<<0U)
 #define SPIS_SEMSTAT_SEMSTAT_0                              (0x1U<<0U)
+
 #define SPIS_SEMSTAT_SEMSTAT_FREE                           (0x0U<<0U)
 #define SPIS_SEMSTAT_SEMSTAT_CPU                            (0x1U<<0U)
 #define SPIS_SEMSTAT_SEMSTAT_SPIS                           (0x2U<<0U)
@@ -188,6 +202,7 @@ typedef struct {
 
 #define SPIS_STATUS_OVERFLOW                                (0x1U<<1U)
 #define SPIS_STATUS_OVERREAD                                (0x1U<<0U)
+
 #define SPIS_STATUS_OVERFLOW_NOTPRESENT                     (0x0U<<1U)
 #define SPIS_STATUS_OVERFLOW_PRESENT                        (0x1U<<1U)
 #define SPIS_STATUS_OVERFLOW_CLEAR                          (0x1U<<1U)
@@ -199,6 +214,7 @@ typedef struct {
 
 #define SPIS_ENABLE_ENABLE                                  (0xFU<<0U)
 #define SPIS_ENABLE_ENABLE_0                                (0x1U<<0U)
+
 #define SPIS_ENABLE_ENABLE_DISABLED                         (0x0U<<0U)
 #define SPIS_ENABLE_ENABLE_ENABLED                          (0x2U<<0U)
 
@@ -208,6 +224,7 @@ typedef struct {
 #define SPIS_PSEL_SCK_PORT                                  (0x1U<<5U)
 #define SPIS_PSEL_SCK_PIN                                   (0x1FU<<0U)
 #define SPIS_PSEL_SCK_PIN_0                                 (0x1U<<0U)
+
 #define SPIS_PSEL_SCK_CONNECT_DISCONNECTED                  (0x1U<<31U)
 #define SPIS_PSEL_SCK_CONNECT_CONNECTED                     (0x0U<<31U)
 
@@ -217,6 +234,7 @@ typedef struct {
 #define SPIS_PSEL_MISO_PORT                                 (0x1U<<5U)
 #define SPIS_PSEL_MISO_PIN                                  (0x1FU<<0U)
 #define SPIS_PSEL_MISO_PIN_0                                (0x1U<<0U)
+
 #define SPIS_PSEL_MISO_CONNECT_DISCONNECTED                 (0x1U<<31U)
 #define SPIS_PSEL_MISO_CONNECT_CONNECTED                    (0x0U<<31U)
 
@@ -226,6 +244,7 @@ typedef struct {
 #define SPIS_PSEL_MOSI_PORT                                 (0x1U<<5U)
 #define SPIS_PSEL_MOSI_PIN                                  (0x1FU<<0U)
 #define SPIS_PSEL_MOSI_PIN_0                                (0x1U<<0U)
+
 #define SPIS_PSEL_MOSI_CONNECT_DISCONNECTED                 (0x1U<<31U)
 #define SPIS_PSEL_MOSI_CONNECT_CONNECTED                    (0x0U<<31U)
 
@@ -235,6 +254,7 @@ typedef struct {
 #define SPIS_PSEL_CSN_PORT                                  (0x1U<<5U)
 #define SPIS_PSEL_CSN_PIN                                   (0x1FU<<0U)
 #define SPIS_PSEL_CSN_PIN_0                                 (0x1U<<0U)
+
 #define SPIS_PSEL_CSN_CONNECT_DISCONNECTED                  (0x1U<<31U)
 #define SPIS_PSEL_CSN_CONNECT_CONNECTED                     (0x0U<<31U)
 
@@ -257,6 +277,7 @@ typedef struct {
 
 #define SPIS_RXD_LIST_LIST                                  (0x3U<<0U)
 #define SPIS_RXD_LIST_LIST_0                                (0x1U<<0U)
+
 #define SPIS_RXD_LIST_LIST_DISABLED                         (0x0U<<0U)
 #define SPIS_RXD_LIST_LIST_ARRAYLIST                        (0x1U<<0U)
 
@@ -279,6 +300,7 @@ typedef struct {
 
 #define SPIS_TXD_LIST_LIST                                  (0x3U<<0U)
 #define SPIS_TXD_LIST_LIST_0                                (0x1U<<0U)
+
 #define SPIS_TXD_LIST_LIST_DISABLED                         (0x0U<<0U)
 #define SPIS_TXD_LIST_LIST_ARRAYLIST                        (0x1U<<0U)
 
@@ -287,6 +309,7 @@ typedef struct {
 #define SPIS_CONFIG_CPOL                                    (0x1U<<2U)
 #define SPIS_CONFIG_CPHA                                    (0x1U<<1U)
 #define SPIS_CONFIG_ORDER                                   (0x1U<<0U)
+
 #define SPIS_CONFIG_CPOL_ACTIVEHIGH                         (0x0U<<2U)
 #define SPIS_CONFIG_CPOL_ACTIVELOW                          (0x1U<<2U)
 #define SPIS_CONFIG_CPHA_LEADING                            (0x0U<<1U)

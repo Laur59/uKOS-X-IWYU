@@ -91,8 +91,8 @@ void    stub_startUp_launch(void) {
     configureURTx.oStopBits = KSERIAL_STOPBITS_1;
     configureURTx.oParity   = KSERIAL_PARITY_NONE;
     configureURTx.oBaudRate = aFunction[mode].oBaudrate;
-    configureURTx.oKernSync = ((uint32_t)1U<<(uint32_t)BSERIAL_SEMAPHORE_RX);
-    configureCDCx.oKernSync = ((uint32_t)1U<<(uint32_t)BSERIAL_SEMAPHORE_RX);
+    configureURTx.oKernSync = (1U<<BSERIAL_SEMAPHORE_RX);
+    configureCDCx.oKernSync = (1U<<BSERIAL_SEMAPHORE_RX);
     serial_configure(KURT0, &configureURTx);
     serial_configure(KCDC0, &configureCDCx);
 
