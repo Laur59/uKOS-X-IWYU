@@ -94,7 +94,9 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
 
     if (status != EXIT_OS_SUCCESS_CLI) { (void)dprintf(KSYST, "Not enough memory.\n"); }
 
-// Give the console back with its original priority and privilege, whatever happened
+// Give the console back with its original priority and privilege, whatever happened:
+// a failed bench used to return with both still raised, and even a successful run
+// left the console privileged, skipping every user-mode MPU check afterwards
 
     kern_setPriority(process, priority);
     PRIVILEGE_RESTORE;

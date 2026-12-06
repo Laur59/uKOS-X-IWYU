@@ -229,6 +229,9 @@ install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/FatFs-current/source/"
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/Construction/System/ffconf.h"
         DESTINATION "FatFs/include"
 )
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Construction/Interface/Models"
+        DESTINATION "FatFs/include"
+)
 
 #------------------------------------------------------------------------
 # Step 5: Create convenience targets

@@ -455,21 +455,30 @@ ssize_t __llvm_libc_stdio_write(void *cookie, const char *buf, size_t size) {
 
 /*
  * ============================================================================
- * Memory allocation functions (linker-wrapped)
+ * Memory allocation functions
  * ============================================================================
  *
- * These wrap LLVM libc's malloc/free/realloc/calloc (which are undefined in
- * libc.a and expected to be provided) and redirect them to uKOS-X memo_malloc.
- * The linker --wrap mechanism turns calls to malloc() into __wrap_malloc(), etc.
+ * uKOS-X defines malloc/free/realloc/calloc itself, on top of memo_malloc,
+ * rather than wrapping the library's ones with the linker (--wrap). A wrapped
+ * reference is still undefined when the linker meets it, so a libc.a member
+ * that calls malloc() - the environment of setenv() does - extracts the
+ * library's own allocator before the call is redirected: about 2.9 KB of
+ * flash and 424 B of RAM that nothing ever calls. A symbol that is already
+ * defined extracts nothing.
+ *
+ * Should a later libc.a member need a symbol that only the library's
+ * malloc.cpp.obj defines, the link fails on a duplicate malloc; that is
+ * intended, since the library's heap has no region here (see
+ * __llvm_libc_heap_limit).
  */
 
 /*
- * \brief __wrap_malloc
+ * \brief malloc
  */
-void *__wrap_malloc(size_t size) {
+void *malloc(size_t size) {
     void *address;
 
-    address = memo_malloc(KMEMO_ALIGN_8, ((uint32_t)size * sizeof(uint8_t)), "__wrap_malloc");
+    address = memo_malloc(KMEMO_ALIGN_8, ((uint32_t)size * sizeof(uint8_t)), "malloc");
     if (address == NULL) {
         errno = ENOMEM;
         return (NULL);
@@ -479,33 +488,33 @@ void *__wrap_malloc(size_t size) {
 }
 
 /*
- * \brief __wrap_free
+ * \brief free
  */
-void __wrap_free(void *ptr) {
+void free(void *ptr) {
     if (ptr != NULL) {
         memo_free(ptr);
     }
 }
 
 /*
- * \brief __wrap_realloc
+ * \brief realloc
  */
-void *__wrap_realloc(void *ptr, size_t size) {
+void *realloc(void *ptr, size_t size) {
     void *address;
 
     // If ptr is NULL, realloc behaves like malloc
     if (ptr == NULL) {
-        return __wrap_malloc(size);
+        return malloc(size);
     }
 
     // If size is 0, realloc behaves like free
     if (size == 0) {
-        __wrap_free(ptr);
+        free(ptr);
         return (NULL);
     }
 
     // Allocate new block
-    address = memo_malloc(KMEMO_ALIGN_8, ((uint32_t)size * sizeof(uint8_t)), "__wrap_realloc");
+    address = memo_malloc(KMEMO_ALIGN_8, ((uint32_t)size * sizeof(uint8_t)), "realloc");
     if (address == NULL) {
         errno = ENOMEM;
         return (NULL);
@@ -521,9 +530,9 @@ void *__wrap_realloc(void *ptr, size_t size) {
 }
 
 /*
- * \brief __wrap_calloc
+ * \brief calloc
  */
-void *__wrap_calloc(size_t nmemb, size_t size) {
+void *calloc(size_t nmemb, size_t size) {
     size_t  total_size;
     void    *address;
 
@@ -535,7 +544,7 @@ void *__wrap_calloc(size_t nmemb, size_t size) {
 
     total_size = nmemb * size;
 
-    address = memo_malloc(KMEMO_ALIGN_8, (uint32_t)total_size, "__wrap_calloc");
+    address = memo_malloc(KMEMO_ALIGN_8, (uint32_t)total_size, "calloc");
     if (address == NULL) {
         errno = ENOMEM;
         return (NULL);
@@ -828,8 +837,8 @@ void __llvm_libc_exit(int status) {
  * \brief __llvm_libc_heap_limit
  *
  * LLVM libc's own allocator delimits the heap with [_end, __llvm_libc_heap_limit).
- * uKOS-X wraps malloc onto memo_malloc, so that allocator is not used; this
- * symbol is provided only to satisfy the linker should any object reference it.
+ * uKOS-X defines malloc on top of memo_malloc, so that allocator is not linked;
+ * this symbol is provided only to satisfy the linker should any object reference it.
  */
 char __llvm_libc_heap_limit[1];
 

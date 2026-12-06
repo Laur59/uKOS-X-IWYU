@@ -35,6 +35,17 @@ option(CONSTANT_SIG "Use SHA-256 of zero to generate signature" OFF)
 # with set(LLVMLIBC_TIMEZONE OFF) before its add_clib_manager_source() call.
 option(LLVMLIBC_TIMEZONE "POSIX timezone support in the LLVM libc build" ON)
 
+# Where the LLVM libc build takes its timezone support from. LLVM libc gains its own
+# (tzset, an environment, localtime / mktime honouring TZ) with the baremetal timezone
+# work; a toolchain that has it needs no llvmlibc_tz.c.
+#   AUTO  use the library's support when its <time.h> declares tzset(), else llvmlibc_tz.c
+#   ON    always the library's (the link fails on "tzset" with a toolchain that lacks it)
+#   OFF   always llvmlibc_tz.c
+# With the library's support the zone is one per image, not one per core, and a
+# downloadable application has its own copy, which starts in UTC.
+set(LLVMLIBC_NATIVE_TIMEZONE "AUTO" CACHE STRING "Timezone support of LLVM libc itself: AUTO, ON or OFF")
+set_property(CACHE LLVMLIBC_NATIVE_TIMEZONE PROPERTY STRINGS AUTO ON OFF)
+
 # Floating-point conversions in the LLVM libc printf (the __printf_float definition in
 # OS/Lib_generics/llvmlibc/llvmlibc.c). OFF keeps libc.a's float_impl.cpp.obj out of the
 # link -- 39 KB on a Cortex-M7 up to 77 KB on RV32 -- at the price of %a/%e/%f/%g branching
@@ -633,10 +644,33 @@ macro(add_clib_manager_source the_lib)
         # localtime_r / localtime / mktime overrides that LLVM libc lacks. Kept
         # in its own translation unit; CONFIG_MAN_LLVMLIBC_S is recorded above.
         # With LLVMLIBC_TIMEZONE=OFF the file shrinks to the setenv/tzset stubs.
-        target_sources(${the_lib} PRIVATE ${PATH_OSYS}/Lib_generics/llvmlibc/llvmlibc_tz.c)
-        if(NOT LLVMLIBC_TIMEZONE)
-            add_compile_definitions(KLLVMLIBC_WITH_TIMEZONE_S=false)
-            file(APPEND "${ARTEFACTS_DIR}/FLASH.cnf" "-DKLLVMLIBC_WITH_TIMEZONE_S=false ")
+        # A toolchain whose LLVM libc has the support itself needs none of it:
+        # see LLVMLIBC_NATIVE_TIMEZONE.
+        if(LLVMLIBC_NATIVE_TIMEZONE STREQUAL "AUTO")
+            # Compile only: a bare-metal probe cannot link. The force-included
+            # shim, which declares tzset() itself, is not part of the probe flags.
+            include(CheckCSourceCompiles)
+            set(_ukos_saved_try_compile_type "${CMAKE_TRY_COMPILE_TARGET_TYPE}")
+            set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+            check_c_source_compiles(
+                "#include <time.h>\nvoid probe(void);\nvoid probe(void) { tzset(); }\n"
+                UKOS_LLVMLIBC_HAS_TZSET)
+            set(CMAKE_TRY_COMPILE_TARGET_TYPE "${_ukos_saved_try_compile_type}")
+            set(_ukos_native_timezone ${UKOS_LLVMLIBC_HAS_TZSET})
+        else()
+            set(_ukos_native_timezone ${LLVMLIBC_NATIVE_TIMEZONE})
+        endif()
+        if(_ukos_native_timezone)
+            message(STATUS "LLVM libc timezone support: the library's own (no llvmlibc_tz.c)")
+            add_compile_definitions(KLLVMLIBC_NATIVE_TIMEZONE_S=true)
+            file(APPEND "${ARTEFACTS_DIR}/FLASH.cnf" "-DKLLVMLIBC_NATIVE_TIMEZONE_S=true ")
+        else()
+            message(STATUS "LLVM libc timezone support: llvmlibc_tz.c")
+            target_sources(${the_lib} PRIVATE ${PATH_OSYS}/Lib_generics/llvmlibc/llvmlibc_tz.c)
+            if(NOT LLVMLIBC_TIMEZONE)
+                add_compile_definitions(KLLVMLIBC_WITH_TIMEZONE_S=false)
+                file(APPEND "${ARTEFACTS_DIR}/FLASH.cnf" "-DKLLVMLIBC_WITH_TIMEZONE_S=false ")
+            endif()
         endif()
         if(NOT LLVMLIBC_PRINTF_FLOAT)
             add_compile_definitions(KLLVMLIBC_WITH_PRINTF_FLOAT_S=false)

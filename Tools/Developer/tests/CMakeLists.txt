@@ -461,3 +461,126 @@ ukos_add_cli_module_test(PORT_STUB
     MODULE_SOURCE ${UKOS_ROOT}/OS/Lib_generics/text/text.c
     TEST_SOURCE   cli/port/test_text.c
     DEFINES       CONFIG_MAN_TEXT_S PRIVILEGED_USER_S)
+
+# Storage suites
+# ==============
+#
+# ukos_add_storage_test(NAME <target> TEST_SOURCES <path>... [MODULE_SOURCES <path>...]
+#                       [GLUE_SOURCES <path>...] [FATFS] [MODEL_DIR <dir>] [DEFINES ...])
+#
+# The kern tier with three additions:
+#
+#   - several test files per executable, because the FatFs suites share one
+#     volume table (FatFs keeps a single FATFS pointer per drive, whoever mounts
+#     it) and the point of putting fs.c and fsys.c in one image is to watch them
+#     share it.
+#   - MODULE_SOURCES are uKOS-X files that carry MODULE() (fs.c, fsys.c): they
+#     get the shim, like a CLI module under test.
+#   - GLUE_SOURCES are the FatFs port files from Third_Parties/FatFs/Construction
+#     (diskio.c, ffsystem.c). diskio.c calls time() for the FAT timestamps, so it
+#     gets the shim too, which pins the clock.
+#
+# The real kernel mutexes are linked (fsys.c and ffsystem.c both create and lock
+# them), and storage/ukos_fakes_storage.c stands in for the storage manager:
+# that is the only fake below FatFs.
+#
+# MODEL_DIR decides which model_fsys.c_inc fsys.c includes: storage/double (a
+# recording double) for the manager suite, the real FatFs model otherwise. It
+# must precede every other directory that holds one.
+
+set(UKOS_FATFS_DIR ${UKOS_ROOT}/Third_Parties/FatFs)
+set(UKOS_FATFS_SRC ${UKOS_FATFS_DIR}/FatFs-current/source)
+
+function(ukos_add_storage_test)
+    cmake_parse_arguments(ARG "FATFS" "NAME;MODEL_DIR" "TEST_SOURCES;MODULE_SOURCES;GLUE_SOURCES;DEFINES" ${ARGN})
+
+    set(_kern ${UKOS_ROOT}/OS/Lib_kernels/kern/mutexes.c
+              ${UKOS_ROOT}/OS/Lib_kernels/kern/lists.c
+              ${UKOS_ROOT}/OS/Lib_kernels/kern/identifier.c)
+
+    set(_fatfs)
+    if(ARG_FATFS)
+        set(_fatfs ${UKOS_FATFS_SRC}/ff.c ${UKOS_FATFS_SRC}/ffunicode.c)
+    endif()
+
+    add_executable(${ARG_NAME} ${ARG_TEST_SOURCES} ${ARG_MODULE_SOURCES} ${ARG_GLUE_SOURCES}
+                               ${_kern} ${_fatfs}
+                               storage/ukos_fakes_storage.c
+                               port/linker_symbols.c)
+    target_link_libraries(${ARG_NAME} PRIVATE ukos_kern_support)
+
+    # CORTEX_M7_S for the same reason as the kern tier: debug.h #errors without
+    # an architecture macro.
+
+    target_compile_definitions(${ARG_NAME} PRIVATE CORTEX_M7_S CONFIG_MAN_FSYS_S ${ARG_DEFINES})
+
+    target_include_directories(${ARG_NAME} BEFORE PRIVATE
+        ${ARG_MODEL_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/storage
+        ${CMAKE_CURRENT_SOURCE_DIR}/storage/double
+        ${UKOS_ROOT}/OS/Lib_storages
+        ${UKOS_FATFS_DIR}/Construction/System
+        ${UKOS_FATFS_DIR}/Construction/Interface/Models
+        ${UKOS_FATFS_SRC})
+
+    set_source_files_properties(${ARG_MODULE_SOURCES} ${ARG_GLUE_SOURCES} DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTIES
+        COMPILE_OPTIONS "-include;${CMAKE_CURRENT_SOURCE_DIR}/shim/ukos_host_shim.h;-Wno-sign-conversion"
+        OBJECT_DEPENDS  "${CMAKE_CURRENT_SOURCE_DIR}/shim/ukos_host_shim.h")
+
+    # FatFs itself is upstream code compiled exactly as the archive compiles it;
+    # its warnings are not ours to read here.
+
+    if(_fatfs)
+        set_source_files_properties(${_fatfs} DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTIES
+            COMPILE_OPTIONS "-w")
+    endif()
+
+    set_source_files_properties(${ARG_TEST_SOURCES} storage/ukos_fakes_storage.c
+        DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTIES COMPILE_OPTIONS "-Werror")
+
+    add_test(NAME ${ARG_NAME} COMMAND ${ARG_NAME})
+
+    set_tests_properties(${ARG_NAME} PROPERTIES
+        ENVIRONMENT "TZ=Pacific/Kiritimati;LC_ALL=C;UBSAN_OPTIONS=print_stacktrace=1")
+endfunction()
+
+# The manager alone, over a recording double of its model. Built twice so both
+# arms of the PRIVILEGED_USER_S guard are covered.
+
+foreach(_arm "" "_nouser")
+    if(_arm STREQUAL "")
+        set(_defs PRIVILEGED_USER_S)
+    else()
+        set(_defs)
+    endif()
+
+    ukos_add_storage_test(
+        NAME           ukos_tests_storage_fsys${_arm}
+        MODEL_DIR      ${CMAKE_CURRENT_SOURCE_DIR}/storage/double
+        TEST_SOURCES   storage/test_fsys.c
+        MODULE_SOURCES ${UKOS_ROOT}/OS/Lib_storages/fsys/fsys.c
+        DEFINES        ${_defs})
+endforeach()
+
+# fs (the CLI), fsys with its real FatFs model, and the FatFs port glue, all on
+# one FatFs over RAM disks. FatFs-current is the gitignored upstream clone that
+# Third_Parties/FatFs fetches when it builds; without it these suites cannot be
+# built, and are skipped LOUDLY rather than silently.
+
+if(EXISTS ${UKOS_FATFS_SRC}/ff.c)
+    ukos_add_storage_test(FATFS
+        NAME           ukos_tests_storage_fatfs
+        MODEL_DIR      ${UKOS_FATFS_DIR}/Construction/Interface/Models
+        TEST_SOURCES   storage/test_fs.c
+                       storage/test_fsys_fatfs.c
+                       storage/test_diskio.c
+                       storage/ukos_storage_fixture.c
+        MODULE_SOURCES ${UKOS_ROOT}/OS/CLI/fs/fs.c
+                       ${UKOS_ROOT}/OS/Lib_storages/fsys/fsys.c
+        GLUE_SOURCES   ${UKOS_FATFS_DIR}/Construction/System/diskio.c
+                       ${UKOS_FATFS_DIR}/Construction/System/ffsystem.c
+        DEFINES        PRIVILEGED_USER_S)
+else()
+    message(WARNING "ukos_tests_storage_fatfs NOT BUILT: ${UKOS_FATFS_SRC}/ff.c is missing. "
+                    "Build Third_Parties/FatFs once to fetch the upstream sources.")
+endif()

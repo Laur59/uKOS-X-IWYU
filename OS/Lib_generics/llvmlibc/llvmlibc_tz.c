@@ -312,10 +312,13 @@ time_t mktime(struct tm *timeptr) {
           + (int64_t)timeptr->tm_min  * KSEC_PER_MIN
           + (int64_t)timeptr->tm_sec;
 
-    if (timeptr->tm_isdst > 0) {
+// A positive tm_isdst in a zone that has no daylight time is read as standard
+// time: oDstOffset is not set there
+
+    if ((timeptr->tm_isdst > 0) && timeZone->oHasDst) {
         utc = local - timeZone->oDstOffset;
     }
-    else if (timeptr->tm_isdst == 0) {
+    else if (timeptr->tm_isdst >= 0) {
         utc = local - timeZone->oStdOffset;
     }
     else {

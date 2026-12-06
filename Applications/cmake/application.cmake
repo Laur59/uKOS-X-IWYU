@@ -307,14 +307,10 @@ if(C_LIBRARY STREQUAL "picolibc")
     )
     message(STATUS "C library malloc wrapping: --wrap=malloc, --wrap=free, --wrap=realloc, --wrap=calloc")
 elseif(C_LIBRARY STREQUAL "llvmlibc")
-    # LLVM libc uses standard function names (no _r suffix), like picolibc
-    list(APPEND TARGET_COMMON_LINK_OPTIONS
-        -Wl,--wrap=malloc
-        -Wl,--wrap=free
-        -Wl,--wrap=realloc
-        -Wl,--wrap=calloc
-    )
-    message(STATUS "C library malloc wrapping: --wrap=malloc, --wrap=free, --wrap=realloc, --wrap=calloc")
+    # No wrapping: the LLVM libc manager (llvmlibc.c) defines malloc, free,
+    # realloc and calloc itself. Wrapping them would let the linker extract the
+    # library's own allocator from libc.a before redirecting the calls.
+    message(STATUS "C library malloc wrapping: none (llvmlibc.c defines malloc, free, realloc, calloc)")
 else()
     # Newlib uses reentrant function names (_r suffix)
     list(APPEND TARGET_COMMON_LINK_OPTIONS

@@ -17,8 +17,8 @@
  *
  *          dprintf / vdprintf shim (LLVM libc has no FILE*-based dprintf)
  *
- *          Allocator functions (wrapped via linker --wrap onto memo_malloc)
- *          __wrap_malloc / __wrap_free / __wrap_realloc / __wrap_calloc
+ *          Allocator functions (defined here on top of memo_malloc, no --wrap)
+ *          malloc / free / realloc / calloc
  *
  *          Finalisation and heap boundary symbols
  *          __llvm_libc_exit

@@ -132,6 +132,7 @@ add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/urt1/urt1.c CONFIG_MAN_UR
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/urt2/urt2.c CONFIG_MAN_URT2_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/urt3/urt3.c CONFIG_MAN_URT3_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/flash/flash.c CONFIG_MAN_FLASH_S)
+add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/fsys/fsys.c CONFIG_MAN_FSYS_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/sdcard/sdcard.c CONFIG_MAN_SDCARD_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/storage/storage.c CONFIG_MAN_STORAGE_S)
 target_sources(libx_p PRIVATE
@@ -156,6 +157,10 @@ target_sources(libx_p PRIVATE
     ${PATH_VARI}/Lib_peripherals/temperature/stub_temperature_lsm9ds1.c
 )
 target_link_libraries(libx_p PUBLIC system_compiler_flags)
+target_include_directories(libx_p PUBLIC
+    ${PATH_UKOS}/Third_Parties/Library/FatFs/include
+    ${PATH_UKOS}/Third_Parties/Library/FatFs/include/Models
+)
 
 # Lib_xxxx components (user) -> liblibx_u.a
 add_library(libx_u)

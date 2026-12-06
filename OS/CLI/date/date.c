@@ -184,7 +184,6 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
             currentTime.tm_min   = minute;
             currentTime.tm_sec   = sec;
             currentTime.tm_isdst = -1;
-
             now = mktime(&currentTime);
 
 // The year is constrained to 1970..9999, so epoch -1 (31.12.1969 23:59:59 UTC)

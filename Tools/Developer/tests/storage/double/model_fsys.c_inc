@@ -1,0 +1,120 @@
+/*
+ * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ *
+ * Recording double of the fsys model, for the manager suite.
+ */
+
+// fsys.c includes its model as "model_fsys.c_inc", so this file is compiled
+// INSIDE fsys.c's translation unit when storage/double precedes the FatFs model
+// on the include path. Each stub records what it was handed and, more
+// importantly, the state the manager left around the call - the API mutex, the
+// privilege level and the interrupt mask - so the suite can assert that every
+// stub runs under the lock and with interrupts enabled.
+//
+// The mutex is found by scanning vKern_mutx directly rather than through
+// kern_getMutexById(), which would itself elevate and mask interrupts and so
+// disturb the very counters being sampled.
+
+#include    <stdint.h>
+#include    <string.h>
+
+#include    "kern/private/private_mutexes.h"
+#include    "ukos_double_fsys.h"
+#include    "ukos_fakes_kernenv.h"
+
+struct fsysFile {
+            uint32_t    oCanary;
+};
+
+ukos_fsysDouble_t   g_fsysDouble;
+
+/*
+ * \brief Sample the context of one stub call
+ *
+ */
+static  int32_t local_record(ukos_fsysOp_t op, const char_t *device, const void *arg1,
+                             const void *arg2, const void *arg3) {
+    ukos_fsysCall_t     *call;
+    const   mutx_t      *mutex = nullptr;
+
+    for (uint32_t i = 0U; i < KKERN_NB_MUTEXES; i++) {
+        const   mutx_t  *slot = &vKern_mutx[g_kernenv.oRunningCore][i];
+
+        if ((slot->oIdentifier != nullptr) && (strcmp(slot->oIdentifier, "Protect_Fsys_API") == 0)) {
+            mutex = slot;
+            break;
+        }
+    }
+
+    g_fsysDouble.oNbCalls++;
+    call = &g_fsysDouble.oLast;
+
+    call->oOp            = op;
+    call->oDevice        = device;
+    call->oArg1          = arg1;
+    call->oArg2          = arg2;
+    call->oArg3          = arg3;
+    call->oMutex         = mutex;
+    call->oMutexHeld     = (mutex != nullptr) && (mutex->oCounter < 0) && (mutex->oOwner != nullptr);
+    call->oMutexCounter  = (mutex != nullptr) ? mutex->oCounter : 0;
+    call->oPrivilegeOpen = (int32_t)g_kernenv.oNbElevate - (int32_t)g_kernenv.oNbRestorePriv;
+    call->oIntDepth      = g_kernenv.oDepth;
+
+    return g_fsysDouble.oRc;
+}
+
+int32_t stub_fsys_mkfs(const char_t *device) {
+
+    return local_record(KUKOS_FSYS_MKFS, device, nullptr, nullptr, nullptr);
+}
+
+int32_t stub_fsys_mount(const char_t *device) {
+
+    return local_record(KUKOS_FSYS_MOUNT, device, nullptr, nullptr, nullptr);
+}
+
+int32_t stub_fsys_unmount(const char_t *device) {
+
+    return local_record(KUKOS_FSYS_UNMOUNT, device, nullptr, nullptr, nullptr);
+}
+
+int32_t stub_fsys_mkdir(const char_t *device, const char_t *folder) {
+
+    return local_record(KUKOS_FSYS_MKDIR, device, folder, nullptr, nullptr);
+}
+
+int32_t stub_fsys_open(const char_t *device, const char_t *file, const char_t *opt, fsysFile_t *fp) {
+
+    return local_record(KUKOS_FSYS_OPEN, device, file, opt, fp);
+}
+
+int32_t stub_fsys_close(fsysFile_t *fp) {
+
+    return local_record(KUKOS_FSYS_CLOSE, nullptr, fp, nullptr, nullptr);
+}
+
+int32_t stub_fsys_read(fsysFile_t *fp, void *memory, uint32_t *size) {
+
+    return local_record(KUKOS_FSYS_READ, nullptr, fp, memory, size);
+}
+
+int32_t stub_fsys_write(fsysFile_t *fp, const void *memory, uint32_t *size) {
+
+    return local_record(KUKOS_FSYS_WRITE, nullptr, fp, memory, size);
+}
+
+int32_t stub_fsys_rm(const char_t *device, const char_t *file) {
+
+    return local_record(KUKOS_FSYS_RM, device, file, nullptr, nullptr);
+}
+
+int32_t stub_fsys_dir(const char_t *device, serialManager_t serialManager) {
+
+    return local_record(KUKOS_FSYS_DIR, device, (const void *)(uintptr_t)serialManager, nullptr, nullptr);
+}
+
+int32_t stub_fsys_tree(const char_t *device, serialManager_t serialManager) {
+
+    return local_record(KUKOS_FSYS_TREE, device, (const void *)(uintptr_t)serialManager, nullptr, nullptr);
+}

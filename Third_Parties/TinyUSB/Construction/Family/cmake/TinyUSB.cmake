@@ -523,6 +523,7 @@ endif()
 set(TINYUSB_INTERFACE_INCLUDES
     \${TINYUSB_LIBRARY}/Include
     \${TINYUSB_LIBRARY}/Include/Interface/Includes
+    \${TINYUSB_LIBRARY}/Include/Interface/Models
     \${TINYUSB_LIBRARY}/Include/Interface/OSAL
     \${TINYUSB_LIBRARY}/Include/common
     \${TINYUSB_LIBRARY}/Include/device

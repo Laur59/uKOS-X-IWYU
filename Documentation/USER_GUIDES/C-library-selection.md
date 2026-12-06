@@ -299,7 +299,7 @@ Set in `Ports/cmake/system.cmake` (system image) and `Applications/cmake/applica
 | | newlib | picolibc | llvmlibc |
 |---|--------|----------|----------|
 | Compile definitions | `CONFIG_MAN_NEWLIB_S`, `__DYNAMIC_REENT__` | `CONFIG_MAN_PICOLIBC_S`, `_REENT_GLOBAL_ERRNO` | `CONFIG_MAN_LLVMLIBC_S` |
-| Allocator wrapping | `--wrap=_malloc_r/_free_r/_realloc_r/_calloc_r` | `--wrap=malloc/free/realloc/calloc` | `--wrap=malloc/free/realloc/calloc` |
+| Allocator wrapping | `--wrap=_malloc_r/_free_r/_realloc_r/_calloc_r` | `--wrap=malloc/free/realloc/calloc` | none: the manager defines `malloc/free/realloc/calloc` |
 | Manager source | `OS/Lib_generics/newlib/newlib.c` | `OS/Lib_generics/picolibc/picolibc.c` | `OS/Lib_generics/llvmlibc/llvmlibc.c` |
 | GCC specs | — | none, except `-specs=picolibc.specs` at link on RISC-V (§2.3) | n/a (Clang only) |
 | Section GC | — | system: `--no-gc-sections` (GCC); application: `--gc-sections` | — |
@@ -339,7 +339,7 @@ supplies extra glue the other two get from the library itself.
 |---------|--------|----------|----------|
 | Standard I/O | `_open_r`, `_close_r`, `_read_r`, `_write_r` | `open`, `close`, `read`, `write` | `__llvm_libc_stdio_read/write` hooks + cookies |
 | `dprintf` / `vdprintf` | library | library | uKOS-X shim (no `FILE*` in LLVM libc), declared via force-included `llvmlibc_shim.h` |
-| `malloc` family | `__wrap__malloc_r` … → `memo_malloc` | `__wrap_malloc` … → `memo_malloc` | `__wrap_malloc` … → `memo_malloc` |
+| `malloc` family | `__wrap__malloc_r` … → `memo_malloc` | `__wrap_malloc` … → `memo_malloc` | `malloc` … defined by uKOS-X → `memo_malloc` |
 | `time()`, `gettimeofday()` | `_gettimeofday_r` | `gettimeofday` | from the kernel 64-bit Unix-time counter |
 | `clock()` | library | library | defined by uKOS-X, which keeps `clock.cpp.obj` out of the link |
 | `<sys/time.h>` | library | library | compatibility header in `OS/Lib_generics/llvmlibc/compat/sys/` |
@@ -426,8 +426,16 @@ kernel makes it per-process by the same park-and-reload as picolibc, again throu
 ### 6.4 Known limitation — multi-core
 
 On a multi-core image (K210, rp2350) the harts share the one global under picolibc and
-LLVM libc, so `errno` remains racy *between cores*. newlib is unaffected: `_impure_ptr`
-is resolved per core.
+LLVM libc, so `errno` remains racy *between cores*: a context switch on one hart parks and
+reloads the `int` the process running on the other hart is using.
+
+newlib is affected too, and more heavily. Each process has its own `struct _reent`, but
+`_impure_ptr` is a single global that a context switch on either hart repoints. After the
+other hart's next switch, a process reads and writes the structure of a process of that
+hart until its own hart switches again — not only `errno` but everything §6.1 lists. On the
+K210 about 99% of the `errno` reads of a busy loop went to the wrong structure.
+
+All three were measured, on the K210 and on both builds of the rp2350; see the end of §8.1.
 
 ---
 
@@ -471,7 +479,8 @@ thread-local storage* in `CLAUDE.md`.
 Beyond the multi-core `errno` note in §6.4, LLVM libc carries limitations the other two
 libraries do not.
 
-- **Timezone support is uKOS-X's own** (see §8.1). LLVM libc has none: `localtime_r()` and
+- **Timezone support is uKOS-X's own unless the toolchain brings it** (see §8.1; the
+  24.0.0L toolchains of this fork do). A stock LLVM libc has none: `localtime_r()` and
   `localtime()` return UTC (`libc/src/time/time_utils.h:176`, *"TODO: timezone support"*),
   `get_timezone_offset()` is a constant stub (`time_utils.h:351`), `mktime()` treats the
   `struct tm` as UTC and forces `tm_isdst = 0` (`libc/src/time/time_utils.cpp:238`), there
@@ -496,6 +505,8 @@ libraries do not.
   necessary. picolibc has no such split — its `errno` is a global the system image exports,
   so its `__errno` shim (§5) hands prebuilt code the very same `int` the kernel swaps. Under
   LLVM libc the shim returns the address of whichever `shared_errno` its own image links.
+  A toolchain whose LLVM libc exports its public symbols removes the split; see *Sharing the
+  library with applications* in §8.1.
 - **Clang only.** GCC has no LLVM libc path; asking for it is a configuration error.
 
 ### 8.1 Timezone support — `llvmlibc_tz.c`
@@ -556,6 +567,141 @@ add_clib_manager_source(libx_u)
 off. **No variant currently sets it.** `Longan_Nano_F103` did between `e8934a55b` and the
 toolchain fix in §8.3 — the support overflowed its 128 KB by 1056 B — but it now has 39% of
 its flash free and carries the timezone code like every other board.
+
+**Using the library's own support.** A toolchain built from the LLVM libc baremetal
+timezone work has `tzset`, an environment (`setenv` / `getenv` / `unsetenv` / `putenv`) and
+`localtime` / `localtime_r` / `mktime` that honour `TZ`. With such a toolchain
+`llvmlibc_tz.c` is not compiled at all. The 24.0.0L toolchains of this fork (ARM and RISC-V)
+are of that kind, so with them this is what every `llvmlibc` build gets; the 23.1.6L ones
+and a stock LLVM libc are not, and get `llvmlibc_tz.c`. The work is not upstream yet and has
+only been run on hardware — see the measurements below — not through the library's own test
+suite. `LLVMLIBC_NATIVE_TIMEZONE` (cache variable) decides:
+
+| Value | Effect |
+|---|---|
+| `AUTO` (default) | the library's support when its `<time.h>` declares `tzset()` — a compile-only probe at configure — else `llvmlibc_tz.c` |
+| `ON` | always the library's; with a toolchain that lacks it the link fails on `tzset` |
+| `OFF` | always `llvmlibc_tz.c` |
+
+The configure log says which one was taken (`LLVM libc timezone support: …`) and
+`-DKLLVMLIBC_NATIVE_TIMEZONE_S=true` is recorded in `Artefacts/FLASH.cnf`. What changes with
+the library's support, for the reasons given in §8.2:
+
+- the zone is one per image, not one per core: the last `tzset()` wins on a multi-core SoC;
+- a downloadable application links its own copy of the library's zone, which starts in UTC
+  until the application itself calls `setenv("TZ", …)` and `tzset()` — unless the toolchain
+  exports the library's public symbols, see below;
+- the environment allocates through `malloc`, so through `memo_malloc`. uKOS-X defines
+  `malloc`, `free`, `realloc` and `calloc` itself for this library instead of wrapping them:
+  with `--wrap` the environment's reference to `malloc` extracted the library's own
+  allocator from `libc.a` before the call was redirected, 2.9 KB of flash and 424 B of RAM
+  that nothing called (measured on `Nucleo_H753`);
+- a local time that occurs twice (the hour repeated when daylight time ends) is read as its
+  first, daylight, occurrence when `tm_isdst` is negative; `llvmlibc_tz.c` reads it as the
+  second.
+
+What it costs, measured on `Nucleo_H753` (Cortex-M7) with the 24.0.0L toolchain, the same
+sources built with each value of `LLVMLIBC_NATIVE_TIMEZONE`:
+
+| | `OFF` (`llvmlibc_tz.c`) | `AUTO` / `ON` (the library's) | Difference |
+|---|---|---|---|
+| flash (`prgm_code`) | 335 828 B | 336 724 B | **+896 B** |
+| user RAM (`prgm_data_u`) | 4452 B | 4392 B | **−60 B** |
+| privileged RAM (`prgm_data_p`) | 37 480 B | 37 480 B | 0 |
+
+`llvmlibc_tz.o` leaves the link (−2712 B of flash, −176 B of `.bss`) and seven `libc.a`
+members join it: `environ_internal` (1468 B), `tz_parser` (1228 B), `tzset` (402 B),
+`mktime` (154 B), `setenv` (136 B), `localtime_r` (96 B) and `new` (96 B, the `delete`
+operators of the environment), 3580 B of flash and 109 B of RAM together. The library's zone
+table (`tz_utils`, 960 B) is in both images, because `strftime` references it whichever
+value is chosen. Before uKOS-X defined the allocator itself the difference was +3792 B of
+flash and +356 B of RAM, the library's unused allocator accounting for the rest.
+
+These figures compare the two timezone sources with one compiler. They must not be read
+against an image built with the 23.1.6L toolchain: there the same variant takes 349 084 B of
+flash, 12 KB more, almost all of it the `printf` floating-point code, which shrank from
+38 422 B to 24 402 B between LLVM 23 and 24 and has nothing to do with the timezone.
+
+**Sharing the library with applications.** LLVM libc gives its public symbols
+hidden visibility, which is why they are local in `FLASH.elf` and why an application gets its
+own copies (§8). A toolchain can instead build the library with `LLVM_LIBC_FUNCTION_ATTR` and
+`LLVM_LIBC_VARIABLE_ATTR` defined to `__attribute__((visibility("default")))`, and with the
+same attribute on the declaration of `__llvm_libc_errno`; the library's internal namespace
+stays hidden. The public C symbols are then global in the system image, `-Wl,--just-symbols`
+hands them to the application, and nothing changes in the uKOS-X build:
+
+- the application calls the system's `tzset`, `setenv`, `mktime`, `localtime_r`, … and so
+  works in the zone the calendar manager set, as it does with newlib and picolibc;
+- the application's `errno` is the system's `shared_errno`, the `int` that
+  `xLibrary_update()` swaps per process (§6.3);
+- functions the system image does not link are still taken from the application's `-lc`,
+  with their own internal helpers (`asctime` in the `calendar` application, for instance).
+
+To tell which kind of toolchain built an image, look at the application:
+`llvm-nm <app>.elf | grep -w tzset` prints `A` (absolute, taken from the system image) with
+exported symbols; without, it prints `T` (the application's own copy) or, when the
+application does not call the function, nothing. The 24.0.0L toolchains export the symbols;
+the 23.1.6L ones and a stock LLVM libc do not, and the export is a change of this fork that
+is not meant for upstream. Measured with the 24.0.0L toolchains on `Nucleo_H753`
+(Cortex-M7), `MAiXDUiNO_K210` (RV64) and both builds of `Pico2_rp2350`: the `calendar`
+application prints the local time of the system's zone. On the first two an overflowing
+`strtol` sets the `errno` at the address of the system's `shared_errno`.
+
+Whether that `errno` is then per process was measured with the `concurrent` application, its
+six processes each writing their own value to `errno`, suspending, then reading it two
+million times in a loop the scheduler preempts:
+
+| Board | After the suspension | During the loop |
+|---|---|---|
+| `Nucleo_H753` (one core), 200 passes | own value every time | own value every time |
+| `MAiXDUiNO_K210` (two cores), 142 passes | own value every time | 0 for a short stretch in 41 passes |
+| `MAiXDUiNO_K210` with picolibc, about 275 passes | own value every time | 0 for a short stretch in 30 passes |
+| `MAiXDUiNO_K210`, second hart not swapping `errno`, 142 passes | own value every time | own value every time |
+| `MAiXDUiNO_K210` with newlib, 211 passes | own value every time | wrong in every pass, about 1 980 000 of the 2 000 000 reads; 0, then 34 |
+| `MAiXDUiNO_K210` with newlib, second hart not repointing `_impure_ptr`, 199 passes | own value every time | own value every time |
+| `Pico2_rp2350` RV32IMAC (two cores), 66 passes | own value every time | wrong in every pass, about 32 900 reads each; 0 or 34 |
+| `Pico2_rp2350` RV32IMAC, second hart not swapping `errno`, 78 passes | own value every time | own value every time |
+| `Pico2_rp2350` RV32IMAC with newlib, 144 passes | own value every time | wrong in every pass, median about 1 996 600 of the 2 000 000 reads; 0, then 34 |
+| `Pico2_rp2350` RV32IMAC with picolibc, about 164 passes | not readable: no line printed intact | wrong in about 160 passes, median about 39 500 reads; mostly 34 or another process's value |
+| `Pico2_rp2350` Cortex-M33 (two cores), 86 passes | wrong in 4 passes | wrong in 84 passes, median about 43 000 reads, up to all of them; mostly another process's value |
+| `Pico2_rp2350` Cortex-M33, second core not swapping `errno`, 87 passes | own value every time | own value every time |
+| `Pico2_rp2350` Cortex-M33 with newlib, 103 passes | wrong in 1 pass | wrong in every pass, median about 1 953 000 of the 2 000 000 reads; 0, then 34 |
+| `Pico2_rp2350` Cortex-M33 with picolibc, about 229 passes | wrong in 3 of the 61 lines printed intact | wrong in about 224 passes, median about 30 600 reads; mostly 34 or another process's value |
+
+On a single-core board the application's processes each keep their own `errno`. On the K210
+the value is transiently replaced by 0 and comes back by itself: the other hart's context
+switches swap the same `int`, the limitation of §6.4. The last row isolates that cause. Its
+image differs only by `xLibrary_update()` returning at once on any core but the first, so
+the second hart keeps scheduling its processes but no longer saves or loads `errno`, and the
+mismatches are gone. The Pico2 rows repeat both runs on the RISC-V build of the rp2350, the
+one board tested in user mode. The race is much heavier there — the loop takes seconds on
+the Hazard3, so the six processes spin at the same time — and the wrong value is sometimes
+34, the `ERANGE` another process left: the second hart's swap saves whatever the shared
+`int` holds at that moment and writes it back later, over a different process. Why every
+pass loses about the same number of reads was not measured. The Cortex-M33 build of the same
+board is hit hardest: a process reads the other processes' own values (100 to 105) for most
+of a pass and can lose its value across a suspension. The cause is again the second core —
+without its swap the 87 passes are clean, as the 200 on the single-core `Nucleo_H753` are —
+but why this build suffers so much more than the RISC-V one was not measured.
+
+The newlib rows are of another kind. The six processes print six different `errno`
+addresses, their own structures, yet in the loop nearly every read returns the `errno` of a
+structure belonging to a process of the other hart: 0 in the first pass, then the `ERANGE`
+that the probe's own `strtol` calls left there. The value after the suspension is right only
+because the process has just been switched in, so `_impure_ptr` has just been set for it.
+With the second hart no longer repointing `_impure_ptr` the passes are clean. Both builds of
+the rp2350 show the same figures with newlib; on the Cortex-M33 one a process twice printed
+an `errno` address that was not its own structure's. The isolating run was not repeated on
+the rp2350. Only `errno` was measured; what the misdirected pointer does to the stdio buffers
+or the `strtok` and `asctime` scratch was not tested. The picolibc rows
+show that the race belongs to the shared swap in `xLibrary.c` and not to LLVM libc or to the
+export: a picolibc application has always used the system's `errno`. Their loop has to read
+`errno` through a `volatile` pointer — picolibc's `errno` is a plain global, which the
+compiler otherwise reads once, and the loop then reports no mismatch at all; their pass counts
+are approximate because the six processes' output interleaves on the console. An application
+with its own copy of the library is not exposed to it, so on a multi-core board exporting the
+symbols trades a private, process-blind `errno` for a per-process one that is racy between
+cores.
 
 ### 8.2 Why this is not a toolchain patch
 

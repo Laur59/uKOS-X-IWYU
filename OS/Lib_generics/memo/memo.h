@@ -149,7 +149,7 @@ extern  void    *memo_realloc(memoAlignement_t memoAlignement, void *address, ui
  * \endcode
  *
  * \param[in]   *address        Ptr on the start address of the block to get the information about
- * \param[out]  *allocInfo      Ptr to structure to fill with the allocation information
+ * \param[out]  *allocInfo      Ptr on the structure to fill with the allocation information
  * \return      KERR_MEMO_NOERR On success
  * \return      KERR_MEMO_GEERR The address is not valid
  * \return      KERR_MEMO_NOBKI The block does not exist

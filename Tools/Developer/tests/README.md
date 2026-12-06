@@ -87,6 +87,46 @@ than that: `date` with and without a hardware RTC, every tier-2 module and
 tier-3 `pools` with and without `PRIVILEGED_USER_S`, and `szkern` at two kernel
 configurations.
 
+### Storage: the kernel tier with a real FatFs
+
+The `fs` command (`OS/CLI/fs`) and the `fsys` manager (`OS/Lib_storages/fsys`) are
+built on tier 3's support library — they create and lock real kernel mutexes —
+and live in `storage/`. Their executables are named `ukos_tests_storage_*` and
+still print `[kern: …]`; `run-tests -t storage_` selects them.
+
+| Executable | Compiles for real | Doubles |
+|---|---|---|
+| `ukos_tests_storage_fsys`, `…_nouser` | `fsys.c`, the kernel mutexes | `storage/double/model_fsys.c_inc`, a recording model |
+| `ukos_tests_storage_fatfs` | `fs.c`, `fsys.c` with its FatFs model, FatFs (`ff.c`, `ffunicode.c`), the port glue `diskio.c` and `ffsystem.c`, the kernel mutexes | the storage manager: three RAM disks in `storage/ukos_fakes_storage.c` |
+
+`fsys.c` includes its model as `"model_fsys.c_inc"`, so which model a suite gets is
+decided by the include path alone: `storage/double` first for the manager suite,
+`Third_Parties/FatFs/Construction/Interface/Models` first for the FatFs one. The
+manager suite pins the shell — dispatch, the API mutex held around every stub,
+privilege raised and interrupts enabled during the call — and drives the
+`exit(EXIT_OS_PANIC)` arm in a child process (`fsys_panic_child`, inert unless
+`UKOS_FSYS_PANIC_CHILD` is set), since that arm runs once per process. The FatFs
+suite runs real volumes: FAT12 on the 2 MiB, 4 KiB-sector flash, FAT32 on the two
+64 MiB cards, and the assertions read the result back through FatFs.
+
+Three things to know before adding to it:
+
+- **It needs the FatFs sources.** `Third_Parties/FatFs/FatFs-current` is the
+  gitignored upstream clone that building the FatFs package fetches. Without it
+  `ukos_tests_storage_fatfs` is not built, and CMake says so with a warning; the
+  manager suites still build.
+- **One FatFs per process.** FatFs's volume table, `ffsystem.c`'s mutex table and
+  the volume objects of `fs.c` and of the model are statics nobody can reset. Every
+  test therefore starts with `ukos_storage_setup()` and ends with
+  `ukos_storage_teardown()`, which unmounts every drive and fails the test if one
+  is still registered, and the kernel mutex table is initialised once per process,
+  not per test. A test must close every file it opens. The suite passes both in
+  one process and under `run-tests -i`.
+- **Privilege nesting is legal here.** `fsys.c` elevates and then calls the kernel,
+  which elevates again; the real `kern_setPrivilegeMode()` counts the nesting. The
+  storage suites check that the depth never goes negative and ends at zero, not
+  `ukos_fake_privilegeBalanced()`, which also forbids nesting.
+
 ### Two modules that are neither CLI nor kernel
 
 `mlpn` (`OS/Lib_neurals`) sits in tier 1 and is the only module in the tree with **no

@@ -12,67 +12,6 @@
 
 #include <stdint.h>
 
-// For the stack sanity
-
-#if (!defined(KMAGICSTACK))
-#define KMAGICSTACK             (((uint32_t)'u'<<24U) | ((uint32_t)'K'<<16U) | ((uint32_t)'O'<<8U) | (uint32_t)'S')
-#endif
-
-#if (!defined(BREAK_IFDEBUGGING))
-#define BREAK_IFDEBUGGING
-#endif
-
-#if (!defined(CHECK_STACK_SANITY))
-#define CHECK_STACK_SANITY(core)                                                                                                \
-                                if ((vKern_runProc[core]->oInternal.oState != 0U) &&                                            \
-                                    ((vKern_runProc[core]->oInternal.oState & (1U<<BPROC_FIRST)) == 0U)) {                      \
-                                    if ((vKern_runProc[core]->oSpecification.oStackStart > vKern_stackProc[core]) ||            \
-                                        (vKern_runProc[core]->oSpecification.oStackStart[core] != KMAGICSTACK)) {               \
-                                        LOG(KFATAL_KERNEL, "kern: stack underflow");                                            \
-                                        BREAK_IFDEBUGGING;                                                                      \
-                                        exit(EXIT_OS_PANIC_STACK_UNDERFLOW);                                                    \
-                                    }                                                                                           \
-                                }
-#endif
-
-// Stack alignment (see processes.h)
-
-#if (!defined(KSTACK_ALIGNMENT))
-#define KSTACK_ALIGNMENT        (16U)
-#define KSTACK_ALIGNMENT_MASK   (~(KSTACK_ALIGNMENT - 1U))
-#define KSTACK_ALIGNMENT_MEMO   (KMEMO_ALIGN_16)
-#endif
-
-// Critical stack size when < (70+10) 32-bit words (stack frame + reserve)
-
-#if (!defined(KKERN_CRITICAL_SZ_STACK))
-#define KKERN_CRITICAL_SZ_STACK     (70U + 10U)
-#endif
-
-// Stack sizes (in machine words of 32-bit)
-
-#if (!defined(KKERN_SZ_STACK_SS))
-#define KKERN_SZ_STACK_SS           400U
-#endif
-#if (!defined(KKERN_SZ_STACK_MM))
-#define KKERN_SZ_STACK_MM           400U
-#endif
-#if (!defined(KKERN_SZ_STACK_LL))
-#define KKERN_SZ_STACK_LL           900U
-#endif
-#if (!defined(KKERN_SZ_STACK_XL))
-#define KKERN_SZ_STACK_XL           1400U
-#endif
-#if (!defined(KKERN_SZ_STACK_MIN))
-#define KKERN_SZ_STACK_MIN          400U
-#endif
-#if (!defined(KKERN_SZ_STACK_XLIB))
-#define KKERN_SZ_STACK_XLIB         (KKERN_SZ_STACK_XL + 400U)
-#endif
-#if (!defined(KKERN_SZ_STACK_MPY))
-#define KKERN_SZ_STACK_MPY          (KKERN_SZ_STACK_XL + 400U)
-#endif
-
 // Stack frame macros
 // ------------------
 
@@ -233,69 +172,69 @@
 //
 //  +552    x1 ra           =
 //  +544    x5 t0           =
-//  +536    fcsr            =
-//  +528    x6 t1           =
-//  +520    x7 t2           =
-//  +512    x8 s0 fp        =
-//  +504    x9 s1           =
-//  +496    x10 a0          = process arguments
-//  +488    x11 a1          =
-//  +480    x12 a2          =
-//  +472    x13 a3          =
-//  +464    x14 a4          =
-//  +456    x15 a5          =
-//  +448    x16 a6          =
-//  +440    x17 a7          =
-//  +432    x28 t3          =
-//  +424    x29 t4          =
-//  +416    x30 t5          =
-//  +408    x31 t6          =
-//  +400    x0 = 0          = Dummy
-//  +392    ft0             =
-//  +384    ft1             =
-//  +376    ft2             =
-//  +368    ft3             =
-//  +360    ft4             =
-//  +352    ft5             =
-//  +344    ft6             =
-//  +336    ft7             =
-//  +328    fa0             =
-//  +320    fa1             =
-//  +312    fa2             =
-//  +304    fa3             =
-//  +296    fa4             =
-//  +288    fa5             =
-//  +280    fa6             =
-//  +272    fa7             =
-//  +264    ft8             =
-//  +256    ft9             =
-//  +248    ft10            =
-//  +240    ft11            =
-//  +232    x27 s11         =
-//  +224    x26 s10         =
-//  +216    x25 s9          =
-//  +208    x24 s8          =
-//  +200    x23 s7          =
-//  +192    x22 s6          =
-//  +184    x21 s5          =
-//  +176    x20 s4          =
-//  +168    x19 s3          =
-//  +160    x18 s2          =
-//  +152    x4 tp           =
-//  +144    x3 gp           =
-//  +136    x0 = 0          =
-//  +128    fs11            =
-//  +120    fs10            =
-//  +112    fs9             =
-//  +104    fs8             =
-//  +96     fs7             =
-//  +88     fs6             =
-//  +80     fs5             =
-//  +72     fs4             =
-//  +64     fs3             =
-//  +56     fs2             =
-//  +48     fs1             =
-//  +40     fs0             =
+//  +536    x6 t1           =
+//  +528    x7 t2           =
+//  +520    x8 s0 fp        =
+//  +512    x10 a0          = process arguments
+//  +504    x11 a1          =
+//  +496    x12 a2          =
+//  +488    x13 a3          =
+//  +480    x14 a4          =
+//  +472    x15 a5          =
+//  +464    x16 a6          =
+//  +456    x17 a7          =
+//  +448    x28 t3          =
+//  +440    x29 t4          =
+//  +432    x30 t5          =
+//  +424    x31 t6          =
+//  +416    ft0             =
+//  +408    ft1             =
+//  +400    ft2             =
+//  +392    ft3             =
+//  +384    ft4             =
+//  +376    ft5             =
+//  +368    ft6             =
+//  +360    ft7             =
+//  +352    fa0             =
+//  +344    fa1             =
+//  +336    fa2             =
+//  +328    fa3             =
+//  +320    fa4             =
+//  +312    fa5             =
+//  +304    fa6             =
+//  +296    fa7             =
+//  +288    ft8             =
+//  +280    ft9             =
+//  +272    ft10            =
+//  +264    ft11            =
+//  +256    fs0             =
+//  +248    fs1             =
+//  +240    fs2             =
+//  +232    fs3             =
+//  +224    fs4             =
+//  +216    fs5             =
+//  +208    fs6             =
+//  +200    fs7             =
+//  +192    fs8             =
+//  +184    fs9             =
+//  +176    fs10            =
+//  +168    fs11            =
+//  +160    x0 = 0          = Dummy
+//  +152    x27 s11         =
+//  +144    x26 s10         =
+//  +136    x25 s9          =
+//  +128    x24 s8          =
+//  +120    x23 s7          =
+//  +112    x22 s6          =
+//  +104    x21 s5          =
+//  +96     x20 s4          =
+//  +88     x19 s3          =
+//  +80     x18 s2          =
+//  +72     x9 s1           =
+//  +64     x4 tp           =
+//  +56     x3 gp           =
+//  +48     x0 = 0          =
+//  +40     fcsr            =
 //  +32     mepc            = process address
 //  +24     mcause          =
 //  +16     mstatus         =
@@ -311,6 +250,23 @@
 
 #ifndef KERN_SAVE_FRAME
 #define KERN_SAVE_FRAME         __asm volatile ("                                                                            \n \
+                                addi        sp,sp,-(12*8)                                                                    \n \
+                                fsd         fs0,12*8(sp)                                                                     \n \
+                                sd          x0,0*8(sp)                                                                       \n \
+                                fsd         fs11,1*8(sp)                                                                     \n \
+                                fsd         fs10,2*8(sp)                                                                     \n \
+                                fsd         fs9,3*8(sp)                                                                      \n \
+                                fsd         fs8,4*8(sp)                                                                      \n \
+                                fsd         fs7,5*8(sp)                                                                      \n \
+                                fsd         fs6,6*8(sp)                                                                      \n \
+                                fsd         fs5,7*8(sp)                                                                      \n \
+                                fsd         fs4,8*8(sp)                                                                      \n \
+                                fsd         fs3,9*8(sp)                                                                      \n \
+                                fsd         fs2,10*8(sp)                                                                     \n \
+                                fsd         fs1,11*8(sp)"                                                                       \
+                                );                                                                                              \
+                                                                                                                                \
+                                __asm volatile ("                                                                            \n \
                                 addi        sp,sp,-(14*8)                                                                    \n \
                                 sd          s11,13*8(sp)                                                                     \n \
                                 sd          s10,12*8(sp)                                                                     \n \
@@ -355,69 +311,69 @@
 //
 //  +552    x1 ra           =
 //  +544    x5 t0           =
-//  +536    fcsr            =
-//  +528    x6 t1           =
-//  +520    x7 t2           =
-//  +512    x8 s0 fp        =
-//  +504    x9 s1           =
-//  +496    x10 a0          = process arguments
-//  +488    x11 a1          =
-//  +480    x12 a2          =
-//  +472    x13 a3          =
-//  +464    x14 a4          =
-//  +456    x15 a5          =
-//  +448    x16 a6          =
-//  +440    x17 a7          =
-//  +432    x28 t3          =
-//  +424    x29 t4          =
-//  +416    x30 t5          =
-//  +408    x31 t6          =
-//  +400    x0 = 0          = Dummy
-//  +392    ft0             =
-//  +384    ft1             =
-//  +376    ft2             =
-//  +368    ft3             =
-//  +360    ft4             =
-//  +352    ft5             =
-//  +344    ft6             =
-//  +336    ft7             =
-//  +328    fa0             =
-//  +320    fa1             =
-//  +312    fa2             =
-//  +304    fa3             =
-//  +296    fa4             =
-//  +288    fa5             =
-//  +280    fa6             =
-//  +272    fa7             =
-//  +264    ft8             =
-//  +256    ft9             =
-//  +248    ft10            =
-//  +240    ft11            =
-//  +232    x27 s11         =
-//  +224    x26 s10         =
-//  +216    x25 s9          =
-//  +208    x24 s8          =
-//  +200    x23 s7          =
-//  +192    x22 s6          =
-//  +184    x21 s5          =
-//  +176    x20 s4          =
-//  +168    x19 s3          =
-//  +160    x18 s2          =
-//  +152    x4 tp           =
-//  +144    x3 gp           =
-//  +136    x0 = 0          =
-//  +128    fs11            =
-//  +120    fs10            =
-//  +112    fs9             =
-//  +104    fs8             =
-//  +96     fs7             =
-//  +88     fs6             =
-//  +80     fs5             =
-//  +72     fs4             =
-//  +64     fs3             =
-//  +56     fs2             =
-//  +48     fs1             =
-//  +40     fs0             =
+//  +536    x6 t1           =
+//  +528    x7 t2           =
+//  +520    x8 s0 fp        =
+//  +512    x10 a0          = process arguments
+//  +504    x11 a1          =
+//  +496    x12 a2          =
+//  +488    x13 a3          =
+//  +480    x14 a4          =
+//  +472    x15 a5          =
+//  +464    x16 a6          =
+//  +456    x17 a7          =
+//  +448    x28 t3          =
+//  +440    x29 t4          =
+//  +432    x30 t5          =
+//  +424    x31 t6          =
+//  +416    ft0             =
+//  +408    ft1             =
+//  +400    ft2             =
+//  +392    ft3             =
+//  +384    ft4             =
+//  +376    ft5             =
+//  +368    ft6             =
+//  +360    ft7             =
+//  +352    fa0             =
+//  +344    fa1             =
+//  +336    fa2             =
+//  +328    fa3             =
+//  +320    fa4             =
+//  +312    fa5             =
+//  +304    fa6             =
+//  +296    fa7             =
+//  +288    ft8             =
+//  +280    ft9             =
+//  +272    ft10            =
+//  +264    ft11            =
+//  +256    fs0             =
+//  +248    fs1             =
+//  +240    fs2             =
+//  +232    fs3             =
+//  +224    fs4             =
+//  +216    fs5             =
+//  +208    fs6             =
+//  +200    fs7             =
+//  +192    fs8             =
+//  +184    fs9             =
+//  +176    fs10            =
+//  +168    fs11            =
+//  +160    x0 = 0          = Dummy
+//  +152    x27 s11         =
+//  +144    x26 s10         =
+//  +136    x25 s9          =
+//  +128    x24 s8          =
+//  +120    x23 s7          =
+//  +112    x22 s6          =
+//  +104    x21 s5          =
+//  +96     x20 s4          =
+//  +88     x19 s3          =
+//  +80     x18 s2          =
+//  +72     x9 s1           =
+//  +64     x4 tp           =
+//  +56     x3 gp           =
+//  +48     x0 = 0          =
+//  +40     fcsr            =
 //  +32     mepc            = process address
 //  +24     mcause          =
 //  +16     mstatus         =
@@ -663,6 +619,22 @@ enum : uint8_t {
 #ifndef CORE_DUMP_SAVE_STACK_FRAME
 #define CORE_DUMP_SAVE_STACK_FRAME                                                                                              \
                                 __asm volatile ("                                                                            \n \
+                                addi        sp,sp,-(12*8)                                                                    \n \
+                                fsd         fs11,11*8(sp)                                                                    \n \
+                                fsd         fs10,10*8(sp)                                                                    \n \
+                                fsd         fs9,9*8(sp)                                                                      \n \
+                                fsd         fs8,8*8(sp)                                                                      \n \
+                                fsd         fs7,7*8(sp)                                                                      \n \
+                                fsd         fs6,6*8(sp)                                                                      \n \
+                                fsd         fs5,5*8(sp)                                                                      \n \
+                                fsd         fs4,4*8(sp)                                                                      \n \
+                                fsd         fs3,3*8(sp)                                                                      \n \
+                                fsd         fs2,2*8(sp)                                                                      \n \
+                                fsd         fs1,1*8(sp)                                                                      \n \
+                                fsd         fs0,0*8(sp)"                                                                        \
+                                );                                                                                              \
+                                                                                                                                \
+                                __asm volatile ("                                                                            \n \
                                 addi        sp,sp,-(14*8)                                                                    \n \
                                 sd          s11,13*8(sp)                                                                     \n \
                                 sd          s10,12*8(sp)                                                                     \n \
@@ -697,7 +669,7 @@ enum : uint8_t {
                                 add         t0,x0,sp                                                                         \n \
                                 sd          t0,0*8(sp)                                                                       \n \
                                 add         t0,x0,sp                                                                         \n \
-                                addi        a2,t0,((7 + 14 + 50)*8)                                                          \n \
+                                addi        a2,t0,((7 + 14 + 12 + 38)*8)                                                     \n \
                                 add         a3,x0,sp"                                                                           \
                                 )
 #endif
