@@ -687,8 +687,8 @@ int32_t serial_setDefSerialManager(serialManager_t serialManager) {
  * Call example in C:
  *
  * \code{.c}
- * int32_t     status;
- * uint32_t    serialManager;
+ * int32_t            status;
+ * serialManager_t    serialManager;
  *
  *    status = serial_getDefSerialManager(&serialManager);
  * \endcode
@@ -714,8 +714,8 @@ int32_t serial_getDefSerialManager(serialManager_t *serialManager) {
  * Call example in C:
  *
  * \code{.c}
- * int32_t     status;
- * uint32_t    serialManager;
+ * int32_t            status;
+ * serialManager_t    serialManager;
  *
  *    status = serial_getFatherSerialManager(&serialManager);
  * \endcode

@@ -40,7 +40,7 @@
 
 extern  reent_t     vKern_impureData[KNB_CORES][KKERN_NB_PROCESSES];    // Array of impure pointer for newlib
 
-#elif defined(CONFIG_MAN_PICOLIBC_S)
+#elifdef CONFIG_MAN_PICOLIBC_S
 #include "picolibc/picolibc.h"
 
 // No global impure data for picolibc - errno is picolibc's own global, parked

@@ -148,7 +148,7 @@ static  const   op_t    vOps[] = {
 
 #define KNB_OPS     (sizeof(vOps) / sizeof(vOps[0]))
 
-static  const   char_t  vDevice[] = "/flash";
+static  const   char_t  vDevice[] = "/flash0";
 static  const   char_t  vPath[]   = "/dir/file.txt";
 static  const   char_t  vMode[]   = "w+";
 

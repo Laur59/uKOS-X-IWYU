@@ -7,7 +7,7 @@
 
 #pragma once
 
-#if (defined(__clang__))
+#ifdef __clang__
 
 // Ignore the clang diagnostic
 //
@@ -16,7 +16,7 @@
 #pragma clang diagnostic ignored "-Wimplicit-int-conversion"
 #endif
 
-#if (defined(__GNUC__))
+#ifdef __GNUC__
 
 // Ignore the GCC diagnostic
 //
@@ -26,14 +26,14 @@
 
 #include "lvgl.h"
 
-#if (defined(__clang__))
+#ifdef __clang__
 
 // Restore the clang diagnostic
 //
 #pragma clang diagnostic pop
 #endif
 
-#if (defined(__GNUC__))
+#ifdef __GNUC__
 
 // Restore the GCC diagnostic
 //

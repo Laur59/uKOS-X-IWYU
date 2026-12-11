@@ -53,7 +53,7 @@ fi
 # Packages
 # --------
 
-readonly hash=c30ea54
+readonly hash=dfa2fe5
 
 printf '\n%bDownload the Tflite-micro package ...%b\n\n' "${BOLD}" "${NC}"
 
@@ -90,7 +90,7 @@ printf '\n%bExport the Tflite-micro source trees ...%b\n\n' "${BOLD}" "${NC}"
 
 # Library/Tflite-micro changes from here on, so its stamp no longer describes it; the
 # install step at the end writes a new one.
-"${PATH_PRG:h:h}/Tools/Developer/third-parties-cache.sh" unstamp Tflite-micro
+"${PATH_PRG:h:h}/Tools/Developer/third-parties-cache.zsh" unstamp Tflite-micro
 
 readonly GENERIC="${PATH_PRG:h}/Library/Tflite-micro/Generic"
 rm -fr "${GENERIC}/CORTEX_M_generic" "${GENERIC}/RISCV64_generic"

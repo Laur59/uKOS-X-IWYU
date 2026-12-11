@@ -29,7 +29,9 @@
 typedef enum : uint32_t {
             KSDCARD = (((uint32_t)'s'<<24U) | ((uint32_t)'d'<<16U) | ((uint32_t)'c'<<8U) | (uint32_t)'d'),    // sdcard manager
             KSDNAND = (((uint32_t)'s'<<24U) | ((uint32_t)'d'<<16U) | ((uint32_t)'n'<<8U) | (uint32_t)'d'),  // sdnand manager
-            KFLASH  = (((uint32_t)'s'<<24U) | ((uint32_t)'f'<<16U) | ((uint32_t)'l'<<8U) | (uint32_t)'h')     // flash manager
+            KFLASH  = (((uint32_t)'s'<<24U) | ((uint32_t)'f'<<16U) | ((uint32_t)'l'<<8U) | (uint32_t)'0'),  // flash manager (alias flash 0)
+            KFLASH0 = (((uint32_t)'s'<<24U) | ((uint32_t)'f'<<16U) | ((uint32_t)'l'<<8U) | (uint32_t)'0'),  // flash 0
+            KFLASH1 = (((uint32_t)'s'<<24U) | ((uint32_t)'f'<<16U) | ((uint32_t)'l'<<8U) | (uint32_t)'1'),  // flash 1
 } storage_manager_t;
 
 // For ioctl (!! Maintain the same order than suggested by FatFs)
@@ -39,7 +41,7 @@ typedef enum {
         KGET_SECTOR_COUNT,                                                                                          // Sector count
         KGET_SECTOR_SIZE,                                                                                           // Sector site
         KGET_BLOCK_SIZE,                                                                                            // Block size (1)
-        KGET_CTRL_TRIM                                                                                              // Not supported
+        KGET_CTRL_TRIM,                                                                                             // Not supported
 } storageIoctl_t;
 
 // Prototypes

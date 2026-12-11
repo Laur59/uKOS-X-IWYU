@@ -79,7 +79,7 @@
  *          int32_t kern_clearPendingSignal(sign_t *handle, uint32_t toClearMask);
  *          int32_t kern_killSignalGroup(sign_t *handle);
  *          int32_t kern_killBitSignal(sign_t *handle, uint8_t bitSignal);
- *          int32_t kern_getSignalGroupById(char_t *identifier, sign_t **handle);
+ *          int32_t kern_getSignalGroupById(const char_t *identifier, sign_t **handle);
  *
  *          Software timer system calls
  *          ---------------------------
@@ -346,6 +346,7 @@ extern  int32_t kern_getSerialForProcess(proc_t *handle, serialManager_t *serial
  *        case: KKERN_NOT_READY    { … break; }
  *        case: KKERN_INITIALISED  { … break; }
  *        case: KKERN_RUNNING      { … break; }
+ *    }
  * \endcode
  *
  * - This function returns the state of the uKernel

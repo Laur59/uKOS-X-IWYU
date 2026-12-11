@@ -48,17 +48,19 @@ typedef struct {
 // NVIC macros
 
 #define NVIC_EnableIRQ(IRQn) \
-        REG(NVIC)->ISER[((uint32_t)IRQn) / 32U] = (((uint32_t)1U)<<(((uint32_t)(IRQn)) % 32U))
+        (REG(NVIC)->ISER[((uint32_t)(IRQn)) / 32U] = (1U<<((uint32_t)(IRQn) % 32U)))
 
 #define NVIC_DisableIRQ(IRQn) \
-        REG(NVIC)->ICER[((uint32_t)IRQn) / 32U] = (((uint32_t)1U)<<(((uint32_t)(IRQn)) % 32U))
+        (REG(NVIC)->ICER[((uint32_t)(IRQn)) / 32U] = (1U<<((uint32_t)(IRQn) % 32U)))
 
 #define NVIC_SetPendingIRQ(IRQn) \
-        REG(NVIC)->ISPR[((uint32_t)IRQn) / 32U] = (((uint32_t)1U)<<(((uint32_t)(IRQn)) % 32U))
+        (REG(NVIC)->ISPR[((uint32_t)(IRQn)) / 32U] = (1U<<((uint32_t)(IRQn) % 32U)))
 
 #define NVIC_ClearPendingIRQ(IRQn) \
-        REG(NVIC)->ICPR[((uint32_t)IRQn) / 32U] = (((uint32_t)1U)<<(((uint32_t)(IRQn)) % 32U))
+        (REG(NVIC)->ICPR[((uint32_t)(IRQn)) / 32U] = (1U<<((uint32_t)(IRQn) % 32U)))
 
 #define NVIC_SetPriority(IRQn, priority) \
-        if (IRQn >= 0) { REG(NVIC)->IP[(uint32_t)IRQn] = (uint32_t)(((uint32_t)priority)<<(uint32_t)KNVIC_PRIORITY_SHIFT); } \
-        else           { REG(SCB)->SHP[((uint32_t)IRQn & 0xFU) - 4U] = ((uint32_t)priority<<(uint32_t)KNVIC_PRIORITY_SHIFT); }
+        do {                                                                                                                                \
+        if ((IRQn) >= 0) { REG(NVIC)->IP[(uint32_t)(IRQn)] = (uint32_t)(((uint32_t)(priority))<<(uint32_t)KNVIC_PRIORITY_SHIFT); } \
+            else             { REG(SCB)->SHP[((uint32_t)(IRQn) & 0xFU) - 4U] = ((uint32_t)(priority)<<(uint32_t)KNVIC_PRIORITY_SHIFT); }    \
+        } while (0)

@@ -31,7 +31,7 @@ typedef enum {
             KI2C0 = (((uint32_t)'i'<<24U) | ((uint32_t)'2'<<16U) | ((uint32_t)'c'<<8U) | (uint32_t)'0'),    // i2c0 manager
             KI2C1 = (((uint32_t)'i'<<24U) | ((uint32_t)'2'<<16U) | ((uint32_t)'c'<<8U) | (uint32_t)'1'),    // i2c1 manager
             KI2C2 = (((uint32_t)'i'<<24U) | ((uint32_t)'2'<<16U) | ((uint32_t)'c'<<8U) | (uint32_t)'2'),    // i2c2 manager
-            KI2C3 = (((uint32_t)'i'<<24U) | ((uint32_t)'2'<<16U) | ((uint32_t)'c'<<8U) | (uint32_t)'3')     // i2c3 manager
+            KI2C3 = (((uint32_t)'i'<<24U) | ((uint32_t)'2'<<16U) | ((uint32_t)'c'<<8U) | (uint32_t)'3'),    // i2c3 manager
 } i2cManager_t;
 
 // Prototypes

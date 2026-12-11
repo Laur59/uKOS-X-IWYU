@@ -6,8 +6,8 @@
  *
  * Storage tier. Third_Parties/FatFs/Construction/System holds the two files
  * that connect FatFs to uKOS-X, and every fs and fsys operation goes through
- * them. diskio.c maps drives 0/1/2 to the sdcard, sdnand and flash storage
- * managers and brackets every access with storage_reserve / storage_release;
+ * them. diskio.c maps drives 0/1/2/3 to the sdcard, sdnand, flash0 and flash1
+ * storage managers and brackets every access with storage_reserve / storage_release;
  * ffsystem.c gives FatFs its per-volume kernel mutexes and its LFN buffers.
  *
  * The disk_* functions are called directly here, so each arm can be driven on
@@ -43,7 +43,7 @@ static_assert(GET_SECTOR_SIZE  == (int)KGET_SECTOR_SIZE,  "diskio: GET_SECTOR_SI
 static_assert(GET_BLOCK_SIZE   == (int)KGET_BLOCK_SIZE,   "diskio: GET_BLOCK_SIZE");
 static_assert(CTRL_TRIM        == (int)KGET_CTRL_TRIM,    "diskio: CTRL_TRIM");
 
-enum { KDRV_SDCARD = 0, KDRV_SDNAND = 1, KDRV_FLASH = 2, KDRV_NONE = 3 };
+enum { KDRV_SDCARD = 0, KDRV_SDNAND = 1, KDRV_FLASH0 = 2, KDRV_FLASH1 = 3, KDRV_NONE = 4 };
 
 // ffsystem.c's four mutex primitives are FatFs's, declared in ff.h.
 
@@ -63,9 +63,13 @@ TEST(diskio_drives_map_to_the_storage_managers) {
     EXPECT_EQ_I(disk_ioctl(KDRV_SDNAND, GET_SECTOR_COUNT, &count), RES_OK);
     EXPECT_EQ_U(g_disk[KUKOS_DISK_SDNAND].oNbIoctl, 1U);
 
-    EXPECT_EQ_I(disk_ioctl(KDRV_FLASH, GET_SECTOR_COUNT, &count), RES_OK);
-    EXPECT_EQ_U(count, g_disk[KUKOS_DISK_FLASH].oNbSectors);
-    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH].oNbIoctl, 1U);
+    EXPECT_EQ_I(disk_ioctl(KDRV_FLASH0, GET_SECTOR_COUNT, &count), RES_OK);
+    EXPECT_EQ_U(count, g_disk[KUKOS_DISK_FLASH0].oNbSectors);
+    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH0].oNbIoctl, 1U);
+
+    EXPECT_EQ_I(disk_ioctl(KDRV_FLASH1, GET_SECTOR_COUNT, &count), RES_OK);
+    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH1].oNbIoctl, 1U);
+    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH0].oNbIoctl, 1U);
 
     ukos_storage_teardown();
 }
@@ -98,17 +102,17 @@ TEST(diskio_transfers_whole_sectors) {
         out[i] = (uint8_t)(i * 7U);
     }
 
-    EXPECT_EQ_I(disk_write(KDRV_FLASH, out, 5U, 2U), RES_OK);
-    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH].oLastSector, 5U);
-    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH].oLastSize,   2U * 4096U);
-    EXPECT_TRUE(memcmp(ukos_fake_diskData(KUKOS_DISK_FLASH) + (5U * 4096U), out, sizeof(out)) == 0);
+    EXPECT_EQ_I(disk_write(KDRV_FLASH0, out, 5U, 2U), RES_OK);
+    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH0].oLastSector, 5U);
+    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH0].oLastSize,   2U * 4096U);
+    EXPECT_TRUE(memcmp(ukos_fake_diskData(KUKOS_DISK_FLASH0) + (5U * 4096U), out, sizeof(out)) == 0);
 
     (void)memset(in, 0, sizeof(in));
-    EXPECT_EQ_I(disk_read(KDRV_FLASH, in, 5U, 2U), RES_OK);
+    EXPECT_EQ_I(disk_read(KDRV_FLASH0, in, 5U, 2U), RES_OK);
     EXPECT_TRUE(memcmp(in, out, sizeof(in)) == 0);
 
-    EXPECT_EQ_I(g_disk[KUKOS_DISK_FLASH].oReserveDepth, 0);
-    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH].oNbReserve, 2U);
+    EXPECT_EQ_I(g_disk[KUKOS_DISK_FLASH0].oReserveDepth, 0);
+    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH0].oNbReserve, 2U);
 
     ukos_storage_teardown();
 }
@@ -122,6 +126,19 @@ TEST(diskio_status_and_initialise) {
     EXPECT_EQ_U(g_disk[KUKOS_DISK_SDCARD].oNbInitialise, 1U);
     EXPECT_EQ_I(g_disk[KUKOS_DISK_SDCARD].oReserveDepth, 0);
 
+// Each card gets its own specification block; the flashes take none.
+
+    EXPECT_EQ_U(disk_initialize(KDRV_SDNAND), 0U);
+    EXPECT_EQ_U(disk_initialize(KDRV_FLASH0), 0U);
+    EXPECT_EQ_U(disk_initialize(KDRV_FLASH1), 0U);
+    EXPECT_TRUE(g_disk[KUKOS_DISK_SDCARD].oLastSpecification != nullptr);
+    EXPECT_TRUE(g_disk[KUKOS_DISK_SDNAND].oLastSpecification != nullptr);
+    EXPECT_TRUE(g_disk[KUKOS_DISK_SDCARD].oLastSpecification != g_disk[KUKOS_DISK_SDNAND].oLastSpecification);
+    EXPECT_TRUE(g_disk[KUKOS_DISK_FLASH0].oNbInitialise == 1U);
+    EXPECT_TRUE(g_disk[KUKOS_DISK_FLASH1].oNbInitialise == 1U);
+    EXPECT_TRUE(g_disk[KUKOS_DISK_FLASH0].oLastSpecification == nullptr);
+    EXPECT_TRUE(g_disk[KUKOS_DISK_FLASH1].oLastSpecification == nullptr);
+
     ukos_storage_teardown();
 }
 
@@ -129,66 +146,66 @@ TEST(diskio_status_and_initialise) {
 // The reservation on the error paths
 // ============================================================================
 //
-// Every disk_* function reserves the device, then returns as soon as a step
-// fails - before storage_release(). The real reservation is a recursive kernel
-// mutex, so the process that hit the error keeps the device: it can go on
-// using it, but every other process waits on KWAIT_INFINITY for ever. One CRC
-// error on a card, or one card pulled during a read, is enough. See
-// DEFECTS.md.
+// Every disk_* function must release the device on its error paths too. The
+// real reservation is a recursive kernel mutex: a path that kept it would leave
+// the device to the process that hit the error, and every other process would
+// wait on KWAIT_INFINITY for ever - one CRC error on a card, or one card pulled
+// during a read, was enough before the fix.
 
-TEST(diskio_read_error_keeps_the_device_reserved) {
+TEST(diskio_read_error_releases_the_device) {
     uint8_t     buffer[512];
 
     ukos_storage_setup();
 
     g_disk[KUKOS_DISK_SDCARD].oFailReadOnCall = 1U;
     EXPECT_EQ_I(disk_read(KDRV_SDCARD, buffer, 0U, 1U), RES_ERROR);
-    KNOWN_BUG("diskio-error-leaks-reservation", g_disk[KUKOS_DISK_SDCARD].oReserveDepth == 1);
+    EXPECT_EQ_I(g_disk[KUKOS_DISK_SDCARD].oReserveDepth, 0);
 
     ukos_storage_teardown();
 }
 
-TEST(diskio_write_error_keeps_the_device_reserved) {
+TEST(diskio_write_error_releases_the_device) {
     uint8_t     buffer[512] = { 0 };
 
     ukos_storage_setup();
 
     g_disk[KUKOS_DISK_SDNAND].oFailWriteOnCall = 1U;
     EXPECT_EQ_I(disk_write(KDRV_SDNAND, buffer, 0U, 1U), RES_ERROR);
-    KNOWN_BUG("diskio-error-leaks-reservation", g_disk[KUKOS_DISK_SDNAND].oReserveDepth == 1);
+    EXPECT_EQ_I(g_disk[KUKOS_DISK_SDNAND].oReserveDepth, 0);
 
     ukos_storage_teardown();
 }
 
-TEST(diskio_ioctl_error_keeps_the_device_reserved) {
+TEST(diskio_ioctl_error_releases_the_device) {
     uint8_t     buffer[4096];
     uint32_t    count;
 
     ukos_storage_setup();
 
-    g_disk[KUKOS_DISK_FLASH].oFailIoctlOnCall = 1U;
-    EXPECT_EQ_I(disk_ioctl(KDRV_FLASH, GET_SECTOR_COUNT, &count), RES_ERROR);
-    KNOWN_BUG("diskio-error-leaks-reservation", g_disk[KUKOS_DISK_FLASH].oReserveDepth == 1);
+    g_disk[KUKOS_DISK_FLASH0].oFailIoctlOnCall = 1U;
+    EXPECT_EQ_I(disk_ioctl(KDRV_FLASH0, GET_SECTOR_COUNT, &count), RES_ERROR);
+    EXPECT_EQ_I(g_disk[KUKOS_DISK_FLASH0].oReserveDepth, 0);
 
-// The sector-size query inside disk_read() is the same leak.
+// The sector-size query inside disk_read() is released as well.
 
-    g_disk[KUKOS_DISK_FLASH].oFailIoctlOnCall = 2U;
-    EXPECT_EQ_I(disk_read(KDRV_FLASH, buffer, 0U, 1U), RES_ERROR);
-    KNOWN_BUG("diskio-error-leaks-reservation", g_disk[KUKOS_DISK_FLASH].oReserveDepth == 2);
+    g_disk[KUKOS_DISK_FLASH0].oFailIoctlOnCall = 2U;
+    EXPECT_EQ_I(disk_read(KDRV_FLASH0, buffer, 0U, 1U), RES_ERROR);
+    EXPECT_EQ_I(g_disk[KUKOS_DISK_FLASH0].oReserveDepth, 0);
+    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH0].oNbRead, 0U);              // no transfer without a sector size
 
     ukos_storage_teardown();
 }
 
-TEST(diskio_absent_card_keeps_the_device_reserved) {
+TEST(diskio_absent_card_releases_the_device) {
 
     ukos_storage_setup();
 
     g_disk[KUKOS_DISK_SDCARD].oAbsent = true;
     EXPECT_EQ_U(disk_status(KDRV_SDCARD), STA_NODISK);
-    KNOWN_BUG("diskio-error-leaks-reservation", g_disk[KUKOS_DISK_SDCARD].oReserveDepth == 1);
+    EXPECT_EQ_I(g_disk[KUKOS_DISK_SDCARD].oReserveDepth, 0);
 
     EXPECT_EQ_U(disk_initialize(KDRV_SDCARD), STA_NOINIT);
-    KNOWN_BUG("diskio-error-leaks-reservation", g_disk[KUKOS_DISK_SDCARD].oReserveDepth == 2);
+    EXPECT_EQ_I(g_disk[KUKOS_DISK_SDCARD].oReserveDepth, 0);
 
     ukos_storage_teardown();
 }
@@ -275,13 +292,13 @@ TEST(ffsystem_mount_cycles_do_not_leak_mutexes) {
     uint16_t    nbBefore;
 
     ukos_storage_setup();
-    EXPECT_EQ_I(ukos_storage_fs("/flash", "-mkfs", nullptr), EXIT_OS_SUCCESS_CLI);
+    EXPECT_EQ_I(ukos_storage_fs("/flash0", "-mkfs", nullptr), EXIT_OS_SUCCESS_CLI);
     nbBefore = vKern_nbMutx[0];
 
     for (uint32_t i = 0U; i < 100U; i++) {
         (void)memset(&fs, 0, sizeof(fs));
-        EXPECT_EQ_I(f_mount(&fs, "/flash", 1), FR_OK);
-        EXPECT_EQ_I(f_unmount("/flash"), FR_OK);
+        EXPECT_EQ_I(f_mount(&fs, "/flash0", 1), FR_OK);
+        EXPECT_EQ_I(f_unmount("/flash0"), FR_OK);
     }
     EXPECT_EQ_U(vKern_nbMutx[0], nbBefore);
 
@@ -295,12 +312,12 @@ TEST(ffsystem_lfn_buffers_are_returned) {
     uint32_t    nbMalloc;
 
     ukos_storage_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
     nbMalloc = g_kernenv.oNbMalloc - g_kernenv.oNbFree;
 
-    EXPECT_EQ_I(f_mkdir("/flash/a long directory name"), FR_OK);
-    ukos_storage_putFile("/flash/a long directory name/a long file name.txt", "x", 1U);
-    EXPECT_EQ_I(f_unlink("/flash/a long directory name/a long file name.txt"), FR_OK);
+    EXPECT_EQ_I(f_mkdir("/flash0/a long directory name"), FR_OK);
+    ukos_storage_putFile("/flash0/a long directory name/a long file name.txt", "x", 1U);
+    EXPECT_EQ_I(f_unlink("/flash0/a long directory name/a long file name.txt"), FR_OK);
 
     EXPECT_TRUE(g_kernenv.oNbMalloc > 0U);
     EXPECT_EQ_U(g_kernenv.oNbMalloc - g_kernenv.oNbFree, nbMalloc);

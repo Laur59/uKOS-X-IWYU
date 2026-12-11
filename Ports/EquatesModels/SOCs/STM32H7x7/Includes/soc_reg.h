@@ -99,7 +99,7 @@
 #include "Registers/stm32H7x7_CM4_usart.h"
 #include "Registers/stm32H7x7_CM4_vrefbuf.h"
 #include "Registers/stm32H7x7_CM4_wwdg.h"
-#if defined(STM32H757_S)
+#ifdef STM32H757_S
 #include "Registers/stm32H757_CM4_cryp.h"
 #include "Registers/stm32H757_CM4_hash.h"
 #endif
@@ -200,7 +200,7 @@
 #include "Registers/stm32H7x7_CM7_usart.h"
 #include "Registers/stm32H7x7_CM7_vrefbuf.h"
 #include "Registers/stm32H7x7_CM7_wwdg.h"
-#if defined(STM32H757_S)
+#ifdef STM32H757_S
 #include "Registers/stm32H757_CM7_cryp.h"
 #include "Registers/stm32H757_CM7_hash.h"
 #endif

@@ -51,7 +51,7 @@ enum    serialManager_e : uint32_t {
             KCDC0 = (((uint32_t)'c'<<24U) | ((uint32_t)'d'<<16U) | ((uint32_t)'c'<<8U) | (uint32_t)'0'),    // cdc0 manager
             KCDC1 = (((uint32_t)'c'<<24U) | ((uint32_t)'d'<<16U) | ((uint32_t)'c'<<8U) | (uint32_t)'1'),    // cdc1 manager
             KWFI0 = (((uint32_t)'w'<<24U) | ((uint32_t)'f'<<16U) | ((uint32_t)'i'<<8U) | (uint32_t)'0'),    // wfi0 manager
-            KBLE0 = (((uint32_t)'b'<<24U) | ((uint32_t)'l'<<16U) | ((uint32_t)'e'<<8U) | (uint32_t)'0')     // ble0 manager
+            KBLE0 = (((uint32_t)'b'<<24U) | ((uint32_t)'l'<<16U) | ((uint32_t)'e'<<8U) | (uint32_t)'0'),    // ble0 manager
 };
 
 // Prototypes
@@ -285,8 +285,8 @@ extern  int32_t serial_setDefSerialManager(serialManager_t serialManager);
  * Call example in C:
  *
  * \code{.c}
- * int32_t     status;
- * uint32_t    serialManager;
+ * int32_t            status;
+ * serialManager_t    serialManager;
  *
  *    status = serial_getDefSerialManager(&serialManager);
  * \endcode
@@ -303,8 +303,8 @@ extern  int32_t serial_getDefSerialManager(serialManager_t *serialManager);
  * Call example in C:
  *
  * \code{.c}
- * int32_t     status;
- * uint32_t    serialManager;
+ * int32_t            status;
+ * serialManager_t    serialManager;
  *
  *    status = serial_getFatherSerialManager(&serialManager);
  * \endcode

@@ -17,6 +17,10 @@
 #include "memo/memo.h"       // IWYU pragma: keep for KMEMO_ALIGN_16
 // #include "macros_core_stackFrame.h"
 
+// True while the core runs an exception or interrupt handler; also read by IS_EXCEPTION (macros_soc.h)
+
+extern  bool    vExce_isException[KNB_CORES];
+
 // uKernel macros
 // --------------
 
@@ -24,7 +28,7 @@
 
 #ifdef SECURE_S
 #define REG(x)                  (x ## _S)
-#elif (defined(SECURE_NS))
+#elifdef SECURE_NS
 #define REG(x)                  (x ## _NS)
 #else
 #define REG(x)                  (x ## _S)
@@ -44,7 +48,7 @@
                                 do {                                                                                            \
                                     extern  proc_t  *vKern_runProc[KNB_CORES];                                                  \
                                                                                                                                 \
-                                    if (vKern_runProc[(uint32_t)core]->oSpecification.oPriority > KKERN_PRIORITY_LOW_00) {      \
+                                    if (vKern_runProc[(uint32_t)(core)]->oSpecification.oPriority > KKERN_PRIORITY_LOW_00) {      \
                                         PREEMPTION;                                                                             \
                                     }                                                                                           \
                                 } while (0)
@@ -124,7 +128,7 @@
                                 return (status)
 #endif
 
-#if (!defined(INTERRUPTION_OFF_HARD))
+#ifndef INTERRUPTION_OFF_HARD
 #define INTERRUPTION_OFF_HARD   core_clrBitCSR(RV_CSR_MSTATUS, MSTATUS_MIE)
 #endif
 
@@ -150,8 +154,6 @@
 
 #ifndef EXCEPTION_SPECIFIC_HANDLER
 #define KEXCEPTION              0U
-
-extern  bool    vExce_isException[KNB_CORES];
 
 // Suppress the cppcheck warning for the following code portion
 // ------------------------------------------------------------
@@ -187,8 +189,6 @@ extern  bool    vExce_isException[KNB_CORES];
 
 #ifndef INTERRUPT_SPECIFIC_HANDLER
 #define KINTERRUPTION           1U
-
-extern  bool    vExce_isException[KNB_CORES];
 
 // Suppress the cppcheck warning for the following code portion
 // ------------------------------------------------------------
@@ -228,10 +228,10 @@ extern  bool    vExce_isException[KNB_CORES];
 // Moved from macros_soc.h for IWYU compliance (eliminates circular dependency)
 
 #define EXCEPTION_VECTOR(vectorNb, address)                                                                                         \
-                                vExce_indExcVectors[GET_RUNNING_CORE][vectorNb] = address
+                                (vExce_indExcVectors[GET_RUNNING_CORE][(vectorNb)] = (address))
 
 #define INTERRUPT_VECTOR(vectorNb, address)                                                                                         \
-                                vExce_indIntVectors[GET_RUNNING_CORE][vectorNb] = address
+                                (vExce_indIntVectors[GET_RUNNING_CORE][(vectorNb)] = (address))
 
 // Misc assembler macro
 // --------------------

@@ -26,4 +26,3 @@
 # <fix> is the commit on Features/unit-test that makes the suite pass, for
 # whoever picks the work up. Full details for every entry are in DEFECTS.md.
 
-ukos_tests_mlpn                 4aa03390a  class_Py/_Training/DB_Creator.py divides by KABS_MAX_FUNCTION twice, so the demo network was trained on data 40x too small. It scores 73% on its own databases and never predicts class 1. The suite's golden pins the retrained weights.

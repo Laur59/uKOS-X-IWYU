@@ -72,7 +72,7 @@ enum {
             KSDNAND_V_32_33     = 0x020U,                       // Supported voltage  3.2 to 3.3V
             KSDNAND_V_33_34     = 0x040U,                       // Supported voltage  3.3 to 3.4V
             KSDNAND_V_34_35     = 0x080U,                       // Supported voltage  3.4 to 3.5V
-            KSDNAND_V_35_36     = 0x100U                        // Supported voltage  3.5 to 3.6V
+            KSDNAND_V_35_36     = 0x100U,                       // Supported voltage  3.5 to 3.6V
 };
 
 // Provider ids
@@ -89,7 +89,7 @@ enum : uint8_t {
             KSDNAND_KINGSTON    = 0x0041U,                      // Kingston
             KSDNAND_TRANSCEND   = 0x0074U,                      // Transcend
             KSDNAND_PATRIOT     = 0x0076U,                      // Patriot
-            KSDNAND_SONY        = 0x0082U                       // Sony
+            KSDNAND_SONY        = 0x0082U,                      // Sony
 };
 
 // Card versions
@@ -98,7 +98,7 @@ enum : uint8_t {
             KSDNAND_CT_MMC      = 0x01U,                        // MMC sdnand Ver 3 (not supported)
             KSDNAND_CT_SD1      = 0x02U,                        // SDC sdnand Ver 1 (not supported)
             KSDNAND_CT_SD2      = 0x04U,                        // SDC sdnand Ver 2
-            KSDNAND_CT_BLOCK    = 0x08U                         // Block addressing
+            KSDNAND_CT_BLOCK    = 0x08U,                        // Block addressing
 };
 
 // Prototypes

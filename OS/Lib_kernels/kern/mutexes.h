@@ -79,14 +79,14 @@ extern  int32_t kern_createMutex(const char_t *identifier, mutx_t **handle);
  * int32_t    status;
  * mutx_t     *mutex;
  *
- *    status = kern_lockMutex(mutex);
+ *    status = kern_lockMutex(mutex, KWAIT_INFINITY);
  *    // Atomic access code portion
  *    status = kern_unlockMutex(mutex);
  * \endcode
  *
  * - counter++
  * - If (counter <= 0)
- *   - Then disconnect the first process from the mutex list (accordingly to the number of events)
+ *   - Then disconnect the first process from the mutex list (according to the number of events)
  *   - Connect the process to the execution list
  *
  * \param[in]   *handle         Ptr on the handle
@@ -108,7 +108,7 @@ extern  int32_t kern_unlockMutex(mutx_t *handle);
  * int32_t    status;
  * mutx_t     *mutex;
  *
- *    status = kern_lockMutex(mutex);
+ *    status = kern_lockMutex(mutex, KWAIT_INFINITY);
  *    // Atomic access code portion
  *    status = kern_unlockMutex(mutex);
  * \endcode
@@ -143,7 +143,7 @@ extern  int32_t kern_lockMutex(mutx_t *handle, uint32_t timeout);
  *    status = kern_killMutex(mutex);
  * \endcode
  *
- * - If (process still connected to the mutex list)
+ * - If (a process is still connected to the mutex list)
  *   - Then return error
  *
  * \param[in]   *handle         Ptr on the handle

@@ -69,7 +69,7 @@ enum : uint8_t {
         KINT_LEVEL_PERIPHERALS         = 128U,
         KINT_LEVEL_COMMUNICATIONS      = 160U,
         KINT_LEVEL_VERY_HS_PERIPHERALS = 192U,
-        KINT_LEVEL_KERNEL_SWI          = 224U
+        KINT_LEVEL_KERNEL_SWI          = 224U,
 };
 
 // Reserved names: all the possible masks
@@ -143,8 +143,6 @@ enum : uint8_t {
 #define INTERRUPTION_RESTORE_CRITICAL(savemMask)                                                                                \
                                 ECLIC->MTH = (uint8_t)(savemMask)
 #endif
-
-extern  bool    vExce_isException[KNB_CORES];
 
 #ifndef IS_EXCEPTION
 #define IS_EXCEPTION            (vExce_isException[0])

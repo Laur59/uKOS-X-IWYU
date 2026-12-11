@@ -71,7 +71,7 @@
 // C library integration
 #ifdef CONFIG_MAN_NEWLIB_S
 #include "newlib/newlib.h"
-#elif defined(CONFIG_MAN_PICOLIBC_S)
+#elifdef CONFIG_MAN_PICOLIBC_S
 #include "picolibc/picolibc.h"
 #elif defined(CONFIG_MAN_LLVMLIBC_S)
 #include "llvmlibc/llvmlibc.h"

@@ -39,14 +39,14 @@ struct spiCnf {
 
 enum : uint8_t {
             KSPI_MASTER = 0U,                                   // SPI master
-            KSPI_SLAVE                                          // SPI slave
+            KSPI_SLAVE,                                         // SPI slave
 };
 
 // Clock polarity (oClock)
 
 enum : uint8_t {
             BSPI_POL = 0U,                                      // Polarity
-            BSPI_PHA                                            // Phase
+            BSPI_PHA,                                           // Phase
 };
 
 // Bound of a single-byte transfer (spiN_writeRead), in ms. A byte takes

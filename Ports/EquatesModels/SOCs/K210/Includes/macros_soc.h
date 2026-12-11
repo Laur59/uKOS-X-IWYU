@@ -42,15 +42,15 @@
 // --------------
 
 [[maybe_unused]] static inline uint32_t BAUDRATE_H_val(uint32_t div) {
-    return div >> 12;
+    return div >> 12U;
 }
 
 [[maybe_unused]] static inline uint32_t BAUDRATE_L_val(uint32_t div) {
-    return (div & 0xFFF) / 16;
+    return (div & 0xFFFU) / 16U;
 }
 
 [[maybe_unused]] static inline uint32_t BAUDRATE_F_val(uint32_t div) {
-    return div & 0xF;
+    return div & 0xFU;
 }
 
 #define BAUDRATE(ck, baudrate, H, L, F)  do {                       \
@@ -75,7 +75,7 @@ enum : uint8_t {
         KINT_LEVEL_PERIPHERALS,
         KINT_LEVEL_COMMUNICATIONS,
         KINT_LEVEL_VERY_HS_PERIPHERALS,
-        KINT_LEVEL_KERNEL_SWI
+        KINT_LEVEL_KERNEL_SWI,
 };
 
 // Reserved names: all the possible masks

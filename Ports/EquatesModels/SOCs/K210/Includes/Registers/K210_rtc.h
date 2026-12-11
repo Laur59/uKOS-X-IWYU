@@ -28,7 +28,7 @@
 // Timer date information
 // ----------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc_date {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_rtc_date {
     uint32_t    week     : 3;                       // Week. Range [0,6]
     uint32_t    reserved : 5;                       // Reserved
     uint32_t    day      : 5;                       // Day. Range [1,31]
@@ -41,7 +41,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc_date {
 // Timer time information
 // ----------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc_time {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_rtc_time {
     uint32_t    reserved : 10;                      // Reserved
     uint32_t    second   : 6;                       // Second. Range [0,59]
     uint32_t    minute   : 6;                       // Minute. Range [0,59]
@@ -53,21 +53,21 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc_time {
 // Timer counter initial value
 // ---------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc_initial_count {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_rtc_initial_count {
     uint32_t    count    : 32;                      // RTC counter initial value
 } rtc_initial_count_t;
 
 // Timer counter current value
 // ---------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc_current_count {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_rtc_current_count {
     uint32_t    count    : 32;                      // RTC counter current value
 } rtc_current_count_t;
 
 // RTC interrupt settings
 // ----------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc_interrupt_ctrl {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_rtc_interrupt_ctrl {
     uint32_t    tick_enable        : 1;             // Tick interrupt enable
     uint32_t    alarm_enable       : 1;             // Alarm interrupt enable
     uint32_t    tick_int_mode      : 2;             // Tick interrupt mode
@@ -78,7 +78,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc_interrupt_ctrl {
 // RTC register settings
 // ---------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc_register_ctrl {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_rtc_register_ctrl {
     uint32_t    read_enable            : 1;         // RTC timer read enable
     uint32_t    write_enable           : 1;         // RTC timer write enable
     uint32_t    reserved               : 11;        // Reserved
@@ -92,7 +92,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc_register_ctrl {
 // Timer extended information
 // --------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc_extended {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_rtc_extended {
     uint32_t    century       : 5;                  // Century. Range [0,31]
     uint32_t    leap_year     : 1;                  // Is leap year. 1 is leap year, 0 is not
     uint32_t    reserved      : 26;                 // Reserved
@@ -101,7 +101,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc_extended {
 // RTC object
 // ----------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _rtc {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_rtc {
     rtc_date_t          date;                   // No. 0 (0x00): Timer date information
     rtc_time_t          time;                   // No. 1 (0x04): Timer time information
     rtc_date_t          alarm_date;             // No. 2 (0x08): Alarm date information

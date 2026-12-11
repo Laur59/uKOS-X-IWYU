@@ -102,7 +102,7 @@ typedef enum IRQn {
     OTG_HS_WKUP_IRQn            = 76,   // OTG_HS wakeup interrupt
     OTG_HS_IRQn                 = 77,   // OTG_HS global interrupt
     DCMI_IRQn                   = 78,   // DCMI global interrupt
-#if defined(STM32H757_S)
+#ifdef STM32H757_S
     CRYP_IRQn                   = 79,   // CRYP global interrupt
 #endif
     HASH_RNG_IRQn               = 80,   // HASH and RNG global interrupt
@@ -171,7 +171,7 @@ typedef enum IRQn {
     CRS_IRQn                    = 144,  // Clock Recovery System globa
     SAI4_IRQn                   = 146,  // SAI4 global interrupt
     HOLD_CORE_IRQn              = 148,  // CPU hold
-    WAKEUP_IRQn                 = 149   // WKUP1 to WKUP6 pins
+    WAKEUP_IRQn                 = 149,  // WKUP1 to WKUP6 pins
 } IRQn_Type;
 
 #define KNB_EXCEPTIONS      14U
@@ -270,7 +270,7 @@ typedef enum IRQn {
 #define OTG_HS_WKUP_C0_IRQn             OTG_HS_WKUP_IRQn
 #define OTG_HS_C0_IRQn                  OTG_HS_IRQn
 #define DCMI_C0_IRQn                    DCMI_IRQn
-#if defined(STM32H757_S)
+#ifdef STM32H757_S
 #define CRYP_C0_IRQn                    CRYP_IRQn
 #endif
 #define HASH_RNG_C0_IRQn                HASH_RNG_IRQn
@@ -440,7 +440,7 @@ void    OTG_HS_EP1_IN_C0_IRQHandler(void);
 void    OTG_HS_WKUP_C0_IRQHandler(void);
 void    OTG_HS_C0_IRQHandler(void);
 void    DCMI_C0_IRQHandler(void);
-#if defined(STM32H757_S)
+#ifdef STM32H757_S
 void    CRYP_C0_IRQHandler(void);
 #endif
 void    HASH_RNG_C0_IRQHandler(void);

@@ -45,25 +45,25 @@ typedef struct  recordLogging   recordLogging_t;
 // Log categories
 
 typedef enum : uint8_t {
-            KFATAL_SYSTEM = 0x10u,                              // Fatal
-            KFATAL_KERNEL,                                      //
-            KFATAL_MANAGER,                                     //
-            KFATAL_USER,                                        //
+            KFATAL_SYSTEM = 0x10U,                              // Fatal
+            KFATAL_KERNEL = 0x11U,                              //
+            KFATAL_MANAGER = 0x12U,                             //
+            KFATAL_USER = 0x13U,                                //
 
-            KERROR_SYSTEM = 0x20u,                              // Error
-            KERROR_KERNEL,                                      //
-            KERROR_MANAGER,                                     //
-            KERROR_USER,                                        //
+            KERROR_SYSTEM = 0x20U,                              // Error
+            KERROR_KERNEL = 0x21U,                              //
+            KERROR_MANAGER = 0x22U,                             //
+            KERROR_USER = 0x23U,                                //
 
-            KWARNING_SYSTEM = 0x30u,                            // Warninig
-            KWARNING_KERNEL,                                    //
-            KWARNING_MANAGER,                                   //
-            KWARNING_USER,                                      //
+            KWARNING_SYSTEM = 0x30U,                            // Warninig
+            KWARNING_KERNEL = 0x31U,                            //
+            KWARNING_MANAGER = 0x32U,                           //
+            KWARNING_USER = 0x33U,                              //
 
-            KINFO_SYSTEM = 0x40u,                               // Info
-            KINFO_KERNEL,                                       //
-            KINFO_MANAGER,                                      //
-            KINFO_USER                                          //
+            KINFO_SYSTEM = 0x40U,                               // Info
+            KINFO_KERNEL = 0x41U,                               //
+            KINFO_MANAGER = 0x42U,                              //
+            KINFO_USER = 0x43U,                                 //
 } recordLogCategory_t;
 
 // Logs macro

@@ -13,8 +13,11 @@
 #include "modules.h"
 #include "sdcard/sdcard.h"
 #include "os_errors.h"
-#ifdef CONFIG_MAN_FLASH_S
-#include "flash/flash.h"
+#ifdef CONFIG_MAN_FLASH0_S
+#include "flash0/flash0.h"
+#endif
+#ifdef CONFIG_MAN_FLASH1_S
+#include "flash1/flash1.h"
 #endif
 #ifdef CONFIG_MAN_SDNAND_S
 #include "sdnand/sdnand.h"
@@ -92,8 +95,12 @@ int32_t storage_reserve(storage_manager_t manager, reserveMode_t reserveMode, ui
         case KSDNAND: { return sdnand_reserve(reserveMode, timeout); }
         #endif
 
-        #ifdef CONFIG_MAN_FLASH_S
-        case KFLASH: { return flash_reserve(reserveMode, timeout);   }
+        #ifdef CONFIG_MAN_FLASH0_S
+        case KFLASH0: { return flash0_reserve(reserveMode, timeout); }
+        #endif
+
+        #ifdef CONFIG_MAN_FLASH1_S
+        case KFLASH1: { return flash1_reserve(reserveMode, timeout); }
         #endif
 
         default: { return KERR_STORAGE_NODEV;                                     }
@@ -129,8 +136,12 @@ int32_t storage_release(storage_manager_t manager, reserveMode_t reserveMode) {
         case KSDNAND: { return sdnand_release(reserveMode); }
         #endif
 
-        #ifdef CONFIG_MAN_FLASH_S
-        case KFLASH: { return flash_release(reserveMode);     }
+        #ifdef CONFIG_MAN_FLASH0_S
+        case KFLASH0: { return flash0_release(reserveMode); }
+        #endif
+
+        #ifdef CONFIG_MAN_FLASH1_S
+        case KFLASH1: { return flash1_release(reserveMode); }
         #endif
 
         default: { return KERR_STORAGE_NODEV;                            }
@@ -169,8 +180,12 @@ int32_t storage_initialise(storage_manager_t manager, [[maybe_unused]] void  *sp
         case KSDNAND: { return sdnand_initialise((sdnand_specification_t *)specification); }
         #endif
 
-        #ifdef CONFIG_MAN_FLASH_S
-        case KFLASH: { return flash_initialise();                                            }
+        #ifdef CONFIG_MAN_FLASH0_S
+        case KFLASH0: { return flash0_initialise();                                        }
+        #endif
+
+        #ifdef CONFIG_MAN_FLASH1_S
+        case KFLASH1: { return flash1_initialise();                                        }
         #endif
 
         default: { return KERR_STORAGE_NODEV;                                                }
@@ -206,8 +221,12 @@ int32_t storage_isPresent(storage_manager_t manager) {
         case KSDNAND: { return sdnand_isPresent(); }
         #endif
 
-        #ifdef CONFIG_MAN_FLASH_S
-        case KFLASH: { return flash_isPresent();     }
+        #ifdef CONFIG_MAN_FLASH0_S
+        case KFLASH0: { return flash0_isPresent(); }
+        #endif
+
+        #ifdef CONFIG_MAN_FLASH1_S
+        case KFLASH1: { return flash1_isPresent(); }
         #endif
 
         default: { return KERR_STORAGE_NODEV;                    }
@@ -251,8 +270,12 @@ int32_t storage_read(storage_manager_t manager, uint8_t *buffer, uint32_t size, 
         case KSDNAND: { return sdnand_read(buffer, size, sector); }
         #endif
 
-        #ifdef CONFIG_MAN_FLASH_S
-        case KFLASH: { return flash_read(buffer, size, sector); }
+        #ifdef CONFIG_MAN_FLASH0_S
+        case KFLASH0: { return flash0_read(buffer, size, sector); }
+        #endif
+
+        #ifdef CONFIG_MAN_FLASH1_S
+        case KFLASH1: { return flash1_read(buffer, size, sector); }
         #endif
 
         default: { return KERR_STORAGE_NODEV;                                  }
@@ -296,8 +319,12 @@ int32_t storage_write(storage_manager_t manager, const uint8_t *buffer, uint32_t
         case KSDNAND: { return sdnand_write(buffer, size, sector); }
         #endif
 
-        #ifdef CONFIG_MAN_FLASH_S
-        case KFLASH: { return flash_write(buffer, size, sector);     }
+        #ifdef CONFIG_MAN_FLASH0_S
+        case KFLASH0: { return flash0_write(buffer, size, sector); }
+        #endif
+
+        #ifdef CONFIG_MAN_FLASH1_S
+        case KFLASH1: { return flash1_write(buffer, size, sector); }
         #endif
 
         default: { return KERR_STORAGE_NODEV;                                   }
@@ -339,8 +366,12 @@ int32_t storage_ioctl(storage_manager_t manager, storageIoctl_t command, void *b
         case KSDNAND: { return sdnand_ioctl(command, buffer); }
         #endif
 
-        #ifdef CONFIG_MAN_FLASH_S
-        case KFLASH: { return flash_ioctl(command, buffer); }
+        #ifdef CONFIG_MAN_FLASH0_S
+        case KFLASH0: { return flash0_ioctl(command, buffer); }
+        #endif
+
+        #ifdef CONFIG_MAN_FLASH1_S
+        case KFLASH1: { return flash1_ioctl(command, buffer); }
         #endif
 
         default: { return KERR_STORAGE_NODEV;                              }

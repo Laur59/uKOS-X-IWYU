@@ -42,7 +42,7 @@ enum {
             KI2C_1MBPS   =  1000000U,                           // Fm+, bus at 1-Mbit/s
             KI2C_17MBPS  =  1700000U,                           // Hs, bus at 1.7-Mbit/s
             KI2C_34MBPS  =  3400000U,                           // Hs, bus at 3.4-Mbit/s
-            KI2C_5MBPS   =  5000000U                            // UFm, bus at 5-Mbit/s
+            KI2C_5MBPS   =  5000000U,                           // UFm, bus at 5-Mbit/s
 };
 
 /**@}*/

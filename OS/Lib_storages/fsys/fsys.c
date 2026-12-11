@@ -5,23 +5,24 @@
  * Goal:    file system manager.
  */
 
-#include    "fsys.h"
+#include "fsys.h"
 
-#include    <stdint.h>
-#include    <stdlib.h>         // for exit
+#include <stdint.h>
+#include <stdlib.h>         // for exit
 
-#include    "kern/kern.h"      // for KWAIT_INFINITY, kern_lockMutex, kern_unlo...
-#include    "macros.h"
-#include    "macros_core.h"
-#include    "macros_soc.h"
-#include    "modules.h"
-#include    "os_errors.h"
-#include    "record/record.h"
-#include    "spin.h"
+#include "fsys_fatfs.h"      // for fsysFile_t
+#include "kern/kern.h"      // for KWAIT_INFINITY, kern_lockMutex, kern_unlo...
+#include "macros.h"
+#include "macros_core.h"
+#include "macros_soc.h"
+#include "modules.h"
+#include "os_errors.h"
+#include "record/record.h"
+#include "spin.h"
 
 #ifdef CONFIG_MAN_FSYS_S
 
-#include    "model_fsys.c_inc"
+#include "model_fsys.c_inc"
 
 // uKOS-X specific (see the module.h)
 // ==================================
@@ -55,7 +56,6 @@ MODULE(
 
 static  mutx_t      *vFsys_API[KNB_CORES];
 
-
         #if (KNB_CORES > 1)
         spinlock_t  vFsys = SPIN_LOCK_INIT;
         #endif
@@ -79,7 +79,7 @@ static  void        local_init(void);
  *
  * \param[in]   *device             Ptr on the device id (/sdcard, /sdnand, /flash)
  * \return      KERR_FSYS_NOERR     OK
- * \return      KERR_FSYS_XXXXX     Error code (see \ref os_errors)
+ * \return      KERR_FSYS_XXXXX     Error code (see os_errors)
  *
  */
 int32_t fsys_mkfs(const char_t *device) {
@@ -118,7 +118,7 @@ int32_t fsys_mkfs(const char_t *device) {
  *
  * \param[in]   *device             Ptr on the device id (/sdcard, /sdnand, /flash)
  * \return      KERR_FSYS_NOERR     OK
- * \return      KERR_FSYS_XXXXX     Error code (see \ref os_errors)
+ * \return      KERR_FSYS_XXXXX     Error code (see os_errors)
  *
  */
 int32_t fsys_mount(const char_t *device) {
@@ -157,7 +157,7 @@ int32_t fsys_mount(const char_t *device) {
  *
  * \param[in]   *device             Ptr on the device id (/sdcard, /sdnand, /flash)
  * \return      KERR_FSYS_NOERR     OK
- * \return      KERR_FSYS_XXXXX     Error code (see \ref os_errors)
+ * \return      KERR_FSYS_XXXXX     Error code (see os_errors)
  *
  */
 int32_t fsys_unmount(const char_t *device) {
@@ -198,7 +198,7 @@ int32_t fsys_unmount(const char_t *device) {
  * \param[in]   *device             Ptr on the device id (/sdcard, /sdnand, /flash)
  * \param[in]   *folder             Ptr on the folder id
  * \return      KERR_FSYS_NOERR     OK
- * \return      KERR_FSYS_XXXXX     Error code (see \ref os_errors)
+ * \return      KERR_FSYS_XXXXX     Error code (see os_errors)
  *
  */
 int32_t fsys_mkdir(const char_t *device, const char_t *folder) {
@@ -243,7 +243,7 @@ int32_t fsys_mkdir(const char_t *device, const char_t *folder) {
  * \param[in]   *opt                Ptr on the option id
  * \param[out]  *fp                 Ptr on the file
  * \return      KERR_FSYS_NOERR     OK
- * \return      KERR_FSYS_XXXXX     Error code (see \ref os_errors)
+ * \return      KERR_FSYS_XXXXX     Error code (see os_errors)
  *
  */
 int32_t fsys_open(const char_t *device, const char_t *file, const char_t *opt, fsysFile_t *fp) {
@@ -282,7 +282,7 @@ int32_t fsys_open(const char_t *device, const char_t *file, const char_t *opt, f
  *
  * \param[in, out]  *fp                 Ptr on the file
  * \return          KERR_FSYS_NOERR     OK
- * \return          KERR_FSYS_XXXXX     Error code (see \ref os_errors)
+ * \return          KERR_FSYS_XXXXX     Error code (see os_errors)
  *
  */
 int32_t fsys_close(fsysFile_t *fp) {
@@ -325,7 +325,7 @@ int32_t fsys_close(fsysFile_t *fp) {
  * \param[out]      *memory             Ptr on the memory
  * \param[in, out]  *size               Ptr on the number of bytes to read, updated with the number of bytes actually read
  * \return          KERR_FSYS_NOERR     OK
- * \return          KERR_FSYS_XXXXX     Error code (see \ref os_errors)
+ * \return          KERR_FSYS_XXXXX     Error code (see os_errors)
  *
  */
 int32_t fsys_read(fsysFile_t *fp, void *memory, uint32_t *size) {
@@ -368,7 +368,7 @@ int32_t fsys_read(fsysFile_t *fp, void *memory, uint32_t *size) {
  * \param[in]       *memory             Ptr on the memory
  * \param[in, out]  *size               Ptr on the number of bytes to write, updated with the number of bytes actually written
  * \return          KERR_FSYS_NOERR     OK
- * \return          KERR_FSYS_XXXXX     Error code (see \ref os_errors)
+ * \return          KERR_FSYS_XXXXX     Error code (see os_errors)
  *
  */
 int32_t fsys_write(fsysFile_t *fp, const void *memory, uint32_t *size) {
@@ -409,7 +409,7 @@ int32_t fsys_write(fsysFile_t *fp, const void *memory, uint32_t *size) {
  * \param[in]   *device             Ptr on the device id (/sdcard, /sdnand, /flash)
  * \param[in]   *file               Ptr on the file id
  * \return      KERR_FSYS_NOERR     OK
- * \return      KERR_FSYS_XXXXX     Error code (see \ref os_errors)
+ * \return      KERR_FSYS_XXXXX     Error code (see os_errors)
  *
  */
 int32_t fsys_rm(const char_t *device, const char_t *file) {
@@ -449,7 +449,7 @@ int32_t fsys_rm(const char_t *device, const char_t *file) {
  * \param[in]   *device             Ptr on the device id (/sdcard, /sdnand, /flash)
  * \param[in]   serialManager       Serial Communication Manager
  * \return      KERR_FSYS_NOERR     OK
- * \return      KERR_FSYS_XXXXX     Error code (see \ref os_errors)
+ * \return      KERR_FSYS_XXXXX     Error code (see os_errors)
  *
  */
 int32_t fsys_dir(const char_t *device, serialManager_t serialManager) {
@@ -489,7 +489,7 @@ int32_t fsys_dir(const char_t *device, serialManager_t serialManager) {
  * \param[in]   *device             Ptr on the device id (/sdcard, /sdnand, /flash)
  * \param[in]   serialManager       Serial Communication Manager
  * \return      KERR_FSYS_NOERR     OK
- * \return      KERR_FSYS_XXXXX     Error code (see \ref os_errors)
+ * \return      KERR_FSYS_XXXXX     Error code (see os_errors)
  *
  */
 int32_t fsys_tree(const char_t *device, serialManager_t serialManager) {

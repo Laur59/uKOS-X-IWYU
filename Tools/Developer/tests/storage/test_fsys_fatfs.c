@@ -10,7 +10,7 @@
  * own shell (lock, privilege, dispatch) is pinned by test_fsys.c; this file
  * covers what the model adds on top of FatFs:
  *
- *   - the device table (/sdcard, /sdnand, /flash) and its argument checks;
+ *   - the device table (/sdcard, /sdnand, /flash0) and its argument checks;
  *   - the open-mode strings, mapped to FA_* flags;
  *   - the mount and open counts, which make a volume busy;
  *   - the FRESULT -> KERR_FSYS_* mapping, on the paths a test can provoke;
@@ -62,7 +62,7 @@ static  void    local_setup(void) {
 static  void    local_create(const char_t *file, const char_t *text) {
     uint32_t    size = (uint32_t)strlen(text);
 
-    EXPECT_EQ_I(fsys_open("/flash", file, "w", &vFile), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_open("/flash0", file, "w", &vFile), KERR_FSYS_NOERR);
     EXPECT_EQ_I(fsys_write(&vFile, text, &size), KERR_FSYS_NOERR);
     EXPECT_EQ_U(size, strlen(text));
     EXPECT_EQ_I(fsys_close(&vFile), KERR_FSYS_NOERR);
@@ -75,7 +75,7 @@ static  void    local_create(const char_t *file, const char_t *text) {
 static  void    local_slurp(const char_t *file, char_t *buffer, uint32_t length) {
     uint32_t    size = length - 1U;
 
-    EXPECT_EQ_I(fsys_open("/flash", file, "r", &vFile), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_open("/flash0", file, "r", &vFile), KERR_FSYS_NOERR);
     EXPECT_EQ_I(fsys_read(&vFile, buffer, &size), KERR_FSYS_NOERR);
     buffer[size] = '\0';
     EXPECT_EQ_I(fsys_close(&vFile), KERR_FSYS_NOERR);
@@ -99,9 +99,27 @@ TEST(fsys_fatfs_unknown_device_is_novol) {
     EXPECT_EQ_I(fsys_rm("/usb", "/a"),                  KERR_FSYS_NOVOL);
     EXPECT_EQ_I(fsys_dir("/usb", KSYST),                KERR_FSYS_NOVOL);
     EXPECT_EQ_I(fsys_tree("/usb", KSYST),               KERR_FSYS_NOVOL);
+
     EXPECT_EQ_I(fsys_read(&vFile, buffer, &size),       KERR_FSYS_NOOPE);
 
-    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH].oNbReserve, 0U);
+    EXPECT_EQ_U(g_disk[KUKOS_DISK_FLASH0].oNbReserve, 0U);
+    ukos_storage_teardown();
+}
+
+// fsys takes /flash for /flash0, as fs does: both names reach one volume.
+
+TEST(fsys_fatfs_flash_is_an_alias_of_flash0) {
+
+    local_setup();
+    ukos_storage_formatAndMount("/flash0");
+    EXPECT_EQ_I(fsys_mkdir("/flash", "/a"),             KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_unmount("/flash"),                 KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/b"),            KERR_FSYS_NOOPE);
+    EXPECT_EQ_I(fsys_mount("/flash"),                   KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/a"),            KERR_FSYS_FEXIS);
+    EXPECT_EQ_I(fsys_mount("/flash/"),                  KERR_FSYS_NOVOL);   // the alias is the whole word
+    EXPECT_EQ_I(fsys_unmount("/flash0"),                KERR_FSYS_NOERR);
+
     ukos_storage_teardown();
 }
 
@@ -114,11 +132,11 @@ TEST(fsys_fatfs_null_arguments_are_inval) {
     EXPECT_EQ_I(fsys_mkfs(nullptr),                          KERR_FSYS_INVAL);
     EXPECT_EQ_I(fsys_mount(nullptr),                         KERR_FSYS_INVAL);
     EXPECT_EQ_I(fsys_unmount(nullptr),                       KERR_FSYS_INVAL);
-    EXPECT_EQ_I(fsys_mkdir("/flash", nullptr),               KERR_FSYS_INVAL);
+    EXPECT_EQ_I(fsys_mkdir("/flash0", nullptr),               KERR_FSYS_INVAL);
     EXPECT_EQ_I(fsys_mkdir(nullptr, "/a"),                   KERR_FSYS_INVAL);
-    EXPECT_EQ_I(fsys_open("/flash", "/a", "r", nullptr),     KERR_FSYS_INVAL);
-    EXPECT_EQ_I(fsys_open("/flash", "/a", nullptr, &vFile),  KERR_FSYS_INVAL);
-    EXPECT_EQ_I(fsys_open("/flash", nullptr, "r", &vFile),   KERR_FSYS_INVAL);
+    EXPECT_EQ_I(fsys_open("/flash0", "/a", "r", nullptr),     KERR_FSYS_INVAL);
+    EXPECT_EQ_I(fsys_open("/flash0", "/a", nullptr, &vFile),  KERR_FSYS_INVAL);
+    EXPECT_EQ_I(fsys_open("/flash0", nullptr, "r", &vFile),   KERR_FSYS_INVAL);
     EXPECT_EQ_I(fsys_open(nullptr, "/a", "r", &vFile),       KERR_FSYS_INVAL);
     EXPECT_EQ_I(fsys_close(nullptr),                         KERR_FSYS_INVAL);
     EXPECT_EQ_I(fsys_read(nullptr, buffer, &size),           KERR_FSYS_INVAL);
@@ -127,7 +145,7 @@ TEST(fsys_fatfs_null_arguments_are_inval) {
     EXPECT_EQ_I(fsys_write(nullptr, buffer, &size),          KERR_FSYS_INVAL);
     EXPECT_EQ_I(fsys_write(&vFile, nullptr, &size),          KERR_FSYS_INVAL);
     EXPECT_EQ_I(fsys_write(&vFile, buffer, nullptr),         KERR_FSYS_INVAL);
-    EXPECT_EQ_I(fsys_rm("/flash", nullptr),                  KERR_FSYS_INVAL);
+    EXPECT_EQ_I(fsys_rm("/flash0", nullptr),                  KERR_FSYS_INVAL);
     EXPECT_EQ_I(fsys_dir(nullptr, KSYST),                    KERR_FSYS_INVAL);
     EXPECT_EQ_I(fsys_tree(nullptr, KSYST),                   KERR_FSYS_INVAL);
 
@@ -138,17 +156,17 @@ TEST(fsys_fatfs_path_longer_than_the_buffer_is_plong) {
     char_t  name[80];
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
 
     (void)memset(&name[0], 'a', sizeof(name));
     name[0]  = '/';
-    name[74] = '\0';                                                  // "/flash" + 74 + NUL = 81
-    EXPECT_EQ_I(fsys_mkdir("/flash", &name[0]),               KERR_FSYS_PLONG);
-    EXPECT_EQ_I(fsys_open("/flash", &name[0], "w", &vFile),   KERR_FSYS_PLONG);
-    EXPECT_EQ_I(fsys_rm("/flash", &name[0]),                  KERR_FSYS_PLONG);
+    name[73] = '\0';                                                  // "/flash0" + 73 + NUL = 81
+    EXPECT_EQ_I(fsys_mkdir("/flash0", &name[0]),               KERR_FSYS_PLONG);
+    EXPECT_EQ_I(fsys_open("/flash0", &name[0], "w", &vFile),   KERR_FSYS_PLONG);
+    EXPECT_EQ_I(fsys_rm("/flash0", &name[0]),                  KERR_FSYS_PLONG);
 
-    name[73] = '\0';                                                  // 80: fits exactly
-    EXPECT_EQ_I(fsys_mkdir("/flash", &name[0]),               KERR_FSYS_NOERR);
+    name[72] = '\0';                                                  // 80: fits exactly
+    EXPECT_EQ_I(fsys_mkdir("/flash0", &name[0]),               KERR_FSYS_NOERR);
 
     ukos_storage_teardown();
 }
@@ -158,7 +176,7 @@ TEST(fsys_fatfs_path_longer_than_the_buffer_is_plong) {
 // ============================================================================
 
 TEST(fsys_fatfs_round_trip_on_every_device) {
-    static  const   char_t  *const  vDevices[] = { "/sdcard", "/sdnand", "/flash" };
+    static  const   char_t  *const  vDevices[] = { "/sdcard", "/sdnand", "/flash0", "/flash1" };
             char_t      text[32];
             uint32_t    size;
 
@@ -192,20 +210,38 @@ TEST(fsys_fatfs_round_trip_on_every_device) {
     }
 }
 
+// Both flashes mounted at once: each has its own volume, so unmounting one
+// leaves the other mounted.
+
+TEST(fsys_fatfs_both_flashes_mounted_together) {
+
+    local_setup();
+    ukos_storage_formatAndMount("/flash0");
+    ukos_storage_formatAndMount("/flash1");
+
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/zero"), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mkdir("/flash1", "/one"),  KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_unmount("/flash1"),        KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/two"),  KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mkdir("/flash1", "/two"),  KERR_FSYS_NOOPE);
+
+    ukos_storage_teardown();
+}
+
 TEST(fsys_fatfs_mount_of_a_blank_device_leaves_it_unmounted) {
     DWORD   freeClusters;
     FATFS   *fs;
 
     local_setup();
 
-    EXPECT_EQ_I(fsys_mount("/flash"), KERR_FSYS_NOFSY);
+    EXPECT_EQ_I(fsys_mount("/flash0"), KERR_FSYS_NOFSY);
 
 // The model unregisters the work area after a failed mount, and does not count
 // it - so the device can still be formatted, which a counted mount forbids.
 
-    EXPECT_EQ_I(f_getfree("/flash", &freeClusters, &fs), FR_NOT_ENABLED);
-    EXPECT_EQ_I(fsys_mkfs("/flash"),  KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_mount("/flash"), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(f_getfree("/flash0", &freeClusters, &fs), FR_NOT_ENABLED);
+    EXPECT_EQ_I(fsys_mkfs("/flash0"),  KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mount("/flash0"), KERR_FSYS_NOERR);
 
     ukos_storage_teardown();
 }
@@ -223,17 +259,17 @@ TEST(fsys_fatfs_mount_of_an_absent_device_is_nordy) {
 TEST(fsys_fatfs_mounts_are_counted) {
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
 
-    EXPECT_EQ_I(fsys_mount("/flash"),         KERR_FSYS_NOERR);           // second user
-    EXPECT_EQ_I(fsys_unmount("/flash"),       KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_dir("/flash", KSYST),    KERR_FSYS_NOERR);           // still mounted for the first
-    EXPECT_EQ_I(fsys_unmount("/flash"),       KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_dir("/flash", KSYST),    KERR_FSYS_NOOPE);
+    EXPECT_EQ_I(fsys_mount("/flash0"),         KERR_FSYS_NOERR);           // second user
+    EXPECT_EQ_I(fsys_unmount("/flash0"),       KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_dir("/flash0", KSYST),    KERR_FSYS_NOERR);           // still mounted for the first
+    EXPECT_EQ_I(fsys_unmount("/flash0"),       KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_dir("/flash0", KSYST),    KERR_FSYS_NOOPE);
 
 // One unmount too many is not an error.
 
-    EXPECT_EQ_I(fsys_unmount("/flash"),       KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_unmount("/flash0"),       KERR_FSYS_NOERR);
 
     ukos_storage_teardown();
 }
@@ -241,12 +277,12 @@ TEST(fsys_fatfs_mounts_are_counted) {
 TEST(fsys_fatfs_mkfs_refuses_a_mounted_volume) {
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
 
-    EXPECT_EQ_I(fsys_mkfs("/flash"), KERR_FSYS_VOLBY);
+    EXPECT_EQ_I(fsys_mkfs("/flash0"), KERR_FSYS_VOLBY);
 
-    EXPECT_EQ_I(fsys_unmount("/flash"), KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_mkfs("/flash"),    KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_unmount("/flash0"), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mkfs("/flash0"),    KERR_FSYS_NOERR);
 
     ukos_storage_teardown();
 }
@@ -254,12 +290,12 @@ TEST(fsys_fatfs_mkfs_refuses_a_mounted_volume) {
 TEST(fsys_fatfs_unmount_refuses_while_a_file_is_open) {
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
 
-    EXPECT_EQ_I(fsys_open("/flash", "/f", "w", &vFile), KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_unmount("/flash"), KERR_FSYS_VOLBY);
+    EXPECT_EQ_I(fsys_open("/flash0", "/f", "w", &vFile), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_unmount("/flash0"), KERR_FSYS_VOLBY);
     EXPECT_EQ_I(fsys_close(&vFile),     KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_unmount("/flash"), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_unmount("/flash0"), KERR_FSYS_NOERR);
 
     ukos_storage_teardown();
 }
@@ -269,13 +305,13 @@ TEST(fsys_fatfs_operations_on_an_unmounted_volume_are_noope) {
     uint32_t    size = 4U;
 
     local_setup();
-    EXPECT_EQ_I(fsys_mkfs("/flash"), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mkfs("/flash0"), KERR_FSYS_NOERR);
 
-    EXPECT_EQ_I(fsys_mkdir("/flash", "/a"),             KERR_FSYS_NOOPE);
-    EXPECT_EQ_I(fsys_open("/flash", "/a", "w", &vFile), KERR_FSYS_NOOPE);
-    EXPECT_EQ_I(fsys_rm("/flash", "/a"),                KERR_FSYS_NOOPE);
-    EXPECT_EQ_I(fsys_dir("/flash", KSYST),              KERR_FSYS_NOOPE);
-    EXPECT_EQ_I(fsys_tree("/flash", KSYST),             KERR_FSYS_NOOPE);
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/a"),             KERR_FSYS_NOOPE);
+    EXPECT_EQ_I(fsys_open("/flash0", "/a", "w", &vFile), KERR_FSYS_NOOPE);
+    EXPECT_EQ_I(fsys_rm("/flash0", "/a"),                KERR_FSYS_NOOPE);
+    EXPECT_EQ_I(fsys_dir("/flash0", KSYST),              KERR_FSYS_NOOPE);
+    EXPECT_EQ_I(fsys_tree("/flash0", KSYST),             KERR_FSYS_NOOPE);
     EXPECT_EQ_I(fsys_close(&vFile),                     KERR_FSYS_NOOPE);
     EXPECT_EQ_I(fsys_read(&vFile, buffer, &size),       KERR_FSYS_NOOPE);
     EXPECT_EQ_I(fsys_write(&vFile, buffer, &size),      KERR_FSYS_NOOPE);
@@ -292,15 +328,15 @@ TEST(fsys_fatfs_open_modes) {
     uint32_t    size;
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
 
-    EXPECT_EQ_I(fsys_open("/flash", "/f", "r", &vFile), KERR_FSYS_NOFIL);  // r does not create
+    EXPECT_EQ_I(fsys_open("/flash0", "/f", "r", &vFile), KERR_FSYS_NOFIL);  // r does not create
     local_create("/f", "abc");
 
 // a appends
 
     size = 3U;
-    EXPECT_EQ_I(fsys_open("/flash", "/f", "a", &vFile), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_open("/flash0", "/f", "a", &vFile), KERR_FSYS_NOERR);
     EXPECT_EQ_I(fsys_write(&vFile, "def", &size), KERR_FSYS_NOERR);
     EXPECT_EQ_I(fsys_close(&vFile), KERR_FSYS_NOERR);
     local_slurp("/f", &text[0], sizeof(text));
@@ -309,7 +345,7 @@ TEST(fsys_fatfs_open_modes) {
 // r+ overwrites in place, w truncates
 
     size = 1U;
-    EXPECT_EQ_I(fsys_open("/flash", "/f", "r+", &vFile), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_open("/flash0", "/f", "r+", &vFile), KERR_FSYS_NOERR);
     EXPECT_EQ_I(fsys_write(&vFile, "X", &size), KERR_FSYS_NOERR);
     EXPECT_EQ_I(fsys_close(&vFile), KERR_FSYS_NOERR);
     local_slurp("/f", &text[0], sizeof(text));
@@ -321,15 +357,15 @@ TEST(fsys_fatfs_open_modes) {
 
 // The x variants refuse an existing file and create a new one
 
-    EXPECT_EQ_I(fsys_open("/flash", "/f", "wx", &vFile),  KERR_FSYS_FEXIS);
-    EXPECT_EQ_I(fsys_open("/flash", "/f", "w+x", &vFile), KERR_FSYS_FEXIS);
-    EXPECT_EQ_I(fsys_open("/flash", "/g", "w+x", &vFile), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_open("/flash0", "/f", "wx", &vFile),  KERR_FSYS_FEXIS);
+    EXPECT_EQ_I(fsys_open("/flash0", "/f", "w+x", &vFile), KERR_FSYS_FEXIS);
+    EXPECT_EQ_I(fsys_open("/flash0", "/g", "w+x", &vFile), KERR_FSYS_NOERR);
     EXPECT_EQ_I(fsys_close(&vFile), KERR_FSYS_NOERR);
 
 // The + variants can read back what they wrote
 
     size = 2U;
-    EXPECT_EQ_I(fsys_open("/flash", "/h", "w+", &vFile), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_open("/flash0", "/h", "w+", &vFile), KERR_FSYS_NOERR);
     EXPECT_EQ_I(fsys_write(&vFile, "hi", &size), KERR_FSYS_NOERR);
     EXPECT_EQ_I(f_lseek(&vFile.oFile, 0U), FR_OK);
     size = (uint32_t)sizeof(text);
@@ -340,7 +376,7 @@ TEST(fsys_fatfs_open_modes) {
 // r is read-only
 
     size = 1U;
-    EXPECT_EQ_I(fsys_open("/flash", "/h", "r", &vFile), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_open("/flash0", "/h", "r", &vFile), KERR_FSYS_NOERR);
     EXPECT_EQ_I(fsys_write(&vFile, "z", &size), KERR_FSYS_DENIE);
     EXPECT_EQ_U(size, 0U);
     EXPECT_EQ_I(fsys_close(&vFile), KERR_FSYS_NOERR);
@@ -352,10 +388,10 @@ TEST(fsys_fatfs_unknown_open_mode_is_badop) {
     static  const   char_t  *const  vModes[] = { "x", "rw", "+", "R", "ra", "w++" };
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
 
     for (size_t i = 0U; i < (sizeof(vModes) / sizeof(vModes[0])); i++) {
-        EXPECT_EQ_I(fsys_open("/flash", "/f", vModes[i], &vFile), KERR_FSYS_BADOP);
+        EXPECT_EQ_I(fsys_open("/flash0", "/f", vModes[i], &vFile), KERR_FSYS_BADOP);
     }
 
     ukos_storage_teardown();
@@ -364,10 +400,10 @@ TEST(fsys_fatfs_unknown_open_mode_is_badop) {
 TEST(fsys_fatfs_a_handle_opens_once) {
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
 
-    EXPECT_EQ_I(fsys_open("/flash", "/f", "w", &vFile), KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_open("/flash", "/g", "w", &vFile), KERR_FSYS_ALOPE);
+    EXPECT_EQ_I(fsys_open("/flash0", "/f", "w", &vFile), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_open("/flash0", "/g", "w", &vFile), KERR_FSYS_ALOPE);
     EXPECT_EQ_I(fsys_close(&vFile), KERR_FSYS_NOERR);
     EXPECT_EQ_I(fsys_close(&vFile), KERR_FSYS_NOOPE);
 
@@ -383,9 +419,9 @@ TEST(fsys_fatfs_write_past_the_end_of_the_volume_is_nospc) {
             uint32_t    size = (uint32_t)sizeof(vBig);
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
 
-    EXPECT_EQ_I(fsys_open("/flash", "/big", "w", &vFile), KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_open("/flash0", "/big", "w", &vFile), KERR_FSYS_NOERR);
     EXPECT_EQ_I(fsys_write(&vFile, &vBig[0], &size), KERR_FSYS_NOSPC);
     EXPECT_TRUE((size > 0U) && (size < sizeof(vBig)));               // what did fit
     EXPECT_EQ_I(fsys_close(&vFile), KERR_FSYS_NOERR);
@@ -398,11 +434,11 @@ TEST(fsys_fatfs_disk_errors_are_ioerr) {
     uint32_t    size = (uint32_t)sizeof(text);
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
     local_create("/f", "abc");
 
-    EXPECT_EQ_I(fsys_open("/flash", "/f", "r", &vFile), KERR_FSYS_NOERR);
-    g_disk[KUKOS_DISK_FLASH].oFailReadOnCall = g_disk[KUKOS_DISK_FLASH].oNbRead + 1U;
+    EXPECT_EQ_I(fsys_open("/flash0", "/f", "r", &vFile), KERR_FSYS_NOERR);
+    g_disk[KUKOS_DISK_FLASH0].oFailReadOnCall = g_disk[KUKOS_DISK_FLASH0].oNbRead + 1U;
     EXPECT_EQ_I(fsys_read(&vFile, &text[0], &size), KERR_FSYS_IOERR);
     EXPECT_EQ_U(size, 0U);
     EXPECT_EQ_I(fsys_close(&vFile), KERR_FSYS_NOERR);
@@ -413,16 +449,16 @@ TEST(fsys_fatfs_disk_errors_are_ioerr) {
 TEST(fsys_fatfs_mkdir_and_rm_map_fatfs_results) {
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
 
-    EXPECT_EQ_I(fsys_mkdir("/flash", "/d"),     KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_mkdir("/flash", "/d"),     KERR_FSYS_FEXIS);
-    EXPECT_EQ_I(fsys_mkdir("/flash", "/x/y"),   KERR_FSYS_NOFIL);         // FR_NO_PATH
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/d"),     KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/d"),     KERR_FSYS_FEXIS);
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/x/y"),   KERR_FSYS_NOFIL);         // FR_NO_PATH
     local_create("/d/f", "abc");
-    EXPECT_EQ_I(fsys_rm("/flash", "/d"),        KERR_FSYS_DENIE);         // not empty
-    EXPECT_EQ_I(fsys_rm("/flash", "/none"),     KERR_FSYS_NOFIL);
-    EXPECT_EQ_I(fsys_rm("/flash", "/d/f"),      KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_rm("/flash", "/d"),        KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_rm("/flash0", "/d"),        KERR_FSYS_DENIE);         // not empty
+    EXPECT_EQ_I(fsys_rm("/flash0", "/none"),     KERR_FSYS_NOFIL);
+    EXPECT_EQ_I(fsys_rm("/flash0", "/d/f"),      KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_rm("/flash0", "/d"),        KERR_FSYS_NOERR);
 
     ukos_storage_teardown();
 }
@@ -436,12 +472,12 @@ TEST(fsys_fatfs_dir_lists_and_writes_to_the_given_manager) {
     const   char        *sizes;
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
-    EXPECT_EQ_I(fsys_mkdir("/flash", "/Docs"), KERR_FSYS_NOERR);
+    ukos_storage_formatAndMount("/flash0");
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/Docs"), KERR_FSYS_NOERR);
     local_create("/a.txt", "12345");
 
-    EXPECT_EQ_I(fsys_dir("/flash", KURT0), KERR_FSYS_NOERR);
-    EXPECT_OUT_HAS("\nDirectory /flash/\n"
+    EXPECT_EQ_I(fsys_dir("/flash0", KURT0), KERR_FSYS_NOERR);
+    EXPECT_OUT_HAS("\nDirectory /flash0/\n"
                    "   <DIR>   Docs\n"
                    "         5 a.txt\n"
                    "1 dirs, 1 files.\n\n");
@@ -463,21 +499,21 @@ TEST(fsys_fatfs_dir_lists_and_writes_to_the_given_manager) {
 TEST(fsys_fatfs_tree_indents_and_stops_at_four_levels) {
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
-    EXPECT_EQ_I(fsys_mkdir("/flash", "/a"),         KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_mkdir("/flash", "/a/b"),       KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_mkdir("/flash", "/a/b/c"),     KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_mkdir("/flash", "/a/b/c/d"),   KERR_FSYS_NOERR);
-    EXPECT_EQ_I(fsys_mkdir("/flash", "/a/b/c/d/e"), KERR_FSYS_NOERR);
+    ukos_storage_formatAndMount("/flash0");
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/a"),         KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/a/b"),       KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/a/b/c"),     KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/a/b/c/d"),   KERR_FSYS_NOERR);
+    EXPECT_EQ_I(fsys_mkdir("/flash0", "/a/b/c/d/e"), KERR_FSYS_NOERR);
     local_create("/a/f.txt", "x");
 
-    EXPECT_EQ_I(fsys_tree("/flash", KSYST), KERR_FSYS_NOERR);
-    EXPECT_OUT_IS("\nDevice /flash/\n"
-                  "31-03-2025   18:00:22  a/\n"
-                  "31-03-2025   18:00:22     b/\n"
-                  "31-03-2025   18:00:22        c/\n"
-                  "31-03-2025   18:00:22           d/\n"
-                  "31-03-2025   18:00:22     f.txt\n"
+    EXPECT_EQ_I(fsys_tree("/flash0", KSYST), KERR_FSYS_NOERR);
+    EXPECT_OUT_IS("\nDevice /flash0/\n"
+                  "31-03-2025   18:00:22  |-- a/\n"
+                  "31-03-2025   18:00:22  |   |-- b/\n"
+                  "31-03-2025   18:00:22  |   |   |-- c/\n"
+                  "31-03-2025   18:00:22  |   |   |   |-- d/\n"
+                  "31-03-2025   18:00:22  |   |-- f.txt\n"
                   "\n");
 
     ukos_storage_teardown();
@@ -487,16 +523,16 @@ TEST(fsys_fatfs_tree_reports_a_path_too_long) {
     char_t  name[80];
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
 
-// "/flash/" + 72 + "/" is 80 characters: one more than the buffer holds.
+// "/flash0/" + 71 + "/" is 80 characters: one more than the buffer holds.
 
     (void)memset(&name[0], 'n', sizeof(name));
     name[0]  = '/';
-    name[73] = '\0';
-    EXPECT_EQ_I(fsys_mkdir("/flash", &name[0]), KERR_FSYS_NOERR);
+    name[72] = '\0';
+    EXPECT_EQ_I(fsys_mkdir("/flash0", &name[0]), KERR_FSYS_NOERR);
 
-    EXPECT_EQ_I(fsys_tree("/flash", KSYST), KERR_FSYS_PLONG);
+    EXPECT_EQ_I(fsys_tree("/flash0", KSYST), KERR_FSYS_PLONG);
     EXPECT_OUT_HAS("Path too long\n");
 
     ukos_storage_teardown();
@@ -537,15 +573,15 @@ TEST(fsys_fatfs_fs_unmount_pulls_the_volume_from_under_fsys) {
     int32_t     writeStatus, closeStatus, unmountStatus;
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
-    EXPECT_EQ_I(fsys_open("/flash", "/f", "w", &vFile), KERR_FSYS_NOERR);
+    ukos_storage_formatAndMount("/flash0");
+    EXPECT_EQ_I(fsys_open("/flash0", "/f", "w", &vFile), KERR_FSYS_NOERR);
 
-    (void)ukos_storage_fs("/flash", "-unmount", nullptr);
-    EXPECT_OUT_IS("/flash unmounted\n\n");
+    (void)ukos_storage_fs("/flash0", "-unmount", nullptr);
+    EXPECT_OUT_IS("/flash0 unmounted\n\n");
 
     writeStatus   = fsys_write(&vFile, "abc", &size);
     closeStatus   = fsys_close(&vFile);
-    unmountStatus = fsys_unmount("/flash");
+    unmountStatus = fsys_unmount("/flash0");
 
     KNOWN_BUG("fs-and-fsys-share-volumes",
               (writeStatus == KERR_FSYS_NOOPE) && (closeStatus == KERR_FSYS_NOOPE)
@@ -559,12 +595,12 @@ TEST(fsys_fatfs_fs_mount_replaces_the_fsys_work_area) {
     int32_t     dirStatus;
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
+    ukos_storage_formatAndMount("/flash0");
 
-    (void)ukos_storage_fs("/flash", "-mount", nullptr);
-    EXPECT_OUT_IS("/flash mounted\n\n");
+    (void)ukos_storage_fs("/flash0", "-mount", nullptr);
+    EXPECT_OUT_IS("/flash0 mounted\n\n");
 
-    dirStatus = fsys_dir("/flash", KSYST);
+    dirStatus = fsys_dir("/flash0", KSYST);
     KNOWN_BUG("fs-and-fsys-share-volumes", dirStatus == KERR_FSYS_NOOPE);
 
     ukos_storage_teardown();
@@ -578,12 +614,12 @@ TEST(fsys_fatfs_fs_mkfs_formats_a_volume_fsys_has_open) {
 // no such check, and the volume is the same one.
 
     local_setup();
-    ukos_storage_formatAndMount("/flash");
-    EXPECT_EQ_I(fsys_mkfs("/flash"), KERR_FSYS_VOLBY);
-    EXPECT_EQ_I(fsys_open("/flash", "/f", "w", &vFile), KERR_FSYS_NOERR);
+    ukos_storage_formatAndMount("/flash0");
+    EXPECT_EQ_I(fsys_mkfs("/flash0"), KERR_FSYS_VOLBY);
+    EXPECT_EQ_I(fsys_open("/flash0", "/f", "w", &vFile), KERR_FSYS_NOERR);
 
-    EXPECT_EQ_I(ukos_storage_fs("/flash", "-mkfs", nullptr), EXIT_OS_SUCCESS_CLI);
-    EXPECT_OUT_HAS("/flash formatted\n");
+    EXPECT_EQ_I(ukos_storage_fs("/flash0", "-mkfs", nullptr), EXIT_OS_SUCCESS_CLI);
+    EXPECT_OUT_HAS("/flash0 formatted\n");
 
     writeStatus = fsys_write(&vFile, "abc", &size);
     KNOWN_BUG("fs-and-fsys-share-volumes", writeStatus == KERR_FSYS_NOOPE);

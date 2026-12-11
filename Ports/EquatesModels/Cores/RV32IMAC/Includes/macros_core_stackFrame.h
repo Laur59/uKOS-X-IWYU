@@ -29,12 +29,12 @@
 #endif
 
 #ifndef CHECK_STACK_SANITY
-extern              proc_t  *vKern_runProc[KNB_CORES];
+extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-redundant-declaration): also needed where private_processes.h is not included
 #define CHECK_STACK_SANITY(core)                                                                                                \
-                                if ((vKern_runProc[core]->oInternal.oState != 0U) &&                                            \
-                                    ((vKern_runProc[core]->oInternal.oState & (1U<<BPROC_FIRST)) == 0U)) {                      \
-                                    if ((vKern_runProc[core]->oSpecification.oStackStart > vKern_stackProc[core]) ||            \
-                                        (vKern_runProc[core]->oSpecification.oStackStart[core] != KMAGICSTACK)) {               \
+                                if ((vKern_runProc[(core)]->oInternal.oState != 0U) &&                                          \
+                                    ((vKern_runProc[(core)]->oInternal.oState & (1U<<BPROC_FIRST)) == 0U)) {                    \
+                                    if ((vKern_runProc[(core)]->oSpecification.oStackStart > vKern_stackProc[(core)]) ||        \
+                                        (vKern_runProc[(core)]->oSpecification.oStackStart[(core)] != KMAGICSTACK)) {           \
                                         LOG(KFATAL_KERNEL, "kern: stack underflow");                                            \
                                         BREAK_IFDEBUGGING;                                                                      \
                                         exit(EXIT_OS_PANIC_STACK_UNDERFLOW);                                                    \
@@ -133,45 +133,45 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 
 #ifndef KERN_PREPARE_FRAME
 #define KERN_PREPARE_FRAME(stack, code, core, argument, priority)                                                               \
-                                *(--stack) = KMAGICSTACK;                           /* pad              */                      \
-                                *(--stack) = KMAGICSTACK;                           /* pad              */                      \
-                                *(--stack) = KMAGICSTACK;                           /* pad              */                      \
-                                *(--stack) = KMAGICSTACK;                           /* "uKOS"           */                      \
-                                *(--stack) = (uintptr_t)exit_terminate;             /* x1 ra            */                      \
-                                *(--stack) = 0x05050505U;                           /* x5 t0            */                      \
-                                *(--stack) = 0x06060606U;                           /* x6 t1            */                      \
-                                *(--stack) = 0x07070707U;                           /* x7 t2            */                      \
-                                *(--stack) = 0x08080808U;                           /* x8 s0 fp         */                      \
-                                *(--stack) = (uintptr_t)argument;                   /* x10 a0           */                      \
-                                *(--stack) = 0x11111111U;                           /* x11 a1           */                      \
-                                *(--stack) = 0x12121212U;                           /* x12 a2           */                      \
-                                *(--stack) = 0x13131313U;                           /* x13 a3           */                      \
-                                *(--stack) = 0x14141414U;                           /* x14 a4           */                      \
-                                *(--stack) = 0x15151515U;                           /* x15 a5           */                      \
-                                *(--stack) = 0x16161616U;                           /* x16 a6           */                      \
-                                *(--stack) = 0x17171717U;                           /* x17 a7           */                      \
-                                *(--stack) = 0x28282828U;                           /* x28 t3           */                      \
-                                *(--stack) = 0x29292929U;                           /* x29 t4           */                      \
-                                *(--stack) = 0x30303030U;                           /* x30 t5           */                      \
-                                *(--stack) = 0x31313131U;                           /* x31 t6           */                      \
-                                --stack;                                            /* void (skip x0)   */                      \
-                                *(--stack) = 0x03030303U;                           /* x3 gp            */                      \
-                                *(--stack) = 0x04040404U;                           /* x4 tp            */                      \
-                                *(--stack) = 0x09090909U;                           /* x9 s1            */                      \
-                                *(--stack) = 0x18181818U;                           /* x18 s2           */                      \
-                                *(--stack) = 0x19191919U;                           /* x19 s3           */                      \
-                                *(--stack) = 0x20202020U;                           /* x20 s4           */                      \
-                                *(--stack) = 0x21212121U;                           /* x21 s5           */                      \
-                                *(--stack) = 0x22222222U;                           /* x22 s6           */                      \
-                                *(--stack) = 0x23232323U;                           /* x23 s7           */                      \
-                                *(--stack) = 0x24242424U;                           /* x24 s8           */                      \
-                                *(--stack) = 0x25252525U;                           /* x25 s9           */                      \
-                                *(--stack) = 0x26262626U;                           /* x26 s10          */                      \
-                                *(--stack) = 0x27272727U;                           /* x27 s11          */                      \
-                                *(--stack) = priority;                              /* Priority         */                      \
-                                *(--stack) = MSTATUS_MPP | MSTATUS_MPIE;            /* mstatus          */                      \
-                                *(--stack) = KPROCESS_INIT_MCAUSE;                  /* mcause           */                      \
-                                *(--stack) = (uintptr_t)code;                       /* mepc             */                      \
+                                *(--(stack)) = KMAGICSTACK;                           /* pad              */                      \
+                                *(--(stack)) = KMAGICSTACK;                           /* pad              */                      \
+                                *(--(stack)) = KMAGICSTACK;                           /* pad              */                      \
+                                *(--(stack)) = KMAGICSTACK;                           /* "uKOS"           */                      \
+                                *(--(stack)) = (uintptr_t)exit_terminate;             /* x1 ra            */                      \
+                                *(--(stack)) = 0x05050505U;                           /* x5 t0            */                      \
+                                *(--(stack)) = 0x06060606U;                           /* x6 t1            */                      \
+                                *(--(stack)) = 0x07070707U;                           /* x7 t2            */                      \
+                                *(--(stack)) = 0x08080808U;                           /* x8 s0 fp         */                      \
+                                *(--(stack)) = (uintptr_t)(argument);                   /* x10 a0           */                      \
+                                *(--(stack)) = 0x11111111U;                           /* x11 a1           */                      \
+                                *(--(stack)) = 0x12121212U;                           /* x12 a2           */                      \
+                                *(--(stack)) = 0x13131313U;                           /* x13 a3           */                      \
+                                *(--(stack)) = 0x14141414U;                           /* x14 a4           */                      \
+                                *(--(stack)) = 0x15151515U;                           /* x15 a5           */                      \
+                                *(--(stack)) = 0x16161616U;                           /* x16 a6           */                      \
+                                *(--(stack)) = 0x17171717U;                           /* x17 a7           */                      \
+                                *(--(stack)) = 0x28282828U;                           /* x28 t3           */                      \
+                                *(--(stack)) = 0x29292929U;                           /* x29 t4           */                      \
+                                *(--(stack)) = 0x30303030U;                           /* x30 t5           */                      \
+                                *(--(stack)) = 0x31313131U;                           /* x31 t6           */                      \
+                                --(stack);                                            /* void (skip x0)   */                      \
+                                *(--(stack)) = 0x03030303U;                           /* x3 gp            */                      \
+                                *(--(stack)) = 0x04040404U;                           /* x4 tp            */                      \
+                                *(--(stack)) = 0x09090909U;                           /* x9 s1            */                      \
+                                *(--(stack)) = 0x18181818U;                           /* x18 s2           */                      \
+                                *(--(stack)) = 0x19191919U;                           /* x19 s3           */                      \
+                                *(--(stack)) = 0x20202020U;                           /* x20 s4           */                      \
+                                *(--(stack)) = 0x21212121U;                           /* x21 s5           */                      \
+                                *(--(stack)) = 0x22222222U;                           /* x22 s6           */                      \
+                                *(--(stack)) = 0x23232323U;                           /* x23 s7           */                      \
+                                *(--(stack)) = 0x24242424U;                           /* x24 s8           */                      \
+                                *(--(stack)) = 0x25252525U;                           /* x25 s9           */                      \
+                                *(--(stack)) = 0x26262626U;                           /* x26 s10          */                      \
+                                *(--(stack)) = 0x27272727U;                           /* x27 s11          */                      \
+                                *(--(stack)) = (priority);                            /* Priority         */                      \
+                                *(--(stack)) = MSTATUS_MPP | MSTATUS_MPIE;            /* mstatus          */                      \
+                                *(--(stack)) = KPROCESS_INIT_MCAUSE;                  /* mcause           */                      \
+                                *(--(stack)) = (uintptr_t)(code);                     /* mepc             */                      \
                                 (void)(core)
 #endif
 
@@ -608,7 +608,7 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 // a0 -> *stackBefore saving the frame
 // a1 -> *stackAfter having saved the frame
 
-enum : uint8_t {
+enum : uint8_t {    // NOLINT(cert-int09-c,readability-enum-initial-value): t6 skips 4 words, the frame layout
         sp = 0U,                                        // sp + 0
         epcm, causem, statusm,                          // sp + 1..3
         Reserve,                                        // sp + 4
@@ -620,7 +620,7 @@ enum : uint8_t {
         s0,                                             // sp + (32) + 5
         t2, t1, t0,                                     // sp + (33..35) + 5
         ra,                                             // sp + (36) + 5
-        ENDREG                                          // sp + (37) + 5
+        ENDREG,                                         // sp + (37) + 5
 };
 
 // IMPORTANT! This macro HAS to prepare a0 & a1 with

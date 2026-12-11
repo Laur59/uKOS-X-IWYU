@@ -219,14 +219,14 @@ extern  int32_t imgk_getImage(volatile void **image);
 enum : int32_t {
     KERR_IMGK_NOERR = 0,                            // No error
     KERR_IMGK_SYCNA = (int32_t)(KIMGKERR + 1U),     // System call not available
-    KERR_IMGK_GEERR,                                // General error
-    KERR_IMGK_CNERR,                                // Configuration error
-    KERR_IMGK_TIMEO,                                // Timeout error
-    KERR_IMGK_CHBSY,                                // The manager is busy
-    KERR_IMGK_PGNOE,                                // The image page does not exist
-    KERR_IMGK_BDMOD,                                // Bad mode for called function
-    KERR_IMGK_NOMEM,                                // Not enough memory
-    KERR_IMGK_CAREL                                 // Cannot release the manager
+    KERR_IMGK_GEERR = (int32_t)(KIMGKERR + 2U),     // General error
+    KERR_IMGK_CNERR = (int32_t)(KIMGKERR + 3U),     // Configuration error
+    KERR_IMGK_TIMEO = (int32_t)(KIMGKERR + 4U),     // Timeout error
+    KERR_IMGK_CHBSY = (int32_t)(KIMGKERR + 5U),     // The manager is busy
+    KERR_IMGK_PGNOE = (int32_t)(KIMGKERR + 6U),     // The image page does not exist
+    KERR_IMGK_BDMOD = (int32_t)(KIMGKERR + 7U),     // Bad mode for called function
+    KERR_IMGK_NOMEM = (int32_t)(KIMGKERR + 8U),     // Not enough memory
+    KERR_IMGK_CAREL = (int32_t)(KIMGKERR + 9U),     // Cannot release the manager
 };
 
 /**@}*/

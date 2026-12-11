@@ -40,7 +40,7 @@ extern  int32_t     stub_ble0_flush(void);
 extern  int32_t     stub_ble0_isConnected(void);
 
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 extern  "C" {
 #endif
 
@@ -230,7 +230,7 @@ extern  int32_t ble0_flush(void);
  */
 extern  int32_t ble0_isConnected(void);
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 }
 #endif
 

@@ -31,7 +31,7 @@
 // the msip registers are hardwired to zero. The mapping supports
 // up to 4095 machine-mode cores.
 //
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _clint_msip {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_clint_msip {
     uint32_t    msip : 1;
     uint32_t    zero : 31;
 } clint_msip_t;
@@ -72,7 +72,7 @@ typedef uint64_t    clint_mtime_t;
 // local timer interrupts, and other interrupts routed directly to
 // a core.
 //
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _clint {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_clint {
     clint_msip_t        msip[CLINT_MAX_CORES];              // 0x0000 to 0x3FF8, MSIP Registers
     uint32_t            resv0;                              // Resverd space, do not use
     clint_mtimecmp_t    mtimecmp[CLINT_MAX_CORES];          // 0x4000 to 0xBFF0, Timer Compare Registers

@@ -55,41 +55,41 @@ struct sdcardSpecifications {
 // Voltages
 
 enum {
-            KSDCARD_V_27_28     = 0x001u,                       // Supported voltage  2.7 to 2.8V
-            KSDCARD_V_28_29     = 0x002u,                       // Supported voltage  2.8 to 2.9V
-            KSDCARD_V_29_30     = 0x004u,                       // Supported voltage  2.9 to 3.0V
-            KSDCARD_V_30_31     = 0x008u,                       // Supported voltage  3.0 to 3.1V
-            KSDCARD_V_31_32     = 0x010u,                       // Supported voltage  3.1 to 3.2V
-            KSDCARD_V_32_33     = 0x020u,                       // Supported voltage  3.2 to 3.3V
-            KSDCARD_V_33_34     = 0x040u,                       // Supported voltage  3.3 to 3.4V
-            KSDCARD_V_34_35     = 0x080u,                       // Supported voltage  3.4 to 3.5V
-            KSDCARD_V_35_36     = 0x100u                        // Supported voltage  3.5 to 3.6V
+            KSDCARD_V_27_28     = 0x001U,                       // Supported voltage  2.7 to 2.8V
+            KSDCARD_V_28_29     = 0x002U,                       // Supported voltage  2.8 to 2.9V
+            KSDCARD_V_29_30     = 0x004U,                       // Supported voltage  2.9 to 3.0V
+            KSDCARD_V_30_31     = 0x008U,                       // Supported voltage  3.0 to 3.1V
+            KSDCARD_V_31_32     = 0x010U,                       // Supported voltage  3.1 to 3.2V
+            KSDCARD_V_32_33     = 0x020U,                       // Supported voltage  3.2 to 3.3V
+            KSDCARD_V_33_34     = 0x040U,                       // Supported voltage  3.3 to 3.4V
+            KSDCARD_V_34_35     = 0x080U,                       // Supported voltage  3.4 to 3.5V
+            KSDCARD_V_35_36     = 0x100U,                       // Supported voltage  3.5 to 3.6V
 };
 
 // Provider ids
 
 enum : uint8_t {
-            KSDCARD_PANASONIC   = 0x0001u,                      // Panasonic
-            KSDCARD_TOSHIBA     = 0x0002u,                      // Toshiba
-            KSDCARD_SANDISK     = 0x0003u,                      // Sandisk
-            KSDCARD_SAMSUNG     = 0x001Bu,                      // Samsung
-            KSDCARD_ADATA       = 0x001Du,                      // Adata
-            KSDCARD_PHISON      = 0x0027u,                      // Phison
-            KSDCARD_LEXAR       = 0x0028u,                      // Lexar
-            KSDCARD_SILICONPWR  = 0x0031u,                      // Silicon PWR
-            KSDCARD_KINGSTON    = 0x0041u,                      // Kingston
-            KSDCARD_TRANSCEND   = 0x0074u,                      // Transcend
-            KSDCARD_PATRIOT     = 0x0076u,                      // Patriot
-            KSDCARD_SONY        = 0x0082u                       // Sony
+            KSDCARD_PANASONIC   = 0x0001U,                      // Panasonic
+            KSDCARD_TOSHIBA     = 0x0002U,                      // Toshiba
+            KSDCARD_SANDISK     = 0x0003U,                      // Sandisk
+            KSDCARD_SAMSUNG     = 0x001BU,                      // Samsung
+            KSDCARD_ADATA       = 0x001DU,                      // Adata
+            KSDCARD_PHISON      = 0x0027U,                      // Phison
+            KSDCARD_LEXAR       = 0x0028U,                      // Lexar
+            KSDCARD_SILICONPWR  = 0x0031U,                      // Silicon PWR
+            KSDCARD_KINGSTON    = 0x0041U,                      // Kingston
+            KSDCARD_TRANSCEND   = 0x0074U,                      // Transcend
+            KSDCARD_PATRIOT     = 0x0076U,                      // Patriot
+            KSDCARD_SONY        = 0x0082U,                      // Sony
 };
 
 // Card versions
 
 enum : uint8_t {
-            KSDCARD_CT_MMC      = 0x01u,                        // MMC sdcard Ver 3 (not supported)
-            KSDCARD_CT_SD1      = 0x02u,                        // SDC sdcard Ver 1 (not supported)
-            KSDCARD_CT_SD2      = 0x04u,                        // SDC sdcard Ver 2
-            KSDCARD_CT_BLOCK    = 0x08u                         // Block addressing
+            KSDCARD_CT_MMC      = 0x01U,                        // MMC sdcard Ver 3 (not supported)
+            KSDCARD_CT_SD1      = 0x02U,                        // SDC sdcard Ver 1 (not supported)
+            KSDCARD_CT_SD2      = 0x04U,                        // SDC sdcard Ver 2
+            KSDCARD_CT_BLOCK    = 0x08U,                         // Block addressing
 };
 
 // Prototypes

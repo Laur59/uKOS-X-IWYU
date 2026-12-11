@@ -27,7 +27,7 @@ extern  void    (*vExce_indIntVectors[KNB_CORES][KNB_INTERRUPTIONS])(void);
 // Prototypes
 // ----------
 
-extern  void    exce_init(void);
+extern  void    exce_init(void);    // NOLINT(readability-redundant-declaration): also in crt0.h, the only declaration on SoCs without soc_vectors.h (K210)
 
 #ifdef __cplusplus
 }

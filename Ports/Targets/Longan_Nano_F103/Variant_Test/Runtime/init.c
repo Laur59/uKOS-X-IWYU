@@ -19,6 +19,7 @@
 #include "core_reg.h"
 #include "linker.h"
 #include "macros.h"
+#include "macros_core.h"
 #include "macros_soc.h"
 #include "modules.h"
 #include "soc_reg.h"

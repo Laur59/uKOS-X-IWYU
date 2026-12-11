@@ -275,7 +275,7 @@
 //  | 254       | DEBUG30          | Debug function 30                 |
 //  | 255       | DEBUG31          | Debug function 31                 |
 
-typedef enum    _fpioa_function {
+typedef enum    k210_fpioa_function {
     FUNC_JTAG_TCLK          = 0U,                   // JTAG Test Clock
     FUNC_JTAG_TDI           = 1U,                   // JTAG Test Data In
     FUNC_JTAG_TMS           = 2U,                   // JTAG Test Mode Select
@@ -532,13 +532,13 @@ typedef enum    _fpioa_function {
     FUNC_DEBUG29            = 253U,                 // Debug function 29
     FUNC_DEBUG30            = 254U,                 // Debug function 30
     FUNC_DEBUG31            = 255U,                 // Debug function 31
-    FUNC_MAX                = 256U                  // Function numbers
+    FUNC_MAX                = 256U,                 // Function numbers
 } fpioa_function_t;
 
 // Low Level Output Current
 // ------------------------
 
-typedef enum    _fpioa_driving {                    //  |DS[3:0] |Min(mA)|Typ(mA)|Max(mA)|
+typedef enum    k210_fpioa_driving {                    //  |DS[3:0] |Min(mA)|Typ(mA)|Max(mA)|
     FPIOA_DRIVING_0,                                //  |0000    |3.2    |5.4    |8.3    |
     FPIOA_DRIVING_1,                                //  |0001    |4.7    |8.0    |12.3   |
     FPIOA_DRIVING_2,                                //  |0010    |6.3    |10.7   |16.4   |
@@ -555,7 +555,7 @@ typedef enum    _fpioa_driving {                    //  |DS[3:0] |Min(mA)|Typ(mA
     FPIOA_DRIVING_13,                               //  |1101    |17.4   |26.3   |38.7   |
     FPIOA_DRIVING_14,                               //  |1110    |19.8   |30.0   |44.1   |
     FPIOA_DRIVING_15,                               //  |1111    |22.3   |33.7   |49.5   |
-    FPIOA_DRIVING_MAX
+    FPIOA_DRIVING_MAX,
 } fpioa_driving_t;
 
 // FPIOA IO's register bits Layout
@@ -580,7 +580,7 @@ typedef enum    _fpioa_driving {                    //  |DS[3:0] |Min(mA)|Typ(mA
 //  | 30:24     | NA       | Reserved bits.                                    |
 //  | 31        | PAD_DI   | Read current IO's data input.                     |
 
-typedef  struct [[gnu::packed, gnu::aligned(4)]] _fpioa_io_config {
+typedef  struct [[gnu::packed, gnu::aligned(4)]] k210_fpioa_io_config {
     uint32_t    ch_sel  : 8;                        // Channel select from 256 input
     uint32_t    ds      : 4;                        // Driving selector
     uint32_t    oe_en   : 1;                        // Static output enable, will AND with OE_INV
@@ -590,7 +590,7 @@ typedef  struct [[gnu::packed, gnu::aligned(4)]] _fpioa_io_config {
     uint32_t    pu      : 1;                        // Pull up enable. 0 for nothing, 1 for pull up
     uint32_t    pd      : 1;                        // Pull down enable. 0 for nothing, 1 for pull down
     uint32_t    resv0   : 1;                        // Reserved bits
-    uint32_t    sl      : 1;                        // Slew rate control enable
+    uint32_t    sl      : 1;                        // NOLINT(misc-confusable-identifiers): slew rate control enable, distinct from the s1 register
     uint32_t    ie_en   : 1;                        // Static input enable, will AND with IE_INV
     uint32_t    ie_inv  : 1;                        // Invert input enable
     uint32_t    di_inv  : 1;                        // Invert Data input
@@ -608,7 +608,7 @@ typedef  struct [[gnu::packed, gnu::aligned(4)]] _fpioa_io_config {
 //
 // Tie high means the SPI Arbitration input is 1
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _fpioa_tie {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_fpioa_tie {
     uint32_t    en[FUNC_MAX / 32U];                 // FPIOA GPIO multiplexer tie enable array
     uint32_t    val[FUNC_MAX / 32U];                // FPIOA GPIO multiplexer tie value array
 } fpioa_tie_t;
@@ -666,7 +666,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _fpioa_tie {
 //  | 0x0B8     | PAD46    | FPIOA GPIO multiplexer io 46   |
 //  | 0x0BC     | PAD47    | FPIOA GPIO multiplexer io 47   |
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _fpioa  {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_fpioa  {
     fpioa_io_config_t   io[FPIOA_NUM_IO];           // FPIOA GPIO multiplexer io array
     fpioa_tie_t         tie;                        // FPIOA GPIO multiplexer tie
 } fpioa_t;

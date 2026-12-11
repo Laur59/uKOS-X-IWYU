@@ -201,7 +201,7 @@ typedef struct {
 } picobin_load_map;
 
 static  inline  unsigned    int picobin_load_map_entry_count(const picobin_load_map *lm) {
-    return ((lm->header<<1u)>>25u);
+    return ((lm->header<<1U)>>25U);
 }
 
 static  inline  bool    picobin_load_map_is_relative(const picobin_load_map *lm) {

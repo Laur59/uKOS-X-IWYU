@@ -12,6 +12,7 @@
 # the external RAM privileged (DEFECTS.md).
 
 Alastor_H743  X/sensor-range  fail  DEFECTS.md: the LSM9DS1 does not answer on SPI
+Discovery_V873  bench/all  fail  heap = 128K (config_sizeHeap, Base/Runtime/link_pu.ld) and no external RAM; Bench 03 allocates 200000 B
 Asmodee_H747/Variant_Test_CM4  bench/all  fail  heap = SRAM2 (Base_CM4/Runtime/link_pu.ld) is too small for Bench 03; left to upstream
 Firefly_H757/Variant_Test_CM4  bench/all  fail  heap = SRAM2 (Base_CM4/Runtime/link_pu.ld) is too small for Bench 03; left to upstream
 Portenta_H747/Variant_Test_CM4  bench/all  fail  heap = SRAM2 (Base_CM4/Runtime/link_pu.ld) is too small for Bench 03; left to upstream

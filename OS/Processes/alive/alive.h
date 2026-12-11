@@ -26,12 +26,12 @@ struct aliveCnf {
             uint8_t     oLed;                                   // Process Led
 };
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 extern  "C" {
 #endif
 
 extern  void    stub_alive_process(const void *argument);
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 }
 #endif

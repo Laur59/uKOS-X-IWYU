@@ -18,11 +18,11 @@
 /**@{*/
 
 /*!
- * \defgroup flash Flash
+ * \defgroup flash0 Flash0
  *
- * \brief Flash
+ * \brief Flash0
  *
- * Flash management
+ * Flash0 management
  *
  * @{
  */
@@ -30,7 +30,7 @@
 // Semaphores
 // ----------
 
-#define KFLASH_MUTEX_RESERVE    "Reserve_flash"
+#define KFLASH0_MUTEX_RESERVE   "Reserve_flash0"
 
 // Prototypes
 
@@ -38,29 +38,29 @@
 extern  "C" {
 #endif
 
-#define FLASH_reserve   flash_reserve
-#define FLASH_release   flash_release
+#define FLASH0_reserve  flash0_reserve
+#define FLASH0_release  flash0_release
 
-extern int32_t  stub_flash_init(void);
-extern int32_t  stub_flash_initialise(void);
-extern int32_t  stub_flash_isPresent(void);
-extern int32_t  stub_flash_read(uint8_t *buffer, uint32_t size, uint32_t sector);
-extern int32_t  stub_flash_write(const uint8_t *buffer, uint32_t size, uint32_t sector);
-extern int32_t  stub_flash_ioctl(storageIoctl_t command, void *buffer);
+extern int32_t  stub_flash0_init(void);
+extern int32_t  stub_flash0_initialise(void);
+extern int32_t  stub_flash0_isPresent(void);
+extern int32_t  stub_flash0_read(uint8_t *buffer, uint32_t size, uint32_t sector);
+extern int32_t  stub_flash0_write(const uint8_t *buffer, uint32_t size, uint32_t sector);
+extern int32_t  stub_flash0_ioctl(storageIoctl_t command, void *buffer);
 
 /*!
- * \brief Reserve the flash manager
+ * \brief Reserve the flash0 manager
  *
  * Call example in C:
  *
  * \code{.c}
  * int32_t    status;
  *
- *    status = flash_reserve(KMODE_READ_WRITE, 1234U);
+ *    status = flash0_reserve(KMODE_READ_WRITE, 1234U);
  *    ....
- *    flash_xyz();
+ *    flash0_xyz();
  *    ....
- *    status = flash_release(KMODE_READ_WRITE);
+ *    status = flash0_release(KMODE_READ_WRITE);
  * \endcode
  *
  * \param[in]   reserveMode         Any mode
@@ -72,17 +72,17 @@ extern int32_t  stub_flash_ioctl(storageIoctl_t command, void *buffer);
  * \return      KERR_STORAGE_CHBSY  The manager is busy
  *
  */
-extern  int32_t flash_reserve(reserveMode_t reserveMode, uint32_t timeout);
+extern  int32_t flash0_reserve(reserveMode_t reserveMode, uint32_t timeout);
 
 /*!
- * \brief Release the flash manager
+ * \brief Release the flash0 manager
  *
  * Call example in C:
  *
  * \code{.c}
  * int32_t    status;
  *
- *    status = flash_release(KMODE_READ_WRITE);
+ *    status = flash0_release(KMODE_READ_WRITE);
  * \endcode
  *
  * \param[in]   reserveMode         Any mode
@@ -91,17 +91,17 @@ extern  int32_t flash_reserve(reserveMode_t reserveMode, uint32_t timeout);
  * \return      KERR_STORAGE_CAREL  Cannot release the manager
  *
  */
-extern  int32_t flash_release(reserveMode_t reserveMode);
+extern  int32_t flash0_release(reserveMode_t reserveMode);
 
 /*!
- * \brief Initialise the flash
+ * \brief Initialise the flash0
  *
  * Call example in C:
  *
  * \code{.c}
  * int32_t    status;
  *
- *    status = flash_initialise();
+ *    status = flash0_initialise();
  *    if (status != KERR_STORAGE_NOERR) {
  *        exit(EXIT_OS_FAILURE);
  *    }
@@ -111,26 +111,26 @@ extern  int32_t flash_release(reserveMode_t reserveMode);
  * \return      KERR_STORAGE_GEERR  General error
  *
  */
-extern  int32_t flash_initialise(void);
+extern  int32_t flash0_initialise(void);
 
 /*!
- * \brief Is the flash present
+ * \brief Is the flash0 present
  *
  * Call example in C:
  *
  * \code{.c}
  * int32_t    status;
  *
- *    status = flash_isPresent();
+ *    status = flash0_isPresent();
  * \endcode
  *
  * \return      KERR_STORAGE_NOERR  OK
  *
  */
-extern  int32_t flash_isPresent(void);
+extern  int32_t flash0_isPresent(void);
 
 /*!
- * \brief Read 1 or more sectors from the flash
+ * \brief Read 1 or more sectors from the flash0
  *
  * Call example in C:
  *
@@ -140,7 +140,7 @@ extern  int32_t flash_isPresent(void);
  * int32_t    status;
  * int8_t     readBuffer[KNB_BYTES];
  *
- *    status = flash_read(&readBuffer[], KNB_BYTES, 5);
+ *    status = flash0_read(&readBuffer[], KNB_BYTES, 5);
  *    if (status != KERR_STORAGE_NOERR) {
  *        exit(EXIT_OS_FAILURE);
  *    }
@@ -154,10 +154,10 @@ extern  int32_t flash_isPresent(void);
  * \return      KERR_STORAGE_LNBU0  The number of sectors is = 0
  *
  */
-extern  int32_t flash_read(uint8_t *buffer, uint32_t size, uint32_t sector);
+extern  int32_t flash0_read(uint8_t *buffer, uint32_t size, uint32_t sector);
 
 /*!
- * \brief Write 1 or more sectors to the flash
+ * \brief Write 1 or more sectors to the flash0
  *
  * Call example in C:
  *
@@ -167,7 +167,7 @@ extern  int32_t flash_read(uint8_t *buffer, uint32_t size, uint32_t sector);
  *          int32_t    status;
  * const    int8_t     writeBuffer[KNB_BYTES];
  *
- *    status = flash_write(&writeBuffer[], KNB_BYTES, 5);
+ *    status = flash0_write(&writeBuffer[], KNB_BYTES, 5);
  *    if (status != KERR_STORAGE_NOERR) {
  *        exit(EXIT_OS_FAILURE);
  *    }
@@ -181,7 +181,7 @@ extern  int32_t flash_read(uint8_t *buffer, uint32_t size, uint32_t sector);
  * \return      KERR_STORAGE_LNBU0  The number of sectors is = 0
  *
  */
-extern  int32_t flash_write(const uint8_t *buffer, uint32_t size, uint32_t sector);
+extern  int32_t flash0_write(const uint8_t *buffer, uint32_t size, uint32_t sector);
 
 /*!
  * \brief Get some storage parameters by ioctl
@@ -193,7 +193,7 @@ extern  int32_t flash_write(const uint8_t *buffer, uint32_t size, uint32_t secto
  *
  * int32_t    status;
  *
- *    status = flash_ioctl(KGET_BLOCK_SIZE, buffer);
+ *    status = flash0_ioctl(KGET_BLOCK_SIZE, buffer);
  *    if (status != KERR_STORAGE_NOERR) {
  *        exit(EXIT_OS_FAILURE);
  *    }
@@ -205,7 +205,7 @@ extern  int32_t flash_write(const uint8_t *buffer, uint32_t size, uint32_t secto
  * \return      KERR_STORAGE_GEERR  General error
  *
  */
-extern  int32_t flash_ioctl(storageIoctl_t command, void *buffer);
+extern  int32_t flash0_ioctl(storageIoctl_t command, void *buffer);
 
 #ifdef __cplusplus
 }

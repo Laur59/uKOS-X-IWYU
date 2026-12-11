@@ -31,7 +31,8 @@ static  ukos_ramDisk_t  *local_disk(storage_manager_t manager) {
     switch (manager) {
         case KSDCARD: { return &g_disk[KUKOS_DISK_SDCARD]; }
         case KSDNAND: { return &g_disk[KUKOS_DISK_SDNAND]; }
-        case KFLASH:  { return &g_disk[KUKOS_DISK_FLASH];  }
+        case KFLASH0: { return &g_disk[KUKOS_DISK_FLASH0]; }
+        case KFLASH1: { return &g_disk[KUKOS_DISK_FLASH1]; }
         default:      { return nullptr;                    }
     }
 }
@@ -90,12 +91,13 @@ int32_t storage_release(storage_manager_t manager, [[maybe_unused]] reserveMode_
     return KERR_STORAGE_NOERR;
 }
 
-int32_t storage_initialise(storage_manager_t manager, [[maybe_unused]] void *specification) {
+int32_t storage_initialise(storage_manager_t manager, void *specification) {
     ukos_ramDisk_t  *disk = local_disk(manager);
 
     if (disk == nullptr) { return KERR_STORAGE_NODEV; }
 
     disk->oNbInitialise++;
+    disk->oLastSpecification = specification;
     return (disk->oAbsent) ? KERR_STORAGE_CANRE : KERR_STORAGE_NOERR;
 }
 
@@ -197,7 +199,8 @@ static  void    local_reset(void) {
 
     g_disk[KUKOS_DISK_SDCARD] = (ukos_ramDisk_t){ .oSectorSize = 512U,  .oNbSectors = 131072U };
     g_disk[KUKOS_DISK_SDNAND] = (ukos_ramDisk_t){ .oSectorSize = 512U,  .oNbSectors = 131072U };
-    g_disk[KUKOS_DISK_FLASH]  = (ukos_ramDisk_t){ .oSectorSize = 4096U, .oNbSectors = 512U    };
+    g_disk[KUKOS_DISK_FLASH0] = (ukos_ramDisk_t){ .oSectorSize = 4096U, .oNbSectors = 512U    };
+    g_disk[KUKOS_DISK_FLASH1] = (ukos_ramDisk_t){ .oSectorSize = 4096U, .oNbSectors = 512U    };
 }
 
 __attribute__((constructor)) static void local_register(void) {

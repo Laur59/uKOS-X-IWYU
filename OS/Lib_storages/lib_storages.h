@@ -29,10 +29,10 @@
  */
 
 #ifdef CONFIG_MAN_FSYS_S
-#include    "fsys/fsys.h"
+#include "fsys/fsys.h"
 #endif
 #ifdef CONFIG_MAN_STORAGE_S
-#include    "storage/storage.h"
+#include "storage/storage.h"
 #endif
 #ifdef CONFIG_MAN_SDCARD_S
 #include "sdcard/sdcard.h"
@@ -40,8 +40,11 @@
 #ifdef CONFIG_MAN_SDNAND_S
 #include "sdnand/sdnand.h"
 #endif
-#ifdef CONFIG_MAN_FLASH_S
-#include    "flash/flash.h"
+#ifdef CONFIG_MAN_FLASH0_S
+#include "flash0/flash0.h"
+#endif
+#ifdef CONFIG_MAN_FLASH1_S
+#include "flash1/flash1.h"
 #endif
 
 /**!@}*/

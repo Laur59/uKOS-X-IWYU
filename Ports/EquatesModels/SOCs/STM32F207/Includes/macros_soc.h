@@ -50,7 +50,7 @@ enum : uint8_t {
         KINT_LEVEL_PERIPHERALS,
         KINT_LEVEL_KERNEL_TIMERS,
         KINT_LEVEL_KERNEL_PREEMPTION,
-        KINT_LEVEL_ALL
+        KINT_LEVEL_ALL,
 };
 
 // Reserved names: all the possible masks

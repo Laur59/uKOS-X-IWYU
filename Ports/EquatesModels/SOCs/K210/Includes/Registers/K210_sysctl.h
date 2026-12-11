@@ -52,33 +52,33 @@
 //  | 0x78      | resv30         | Reserved                            |
 //  | 0x7c      | resv31         | Reserved                            |
 
-typedef enum    _sysctl_pll_t {
+typedef enum k210_sysctl_pll_t {
     SYSCTL_PLL0,                                    //
     SYSCTL_PLL1,                                    //
     SYSCTL_PLL2,                                    //
-    SYSCTL_PLL_MAX                                  //
+    SYSCTL_PLL_MAX,                                 //
 } sysctl_pll_t;
 
-typedef enum    _sysctl_clock_source_t {
+typedef enum k210_sysctl_clock_source_t {
     SYSCTL_SOURCE_IN0,                              //
     SYSCTL_SOURCE_PLL0,                             //
     SYSCTL_SOURCE_PLL1,                             //
     SYSCTL_SOURCE_PLL2,                             //
     SYSCTL_SOURCE_ACLK,                             //
-    SYSCTL_SOURCE_MAX                               //
+    SYSCTL_SOURCE_MAX,                              //
 } sysctl_clock_source_t;
 
-typedef enum    _sysctl_dma_channel_t {
+typedef enum k210_sysctl_dma_channel_t {
     SYSCTL_DMA_CHANNEL_0,                           //
     SYSCTL_DMA_CHANNEL_1,                           //
     SYSCTL_DMA_CHANNEL_2,                           //
     SYSCTL_DMA_CHANNEL_3,                           //
     SYSCTL_DMA_CHANNEL_4,                           //
     SYSCTL_DMA_CHANNEL_5,                           //
-    SYSCTL_DMA_CHANNEL_MAX                          //
+    SYSCTL_DMA_CHANNEL_MAX,                         //
 } sysctl_dma_channel_t;
 
-typedef enum    _sysctl_dma_select_t {
+typedef enum k210_sysctl_dma_select_t {
     SYSCTL_DMA_SELECT_SSI0_RX_REQ,                  //
     SYSCTL_DMA_SELECT_SSI0_TX_REQ,                  //
     SYSCTL_DMA_SELECT_SSI1_RX_REQ,                  //
@@ -112,133 +112,133 @@ typedef enum    _sysctl_dma_select_t {
     SYSCTL_DMA_SELECT_I2S2_RX_REQ,                  //
     SYSCTL_DMA_SELECT_I2S0_BF_DIR_REQ,              //
     SYSCTL_DMA_SELECT_I2S0_BF_VOICE_REQ,            //
-    SYSCTL_DMA_SELECT_MAX                           //
+    SYSCTL_DMA_SELECT_MAX,                          //
 } sysctl_dma_select_t;
 
-typedef enum    _sysctl_clock_t : uint8_t {
-    SYSCTL_CLOCK_PLL0,                              //
-    SYSCTL_CLOCK_PLL1,                              //
-    SYSCTL_CLOCK_PLL2,                              //
-    SYSCTL_CLOCK_CPU,                               //
-    SYSCTL_CLOCK_SRAM0,                             //
-    SYSCTL_CLOCK_SRAM1,                             //
-    SYSCTL_CLOCK_APB0,                              //
-    SYSCTL_CLOCK_APB1,                              //
-    SYSCTL_CLOCK_APB2,                              //
-    SYSCTL_CLOCK_ROM,                               //
-    SYSCTL_CLOCK_DMA,                               //
-    SYSCTL_CLOCK_AI,                                //
-    SYSCTL_CLOCK_DVP,                               //
-    SYSCTL_CLOCK_FFT,                               //
-    SYSCTL_CLOCK_GPIO,                              //
-    SYSCTL_CLOCK_SPI0,                              //
-    SYSCTL_CLOCK_SPI1,                              //
-    SYSCTL_CLOCK_SPI2,                              //
-    SYSCTL_CLOCK_SPI3,                              //
-    SYSCTL_CLOCK_I2S0,                              //
-    SYSCTL_CLOCK_I2S1,                              //
-    SYSCTL_CLOCK_I2S2,                              //
-    SYSCTL_CLOCK_I2C0,                              //
-    SYSCTL_CLOCK_I2C1,                              //
-    SYSCTL_CLOCK_I2C2,                              //
-    SYSCTL_CLOCK_UART1,                             //
-    SYSCTL_CLOCK_UART2,                             //
-    SYSCTL_CLOCK_UART3,                             //
-    SYSCTL_CLOCK_AES,                               //
-    SYSCTL_CLOCK_FPIOA,                             //
-    SYSCTL_CLOCK_TIMER0,                            //
-    SYSCTL_CLOCK_TIMER1,                            //
-    SYSCTL_CLOCK_TIMER2,                            //
-    SYSCTL_CLOCK_WDT0,                              //
-    SYSCTL_CLOCK_WDT1,                              //
-    SYSCTL_CLOCK_SHA,                               //
-    SYSCTL_CLOCK_OTP,                               //
-    SYSCTL_CLOCK_RTC,                               //
-    SYSCTL_CLOCK_ACLK = 40U,                            //
-    SYSCTL_CLOCK_HCLK,                              //
-    SYSCTL_CLOCK_IN0,                               //
-    SYSCTL_CLOCK_MAX                                //
+typedef enum k210_sysctl_clock_t : uint8_t {
+    SYSCTL_CLOCK_PLL0 = 0U,                         //
+    SYSCTL_CLOCK_PLL1 = 1U,                         //
+    SYSCTL_CLOCK_PLL2 = 2U,                         //
+    SYSCTL_CLOCK_CPU = 3U,                          //
+    SYSCTL_CLOCK_SRAM0 = 4U,                        //
+    SYSCTL_CLOCK_SRAM1 = 5U,                        //
+    SYSCTL_CLOCK_APB0 = 6U,                         //
+    SYSCTL_CLOCK_APB1 = 7U,                         //
+    SYSCTL_CLOCK_APB2 = 8U,                         //
+    SYSCTL_CLOCK_ROM = 9U,                          //
+    SYSCTL_CLOCK_DMA = 10U,                         //
+    SYSCTL_CLOCK_AI = 11U,                          //
+    SYSCTL_CLOCK_DVP = 12U,                         //
+    SYSCTL_CLOCK_FFT = 13U,                         //
+    SYSCTL_CLOCK_GPIO = 14U,                        //
+    SYSCTL_CLOCK_SPI0 = 15U,                        //
+    SYSCTL_CLOCK_SPI1 = 16U,                        //
+    SYSCTL_CLOCK_SPI2 = 17U,                        //
+    SYSCTL_CLOCK_SPI3 = 18U,                        //
+    SYSCTL_CLOCK_I2S0 = 19U,                        //
+    SYSCTL_CLOCK_I2S1 = 20U,                        //
+    SYSCTL_CLOCK_I2S2 = 21U,                        //
+    SYSCTL_CLOCK_I2C0 = 22U,                        //
+    SYSCTL_CLOCK_I2C1 = 23U,                        //
+    SYSCTL_CLOCK_I2C2 = 24U,                        //
+    SYSCTL_CLOCK_UART1 = 25U,                       //
+    SYSCTL_CLOCK_UART2 = 26U,                       //
+    SYSCTL_CLOCK_UART3 = 27U,                       //
+    SYSCTL_CLOCK_AES = 28U,                         //
+    SYSCTL_CLOCK_FPIOA = 29U,                       //
+    SYSCTL_CLOCK_TIMER0 = 30U,                      //
+    SYSCTL_CLOCK_TIMER1 = 31U,                      //
+    SYSCTL_CLOCK_TIMER2 = 32U,                      //
+    SYSCTL_CLOCK_WDT0 = 33U,                        //
+    SYSCTL_CLOCK_WDT1 = 34U,                        //
+    SYSCTL_CLOCK_SHA = 35U,                         //
+    SYSCTL_CLOCK_OTP = 36U,                         //
+    SYSCTL_CLOCK_RTC = 37U,                         //
+    SYSCTL_CLOCK_ACLK = 40U,                        //
+    SYSCTL_CLOCK_HCLK = 41U,                        //
+    SYSCTL_CLOCK_IN0 = 42U,                         //
+    SYSCTL_CLOCK_MAX = 43U,                         //
 } sysctl_clock_t;
 
-typedef enum    _sysctl_clock_select_t : uint8_t {
-    SYSCTL_CLOCK_SELECT_PLL0_BYPASS,                //
-    SYSCTL_CLOCK_SELECT_PLL1_BYPASS,                //
-    SYSCTL_CLOCK_SELECT_PLL2_BYPASS,                //
-    SYSCTL_CLOCK_SELECT_PLL2,                       //
-    SYSCTL_CLOCK_SELECT_ACLK,                       //
-    SYSCTL_CLOCK_SELECT_SPI3,                       //
-    SYSCTL_CLOCK_SELECT_TIMER0,                     //
-    SYSCTL_CLOCK_SELECT_TIMER1,                     //
-    SYSCTL_CLOCK_SELECT_TIMER2,                     //
-    SYSCTL_CLOCK_SELECT_SPI3_SAMPLE,                //
-    SYSCTL_CLOCK_SELECT_MAX = 11U                   //
+typedef enum k210_sysctl_clock_select_t : uint8_t {
+    SYSCTL_CLOCK_SELECT_PLL0_BYPASS = 0U,           //
+    SYSCTL_CLOCK_SELECT_PLL1_BYPASS = 1U,           //
+    SYSCTL_CLOCK_SELECT_PLL2_BYPASS = 2U,           //
+    SYSCTL_CLOCK_SELECT_PLL2 = 3U,                  //
+    SYSCTL_CLOCK_SELECT_ACLK = 4U,                  //
+    SYSCTL_CLOCK_SELECT_SPI3 = 5U,                  //
+    SYSCTL_CLOCK_SELECT_TIMER0 = 6U,                //
+    SYSCTL_CLOCK_SELECT_TIMER1 = 7U,                //
+    SYSCTL_CLOCK_SELECT_TIMER2 = 8U,                //
+    SYSCTL_CLOCK_SELECT_SPI3_SAMPLE = 9U,           //
+    SYSCTL_CLOCK_SELECT_MAX = 11U,                  //
 } sysctl_clock_select_t;
 
-typedef enum    _sysctl_threshold_t : uint8_t {
-    SYSCTL_THRESHOLD_ACLK,                          //
-    SYSCTL_THRESHOLD_APB0,                          //
-    SYSCTL_THRESHOLD_APB1,                          //
-    SYSCTL_THRESHOLD_APB2,                          //
-    SYSCTL_THRESHOLD_SRAM0,                         //
-    SYSCTL_THRESHOLD_SRAM1,                         //
-    SYSCTL_THRESHOLD_AI,                            //
-    SYSCTL_THRESHOLD_DVP,                           //
-    SYSCTL_THRESHOLD_ROM,                           //
-    SYSCTL_THRESHOLD_SPI0,                          //
-    SYSCTL_THRESHOLD_SPI1,                          //
-    SYSCTL_THRESHOLD_SPI2,                          //
-    SYSCTL_THRESHOLD_SPI3,                          //
-    SYSCTL_THRESHOLD_TIMER0,                        //
-    SYSCTL_THRESHOLD_TIMER1,                        //
-    SYSCTL_THRESHOLD_TIMER2,                        //
-    SYSCTL_THRESHOLD_I2S0,                          //
-    SYSCTL_THRESHOLD_I2S1,                          //
-    SYSCTL_THRESHOLD_I2S2,                          //
-    SYSCTL_THRESHOLD_I2S0_M,                        //
-    SYSCTL_THRESHOLD_I2S1_M,                        //
-    SYSCTL_THRESHOLD_I2S2_M,                        //
-    SYSCTL_THRESHOLD_I2C0,                          //
-    SYSCTL_THRESHOLD_I2C1,                          //
-    SYSCTL_THRESHOLD_I2C2,                          //
-    SYSCTL_THRESHOLD_WDT0,                          //
-    SYSCTL_THRESHOLD_WDT1,                          //
-    SYSCTL_THRESHOLD_MAX = 28U                      //
+typedef enum k210_sysctl_threshold_t : uint8_t {
+    SYSCTL_THRESHOLD_ACLK = 0U,                     //
+    SYSCTL_THRESHOLD_APB0 = 1U,                     //
+    SYSCTL_THRESHOLD_APB1 = 2U,                     //
+    SYSCTL_THRESHOLD_APB2 = 3U,                     //
+    SYSCTL_THRESHOLD_SRAM0 = 4U,                    //
+    SYSCTL_THRESHOLD_SRAM1 = 5U,                    //
+    SYSCTL_THRESHOLD_AI = 6U,                       //
+    SYSCTL_THRESHOLD_DVP = 7U,                      //
+    SYSCTL_THRESHOLD_ROM = 8U,                      //
+    SYSCTL_THRESHOLD_SPI0 = 9U,                     //
+    SYSCTL_THRESHOLD_SPI1 = 10U,                    //
+    SYSCTL_THRESHOLD_SPI2 = 11U,                    //
+    SYSCTL_THRESHOLD_SPI3 = 12U,                    //
+    SYSCTL_THRESHOLD_TIMER0 = 13U,                  //
+    SYSCTL_THRESHOLD_TIMER1 = 14U,                  //
+    SYSCTL_THRESHOLD_TIMER2 = 15U,                  //
+    SYSCTL_THRESHOLD_I2S0 = 16U,                    //
+    SYSCTL_THRESHOLD_I2S1 = 17U,                    //
+    SYSCTL_THRESHOLD_I2S2 = 18U,                    //
+    SYSCTL_THRESHOLD_I2S0_M = 19U,                  //
+    SYSCTL_THRESHOLD_I2S1_M = 20U,                  //
+    SYSCTL_THRESHOLD_I2S2_M = 21U,                  //
+    SYSCTL_THRESHOLD_I2C0 = 22U,                    //
+    SYSCTL_THRESHOLD_I2C1 = 23U,                    //
+    SYSCTL_THRESHOLD_I2C2 = 24U,                    //
+    SYSCTL_THRESHOLD_WDT0 = 25U,                    //
+    SYSCTL_THRESHOLD_WDT1 = 26U,                    //
+    SYSCTL_THRESHOLD_MAX = 28U,                     //
 } sysctl_threshold_t;
 
-typedef enum    _sysctl_reset_t : uint8_t {
-    SYSCTL_RESET_SOC,                               //
-    SYSCTL_RESET_ROM,                               //
-    SYSCTL_RESET_DMA,                               //
-    SYSCTL_RESET_AI,                                //
-    SYSCTL_RESET_DVP,                               //
-    SYSCTL_RESET_FFT,                               //
-    SYSCTL_RESET_GPIO,                              //
-    SYSCTL_RESET_SPI0,                              //
-    SYSCTL_RESET_SPI1,                              //
-    SYSCTL_RESET_SPI2,                              //
-    SYSCTL_RESET_SPI3,                              //
-    SYSCTL_RESET_I2S0,                              //
-    SYSCTL_RESET_I2S1,                              //
-    SYSCTL_RESET_I2S2,                              //
-    SYSCTL_RESET_I2C0,                              //
-    SYSCTL_RESET_I2C1,                              //
-    SYSCTL_RESET_I2C2,                              //
-    SYSCTL_RESET_UART1,                             //
-    SYSCTL_RESET_UART2,                             //
-    SYSCTL_RESET_UART3,                             //
-    SYSCTL_RESET_AES,                               //
-    SYSCTL_RESET_FPIOA,                             //
-    SYSCTL_RESET_TIMER0,                            //
-    SYSCTL_RESET_TIMER1,                            //
-    SYSCTL_RESET_TIMER2,                            //
-    SYSCTL_RESET_WDT0,                              //
-    SYSCTL_RESET_WDT1,                              //
-    SYSCTL_RESET_SHA,                               //
-    SYSCTL_RESET_RTC,                               //
-    SYSCTL_RESET_MAX = 31U                          //
+typedef enum k210_sysctl_reset_t : uint8_t {
+    SYSCTL_RESET_SOC = 0U,                          //
+    SYSCTL_RESET_ROM = 1U,                          //
+    SYSCTL_RESET_DMA = 2U,                          //
+    SYSCTL_RESET_AI = 3U,                           //
+    SYSCTL_RESET_DVP = 4U,                          //
+    SYSCTL_RESET_FFT = 5U,                          //
+    SYSCTL_RESET_GPIO = 6U,                         //
+    SYSCTL_RESET_SPI0 = 7U,                         //
+    SYSCTL_RESET_SPI1 = 8U,                         //
+    SYSCTL_RESET_SPI2 = 9U,                         //
+    SYSCTL_RESET_SPI3 = 10U,                        //
+    SYSCTL_RESET_I2S0 = 11U,                        //
+    SYSCTL_RESET_I2S1 = 12U,                        //
+    SYSCTL_RESET_I2S2 = 13U,                        //
+    SYSCTL_RESET_I2C0 = 14U,                        //
+    SYSCTL_RESET_I2C1 = 15U,                        //
+    SYSCTL_RESET_I2C2 = 16U,                        //
+    SYSCTL_RESET_UART1 = 17U,                       //
+    SYSCTL_RESET_UART2 = 18U,                       //
+    SYSCTL_RESET_UART3 = 19U,                       //
+    SYSCTL_RESET_AES = 20U,                         //
+    SYSCTL_RESET_FPIOA = 21U,                       //
+    SYSCTL_RESET_TIMER0 = 22U,                      //
+    SYSCTL_RESET_TIMER1 = 23U,                      //
+    SYSCTL_RESET_TIMER2 = 24U,                      //
+    SYSCTL_RESET_WDT0 = 25U,                        //
+    SYSCTL_RESET_WDT1 = 26U,                        //
+    SYSCTL_RESET_SHA = 27U,                         //
+    SYSCTL_RESET_RTC = 28U,                         //
+    SYSCTL_RESET_MAX = 31U,                         //
 } sysctl_reset_t;
 
-typedef enum    _sysctl_power_bank {
+typedef enum k210_sysctl_power_bank {
     SYSCTL_POWER_BANK0,                             //
     SYSCTL_POWER_BANK1,                             //
     SYSCTL_POWER_BANK2,                             //
@@ -247,31 +247,31 @@ typedef enum    _sysctl_power_bank {
     SYSCTL_POWER_BANK5,                             //
     SYSCTL_POWER_BANK6,                             //
     SYSCTL_POWER_BANK7,                             //
-    SYSCTL_POWER_BANK_MAX                           //
+    SYSCTL_POWER_BANK_MAX,                          //
 } sysctl_power_bank_t;
 
-typedef enum    _sysctl_io_power_mode {
+typedef enum k210_sysctl_io_power_mode {
     SYSCTL_POWER_V33,                               //
-    SYSCTL_POWER_V18                                //
+    SYSCTL_POWER_V18,                               //
 } sysctl_io_power_mode_t;
 
-typedef enum    _sysctl_reset_enum_status {
+typedef enum k210_sysctl_reset_enum_status {
     SYSCTL_RESET_STATUS_HARD,                       //
     SYSCTL_RESET_STATUS_SOFT,                       //
     SYSCTL_RESET_STATUS_WDT0,                       //
     SYSCTL_RESET_STATUS_WDT1,                       //
-    SYSCTL_RESET_STATUS_MAX                         //
+    SYSCTL_RESET_STATUS_MAX,                        //
 } sysctl_reset_enum_status_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_git_idn {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_git_idn {
     uint32_t    git_id : 32;                        //
 } sysctl_git_id_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_freqn {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_clk_freqn {
     uint32_t    clk_freq : 32;
 } sysctl_clk_freq_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_pll0 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_pll0 {
     uint32_t    clkr0       : 4;                    //
     uint32_t    clkf0       : 6;                    //
     uint32_t    clkod0      : 4;                    //
@@ -286,7 +286,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_pll0 {
     uint32_t    reserved    : 5;                    //
 } sysctl_pll0_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_pll1 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_pll1 {
     uint32_t    clkr1       : 4;                    //
     uint32_t    clkf1       : 6;                    //
     uint32_t    clkod1      : 4;                    //
@@ -300,7 +300,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_pll1 {
     uint32_t    reserved    : 6;                    //
 } sysctl_pll1_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_pll2 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_pll2 {
     uint32_t    clkr2         : 4;                  //
     uint32_t    clkf2         : 6;                  //
     uint32_t    clkod2        : 4;                  //
@@ -315,7 +315,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_pll2 {
     uint32_t    reserved      : 4;                  //
 } sysctl_pll2_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_pll_lock {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_pll_lock {
     uint32_t    pll_lock0       : 2;                //
     uint32_t    pll_slip_clear0 : 1;                //
     uint32_t    test_clk_out0   : 1;                //
@@ -330,13 +330,13 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_pll_lock {
     uint32_t    reserved2       : 12;               //
 } sysctl_pll_lock_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_rom_error {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_rom_error {
     uint32_t    rom_mul_error : 1;                  //
     uint32_t    rom_one_error : 1;                  //
     uint32_t    reserved      : 30;                 //
 } sysctl_rom_error_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_sel0 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_clk_sel0 {
     uint32_t    aclk_sel         : 1;               //
     uint32_t    aclk_divider_sel : 2;               //
     uint32_t    apb0_clk_sel     : 3;               //
@@ -349,13 +349,13 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_sel0 {
     uint32_t    reserved         : 16;              //
 } sysctl_clk_sel0_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_sel1 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_clk_sel1 {
     uint32_t    spi3_sample_clk_sel : 1;            //
     uint32_t    reserved0           : 30;           //
     uint32_t    reserved1           : 1;            //
 } sysctl_clk_sel1_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_en_cent {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_clk_en_cent {
     uint32_t    cpu_clk_en   : 1;                   //
     uint32_t    sram0_clk_en : 1;                   //
     uint32_t    sram1_clk_en : 1;                   //
@@ -365,7 +365,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_en_cent {
     uint32_t    reserved     : 26;                  //
 } sysctl_clk_en_cent_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_en_peri {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_clk_en_peri {
     uint32_t    rom_clk_en    : 1;                  //
     uint32_t    dma_clk_en    : 1;                  //
     uint32_t    ai_clk_en     : 1;                  //
@@ -399,12 +399,12 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_en_peri {
     uint32_t    reserved0     : 2;                  //
 } sysctl_clk_en_peri_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_soft_reset {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_soft_reset {
     uint32_t    soft_reset : 1;                     //
     uint32_t    reserved   : 31;                    //
 } sysctl_soft_reset_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_peri_reset {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_peri_reset {
     uint32_t    rom_reset    : 1;                   //
     uint32_t    dma_reset    : 1;                   //
     uint32_t    ai_reset     : 1;                   //
@@ -437,7 +437,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_peri_reset {
     uint32_t    reserved0    : 2;                   //
 } sysctl_peri_reset_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_th0 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_clk_th0 {
     uint32_t    sram0_gclk_threshold : 4;           //
     uint32_t    sram1_gclk_threshold : 4;           //
     uint32_t    ai_gclk_threshold    : 4;           //
@@ -446,46 +446,46 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_th0 {
     uint32_t    reserved             : 12;          //
 } sysctl_clk_th0_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_th1 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_clk_th1 {
     uint32_t    spi0_clk_threshold : 8;             //
     uint32_t    spi1_clk_threshold : 8;             //
     uint32_t    spi2_clk_threshold : 8;             //
     uint32_t    spi3_clk_threshold : 8;             //
 } sysctl_clk_th1_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_th2 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_clk_th2 {
     uint32_t    timer0_clk_threshold : 8;           //
     uint32_t    timer1_clk_threshold : 8;           //
     uint32_t    timer2_clk_threshold : 8;           //
     uint32_t    reserved             : 8;           //
 } sysctl_clk_th2_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_th3 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_clk_th3 {
     uint32_t    i2s0_clk_threshold : 16;            //
     uint32_t    i2s1_clk_threshold : 16;            //
 } sysctl_clk_th3_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_th4 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_clk_th4 {
     uint32_t i2s2_clk_threshold  : 16;              //
     uint32_t i2s0_mclk_threshold : 8;               //
     uint32_t i2s1_mclk_threshold : 8;               //
 } sysctl_clk_th4_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_th5 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_clk_th5 {
     uint32_t    i2s2_mclk_threshold : 8;            //
     uint32_t    i2c0_clk_threshold  : 8;            //
     uint32_t    i2c1_clk_threshold  : 8;            //
     uint32_t    i2c2_clk_threshold  : 8;            //
 } sysctl_clk_th5_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_clk_th6 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_clk_th6 {
     uint32_t    wdt0_clk_threshold : 8;             //
     uint32_t    wdt1_clk_threshold : 8;             //
     uint32_t    reserved0          : 8;             //
     uint32_t    reserved1          : 8;             //
 } sysctl_clk_th6_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_misc {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_misc {
     uint32_t    debug_sel           : 6;            //
     uint32_t    reserved0           : 4;            //
     uint32_t    spi_dvp_data_enable : 1;            //
@@ -495,7 +495,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_misc {
 // Peripheral controller
 // ---------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_peri {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_peri {
     uint32_t    timer0_pause     : 1;               //
     uint32_t    timer1_pause     : 1;               //
     uint32_t    timer2_pause     : 1;               //
@@ -528,7 +528,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_peri {
 // SPI sleep controller
 // --------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_spi_sleep {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_spi_sleep {
     uint32_t    ssi0_sleep : 1;                     //
     uint32_t    ssi1_sleep : 1;                     //
     uint32_t    ssi2_sleep : 1;                     //
@@ -539,7 +539,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_spi_sleep {
 // Reset source status
 // -------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_reset_status {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_reset_status {
     uint32_t    reset_sts_clr  : 1;                 //
     uint32_t    pin_reset_sts  : 1;                 //
     uint32_t    wdt0_reset_sts : 1;                 //
@@ -551,7 +551,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_reset_status {
 // DMA handshake selector
 // ----------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_dma_sel0 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_dma_sel0 {
     uint32_t    dma_sel0 : 6;                       //
     uint32_t    dma_sel1 : 6;                       //
     uint32_t    dma_sel2 : 6;                       //
@@ -563,7 +563,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_dma_sel0 {
 // DMA handshake selector
 // ----------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_dma_sel1 {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_dma_sel1 {
     uint32_t    dma_sel5 : 6;                       //
     uint32_t    reserved : 26;                      //
 } sysctl_dma_sel1_t;
@@ -571,7 +571,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_dma_sel1 {
 // IO Power Mode Select controller
 // -------------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_power_sel {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_power_sel {
     uint32_t    power_mode_sel0 : 1;                //
     uint32_t    power_mode_sel1 : 1;                //
     uint32_t    power_mode_sel2 : 1;                //
@@ -586,7 +586,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_power_sel {
 // System controller object
 // ------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl {
     sysctl_git_id_t         git_id;                 // No. 0 (0x00): Git short commit id
     sysctl_clk_freq_t       clk_freq;               // No. 1 (0x04): System clock base frequency
     sysctl_pll0_t           pll0;                   // No. 2 (0x08): PLL0 controller
@@ -621,7 +621,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl {
     uint32_t                resv31;                 // No. 31 (0x7c): Reserved
 } sysctl_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_general_pll {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_sysctl_general_pll {
     uint32_t    clkr         : 4;                   //
     uint32_t    clkf         : 6;                   //
     uint32_t    clkod        : 4;                   //
@@ -636,7 +636,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _sysctl_general_pll {
     uint32_t    reserved     : 4;                   //
 } sysctl_general_pll_t;
 
-#if 0
+#ifdef KTEST_K210
 const   uint8_t get_select_pll2[] = {
     [SYSCTL_SOURCE_IN0]  = 0U,                      //
     [SYSCTL_SOURCE_PLL0] = 1U,                      //

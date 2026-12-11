@@ -9,6 +9,7 @@
 
 #include <stdint.h>
 
+#include "macros.h"
 #include "modules.h"
 
 // Lib_kernels managers
@@ -24,8 +25,8 @@
 //                  mm      Manager
 //                  ee      error code
 //
-//                          Negative       Family Lib Id            Manager Id
-#define KKERN_ERR           (0x80000000U | (KID_FAM_KERNELS<<16U) | (KNUM_KERN<<8U))
+
+#define KKERN_ERR           ERROR_ID(KID_FAM_KERNELS, KNUM_KERN)
 
 enum : int32_t {
     KERR_KERN_NOERR = 0,                                        // No error
@@ -43,10 +44,10 @@ enum : int32_t {
     KERR_KERN_NOSTK = (int32_t)(KKERN_ERR + 11U),               // No memory for the stack
     KERR_KERN_PRIVI = (int32_t)(KKERN_ERR + 12U),               // Privilege violation
 
-    KERR_KERN_SEFUL = (int32_t)(KKERN_ERR + 13U),               // No more semaphore
+    KERR_KERN_SEFUL = (int32_t)(KKERN_ERR + 13U),               // No more semaphores available
     KERR_KERN_NOSEM = (int32_t)(KKERN_ERR + 14U),               // The semaphore does not exist
     KERR_KERN_IDSEM = (int32_t)(KKERN_ERR + 15U),               // The semaphore identifier is already used
-    KERR_KERN_SETME = (int32_t)(KKERN_ERR + 16U),               // The semaphore counts too many events
+    KERR_KERN_SETME = (int32_t)(KKERN_ERR + 16U),               // The semaphore counter limit has been reached
     KERR_KERN_SEKIL = (int32_t)(KKERN_ERR + 17U),               // The semaphore has been killed (with processes in its list)
     KERR_KERN_SENOW = (int32_t)(KKERN_ERR + 18U),               // The process is not the owner of the semaphore
 
@@ -96,7 +97,7 @@ enum : int32_t {
 
     KERR_KERN_PRFUL = (int32_t)(KKERN_ERR + 55U),               // No more precise signal
     KERR_KERN_NOPRC = (int32_t)(KKERN_ERR + 56U),               // The precise signal does not exist
-    KERR_KERN_IDPRC = (int32_t)(KKERN_ERR + 57U)                // The precise signal identifier is already used
+    KERR_KERN_IDPRC = (int32_t)(KKERN_ERR + 57U),               // The precise signal identifier is already used
 };
 
 // Lib_serials managers
@@ -105,8 +106,7 @@ enum : int32_t {
 // serial manager errors
 // ---------------------
 
-//                          Negative       Family Lib Id            Manager Id
-#define KSERIAL_ERR         (0x80000000U | (KID_FAM_SERIALS<<16U) | (KNUM_SERIAL<<8U))
+#define KSERIAL_ERR         ERROR_ID(KID_FAM_SERIALS, KNUM_SERIAL)
 
 enum : int32_t {
     KERR_SERIAL_NOERR = 0,                                      // No error
@@ -144,8 +144,7 @@ enum : int32_t {
 // asmp manager errors
 // -------------------
 
-//                          Negative       Family Lib Id             Manager Id
-#define KASMP_ERR           (0x80000000U | (KID_FAM_GENERICS<<16U) | (KNUM_ASMP<<8U))
+#define KASMP_ERR           ERROR_ID(KID_FAM_GENERICS, KNUM_ASMP)
 
 enum : int32_t {
     KERR_ASMP_NOERR = 0,                                        // No error
@@ -155,39 +154,36 @@ enum : int32_t {
     KERR_ASMP_RBUEM = (int32_t)(KASMP_ERR + 4U),                // The receiver buffer is empty
     KERR_ASMP_CORNA = (int32_t)(KASMP_ERR + 5U),                // The core number is not not allowed
     KERR_ASMP_NORDY = (int32_t)(KASMP_ERR + 6U),                // The ASMP is not ready
-    KERR_ASMP_LNBUB = (int32_t)(KASMP_ERR + 7U)                 // The buffer length is too big
+    KERR_ASMP_LNBUB = (int32_t)(KASMP_ERR + 7U),                // The buffer length is too big
 };
 
 // memo manager errors
 // -------------------
 
-//                          Negative       Family Lib Id             Manager Id
-#define KMEMO_ERR           (0x80000000U | (KID_FAM_GENERICS<<16U) | (KNUM_MEMO<<8U))
+#define KMEMO_ERR           ERROR_ID(KID_FAM_GENERICS, KNUM_MEMO)
 
 enum : int32_t {
     KERR_MEMO_NOERR = 0,                                        // No error
     KERR_MEMO_SYCNA = (int32_t)(KMEMO_ERR + 1U),                // System call not available
     KERR_MEMO_GEERR = (int32_t)(KMEMO_ERR + 2U),                // General error
-    KERR_MEMO_NOBKI = (int32_t)(KMEMO_ERR + 3U)                 // The block does not exist
+    KERR_MEMO_NOBKI = (int32_t)(KMEMO_ERR + 3U),                // The block does not exist
 };
 
 // record manager errors
 // ---------------------
 
-//                          Negative       Family Lib Id             Manager Id
-#define KRECORD_ERR         (0x80000000U | (KID_FAM_GENERICS<<16U) | (KNUM_RECORD<<8U))
+#define KRECORD_ERR         ERROR_ID(KID_FAM_GENERICS, KNUM_RECORD)
 
 enum : int32_t {
     KERR_RECORD_NOERR = 0,                                      // No error
     KERR_RECORD_SYCNA = (int32_t)(KRECORD_ERR + 1U),            // System call not available
-    KERR_RECORD_GEERR = (int32_t)(KRECORD_ERR + 2U)             // General error
+    KERR_RECORD_GEERR = (int32_t)(KRECORD_ERR + 2U),            // General error
 };
 
 // system manager errors
 // ---------------------
 
-//                          Negative       Family Lib Id             Manager Id
-#define KSYSTEM_ERR         (0x80000000U | (KID_FAM_GENERICS<<16U) | (KNUM_SYSTEM<<8U))
+#define KSYSTEM_ERR         ERROR_ID(KID_FAM_GENERICS, KNUM_SYSTEM)
 
 enum : int32_t {
     KERR_SYSTEM_NOERR = 0,                                      // No error
@@ -199,55 +195,51 @@ enum : int32_t {
     KERR_SYSTEM_NOBLK = (int32_t)(KSYSTEM_ERR + 6U),            // The memory block does not exist
     KERR_SYSTEM_SZBLK = (int32_t)(KSYSTEM_ERR + 7U),            // The size of the block is too small
     KERR_SYSTEM_CHBSY = (int32_t)(KSYSTEM_ERR + 8U),            // The manager is busy
-    KERR_SYSTEM_CAREL = (int32_t)(KSYSTEM_ERR + 9U)             // Cannot release the manager
+    KERR_SYSTEM_CAREL = (int32_t)(KSYSTEM_ERR + 9U),            // Cannot release the manager
 };
 
 // machine manager errors
 // ---------------------
 
-//                          Negative       Family Lib Id             Manager Id
-#define KMACHINE_ERR        (0x80000000U | (KID_FAM_GENERICS<<16U) | (KNUM_MACHINE<<8U))
+#define KMACHINE_ERR        ERROR_ID(KID_FAM_GENERICS, KNUM_MACHINE)
 
 enum : int32_t {
     KERR_MACHINE_NOERR = 0,                                     // No error
     KERR_MACHINE_SYCNA = (int32_t)(KMACHINE_ERR + 1U),          // System call not available
-    KERR_MACHINE_GEERR = (int32_t)(KMACHINE_ERR + 2U)           // General error
+    KERR_MACHINE_GEERR = (int32_t)(KMACHINE_ERR + 2U),          // General error
 };
 
 // text manager errors
 // -------------------
 
-//                          Negative       Family Lib Id             Manager Id
-#define KTEXT_ERR           (0x80000000U | (KID_FAM_GENERICS<<16U) | (KNUM_TEXT<<8U))
+#define KTEXT_ERR           ERROR_ID(KID_FAM_GENERICS, KNUM_TEXT)
 
 enum : int32_t {
     KERR_TEXT_NOERR = 0,                                        // No error
     KERR_TEXT_SYCNA = (int32_t)(KTEXT_ERR + 1U),                // System call not available
     KERR_TEXT_GEERR = (int32_t)(KTEXT_ERR + 2U),                // General error
     KERR_TEXT_TMARG = (int32_t)(KTEXT_ERR + 3U),                // Too many arguments
-    KERR_TEXT_TOLNG = (int32_t)(KTEXT_ERR + 4U)                 // Source too long for the destination
+    KERR_TEXT_TOLNG = (int32_t)(KTEXT_ERR + 4U),                // Source too long for the destination
 };
 
 // calendar manager errors
 // -----------------------
 
-//                          Negative       Family Lib Id             Manager Id
-#define KCALENDAR_ERR       (0x80000000U | (KID_FAM_GENERICS<<16U) | (KNUM_CALENDAR<<8U))
+#define KCALENDAR_ERR       ERROR_ID(KID_FAM_GENERICS, KNUM_CALENDAR)
 
 enum : int32_t {
     KERR_CALENDAR_NOERR = 0,                                    // No error
     KERR_CALENDAR_SYCNA = (int32_t)(KCALENDAR_ERR + 1U),        // System call not available
-    KERR_CALENDAR_GEERR = (int32_t)(KCALENDAR_ERR + 2U)         // General error
+    KERR_CALENDAR_GEERR = (int32_t)(KCALENDAR_ERR + 2U),        // General error
 };
 
 // newlib manager errors
 // ---------------------
 
-//                          Negative       Family Lib Id             Manager Id
-#define KNEWLIB_ERR         (0x80000000U | (KID_FAM_GENERICS<<16U) | (KNUM_NEWLIB<<8U))
+#define KNEWLIB_ERR         ERROR_ID(KID_FAM_GENERICS, KNUM_NEWLIB)
 
 enum : int32_t {
-    KERR_NEWLIB_NOERR = 0                                       // No error
+    KERR_NEWLIB_NOERR = 0,                                      // No error
 };
 
 // Lib_neurals managers
@@ -256,8 +248,7 @@ enum : int32_t {
 // mlpn manager errors
 // -------------------
 
-//                          Negative       Family Lib Id            Manager Id
-#define KMLPN_ERR           (0x80000000U | (KID_FAM_NEURALS<<16U) | (KNUM_MLPN<<8U))
+#define KMLPN_ERR           ERROR_ID(KID_FAM_NEURALS, KNUM_MLPN)
 
 enum : int32_t {
     KERR_MLPN_NOERR = 0,                                        // No error
@@ -267,7 +258,7 @@ enum : int32_t {
     KERR_MLPN_TIMEO = (int32_t)(KMLPN_ERR + 4U),                // Timeout error
     KERR_MLPN_CHBSY = (int32_t)(KMLPN_ERR + 5U),                // The manager is busy
     KERR_MLPN_NOMEM = (int32_t)(KMLPN_ERR + 6U),                // Not enough memory
-    KERR_MLPN_CAREL = (int32_t)(KMLPN_ERR + 7U)                 // Cannot release the manager
+    KERR_MLPN_CAREL = (int32_t)(KMLPN_ERR + 7U),                // Cannot release the manager
 };
 
 // Lib_peripherals managers
@@ -276,8 +267,7 @@ enum : int32_t {
 // adc manager errors
 // ------------------
 
-//                          Negative       Family Lib Id                Manager Id
-#define KADC_ERR            (0x80000000U | (KID_FAM_PERIPHERALS<<16U) | (KNUM_ADC<<8U))
+#define KADC_ERR            ERROR_ID(KID_FAM_PERIPHERALS, KNUM_ADC)
 
 enum : int32_t {
     KERR_ADC_NOERR = 0,                                         // No error
@@ -285,28 +275,26 @@ enum : int32_t {
     KERR_ADC_GEERR = (int32_t)(KADC_ERR + 2U),                  // General error
     KERR_ADC_CHBSY = (int32_t)(KADC_ERR + 3U),                  // The manager is busy
     KERR_ADC_NODEV = (int32_t)(KADC_ERR + 4U),                  // The device does not exist
-    KERR_ADC_CAREL = (int32_t)(KADC_ERR + 5U)                   // Cannot release the manager
+    KERR_ADC_CAREL = (int32_t)(KADC_ERR + 5U),                  // Cannot release the manager
 };
 
 // battery manager errors
 // ----------------------
 
-//                          Negative       Family Lib Id                Manager Id
-#define KBATTERY_ERR        (0x80000000U | (KID_FAM_PERIPHERALS<<16U) | (KNUM_BATTERY<<8U))
+#define KBATTERY_ERR        ERROR_ID(KID_FAM_PERIPHERALS, KNUM_BATTERY)
 
 enum : int32_t {
     KERR_BATTERY_NOERR = 0,                                     // No error
     KERR_BATTERY_SYCNA = (int32_t)(KBATTERY_ERR + 1U),          // System call not available
     KERR_BATTERY_GEERR = (int32_t)(KBATTERY_ERR + 2U),          // General error
     KERR_BATTERY_CHBSY = (int32_t)(KBATTERY_ERR + 3U),          // The manager is busy
-    KERR_BATTERY_CAREL = (int32_t)(KBATTERY_ERR + 4U)           // Cannot release the manager
+    KERR_BATTERY_CAREL = (int32_t)(KBATTERY_ERR + 4U),          // Cannot release the manager
 };
 
 // i2c manager errors
 // ------------------
 
-//                          Negative       Family Lib Id                Manager Id
-#define KI2C_ERR            (0x80000000U | (KID_FAM_PERIPHERALS<<16U) | (KNUM_I2C<<8U))
+#define KI2C_ERR            ERROR_ID(KID_FAM_PERIPHERALS, KNUM_I2C)
 
 enum : int32_t {
     KERR_I2C_NOERR = 0,                                         // No error
@@ -316,14 +304,13 @@ enum : int32_t {
     KERR_I2C_CHBSY = (int32_t)(KI2C_ERR + 4U),                  // The manager is busy
     KERR_I2C_TIMEO = (int32_t)(KI2C_ERR + 5U),                  // Timeout error
     KERR_I2C_SENOE = (int32_t)(KI2C_ERR + 6U),                  // The semaphore does not exist
-    KERR_I2C_CAREL = (int32_t)(KI2C_ERR + 7U)                   // Cannot release the manager
+    KERR_I2C_CAREL = (int32_t)(KI2C_ERR + 7U),                  // Cannot release the manager
 };
 
 // imager manager errors
 // ---------------------
 
-//                          Negative       Family Lib Id                Manager Id
-#define KIMAGER_ERR         (0x80000000U | (KID_FAM_PERIPHERALS<<16U) | (KNUM_IMAGER<<8U))
+#define KIMAGER_ERR         ERROR_ID(KID_FAM_PERIPHERALS, KNUM_IMAGER)
 
 enum : int32_t {
     KERR_IMAGER_NOERR = 0,                                      // No error
@@ -335,28 +322,26 @@ enum : int32_t {
     KERR_IMAGER_PGNOE = (int32_t)(KIMAGER_ERR + 6U),            // The image page does not exist
     KERR_IMAGER_BDMOD = (int32_t)(KIMAGER_ERR + 7U),            // Bad mode for called function
     KERR_IMAGER_NOMEM = (int32_t)(KIMAGER_ERR + 8U),            // Not enough memory
-    KERR_IMAGER_CAREL = (int32_t)(KIMAGER_ERR + 9U)             // Cannot release the manager
+    KERR_IMAGER_CAREL = (int32_t)(KIMAGER_ERR + 9U),            // Cannot release the manager
 };
 
 // imu manager errors
 // ------------------
 
-//                          Negative       Family Lib Id                Manager Id
-#define KIMU_ERR            (0x80000000U | (KID_FAM_PERIPHERALS<<16U) | (KNUM_IMU<<8U))
+#define KIMU_ERR            ERROR_ID(KID_FAM_PERIPHERALS, KNUM_IMU)
 
 enum : int32_t {
     KERR_IMU_NOERR = 0,                                         // No error
     KERR_IMU_SYCNA = (int32_t)(KIMU_ERR + 1U),                  // System call not available
     KERR_IMU_GEERR = (int32_t)(KIMU_ERR + 2U),                  // General error
     KERR_IMU_CHBSY = (int32_t)(KIMU_ERR + 3U),                  // The manager is busy
-    KERR_IMU_CAREL = (int32_t)(KIMU_ERR + 4U)                   // Cannot release the manager
+    KERR_IMU_CAREL = (int32_t)(KIMU_ERR + 4U),                  // Cannot release the manager
 };
 
 // spi manager errors
 // ------------------
 
-//                          Negative       Family Lib Id                Manager Id
-#define KSPI_ERR            (0x80000000U | (KID_FAM_PERIPHERALS<<16U) | (KNUM_SPI<<8U))
+#define KSPI_ERR            ERROR_ID(KID_FAM_PERIPHERALS, KNUM_SPI)
 
 enum : int32_t {
     KERR_SPI_NOERR = 0,                                         // No error
@@ -366,56 +351,52 @@ enum : int32_t {
     KERR_SPI_CHBSY = (int32_t)(KSPI_ERR + 4U),                  // The manager is busy
     KERR_SPI_TIMEO = (int32_t)(KSPI_ERR + 5U),                  // Timeout error
     KERR_SPI_SENOE = (int32_t)(KSPI_ERR + 6U),                  // The semaphore does not exist
-    KERR_SPI_CAREL = (int32_t)(KSPI_ERR + 7U)                   // Cannot release the manager
+    KERR_SPI_CAREL = (int32_t)(KSPI_ERR + 7U),                  // Cannot release the manager
 };
 
 // temperature manager errors
 // --------------------------
 
-//                          Negative       Family Lib Id                Manager Id
-#define KTEMPERATURE_ERR    (0x80000000U | (KID_FAM_PERIPHERALS<<16U) | (KNUM_TEMPERATURE<<8U))
+#define KTEMPERATURE_ERR    ERROR_ID(KID_FAM_PERIPHERALS, KNUM_TEMPERATURE)
 
 enum : int32_t {
     KERR_TEMPERATURE_NOERR = 0,                                 // No error
     KERR_TEMPERATURE_SYCNA = (int32_t)(KTEMPERATURE_ERR + 1U),  // System call not available
     KERR_TEMPERATURE_GEERR = (int32_t)(KTEMPERATURE_ERR + 2U),  // General error
     KERR_TEMPERATURE_CHBSY = (int32_t)(KTEMPERATURE_ERR + 3U),  // The manager is busy
-    KERR_TEMPERATURE_CAREL = (int32_t)(KTEMPERATURE_ERR + 4U)   // Cannot release the manager
+    KERR_TEMPERATURE_CAREL = (int32_t)(KTEMPERATURE_ERR + 4U),  // Cannot release the manager
 };
 
 // wdog manager errors
 // -------------------
 
-//                          Negative       Family Lib Id                Manager Id
-#define KWATCHDOG_ERR       (0x80000000U | (KID_FAM_PERIPHERALS<<16U) | (KNUM_WATCHDOG<<8U))
+#define KWATCHDOG_ERR       ERROR_ID(KID_FAM_PERIPHERALS, KNUM_WATCHDOG)
 
 enum : int32_t {
-    KERR_WATCHDOG_NOERR = 0                                     // No error
+    KERR_WATCHDOG_NOERR = 0,                                    // No error
 };
 
 // led manager errors
 // ------------------
 
-//                          Negative       Family Lib Id                Manager Id
-#define KLED_ERR            (0x80000000U | (KID_FAM_PERIPHERALS<<16U) | (KNUM_LED<<8U))
+#define KLED_ERR            ERROR_ID(KID_FAM_PERIPHERALS, KNUM_LED)
 
 enum : int32_t {
     KERR_LED_NOERR = 0,                                         // No error
     KERR_LED_SYCNA = (int32_t)(KLED_ERR + 1U),                  // System call not available
     KERR_LED_GEERR = (int32_t)(KLED_ERR + 2U),                  // General error
-    KERR_LED_NODEV = (int32_t)(KLED_ERR + 3U)                   // The device does not exist
+    KERR_LED_NODEV = (int32_t)(KLED_ERR + 3U),                  // The device does not exist
 };
 
 // switch manager errors
 // ---------------------
 
-//                          Negative       Family Lib Id                Manager Id
-#define KSWITCH_ERR         (0x80000000U | (KID_FAM_PERIPHERALS<<16U) | (KNUM_SWITCH<<8U))
+#define KSWITCH_ERR         ERROR_ID(KID_FAM_PERIPHERALS, KNUM_SWITCH)
 
 enum : int32_t {
     KERR_SWITCH_NOERR = 0,                                      // No error
     KERR_SWITCH_SYCNA = (int32_t)(KSWITCH_ERR + 1U),            // System call not available
-    KERR_SWITCH_GEERR = (int32_t)(KSWITCH_ERR + 2U)             // General error
+    KERR_SWITCH_GEERR = (int32_t)(KSWITCH_ERR + 2U),            // General error
 };
 
 // Lib_cryptographics managers
@@ -424,13 +405,12 @@ enum : int32_t {
 // rand manager errors
 // -------------------
 
-//                          Negative       Family Lib Id                   Manager Id
-#define KRANDOM_ERR         (0x80000000U | (KID_FAM_CRYPTOGRAPHICS<<16U) | (KNUM_RANDOM<<8U))
+#define KRANDOM_ERR         ERROR_ID(KID_FAM_CRYPTOGRAPHICS, KNUM_RANDOM)
 
 enum : int32_t {
     KERR_RANDOM_NOERR = 0,                                      // No error
     KERR_RANDOM_SYCNA = (int32_t)(KRANDOM_ERR + 1U),            // System call not available
-    KERR_RANDOM_GEERR = (int32_t)(KRANDOM_ERR + 2U)             // General error
+    KERR_RANDOM_GEERR = (int32_t)(KRANDOM_ERR + 2U),            // General error
 };
 
 // Lib_storages managers
@@ -439,8 +419,7 @@ enum : int32_t {
 // storage manager errors
 // ----------------------
 
-//                          Negative       Family Lib Id            Manager Id
-#define KSTORAGE_ERR        (0x80000000U | (KID_FAM_STORAGE<<16U) | (KNUM_STORAGE<<8U))
+#define KSTORAGE_ERR        ERROR_ID(KID_FAM_STORAGE, KNUM_STORAGE)
 
 enum : int32_t {
     KERR_STORAGE_NOERR = 0,                                     // No error
@@ -452,38 +431,37 @@ enum : int32_t {
     KERR_STORAGE_LNBU0 = (int32_t)(KSTORAGE_ERR + 6U),          // The number of sectors is = 0
     KERR_STORAGE_TRANT = (int32_t)(KSTORAGE_ERR + 7U),          // Transfer not terminated
     KERR_STORAGE_CAREL = (int32_t)(KSTORAGE_ERR + 8U),          // Cannot release the manager
-    KERR_STORAGE_NOEMP = (int32_t)(KSTORAGE_ERR + 9U)           // the device is not empty
+    KERR_STORAGE_NOEMP = (int32_t)(KSTORAGE_ERR + 9U),          // the device is not empty
 };
 
 // fsys manager errors
 // -------------------
 
-//                          Negative       Family Lib Id            Manager Id
-#define KFSYS_ERR           (0x80000000U | (KID_FAM_STORAGE<<16U) | (KNUM_FSYS<<8U))
+#define KFSYS_ERR           ERROR_ID(KID_FAM_STORAGE, KNUM_FSYS)
 
 enum : int32_t {
     KERR_FSYS_NOERR = 0,                                        // No error
     KERR_FSYS_SYCNA = (int32_t)(KFSYS_ERR + 1U),                // System call not available
-    KERR_FSYS_GEERR,                                            // General error
-    KERR_FSYS_CHBSY,                                            // The manager is busy
-    KERR_FSYS_NODEV,                                            // The device does not exist
-    KERR_FSYS_NOVOL,                                            // The volume does not exist
-    KERR_FSYS_NOOPE,                                            // The volume is not mounted or the file is not open
-    KERR_FSYS_ALOPE,                                            // The volume is already mounted or the file is already open
-    KERR_FSYS_FEXIS,                                            // The file or folder already exists
-    KERR_FSYS_INVAL,                                            // Invalid parameter
-    KERR_FSYS_BADOP,                                            // Invalid open option
-    KERR_FSYS_PLONG,                                            // Path too long
-    KERR_FSYS_NOFIL,                                            // The file or folder does not exist
-    KERR_FSYS_VOLBY,                                            // The volume is busy
-    KERR_FSYS_NOSPC,                                            // No space left on the volume
-    KERR_FSYS_DENIE,                                            // Access denied
-    KERR_FSYS_IOERR,                                            // Input/output error
-    KERR_FSYS_NORDY,                                            // The device is not ready
-    KERR_FSYS_WRPRO,                                            // The device is write protected
-    KERR_FSYS_NOFSY,                                            // No valid file system
-    KERR_FSYS_TMOUT,                                            // Timeout error
-    KERR_FSYS_TMOPF                                             // Too many open files
+    KERR_FSYS_GEERR = (int32_t)(KFSYS_ERR + 2U),                // General error
+    KERR_FSYS_CHBSY = (int32_t)(KFSYS_ERR + 3U),                // The manager is busy
+    KERR_FSYS_NODEV = (int32_t)(KFSYS_ERR + 4U),                // The device does not exist
+    KERR_FSYS_NOVOL = (int32_t)(KFSYS_ERR + 5U),                // The volume does not exist
+    KERR_FSYS_NOOPE = (int32_t)(KFSYS_ERR + 6U),                // The volume is not mounted or the file is not open
+    KERR_FSYS_ALOPE = (int32_t)(KFSYS_ERR + 7U),                // The volume is already mounted or the file is already open
+    KERR_FSYS_FEXIS = (int32_t)(KFSYS_ERR + 8U),                // The file or folder already exists
+    KERR_FSYS_INVAL = (int32_t)(KFSYS_ERR + 9U),                // Invalid parameter
+    KERR_FSYS_BADOP = (int32_t)(KFSYS_ERR + 10U),               // Invalid open option
+    KERR_FSYS_PLONG = (int32_t)(KFSYS_ERR + 11U),               // Path too long
+    KERR_FSYS_NOFIL = (int32_t)(KFSYS_ERR + 12U),               // The file or folder does not exist
+    KERR_FSYS_VOLBY = (int32_t)(KFSYS_ERR + 13U),               // The volume is busy
+    KERR_FSYS_NOSPC = (int32_t)(KFSYS_ERR + 14U),               // No space left on the volume
+    KERR_FSYS_DENIE = (int32_t)(KFSYS_ERR + 15U),               // Access denied
+    KERR_FSYS_IOERR = (int32_t)(KFSYS_ERR + 16U),               // Input/output error
+    KERR_FSYS_NORDY = (int32_t)(KFSYS_ERR + 17U),               // The device is not ready
+    KERR_FSYS_WRPRO = (int32_t)(KFSYS_ERR + 18U),               // The device is write protected
+    KERR_FSYS_NOFSY = (int32_t)(KFSYS_ERR + 19U),               // No valid file system
+    KERR_FSYS_TMOUT = (int32_t)(KFSYS_ERR + 20U),               // Timeout error
+    KERR_FSYS_TMOPF = (int32_t)(KFSYS_ERR + 21U),               // Too many open files
 };
 
 // Third parties libraries
@@ -492,11 +470,10 @@ enum : int32_t {
 // micropython library errors
 // --------------------------
 
-//                          Negative       Family Lib Id                  Manager Id
-#define KMICROPYTHON_ERR    (0x80000000U | (KID_FAM_THIRD_PARTIES<<16U) | (KNUM_MICROPYTHON<<8U))
+#define KMICROPYTHON_ERR    ERROR_ID(KID_FAM_THIRD_PARTIES, KNUM_MICROPYTHON)
 
 enum : int32_t {
     KERR_MICROPYTHON_NOERR = 0,                                 // No error
     KERR_MICROPYTHON_SYCNA = (int32_t)(KMICROPYTHON_ERR + 1U),  // System call not available
-    KERR_MICROPYTHON_GEERR = (int32_t)(KMICROPYTHON_ERR + 2U)   // General error
+    KERR_MICROPYTHON_GEERR = (int32_t)(KMICROPYTHON_ERR + 2U),  // General error
 };

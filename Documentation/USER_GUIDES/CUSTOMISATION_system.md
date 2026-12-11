@@ -110,7 +110,7 @@ target_include_directories(proc_u PRIVATE ${PATH_OSYS}/Processes/splash)
 The launcher starts it like any other process. The board supplies `stub_splash.c`, with
 `stub_splash_on()` (panel power and display controller) and `stub_splash_flush_cb()`
 (copy of the rendered area into the frame buffer); the banner is laid out for an
-800 x 480 panel. `Firefly_H743` and `Discovery_N657` have it.
+800 x 480 panel. `Firefly_H743`, `Discovery_N657` and `Discovery_V873` have it.
 
 The archive has to exist for the panel *and* the variant's core:
 

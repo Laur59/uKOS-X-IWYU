@@ -225,8 +225,8 @@ same way. `coredump-test --dump-name` reads the dump from the other session.
 No CLI exercises the sdnand or the FatFs volumes, so no spec row covers them:
 the only on-target check is the downloadable `p_Specials/test_fatfs`, which
 `app-regression` runs (see *The applications*). Its drives are chosen at compile time by the board's `_S`
-macro, not detected at run time: `/sdcard` and `/flash` on `Alastor_H743` and
-`Firefly_H743`, `/sdcard`, `/sdnand` and `/flash` on `Firefly_H757`. A drive a
+macro, not detected at run time: `/sdcard` and `/flash0` on `Alastor_H743` and
+`Firefly_H743`, `/sdcard`, `/sdnand` and `/flash0` on `Firefly_H757`. A drive a
 board selects but does not have stops the run at `f_mkfs erreur`, where the app
 spins.
 

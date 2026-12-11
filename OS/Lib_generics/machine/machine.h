@@ -33,10 +33,6 @@
 extern  "C" {
 #endif
 
-extern  int32_t stub_machine_restart(void);
-extern  int32_t stub_machine_readPC(const uintptr_t *stackProcess, uintptr_t *pc);
-extern  int32_t stub_machine_readFunctionName(const uintptr_t pc, const char_t **function);
-
 /*!
  * \brief Read the PC of a process
  *
@@ -79,7 +75,7 @@ extern  int32_t machine_readPC(const proc_t *handle, uintptr_t *pc);
  * \return      KERR_MACHINE_NOERR  OK
  *
  */
-extern  int32_t machine_readFunctionName(const uintptr_t pc, const char_t **function);
+extern  int32_t machine_readFunctionName(uintptr_t pc, const char_t **function);
 
 /*!
  * \brief Restart of the system
@@ -100,9 +96,9 @@ extern  int32_t machine_restart(void);
 // Stub functions (target-specific implementations)
 // -------------------------------------------------
 
-int32_t stub_machine_restart(void);
-int32_t stub_machine_readPC(const uintptr_t *stackProcess, uintptr_t *pc);
-int32_t stub_machine_readFunctionName(const uintptr_t pc, const char_t **function);
+extern  int32_t stub_machine_restart(void);
+extern  int32_t stub_machine_readPC(const uintptr_t *stackProcess, uintptr_t *pc);
+extern  int32_t stub_machine_readFunctionName(uintptr_t pc, const char_t **function);
 
 #ifdef __cplusplus
 }

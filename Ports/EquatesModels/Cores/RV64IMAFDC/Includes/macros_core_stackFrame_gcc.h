@@ -14,20 +14,20 @@
 
 // For the stack sanity
 
-#if (!defined(KMAGICSTACK))
+#ifndef KMAGICSTACK
 #define KMAGICSTACK             (((uint32_t)'u'<<24U) | ((uint32_t)'K'<<16U) | ((uint32_t)'O'<<8U) | (uint32_t)'S')
 #endif
 
-#if (!defined(BREAK_IFDEBUGGING))
+#ifndef BREAK_IFDEBUGGING
 #define BREAK_IFDEBUGGING
 #endif
 
-#if (!defined(CHECK_STACK_SANITY))
+#ifndef CHECK_STACK_SANITY
 #define CHECK_STACK_SANITY(core)                                                                                                \
-                                if ((vKern_runProc[core]->oInternal.oState != 0U) &&                                            \
-                                    ((vKern_runProc[core]->oInternal.oState & (1U<<BPROC_FIRST)) == 0U)) {                      \
-                                    if ((vKern_runProc[core]->oSpecification.oStackStart > vKern_stackProc[core]) ||            \
-                                        (vKern_runProc[core]->oSpecification.oStackStart[core] != KMAGICSTACK)) {               \
+                                if ((vKern_runProc[(core)]->oInternal.oState != 0U) &&                                          \
+                                    ((vKern_runProc[(core)]->oInternal.oState & (1U<<BPROC_FIRST)) == 0U)) {                    \
+                                    if ((vKern_runProc[(core)]->oSpecification.oStackStart > vKern_stackProc[(core)]) ||        \
+                                        (vKern_runProc[(core)]->oSpecification.oStackStart[(core)] != KMAGICSTACK)) {           \
                                         LOG(KFATAL_KERNEL, "kern: stack underflow");                                            \
                                         BREAK_IFDEBUGGING;                                                                      \
                                         exit(EXIT_OS_PANIC_STACK_UNDERFLOW);                                                    \
@@ -37,7 +37,7 @@
 
 // Stack alignment (see processes.h)
 
-#if (!defined(KSTACK_ALIGNMENT))
+#ifndef KSTACK_ALIGNMENT
 #define KSTACK_ALIGNMENT        (16U)
 #define KSTACK_ALIGNMENT_MASK   (~(KSTACK_ALIGNMENT - 1U))
 #define KSTACK_ALIGNMENT_MEMO   (KMEMO_ALIGN_16)
@@ -45,31 +45,31 @@
 
 // Critical stack size when < (70+10) 32-bit words (stack frame + reserve)
 
-#if (!defined(KKERN_CRITICAL_SZ_STACK))
+#ifndef KKERN_CRITICAL_SZ_STACK
 #define KKERN_CRITICAL_SZ_STACK     (70U + 10U)
 #endif
 
 // Stack sizes (in machine words of 32-bit)
 
-#if (!defined(KKERN_SZ_STACK_SS))
+#ifndef KKERN_SZ_STACK_SS
 #define KKERN_SZ_STACK_SS           400U
 #endif
-#if (!defined(KKERN_SZ_STACK_MM))
+#ifndef KKERN_SZ_STACK_MM
 #define KKERN_SZ_STACK_MM           500U
 #endif
-#if (!defined(KKERN_SZ_STACK_LL))
+#ifndef KKERN_SZ_STACK_LL
 #define KKERN_SZ_STACK_LL           900U
 #endif
-#if (!defined(KKERN_SZ_STACK_XL))
+#ifndef KKERN_SZ_STACK_XL
 #define KKERN_SZ_STACK_XL           1400U
 #endif
-#if (!defined(KKERN_SZ_STACK_MIN))
+#ifndef KKERN_SZ_STACK_MIN
 #define KKERN_SZ_STACK_MIN          400U
 #endif
-#if (!defined(KKERN_SZ_STACK_XLIB))
+#ifndef KKERN_SZ_STACK_XLIB
 #define KKERN_SZ_STACK_XLIB         (KKERN_SZ_STACK_XL + 400U)
 #endif
-#if (!defined(KKERN_SZ_STACK_MPY))
+#ifndef KKERN_SZ_STACK_MPY
 #define KKERN_SZ_STACK_MPY          (KKERN_SZ_STACK_XL + 400U)
 #endif
 
@@ -219,11 +219,11 @@
                                 *(--stack) = 0xFF2FF2F0U;                   /*  +56     fs2             */                      \
                                 *(--stack) = 0xFF1FF1F0U;                   /*  +48     fs1             */                      \
                                 *(--stack) = 0xFF0FF0F0U;                   /*  +40     fs0             */                      \
-                                *(--stack) = (uintptr_t)code;               /*  +32     mepc            */                      \
+                                *(--stack) = (uintptr_t)(code);             /*  +32     mepc            */                      \
                                 *(--stack) = KPROCESS_INIT_MCAUSE;          /*  +24     mcause          */                      \
                                 *(--stack) = KSTATUS;                       /*  +16     mstatus         */                      \
-                                *(--stack) = core;                          /*  +8      core            */                      \
-                                *(--stack) = priority;                      /*  +0      PLIC->mth       */
+                                *(--stack) = (core);                        /*  +8      core            */                      \
+                                *(--stack) = (priority);                    /*  +0      PLIC->mth       */
 #endif
 
 // Save the frame
@@ -670,7 +670,7 @@ enum : uint8_t {
         fcsr,                                                           // sp + 68
         t0,                                                             // sp + 69
         ra,                                                             // sp + 70
-        ENDREG                                                          // sp + 71
+        ENDREG,                                                         // sp + 71
 };
 
 // IMPORTANT! This macro HAS to prepare a0, a1, a2, a3 with

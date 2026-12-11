@@ -103,7 +103,7 @@ static  void    cb_speed(uint32_t speed) {
  */
 static  bool    cb_isPresent(void) {
 
-    return (GPIOG->IDR & (1U << BSDCARD_INSERTED)) == 0U;
+    return (GPIOG->IDR & (1U<<BSDCARD_INSERTED)) == 0U;
 }
 
 /*

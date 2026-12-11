@@ -100,7 +100,7 @@ void    semaphores_init(void) {
  * \param[in]   maxCounter      Max counter value
  * \param[out]  **handle        Ptr on the handle
  * \return      KERR_KERN_NOERR OK
- * \return      KERR_KERN_SEFUL No more semaphore
+ * \return      KERR_KERN_SEFUL No more semaphores available
  * \return      KERR_KERN_IDSEM The semaphore identifier is already used
  *
  */
@@ -132,13 +132,13 @@ int32_t kern_createSemaphore(const char_t *identifier, int32_t iniCounter, int32
  *
  * - counter++
  * - If (counter <= 0)
- *   - Then disconnect the first process from the semaphore list (accordingly to the number of events)
+ *   - Then disconnect the first process from the semaphore list (according to the number of events)
  *   - Connect the process to the execution list
  *
  * \param[in]   *handle         Ptr on the handle
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOSEM The semaphore does not exist
- * \return      KERR_KERN_SETME The semaphore counts too many events
+ * \return      KERR_KERN_SETME The semaphore counter limit has been reached
  *
  */
 int32_t kern_signalSemaphore(sema_t *handle) {
@@ -169,7 +169,7 @@ int32_t kern_signalSemaphore(sema_t *handle) {
  * int32_t    status;
  * sema_t     *semaphore;
  *
- *    status = kern_waitSemaphore(semaphore, timeout);
+ *    status = kern_waitSemaphore(semaphore, KWAIT_INFINITY);
  * \endcode
  *
  * - counter -= 1
@@ -182,7 +182,7 @@ int32_t kern_signalSemaphore(sema_t *handle) {
  *                              KWAIT_REMAINING_TIMEOUT, waiting for the remaining timeout
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOSEM The semaphore does not exist
- * \return      KERR_KERN_SETME The semaphore counts too many events
+ * \return      KERR_KERN_SETME The semaphore counter limit has been reached
  * \return      KERR_KERN_SEKIL The semaphore has been killed (with processes in its list)
  * \return      KERR_KERN_TIMEO Timeout
  *
@@ -215,7 +215,7 @@ int32_t kern_waitSemaphore(sema_t *handle, uint32_t timeout) {
  *    status = kern_killSemaphore(semaphore);
  * \endcode
  *
- * - If (process still connected to the semaphore list)
+ * - If (a process is still connected to the semaphore list)
  *   - Then return error
  *
  * \param[in]   *handle         Ptr on the handle
@@ -389,7 +389,7 @@ int32_t kern_getSemaphoreById(const char_t *identifier, sema_t **handle) {
  * \param[in]   maxCounter      Max counter value
  * \param[out]  **handle        Ptr on the handle
  * \return      KERR_KERN_NOERR OK
- * \return      KERR_KERN_SEFUL No more semaphore
+ * \return      KERR_KERN_SEFUL No more semaphores available
  * \return      KERR_KERN_IDSEM The semaphore identifier is already used
  *
  */
@@ -448,7 +448,7 @@ static  int32_t local_createSemaphore(const char_t *identifier, int32_t iniCount
  *                              KWAIT_REMAINING_TIMEOUT, waiting for the remaining timeout
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOSEM The semaphore does not exist
- * \return      KERR_KERN_SETME The semaphore counts too many events
+ * \return      KERR_KERN_SETME The semaphore counter limit has been reached
  * \return      KERR_KERN_SEKIL The semaphore has been killed (with processes in its list)
  * \return      KERR_KERN_TIMEO Timeout
  * \return      KERR_KERN_FRISR Execution from ISR
@@ -506,7 +506,7 @@ static  int32_t local_waitSync(uint32_t core, sema_t *handle, uint32_t timeout) 
  * \param[in]   *preemption     Ptr on the preemption
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOSEM The semaphore does not exist
- * \return      KERR_KERN_SETME The semaphore counts too many events
+ * \return      KERR_KERN_SETME The semaphore counter limit has been reached
  *
  */
 static  int32_t local_signalSync(uint32_t core, sema_t *handle,  bool *preemption) {

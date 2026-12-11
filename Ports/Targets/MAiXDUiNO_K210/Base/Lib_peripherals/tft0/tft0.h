@@ -221,7 +221,7 @@ extern  int32_t tft0_fill16(const uint16_t *buffer, uint32_t szBuffer);
 enum : int32_t {
     KERR_TFT0_NOERR = 0,                            // No error
     KERR_TFT0_SYCNA = (int32_t)(KTFT0ERR + 1U),     // System call not available
-    KERR_TFT0_GEERR                                 // General error
+    KERR_TFT0_GEERR = (int32_t)(KTFT0ERR + 2U),     // General error
 };
 
 /**@}*/

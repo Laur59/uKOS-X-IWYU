@@ -23,7 +23,7 @@
 #define KBACKGROUND             0x00000000U                                 // Black
 #define KFOREGROUND             0x00E0E0E0U                                 // Light grey
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 extern  "C" {
 #endif
 
@@ -33,6 +33,6 @@ extern  "C" {
 extern  void    stub_splash_on(uint32_t rgb8888);
 extern  void    stub_splash_flush_cb(lv_display_t *lv_display, const lv_area_t *area, uint8_t *pixelMapping);
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 }
 #endif

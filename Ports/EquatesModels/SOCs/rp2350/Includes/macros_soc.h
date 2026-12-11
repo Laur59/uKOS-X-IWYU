@@ -22,7 +22,7 @@
 #ifndef GET_RUNNING_CORE
 #ifdef SECURE_S
 #define GET_RUNNING_CORE        (SIO_S->CPUID & 1U)
-#elif (defined(SECURE_NS))
+#elifdef SECURE_NS
 #define GET_RUNNING_CORE        (SIO_NS->CPUID & 1U)
 #else
 #define GET_RUNNING_CORE        (SIO_S->CPUID & 1U)
@@ -65,7 +65,7 @@ enum : uint8_t {
         KINT_LEVEL_PERIPHERALS,
         KINT_LEVEL_KERNEL_TIMERS,
         KINT_LEVEL_KERNEL_PREEMPTION,
-        KINT_LEVEL_ALL
+        KINT_LEVEL_ALL,
 };
 
 // Reserved names: all the possible masks

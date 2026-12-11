@@ -31,7 +31,7 @@ typedef struct  uKOS_module     uKOS_module_t;
 typedef enum {
             KNO_MEM = 0U,                                                                                   // No memory mass
             KMEM0   = (((uint32_t)'m'<<24U) | ((uint32_t)'e'<<16U) | ((uint32_t)'m'<<8U) | (uint32_t)'0'),  // Memory location = Internal Flash
-            KMEMU   = (((uint32_t)'m'<<24U) | ((uint32_t)'e'<<16U) | ((uint32_t)'m'<<8U) | (uint32_t)'U')   // Memory location = User RAM
+            KMEMU   = (((uint32_t)'m'<<24U) | ((uint32_t)'e'<<16U) | ((uint32_t)'m'<<8U) | (uint32_t)'U'),  // Memory location = User RAM
 } memLocation_t;
 
 struct uKOS_header {
@@ -42,9 +42,9 @@ struct uKOS_header {
 };
 
 typedef enum : uint8_t {
-            KNO_MODULE = 0U,                                                                                    // KNO_MODULE = no more modules
+            KNO_MODULE = 0U,                                                                                // KNO_MODULE = no more modules
             KBUILD_IN,                                                                                      // KBUILD_IN = module built in
-            KSERIAL_EEPROM                                                                                  // KSERIAL_EEPROM = module built in the serial EEPROM
+            KSERIAL_EEPROM,                                                                                 // KSERIAL_EEPROM = module built in the serial EEPROM
 } moduleLocation_t;
 
 struct uKOS_directory {
@@ -72,21 +72,21 @@ struct uKOS_module {
             #define             BCORE_3                 3U                                                  // Only for core 3
 };
 
-#define MODULE(name, family, idModule, init, execution, clean, revision, flag, executionCore)                                                           \
-    C_DECLARE   const   uKOS_module_t       a##name##_Specifications /* NOLINT(misc-use-internal-linkage) */ = {                                        \
-                                                .oIdModule       = ( ((uint32_t)family<<24U) | ((uint32_t)idModule<<8U) | ((uint32_t)(uint8_t)'_')),    \
-                                                .oStrApplication = aStrApplication,                                                                     \
-                                                .oStrHelp        = aStrHelp,                                                                            \
-                                                .oInit           = (int32_t (*)(uint32_t argc, const char_t *argv[]))init,                            \
-                                                .oExecution      = (int32_t (*)(uint32_t argc, const char_t *argv[]))execution,                       \
-                                                .oClean          = (int32_t (*)(uint32_t argc, const char_t *argv[]))clean,                           \
-                                                .oStrRevision    = revision,                                                                            \
-                                                .oFlag           = flag,                                                                                \
-                                                .oExecutionCore  = executionCore                                                                        \
-                                            };                                                                                                          \
-    C_DECLARE   const   uKOS_directory_t    dir##name [[gnu::section(".directory")]] = { /* NOLINT(misc-use-internal-linkage) */                        \
-                                                .oModuleLocation = KBUILD_IN,                                                                           \
-                                                .oModule         = (const uKOS_module_t *)&a##name##_Specifications                                     \
+#define MODULE(name, family, idModule, init, execution, clean, revision, flag, executionCore)                                                            \
+    C_DECLARE   const   uKOS_module_t       a##name##_Specifications /* NOLINT(misc-use-internal-linkage) */ = {                                         \
+                                                .oIdModule       = ( ((uint32_t)(family)<<24U) | ((uint32_t)(idModule)<<8U) | ((uint32_t)(uint8_t)'_')), \
+                                                .oStrApplication = aStrApplication,                                                                      \
+                                                .oStrHelp        = aStrHelp,                                                                             \
+                                                .oInit           = (int32_t (*)(uint32_t argc, const char_t *argv[]))(init),                             \
+                                                .oExecution      = (int32_t (*)(uint32_t argc, const char_t *argv[]))(execution),                        \
+                                                .oClean          = (int32_t (*)(uint32_t argc, const char_t *argv[]))(clean),                            \
+                                                .oStrRevision    = (revision),                                                                           \
+                                                .oFlag           = (flag),                                                                               \
+                                                .oExecutionCore  = (executionCore)                                                                       \
+                                            };                                                                                                           \
+    C_DECLARE   const   uKOS_directory_t    dir##name [[gnu::section(".directory")]] = { /* NOLINT(misc-use-internal-linkage) */                         \
+                                                .oModuleLocation = KBUILD_IN,                                                                            \
+                                                .oModule         = (const uKOS_module_t *)&a##name##_Specifications                                      \
                                             }
 
 // ID of the library families
@@ -110,13 +110,13 @@ enum : uint32_t  {
             KID_FAM_SERIALS        = (uint32_t)'C',                                                         // "C x x _" ---> Communications
             KID_FAM_SHARED         = (uint32_t)'G',                                                         // "G x x _" ---> Shared
             KID_FAM_STARTUPS       = (uint32_t)'S',                                                         // "S x x _" ---> Start-ups
-            KID_FAM_STORAGE        = (uint32_t)'M'                                                          // "M x x _" ---> Storage
+            KID_FAM_STORAGE        = (uint32_t)'M',                                                         // "M x x _" ---> Storage
 };
 
 // Lib_kernels
 
 enum : uint32_t {
-            KNUM_KERN              = (((uint32_t)'0'<<8U) + (uint32_t)'0')                                  // kern manager
+            KNUM_KERN              = (((uint32_t)'0'<<8U) + (uint32_t)'0'),                                 // kern manager
 };
 
 // Lib_generics
@@ -131,7 +131,7 @@ enum : uint32_t {
             KNUM_LLVMLIBC          = (((uint32_t)'0'<<8U) + (uint32_t)'9'),                                  // llvmlibc module
             KNUM_RECORD            = (((uint32_t)'0'<<8U) + (uint32_t)'5'),                                 // record manager
             KNUM_SYSTEM            = (((uint32_t)'0'<<8U) + (uint32_t)'6'),                                 // system manager
-            KNUM_TEXT              = (((uint32_t)'0'<<8U) + (uint32_t)'7')                                  // text manager
+            KNUM_TEXT              = (((uint32_t)'0'<<8U) + (uint32_t)'7'),                                 // text manager
 };
 
 // Lib_peripherals
@@ -154,7 +154,7 @@ enum : uint32_t {
             KNUM_SPI3              = (((uint32_t)'1'<<8U) + (uint32_t)'4'),                                 // spi3 manager
             KNUM_SWITCH            = (((uint32_t)'1'<<8U) + (uint32_t)'5'),                                 // switch manager
             KNUM_TEMPERATURE       = (((uint32_t)'1'<<8U) + (uint32_t)'6'),                                 // temperature manager
-            KNUM_WATCHDOG          = (((uint32_t)'1'<<8U) + (uint32_t)'7')                                  // watchdog manager
+            KNUM_WATCHDOG          = (((uint32_t)'1'<<8U) + (uint32_t)'7'),                                 // watchdog manager
 };
 
 // Lib_serials
@@ -169,19 +169,19 @@ enum : uint32_t {
             KNUM_URT3              = (((uint32_t)'0'<<8U) + (uint32_t)'6'),                                 // urt3 manager
             KNUM_URT4              = (((uint32_t)'0'<<8U) + (uint32_t)'7'),                                 // urt4 manager
             KNUM_WFI0              = (((uint32_t)'0'<<8U) + (uint32_t)'8'),                                 // wfi0 manager
-            KNUM_BLE0              = (((uint32_t)'0'<<8U) + (uint32_t)'9')                                  // ble0 manager
+            KNUM_BLE0              = (((uint32_t)'0'<<8U) + (uint32_t)'9'),                                 // ble0 manager
 };
 
 // Lib_cryptographics
 
 enum : uint32_t {
-            KNUM_RANDOM            = (((uint32_t)'0'<<8U) + (uint32_t)'0')                                  // random manager
+            KNUM_RANDOM            = (((uint32_t)'0'<<8U) + (uint32_t)'0'),                                 // random manager
 };
 
 // Lib_neurals
 
 enum : uint32_t {
-            KNUM_MLPN              = (((uint32_t)'0'<<8U) + (uint32_t)'0')                                  // mlpn manager
+            KNUM_MLPN              = (((uint32_t)'0'<<8U) + (uint32_t)'0'),                                 // mlpn manager
 };
 
 // CLI
@@ -234,7 +234,7 @@ enum : uint32_t {
             KNUM_WK_SERIAL         = (((uint32_t)'4'<<8U) + (uint32_t)'4'),                                 // serial module
             KNUM_WK_I2C            = (((uint32_t)'4'<<8U) + (uint32_t)'5'),                                 // i2c module
             KNUM_WK_SPI            = (((uint32_t)'4'<<8U) + (uint32_t)'6'),                                 // spi module
-            KNUM_X                 = (((uint32_t)'4'<<8U) + (uint32_t)'7')                                  // X module
+            KNUM_X                 = (((uint32_t)'4'<<8U) + (uint32_t)'7'),                                 // X module
 };
 
 // Startups
@@ -244,7 +244,7 @@ enum : uint32_t {
             KNUM_CMNS              = (((uint32_t)'0'<<8U) + (uint32_t)'1'),                                 // cmns module
             KNUM_CRT0              = (((uint32_t)'0'<<8U) + (uint32_t)'2'),                                 // crt0 module
             KNUM_EXCE              = (((uint32_t)'0'<<8U) + (uint32_t)'3'),                                 // exce module
-            KNUM_INIT              = (((uint32_t)'0'<<8U) + (uint32_t)'4')                                  // init module
+            KNUM_INIT              = (((uint32_t)'0'<<8U) + (uint32_t)'4'),                                 // init module
 };
 
 // Processes
@@ -258,7 +258,7 @@ enum : uint32_t {
             KNUM_NOP               = (((uint32_t)'0'<<8U) + (uint32_t)'5'),                                 // nop module (test)
             KNUM_STARTUP           = (((uint32_t)'0'<<8U) + (uint32_t)'6'),                                 // startup module
             KNUM_TUSB              = (((uint32_t)'0'<<8U) + (uint32_t)'7'),                                  // TinyUSB moduele
-            KNUM_SPLASH            = (((uint32_t)'0'<<8U) + (uint32_t)'8')                                   // splash module
+            KNUM_SPLASH            = (((uint32_t)'0'<<8U) + (uint32_t)'8'),                                  // splash module
 };
 
 // Daemons
@@ -268,7 +268,7 @@ enum : uint32_t {
             KNUM_MCORE             = (((uint32_t)'0'<<8U) + (uint32_t)'1'),                                 // multi-core module
             KNUM_RTC               = (((uint32_t)'0'<<8U) + (uint32_t)'2'),                                 // rtc module
             KNUM_STIMER            = (((uint32_t)'0'<<8U) + (uint32_t)'3'),                                 // stimer module
-            KNUM_STACK             = (((uint32_t)'0'<<8U) + (uint32_t)'4')                                  // stack module
+            KNUM_STACK             = (((uint32_t)'0'<<8U) + (uint32_t)'4'),                                 // stack module
 };
 
 // Shared
@@ -281,7 +281,7 @@ enum : uint32_t {
             KNUM_SHARED_SPI_0      = (((uint32_t)'0'<<8U) + (uint32_t)'4'),                                 // shared spi0 module
             KNUM_SHARED_SPI_1      = (((uint32_t)'0'<<8U) + (uint32_t)'5'),                                 // shared spi1 module
             KNUM_SHARED_SPI_2      = (((uint32_t)'0'<<8U) + (uint32_t)'6'),                                 // shared spi2 module
-            KNUM_SHARED_SPI_3      = (((uint32_t)'0'<<8U) + (uint32_t)'7')                                  // shared spi3 module
+            KNUM_SHARED_SPI_3      = (((uint32_t)'0'<<8U) + (uint32_t)'7'),                                 // shared spi3 module
 };
 
 // Storage
@@ -289,15 +289,16 @@ enum : uint32_t {
 enum : uint32_t {
             KNUM_SDCARD            = (((uint32_t)'0'<<8U) + (uint32_t)'0'),                                 // sdcard manager
             KNUM_SDNAND            = (((uint32_t)'0'<<8U) + (uint32_t)'1'),                                 // sdnand manager
-            KNUM_FLASH             = (((uint32_t)'0'<<8U) + (uint32_t)'2'),                                 // flash manager
-            KNUM_STORAGE           = (((uint32_t)'0'<<8U) + (uint32_t)'3'),                                 // storage manager
-            KNUM_FSYS              = (((uint32_t)'0'<<8U) + (uint32_t)'4')                                  // fsys manager
+            KNUM_FLASH0            = (((uint32_t)'0'<<8U) + (uint32_t)'2'),                                 // flash0 manager
+            KNUM_FLASH1            = (((uint32_t)'0'<<8U) + (uint32_t)'3'),                                 // flash1 manager
+            KNUM_STORAGE           = (((uint32_t)'0'<<8U) + (uint32_t)'4'),                                 // storage manager
+            KNUM_FSYS              = (((uint32_t)'0'<<8U) + (uint32_t)'5'),                                 // fsys manager
 };
 
 // Applications
 
 enum : uint32_t {
-            KNUM_APPLICATION       = (((uint32_t)'0'<<8U) + (uint32_t)'0')                                  // user application module
+            KNUM_APPLICATION       = (((uint32_t)'0'<<8U) + (uint32_t)'0'),                                 // user application module
 };
 
 // Third parties
@@ -309,7 +310,7 @@ enum : uint32_t {
             KNUM_TINYUSB           = (((uint32_t)'0'<<8U) + (uint32_t)'3'),                                 // tinyusb library
             KNUM_LVGL              = (((uint32_t)'0'<<8U) + (uint32_t)'4'),                                 // lvgl library
             KNUM_DEC_NUMBER        = (((uint32_t)'0'<<8U) + (uint32_t)'5'),                                 // decnumber library
-            KNUM_INTEL_RDF_MATH    = (((uint32_t)'0'<<8U) + (uint32_t)'6')                                  // IntelRDFMath library
+            KNUM_INTEL_RDF_MATH    = (((uint32_t)'0'<<8U) + (uint32_t)'6'),                                 // IntelRDFMath library
 };
 
 #ifdef __cplusplus

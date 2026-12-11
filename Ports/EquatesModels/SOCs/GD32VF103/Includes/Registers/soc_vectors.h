@@ -79,7 +79,7 @@ typedef enum IRQn {
     CAN1_RX0_IRQn               = 83,       // CAN1 RX0 interrupt
     CAN1_RX1_IRQn               = 84,       // CAN1 RX1 interrupt
     CAN1_EWMC_IRQn              = 85,       // CAN1 EWMC interrupt
-    USBFS_IRQn                  = 86        // USBFS global interrupt
+    USBFS_IRQn                  = 86,       // USBFS global interrupt
 } IRQn_Type;
 
 #define KNB_EXCEPTIONS          19U

@@ -37,7 +37,7 @@ typedef enum : uint8_t {
             KMEMO_ALIGN_4 = 0U,                                 // Alignment 4-bytes
             KMEMO_ALIGN_8,                                      // Alignment 8-bytes (default)
             KMEMO_ALIGN_16,                                     // Alignment 16-bytes
-            KMEMO_ALIGN_32                                      // Alignment 32-bytes
+            KMEMO_ALIGN_32,                                     // Alignment 32-bytes
 } memoAlignement_t;
 
 // memo_malloc & memo_malloc statistics

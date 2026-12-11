@@ -442,12 +442,30 @@ ukos_add_cli_module_test(
     TEST_SOURCE   neural/test_mlpn.c
     DEFINES       CONFIG_MAN_MLPN_S)
 
-# The suite also runs the REAL weights that ship in the class_Py demo, as a
-# regression golden. That fixture lives with the application rather than under
-# OS/, so the path is added for this one target only.
+# The suite also runs the REAL weights of the class_Py demo, as a regression
+# golden, from a frozen copy next to the test (neural/class_Py_network.c_inc):
+# the demo's own network.c_inc is generated on each machine and is not tracked.
+#
+# ukos_tests_mlpn_trained runs the network the demo's build.sh generated here,
+# with only the assertions that hold for any correct training (every validation
+# sample in its class, with confidence). It is skipped when nothing has been
+# trained yet, as the FatFs suite is without its sources.
 
-target_include_directories(ukos_tests_mlpn PRIVATE
+set(UKOS_CLASS_PY_TRAINING
     ${UKOS_ROOT}/Applications/uKOS_Appls_Downloadable/l_MLPs/class_Py/_Training)
+
+if(EXISTS ${UKOS_CLASS_PY_TRAINING}/network.c_inc)
+    ukos_add_cli_module_test(
+        NAME          ukos_tests_mlpn_trained
+        MODULE_SOURCE ${UKOS_ROOT}/OS/Lib_neurals/mlpn/mlpn.c
+        TEST_SOURCE   neural/test_mlpn_trained.c
+        DEFINES       CONFIG_MAN_MLPN_S)
+
+    target_include_directories(ukos_tests_mlpn_trained PRIVATE ${UKOS_CLASS_PY_TRAINING})
+else()
+    message(WARNING "ukos_tests_mlpn_trained NOT BUILT: ${UKOS_CLASS_PY_TRAINING}/network.c_inc "
+                    "is missing. Run build.sh in that directory to train the class_Py network.")
+endif()
 
 # text is tier 2 for a purely LEXICAL reason - it includes kern/kern.h, which
 # reaches macros_soc.h - not because anything tested in it needs the port layer.
@@ -579,7 +597,8 @@ if(EXISTS ${UKOS_FATFS_SRC}/ff.c)
                        ${UKOS_ROOT}/OS/Lib_storages/fsys/fsys.c
         GLUE_SOURCES   ${UKOS_FATFS_DIR}/Construction/System/diskio.c
                        ${UKOS_FATFS_DIR}/Construction/System/ffsystem.c
-        DEFINES        PRIVILEGED_USER_S)
+        DEFINES        PRIVILEGED_USER_S
+                       CONFIG_MAN_SDCARD_S CONFIG_MAN_SDNAND_S CONFIG_MAN_FLASH0_S CONFIG_MAN_FLASH1_S)
 else()
     message(WARNING "ukos_tests_storage_fatfs NOT BUILT: ${UKOS_FATFS_SRC}/ff.c is missing. "
                     "Build Third_Parties/FatFs once to fetch the upstream sources.")

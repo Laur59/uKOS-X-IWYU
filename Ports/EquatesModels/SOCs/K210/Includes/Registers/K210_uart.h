@@ -59,7 +59,7 @@
 // The UART address map
 // --------------------
 
-typedef struct  _uart {
+typedef struct  k210_uart {
     union {
         volatile    uint32_t    RBR;                //
         volatile    uint32_t    DLL;                //

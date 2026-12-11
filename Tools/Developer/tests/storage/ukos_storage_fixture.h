@@ -39,7 +39,7 @@ extern  void    ukos_storage_formatAndMount(const char_t *device);
 extern  int32_t ukos_storage_fs(const char_t *device, const char_t *option, const char_t *arg);
 
 // Create a file straight through FatFs, bypassing both modules under test.
-// path is a full FatFs path such as "/flash/a.txt". Asserts success.
+// path is a full FatFs path such as "/flash0/a.txt". Asserts success.
 
 extern  void    ukos_storage_putFile(const char_t *path, const void *data, size_t size);
 

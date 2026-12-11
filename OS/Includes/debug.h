@@ -29,10 +29,10 @@
 #if (defined(CORTEX_M3_S) || defined(CORTEX_M4_S) || defined(CORTEX_M7_S) || defined(CORTEX_M33_S) || defined(CORTEX_M55_S) || defined(CORTEX_M85_S))
 #define uKOS_ARCHITECTURE   0U
 
-#elif (defined(RV32IMAC_S))
+#elifdef RV32IMAC_S
 #define uKOS_ARCHITECTURE   1U
 
-#elif (defined(RV64IMAFDC_S))
+#elifdef RV64IMAFDC_S
 #define uKOS_ARCHITECTURE   2U
 
 #else

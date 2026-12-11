@@ -25,9 +25,9 @@
 
 // For selecting Secure/NSecure
 
-#if (defined(SECURE_S))
+#ifdef SECURE_S
 #define REG(x)                  (x ## _S)
-#elif (defined(SECURE_NS))
+#elifdef SECURE_NS
 #define REG(x)                  (x ## _NS)
 #else
 #define REG(x)                  (x ## _S)
@@ -42,7 +42,7 @@
 
 // Preemptions
 
-#if (!defined(PREEMPTION))
+#ifndef PREEMPTION
 #define PREEMPTION              stub_kern_stopProcessTimeout();                                                                 \
                                 REG(SCB)->ICSR = (1U<<BKERN_PREEMPTION);                                                        \
                                 __asm volatile ("                                                                            \n \
@@ -53,12 +53,12 @@
                                 INST_SYNC_BARRIER;
 #endif
 
-#if (!defined(PREEMPTION_THRESHOLD))
+#ifndef PREEMPTION_THRESHOLD
 #define PREEMPTION_THRESHOLD(core)                                                                                              \
                                 do {                                                                                            \
                                     extern  proc_t  *vKern_runProc[KNB_CORES];                                                  \
                                                                                                                                 \
-                                    if (vKern_runProc[(uint32_t)core]->oSpecification.oPriority > KKERN_PRIORITY_LOW_00) {      \
+                                    if (vKern_runProc[(uint32_t)(core)]->oSpecification.oPriority > KKERN_PRIORITY_LOW_00) {      \
                                         PREEMPTION;                                                                             \
                                     }                                                                                           \
                                 } while (0)
@@ -67,8 +67,8 @@
 // Elevation macros
 // ----------------
 
-#if (!defined(PRIVILEGE_ELEVATE))
-#if (defined(PRIVILEGED_USER_S))
+#ifndef PRIVILEGE_ELEVATE
+#ifdef PRIVILEGED_USER_S
 #define PRIVILEGE_ELEVATE       kern_setPrivilegeMode(KPROC_PRIVILEGED)
 
 #else
@@ -76,8 +76,8 @@
 #endif
 #endif
 
-#if (!defined(PRIVILEGE_RESTORE))
-#if (defined(PRIVILEGED_USER_S))
+#ifndef PRIVILEGE_RESTORE
+#ifdef PRIVILEGED_USER_S
 #define PRIVILEGE_RESTORE       kern_setPrivilegeMode(KPROC_USER)
 
 #else
@@ -85,7 +85,7 @@
 #endif
 #endif
 
-#if (!defined(RIGHTS_ELEVATION))
+#ifndef RIGHTS_ELEVATION
 #define RIGHTS_ELEVATION        __asm volatile ("                                                                            \n \
                                 .global     priv_returnElevation                                                             \n \
                                 svc         %0                                                                               \n \
@@ -99,17 +99,17 @@
                                 INST_SYNC_BARRIER;
 #endif
 
-#if (!defined(SET_USER_MODE))
+#ifndef SET_USER_MODE
 #define SET_USER_MODE           core_setCONTROL(core_getCONTROL() | CONTROL_SET_USER_MODE);                                     \
                                 INST_SYNC_BARRIER
 #endif
 
-#if (!defined(SET_PRIVILEGED_MODE))
+#ifndef SET_PRIVILEGED_MODE
 #define SET_PRIVILEGED_MODE     core_setCONTROL(core_getCONTROL() & ~CONTROL_SET_USER_MODE);                                    \
                                 INST_SYNC_BARRIER
 #endif
 
-#if (!defined(GET_ADDRESS_ELEVATION_CALLER))
+#ifndef GET_ADDRESS_ELEVATION_CALLER
 #define GET_ADDRESS_ELEVATION_CALLER                                                                                            \
                                 __asm volatile ("                                                                            \n \
                                 tst         lr,#0x4                                                                          \n \
@@ -120,12 +120,12 @@
                                 )
 #endif
 
-#if (!defined(GET_ADDRESS_CALLER))
+#ifndef GET_ADDRESS_CALLER
 #define GET_ADDRESS_CALLER(address)                                                                                             \
-                                address = core_getLR()
+                                ((address) = core_getLR())
 #endif
 
-#if (!defined(CALL_FNCT_ELEVATION))
+#ifndef CALL_FNCT_ELEVATION
 #define CALL_FNCT_ELEVATION(function)                                                                                           \
                                 __asm volatile ("                                                                            \n \
                                 push        {lr}                                                                             \n \
@@ -138,7 +138,7 @@
                                 )
 #endif
 
-#if (!defined(KERN_RETURN_ELEVATION))
+#ifndef KERN_RETURN_ELEVATION
 #define KERN_RETURN_ELEVATION   __asm volatile ("                                                                            \n \
                                 bx          lr"                                                                                 \
                                 )
@@ -147,11 +147,11 @@
 // Interruption macros
 // -------------------
 
-#if (!defined(INTERRUPTION_SET))
+#ifndef INTERRUPTION_SET
 #define INTERRUPTION_SET        core_setBASEPRI((uint32_t)KINT_IMASK_ALL<<(uint32_t)KNVIC_PRIORITY_SHIFT)
 #endif
 
-#if (!defined(INTERRUPTION_SET_PERIPH))
+#ifndef INTERRUPTION_SET_PERIPH
 #define INTERRUPTION_SET_PERIPH core_setBASEPRI((uint32_t)KINT_IMASK_PERIPHERALS<<(uint32_t)KNVIC_PRIORITY_SHIFT)
 #endif
 
@@ -165,7 +165,7 @@
         : "memory"
     );
 }
-#if (!defined(INTERRUPTION_OFF_HARD))
+#ifndef INTERRUPTION_OFF_HARD
 #define INTERRUPTION_OFF_HARD   core_interruptionOffHard()
 #endif
 
@@ -179,11 +179,11 @@
         : "memory"
     );
 }
-#if (!defined(INTERRUPTION_ON_HARD))
+#ifndef INTERRUPTION_ON_HARD
 #define INTERRUPTION_ON_HARD    core_interruptionOnHard()
 #endif
 
-#if (!defined(INTERRUPTION_OFF))
+#ifndef INTERRUPTION_OFF
 #define INTERRUPTION_OFF        [[maybe_unused]] volatile   uint32_t    saveBASEPRI;                                            \
                                                                                                                                 \
                                 saveBASEPRI = core_getBASEPRI();                                                                \
@@ -191,28 +191,32 @@
                                 core_setBASEPRI((uint32_t)KINT_IMASK_OFF<<(uint32_t)KNVIC_PRIORITY_SHIFT)
 #endif
 
-#if (!defined(INTERRUPTION_RESTORE))
+#ifndef INTERRUPTION_RESTORE
 #define INTERRUPTION_RESTORE    core_setBASEPRI(saveBASEPRI)
 #endif
 
-#if (!defined(RETURN_INT_RESTORE))
+#ifndef RETURN_INT_RESTORE
 #define RETURN_INT_RESTORE(status)                                                                                              \
-                                INTERRUPTION_RESTORE;                                                                           \
-                                return status
+                                do {                                                                                            \
+                                    INTERRUPTION_RESTORE;                                                                       \
+                                    return status;                                                                              \
+                                } while (0)
 #endif
 
-#if (!defined(INTERRUPTION_OFF_CRITICAL))
+#ifndef INTERRUPTION_OFF_CRITICAL
 #define INTERRUPTION_OFF_CRITICAL(savemMask)                                                                                    \
-                                savemMask = core_getBASEPRI();                                                                  \
-                                core_setBASEPRI((uint32_t)KINT_IMASK_OFF<<(uint32_t)KNVIC_PRIORITY_SHIFT)
+                                do {                                                                                            \
+                                    (savemMask) = core_getBASEPRI();                                                            \
+                                    core_setBASEPRI((uint32_t)KINT_IMASK_OFF<<(uint32_t)KNVIC_PRIORITY_SHIFT);                  \
+                                } while (0)
 #endif
 
-#if (!defined(INTERRUPTION_RESTORE_CRITICAL))
+#ifndef INTERRUPTION_RESTORE_CRITICAL
 #define INTERRUPTION_RESTORE_CRITICAL(savemMask)                                                                                \
-                                core_setBASEPRI(savemMask)
+                                core_setBASEPRI((savemMask))
 #endif
 
-#if (!defined(WAITING_INTERRUPTION))
+#ifndef WAITING_INTERRUPTION
 #define WAITING_INTERRUPTION    DATA_SYNC_BARRIER;                                                                              \
                                 __asm volatile ("                                                                            \n \
                                 wfi"                                                                                            \
@@ -220,19 +224,17 @@
                                 INST_SYNC_BARRIER;
 #endif
 
-#if (!defined(IS_EXCEPTION))
+#ifndef IS_EXCEPTION
 #define IS_EXCEPTION            ((REG(SCB)->ICSR & 0x000001FFU) != 0U)
 #endif
 
-#if (!defined(GET_CURRENT_PROCESS_STACK))
+#ifndef GET_CURRENT_PROCESS_STACK
 #define GET_CURRENT_PROCESS_STACK(stack)                                                                                        \
-                                stack = core_getPSP()
+                                ((stack) = core_getPSP())
 #endif
 
-#if (!defined(EXCEPTION_SPECIFIC_HANDLER))
+#ifndef EXCEPTION_SPECIFIC_HANDLER
 #define KEXCEPTION              0U
-
-extern  volatile    bool    vPriv_insideException[KNB_CORES];
 
 [[noreturn]]
 extern              void    model_coreDump_displayExceptions(uintptr_t lr, uintptr_t *msp);
@@ -242,7 +244,7 @@ extern              void    model_coreDump_displayExceptions(uintptr_t lr, uintp
                                     uint32_t    core = GET_RUNNING_CORE;                                                        \
                                     void        (*go)(void);                                                                    \
                                                                                                                                 \
-                                    go = vExce_indExcVectors[core][(int32_t)exc##_IRQn + (int32_t)KNB_EXCEPTIONS];              \
+                                    go = vExce_indExcVectors[core][(int32_t)(exc##_IRQn) + (int32_t)KNB_EXCEPTIONS];            \
                                     if (go == nullptr) {                                                                        \
                                         model_coreDump_displayExceptions(lr, msp);                                              \
                                     }                                                                                           \
@@ -262,7 +264,7 @@ extern              void    model_coreDump_displayExceptions(uintptr_t lr, uintp
                                 }
 #endif
 
-#if (!defined(INTERRUPT_SPECIFIC_HANDLER))
+#ifndef INTERRUPT_SPECIFIC_HANDLER
 #define KINTERRUPTION           1U
 
 [[noreturn]]
@@ -273,7 +275,7 @@ extern  void    model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp
                                     uint32_t    core = GET_RUNNING_CORE;                                                        \
                                     void        (*go)(void);                                                                    \
                                                                                                                                 \
-                                    go = vExce_indIntVectors[core][(int32_t)irq##_IRQn];                                        \
+                                    go = vExce_indIntVectors[core][(int32_t)(irq##_IRQn)];                                      \
                                     if (go == nullptr) {                                                                        \
                                         model_coreDump_displayInterruptions(lr, msp);                                           \
                                     }                                                                                           \
@@ -298,23 +300,23 @@ extern  void    model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp
 // Moved from macros_soc.h for IWYU compliance (eliminates circular dependency)
 
 #define EXCEPTION_VECTOR(vectorNb, address)                                                                                     \
-                                vExce_indExcVectors[GET_RUNNING_CORE][(int32_t)vectorNb + (int32_t)KNB_EXCEPTIONS] = address
+                                vExce_indExcVectors[GET_RUNNING_CORE][(int32_t)(vectorNb) + (int32_t)KNB_EXCEPTIONS] = (address)
 
 #define INTERRUPT_VECTOR(vectorNb, address)                                                                                     \
-                                vExce_indIntVectors[GET_RUNNING_CORE][vectorNb] = address
+                                vExce_indIntVectors[GET_RUNNING_CORE][(vectorNb)] = (address)
 
 // Misc assembler macro
 // --------------------
 
-#if (!defined(SET_PSP_STACK))
-#define SET_PSP_STACK(stack)    core_setPSP((uintptr_t)stack)
+#ifndef SET_PSP_STACK
+#define SET_PSP_STACK(stack)    core_setPSP((uintptr_t)(stack))
 #endif
 
-#if (!defined(SET_MSP_STACK))
-#define SET_MSP_STACK(stack)    core_setMSP((uintptr_t)stack)
+#ifndef SET_MSP_STACK
+#define SET_MSP_STACK(stack)    core_setMSP((uintptr_t)(stack))
 #endif
 
-#if (!defined(SET_THREAD_STACK))
+#ifndef SET_THREAD_STACK
 #define SET_THREAD_STACK(stack) __asm volatile ("                                                                            \n \
                                 msr         psp,%0"                                                                             \
                                 :                                                                                               \
@@ -330,7 +332,7 @@ extern  void    model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp
 // - Copy the MSP to the PSP
 // - Set the PSP as the active stack
 
-#if (!defined(CHECKSET_THREAD_STACK))
+#ifndef CHECKSET_THREAD_STACK
 #define CHECKSET_THREAD_STACK   if (core_getPSP() == 0U) {                                                                      \
                                     core_setPSP(core_getMSP());                                                                 \
                                     core_setCONTROL(core_getCONTROL() | CONTROL_SET_PSP_STACK);                                 \
@@ -338,13 +340,13 @@ extern  void    model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp
                                 }
 #endif
 
-#if (!defined(NOP))
+#ifndef NOP
 #define NOP                     __asm volatile ("                                                                            \n \
                                 nop"                                                                                            \
                                 )
 #endif
 
-#if (!defined(DATA_SYNC_BARRIER))
+#ifndef DATA_SYNC_BARRIER
 #define DATA_SYNC_BARRIER       __asm volatile ("                                                                            \n \
                                 dsb         0xF"                                                                                \
                                 :                                                                                               \
@@ -353,7 +355,7 @@ extern  void    model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp
                                 )
 #endif
 
-#if (!defined(INST_SYNC_BARRIER))
+#ifndef INST_SYNC_BARRIER
 #define INST_SYNC_BARRIER       __asm volatile ("                                                                            \n \
                                 isb         0xF"                                                                                \
                                 :                                                                                               \
@@ -362,7 +364,7 @@ extern  void    model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp
                                 )
 #endif
 
-#if (!defined(MEMO_SYNC_BARRIER))
+#ifndef MEMO_SYNC_BARRIER
 #define MEMO_SYNC_BARRIER       __asm volatile ("                                                                            \n \
                                 dmb         0xF"                                                                                \
                                 :                                                                                               \
@@ -371,20 +373,20 @@ extern  void    model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp
                                 )
 #endif
 
-#if (!defined(STRONG_BARRIER))
+#ifndef STRONG_BARRIER
 #define STRONG_BARRIER          MEMO_SYNC_BARRIER;                                                                              \
                                 DATA_SYNC_BARRIER;                                                                              \
                                 INST_SYNC_BARRIER
 #endif
 
-#if (!defined(JUMP_FNCT))
+#ifndef JUMP_FNCT
 #define JUMP_FNCT(function)                                                                                                     \
                                 __asm volatile ("                                                                            \n \
                                 b           "#function                                                                          \
                                 )
 #endif
 
-#if (!defined(CALL_FNCT))
+#ifndef CALL_FNCT
 #define CALL_FNCT(function)                                                                                                     \
                                 __asm volatile ("                                                                            \n \
                                 bl          "#function                                                                          \

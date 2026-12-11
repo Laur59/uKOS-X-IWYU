@@ -61,7 +61,7 @@ void    TinyUSB_cdc_write(uint8_t itf, const uint8_t *buffer, uint32_t size) {
 
         if (available > 0U) {
             remaining = size - offset;
-            chunk = (remaining < available) ? (remaining) : (available);
+            chunk = (remaining < available) ? remaining : available;
 
             written = tud_cdc_n_write(itf, (const void *)((uintptr_t)buffer + (uintptr_t)offset), chunk);
             tud_cdc_n_write_flush(itf);
@@ -110,7 +110,7 @@ void    TinyUSB_cdc_read(uint8_t itf, uint8_t *buffer, uint32_t *size) {
  */
 bool    TinyUSB_cdc_isConnected(uint8_t itf) {
 
-    return (vConnected[itf]);
+    return vConnected[itf];
 }
 
 // cdc callbacks
@@ -124,7 +124,7 @@ bool    TinyUSB_cdc_isConnected(uint8_t itf) {
  */
 void    tud_cdc_line_state_cb(uint8_t itf, bool dtr, [[maybe_unused]] bool rts) {
 
-    if (dtr == true) {
+    if (dtr) {
         if (vConnected[itf] == KDISCONNECTED) {
             vConnected[itf] = KCONNECTED;
 
@@ -148,7 +148,7 @@ void    tud_cdc_line_state_cb(uint8_t itf, bool dtr, [[maybe_unused]] bool rts) 
  */
 void    tud_cdc_rx_cb(uint8_t itf) {
 
-    #if (defined(CONFIG_MAN_CDC0_S))
+    #ifdef CONFIG_MAN_CDC0_S
     static  sema_t  *semaphoreCDC0 = nullptr;
 
     if (itf == KPORT0) {
@@ -163,7 +163,7 @@ void    tud_cdc_rx_cb(uint8_t itf) {
     }
     #endif
 
-    #if (defined(CONFIG_MAN_CDC1_S))
+    #ifdef CONFIG_MAN_CDC1_S
     static  sema_t  *semaphoreCDC1 = nullptr;
 
     if (itf == KPORT1) {

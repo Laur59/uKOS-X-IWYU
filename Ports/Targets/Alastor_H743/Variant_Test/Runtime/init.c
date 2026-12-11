@@ -14,9 +14,9 @@
 
 #include <stdint.h>
 
-#include "cache.h"        // for cache_D_Enable, cache_D_Invalidate, cache_I...#include "core_reg.h"
+#include "cache.h"
 #include "clockTree.h"
-#include "core_reg.h"     // for KMPU_BUFFERABLE, KMPU_NOT_SHAREABLE, KMPU_T...
+#include "core_reg.h"
 #include "macros.h"
 #include "macros_core.h"
 #include "modules.h"
@@ -400,7 +400,7 @@ static  void    local_GPIO_Configuration(void) {
  *
  * PLL1 P:          400-MHz clock CPU
  *  - HPRE    / 2:  200-MHz AXI & AHB1, AHB2, AHB3, AHB4 periph clocks
- *  - D1PPRE  / 2:  100-MHz APB3 peripheral clock
+ *  - D1PPRE  / 1:  200-MHz APB3 peripheral clock
  *  - D2PPRE1 / 4:   50-MHz APB1 peripheral clock
  *  - D2PPRE2 / 4:   50-MHz APB2 peripheral clock
  *  - D3PPRE  / 2:  100-MHz APB4 peripheral clock
@@ -434,7 +434,8 @@ static  void    local_GPIO_Configuration(void) {
  * USB                                      ck = PLL3 Q
  * LPTIM 1                                  ck = rcc_pclk1 -> APB1
  * LPTIM 2,3,4,5                            ck = rcc_pclk4 -> APB4
- * TIM 1,2,3,4,5,6,7,8,12,13,14,15,16,17    ck = ??? -> A??
+ * TIM 2,3,4,5,6,7,12,13,14                 ck = 2 x rcc_pclk1 -> APB1 (100-MHz)
+ * TIM 1,8,15,16,17                         ck = 2 x rcc_pclk2 -> APB2 (100-MHz)
  *
  */
 #define KCFG_MCO1SEL        4U                                          // hsi48_ck
@@ -447,12 +448,7 @@ static  void    local_RCC_Configuration(void) {
                     | RCC_CR_HSEON                      // Set HSEON bit
                     | RCC_CR_RC48ON;                    // Set HSI48ON bit
 
-    RCC->CSR       |= RCC_CSR_LSION;                                    // Enable the LSI
-    RCC->CR         = RCC_CR_HSION                                      // Set HSION bit
-                    | RCC_CR_HSEON                                      // Set HSEON bit
-                    | RCC_CR_RC48ON;                                    // Set HSI48ON bit
-
-    RCC->CFGR       = 0x00000000U;                      // Reset CFGR registe
+    RCC->CFGR       = 0x00000000U;                      // Reset CFGR register
     RCC->D1CFGR     = 0x00000000U;                      // Reset D1CFGR register
     RCC->D2CFGR     = 0x00000000U;                      // Reset D2CFGR register
     RCC->D3CFGR     = 0x00000000U;                      // Reset D3CFGR register
@@ -618,10 +614,10 @@ static  void    local_RCC_Configuration(void) {
 
     RTC->WPR = RTC_WPR_LOCK_KEY;                        // Lock
 
-// Flash latency (for 400-MHz ... 2 wait states)
-// ---------------------------------------------
+// Flash latency (AXI @ 200-MHz ... 4 wait states)
+// -----------------------------------------------
 
-    FLASH->ACR  = (3U * FLASH_ACR_WRHIGHFREQ_0)         // Bus > 385-MHz
+    FLASH->ACR  = (3U * FLASH_ACR_WRHIGHFREQ_0)         // Programming delay 3
                 | (4U * FLASH_ACR_LATENCY_0);           // 4 wait states
 
     RCC->CFGR = (KCFG_MCO1SEL * RCC_CFGR_MCO1SEL_0)     // MCO1
@@ -677,7 +673,7 @@ static  void    local_FMC_Configuration(void) {
 // Mode: 11 10 09 08   07 06 05 04   03 02 01 00
 //        -  -  1  0    0  0  1  0    0  0  0  0
 //
-// M9      = 1      Write node
+// M9      = 1      Write mode
 // M8 - M7 = 00     Standard operation
 // M6 - M4 = 010    CAS latency 2
 // M3      = 0      Sequential
@@ -745,7 +741,7 @@ static  void    local_MPU_Configuration(void) {
  * \brief local_wait_us
  *
  * - Wait for an approximative time in us
- *   - The flash has 2 wait states ~ 5-ns
+ *   - The flash has 4 wait states
  *   - The loop takes ~ 6 clocks (which is considered to be the margin)
  *
  */

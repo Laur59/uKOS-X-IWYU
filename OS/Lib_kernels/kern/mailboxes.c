@@ -286,7 +286,7 @@ int32_t kern_setMailbox(mbox_t *handle, const mcnf_t *configure) {
  * uint8_t     message[KSIZE] = {1U,2U,3U,4U,5U};
  * mbox_t      *mailBox;
  *
- *    status = kern_writeMessage(mailBox, message, KSIZE, timeout);
+ *    status = kern_writeMailbox(mailBox, message, KSIZE, timeout);
  * \endcode
  *
  * \param[in]   *handle         Ptr on the handle
@@ -298,7 +298,7 @@ int32_t kern_setMailbox(mbox_t *handle, const mcnf_t *configure) {
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOMBO The mailbox does not exist
  * \return      KERR_KERN_MBNCF The mailbox is not configured
- * \return      KERR_KERN_MBKIL The mailbox has been killed (with process in its list)
+ * \return      KERR_KERN_MBKIL The mailbox has been killed (with processes in its list)
  * \return      KERR_KERN_MBSIZ The size of the message is bigger than the size of the configured mailbox
  * \return      KERR_KERN_TIMEO Timeout
  *
@@ -343,7 +343,7 @@ int32_t kern_writeMailbox(mbox_t *handle, void *message, uint32_t size, uint32_t
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOMBO The mailbox does not exist
  * \return      KERR_KERN_MBNCF The mailbox is not configured
- * \return      KERR_KERN_MBKIL The mailbox has been killed (with process in its list)
+ * \return      KERR_KERN_MBKIL The mailbox has been killed (with processes in its list)
  * \return      KERR_KERN_TIMEO Timeout
  *
  */
@@ -376,7 +376,7 @@ int32_t kern_writeQueue(mbox_t *handle, uintptr_t message, uint32_t timeout) {
  * uint8_t     size, *message:
  * mbox_t      *mailBox;
  *
- *    status = kern_readMessage(mailBox, &message, &size, timeout);
+ *    status = kern_readMailbox(mailBox, &message, &size, timeout);
  * \endcode
  *
  * \param[in]   *handle         Ptr on the handle
@@ -391,7 +391,7 @@ int32_t kern_writeQueue(mbox_t *handle, uintptr_t message, uint32_t timeout) {
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOMBO The mailbox does not exist
  * \return      KERR_KERN_MBNCF The mailbox is not configured
- * \return      KERR_KERN_MBKIL The mailbox has been killed (with process in its list)
+ * \return      KERR_KERN_MBKIL The mailbox has been killed (with processes in its list)
  * \return      KERR_KERN_TIMEO Timeout
  *
  */
@@ -435,7 +435,7 @@ int32_t kern_readMailbox(mbox_t *handle, void **message, uint32_t *size, uint32_
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOMBO The mailbox does not exist
  * \return      KERR_KERN_MBNCF The mailbox is not configured
- * \return      KERR_KERN_MBKIL The mailbox has been killed (with process in its list)
+ * \return      KERR_KERN_MBKIL The mailbox has been killed (with processes in its list)
  * \return      KERR_KERN_TIMEO Timeout
  *
  */
@@ -620,7 +620,7 @@ int32_t kern_getMailboxById(const char_t *identifier, mbox_t **handle) {
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOMBO The mailbox does not exist
  * \return      KERR_KERN_MBNCF The mailbox is not configured
- * \return      KERR_KERN_MBKIL The mailbox has been killed (with process in its list)
+ * \return      KERR_KERN_MBKIL The mailbox has been killed (with processes in its list)
  * \return      KERR_KERN_MBSIZ The size of the message is bigger than the size of the configured mailbox
  * \return      KERR_KERN_TIMEO Timeout
  *
@@ -750,11 +750,8 @@ static  void    local_write(uint32_t core, mbox_t *handle, void *message, uint32
  *
  * \param[in]   core            Core number
  * \param[in]   *handle         Ptr on the handle
- * \param[out]  **message       Ptr on the message. In reference mode it is set to
- *                              nullptr before the transfer, so a timeout or a kill
- *                              leaves nullptr; a guard failure (NOMBO, MBNCF, FRISR)
- *                              and copy mode leave it as the caller had it
- * \param[out]  *size           Ptr on the size of the message
+ * \param[out]  **message       Ptr on the message (return nullptr in case of error)
+ * \param[out]  *size           Ptr on the message size
  * \param[in]   timeout         Timeout (1-ms of resolution)
  *                              KWAIT_INFINITY, waiting forever
  *                              KWAIT_REMAINING_TIMEOUT, waiting for the remaining timeout
@@ -762,7 +759,7 @@ static  void    local_write(uint32_t core, mbox_t *handle, void *message, uint32
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOMBO The mailbox does not exist
  * \return      KERR_KERN_MBNCF The mailbox is not configured
- * \return      KERR_KERN_MBKIL The mailbox has been killed (with process in its list)
+ * \return      KERR_KERN_MBKIL The mailbox has been killed (with processes in its list)
  * \return      KERR_KERN_TIMEO Timeout
  *
  */

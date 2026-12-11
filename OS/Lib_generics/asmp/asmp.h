@@ -98,7 +98,7 @@ enum : uint8_t {
         KASMP_CORE_0 = 0U,
         KASMP_CORE_1,
         KASMP_CORE_2,
-        KASMP_CORE_3
+        KASMP_CORE_3,
 };
 
 // Semaphores
@@ -133,7 +133,7 @@ enum : uint8_t {
         KASMP_MESSAGE_ACKNOWLEDGE_THE_CORE_0,
         KASMP_MESSAGE_ACKNOWLEDGE_THE_CORE_1,
         KASMP_MESSAGE_ACKNOWLEDGE_THE_CORE_2,
-        KASMP_MESSAGE_ACKNOWLEDGE_THE_CORE_3
+        KASMP_MESSAGE_ACKNOWLEDGE_THE_CORE_3,
 };
 
 // Prototypes

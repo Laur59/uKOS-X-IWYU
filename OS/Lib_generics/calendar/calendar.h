@@ -34,7 +34,7 @@
 
 typedef enum : uint8_t {
             KFROM_TIMER = 0U,                                   // Time from the internal timer
-            KFROM_RTC                                           // Time from the RTC
+            KFROM_RTC,                                          // Time from the RTC
 } calendarFromTimer_t;
 
 #ifdef __cplusplus

@@ -21,4 +21,3 @@
 void    syscall(const uintptr_t *arg);
 
 extern  void    kernel_message_C0(void);
-extern  void    kern_privilegeElevate(void);

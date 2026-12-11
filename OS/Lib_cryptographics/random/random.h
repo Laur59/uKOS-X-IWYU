@@ -26,7 +26,7 @@
 
 typedef enum : uint8_t {
             KRANDOM_SOFT = 0U,                                  // Software generator
-            KRANDOM_HARD                                        // Hardware generator
+            KRANDOM_HARD,                                       // Hardware generator
 } randomGenerator_t;
 
 #define KRAND_MAX   ((1U<<31U) - 1)                             // RAND_MAX for 32 bit generator

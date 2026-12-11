@@ -27,7 +27,7 @@ typedef enum {
             KMEMO_ALIGN_4 = 0u,                                 // Alignment 4-bytes
             KMEMO_ALIGN_8,                                      // Alignment 8-bytes (default)
             KMEMO_ALIGN_16,                                     // Alignment 16-bytes
-            KMEMO_ALIGN_32                                      // Alignment 32-bytes
+            KMEMO_ALIGN_32,                                     // Alignment 32-bytes
 } memoAlignement_t;
 
 // Some necessary equates
@@ -147,7 +147,7 @@ struct spec {
     const   char_t              *oText;                                                     // Ptr on the process identifier text
             uintptr_t           *oStackStart;                                               // Ptr on the begin of the process stack
             uintptr_t           *oStack;                                                    // Ptr on the process stack (has to be aligned to boundary of 8-bytes)
-            uint32_t            oStackSize;                                                 // Size (number of uint32_t) of the process stack
+            uint32_t            oStackSize;                                                 // Stack size in uintptr_t words
 
             void                (*oCode)(const void *argument);                             // Ptr on the process code
 
@@ -163,21 +163,21 @@ struct spec {
 
 enum : uint8_t {
             KPROC_STACK_STATIC  = 0U,                                                       // KPROC_STACK_STATIC = static stack allocation
-            KPROC_STACK_DYNAMIC                                                             // KPROC_STACK_DYNAMIC = dynamic stack allocation
+            KPROC_STACK_DYNAMIC,                                                            // KPROC_STACK_DYNAMIC = dynamic stack allocation
 };
 
 // Kind of process (oKind)
 
 enum : uint8_t {
             KPROC_NORMAL = 0U,                                                              // KPROC_NORMAL = normal process
-            KPROC_DAEMON                                                                    // KPROC_DAEMON = daemon process
+            KPROC_DAEMON,                                                                   // KPROC_DAEMON = daemon process
 };
 
 // Privilege mode (oMode)
 
 enum : uint8_t {
             KPROC_USER = 0U,                                                                // KPROC_USER = process running in a user space
-            KPROC_PRIVILEGED                                                                // KPROC_PRIVILEGED = process running in a privileged space
+            KPROC_PRIVILEGED,                                                               // KPROC_PRIVILEGED = process running in a privileged space
 };
 
 struct work {
@@ -189,7 +189,7 @@ struct work {
             #define             BPROC_INSTALLED             1U                              // Process installed
             #define             BPROC_RUNNING               2U                              // Process running
             #define             BPROC_SUSP_TIME             3U                              // Process suspended for a time
-            #define             BPROC_SUSP_SIGN             4U                              // Process suspended for an signal
+            #define             BPROC_SUSP_SIGN             4U                              // Process suspended for a signal
             #define             BPROC_SUSP_SEMA             5U                              // Process suspended for a semaphore
             #define             BPROC_SUSP_MUTX             6U                              // Process suspended for a mutex
             #define             BPROC_SUSP_MBOX_E           7U                              // Process suspended for a mailbox (empty)
@@ -201,13 +201,13 @@ struct work {
             uint32_t            oNestedPrivilege;                                           // Nested privilege elevation counter
             int32_t             oStatus;                                                    // Status
             uint32_t            oTimeout;                                                   // Process timeout
-            uint16_t            oSkip;                                                      // Number of time that the process was skipped
+            uint16_t            oSkip;                                                      // Number of times that the process was skipped
             priority_t          oDynamicPriority;                                           // Process priority dynamic
             void                *oLocal;                                                    // Ptr on a general local structure
 };
 
 struct stts {
-            uint64_t            oNbExecutions;                                              // Number of time that the process has been scheduled
+            uint64_t            oNbExecutions;                                              // Number of times that the process has been scheduled
             uint64_t            oNbKernCalls;                                               // Number of uKernel system calls
 
             #if (KKERN_WITH_STATISTICS_S == true)

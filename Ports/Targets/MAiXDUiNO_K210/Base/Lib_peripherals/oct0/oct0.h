@@ -140,7 +140,7 @@ extern  int32_t oct0_write(uint32_t chipSelect, const void *buffer, uint32_t szB
 enum : int32_t {
     KERR_OCT0_NOERR = 0,                            // No error
     KERR_OCT0_SYCNA = (int32_t)(KOCT0ERR + 1U),     // System call not available
-    KERR_OCT0_GEERR                                 // General error
+    KERR_OCT0_GEERR = (int32_t)(KOCT0ERR + 2U),     // General error
 };
 
 /**@}*/

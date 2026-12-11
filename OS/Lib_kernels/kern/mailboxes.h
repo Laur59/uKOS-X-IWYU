@@ -127,7 +127,7 @@ extern  int32_t kern_setMailbox(mbox_t *handle, const mcnf_t *configure);
  * uint8_t     message[KSIZE] = {1U,2U,3U,4U,5U};
  * mbox_t      *mailBox;
  *
- *    status = kern_writeMessage(mailBox, message, KSIZE, timeout);
+ *    status = kern_writeMailbox(mailBox, message, KSIZE, timeout);
  * \endcode
  *
  * \param[in]   *handle         Ptr on the handle
@@ -139,7 +139,7 @@ extern  int32_t kern_setMailbox(mbox_t *handle, const mcnf_t *configure);
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOMBO The mailbox does not exist
  * \return      KERR_KERN_MBNCF The mailbox is not configured
- * \return      KERR_KERN_MBKIL The mailbox has been killed (with process in its list)
+ * \return      KERR_KERN_MBKIL The mailbox has been killed (with processes in its list)
  * \return      KERR_KERN_MBSIZ The size of the message is bigger than the size of the configured mailbox
  * \return      KERR_KERN_TIMEO Timeout
  *
@@ -168,7 +168,7 @@ extern  int32_t kern_writeMailbox(mbox_t *handle, void *message, uint32_t size, 
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOMBO The mailbox does not exist
  * \return      KERR_KERN_MBNCF The mailbox is not configured
- * \return      KERR_KERN_MBKIL The mailbox has been killed (with process in its list)
+ * \return      KERR_KERN_MBKIL The mailbox has been killed (with processes in its list)
  * \return      KERR_KERN_TIMEO Timeout
  *
  */
@@ -185,7 +185,7 @@ extern  int32_t kern_writeQueue(mbox_t *handle, uintptr_t message, uint32_t time
  * uint8_t     size, *message:
  * mbox_t      *mailBox;
  *
- *    status = kern_readMessage(mailBox, &message, &size, timeout);
+ *    status = kern_readMailbox(mailBox, &message, &size, timeout);
  * \endcode
  *
  * \param[in]   *handle         Ptr on the handle
@@ -200,7 +200,7 @@ extern  int32_t kern_writeQueue(mbox_t *handle, uintptr_t message, uint32_t time
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOMBO The mailbox does not exist
  * \return      KERR_KERN_MBNCF The mailbox is not configured
- * \return      KERR_KERN_MBKIL The mailbox has been killed (with process in its list)
+ * \return      KERR_KERN_MBKIL The mailbox has been killed (with processes in its list)
  * \return      KERR_KERN_TIMEO Timeout
  *
  */
@@ -214,7 +214,7 @@ extern  int32_t kern_readMailbox(mbox_t *handle, void **message, uint32_t *size,
  * \code{.c}
  * int32_t      status;
  * uint32_t     timeout = 1234;
- * uintptr_t    message:
+ * uintptr_t    message;
  * mbox_t       *mailBox;
  *
  *    status = kern_readQueue(mailBox, &message, timeout);
@@ -228,7 +228,7 @@ extern  int32_t kern_readMailbox(mbox_t *handle, void **message, uint32_t *size,
  * \return      KERR_KERN_NOERR OK
  * \return      KERR_KERN_NOMBO The mailbox does not exist
  * \return      KERR_KERN_MBNCF The mailbox is not configured
- * \return      KERR_KERN_MBKIL The mailbox has been killed (with process in its list)
+ * \return      KERR_KERN_MBKIL The mailbox has been killed (with processes in its list)
  * \return      KERR_KERN_TIMEO Timeout
  *
  */

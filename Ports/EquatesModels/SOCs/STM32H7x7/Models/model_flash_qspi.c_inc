@@ -63,6 +63,8 @@ int32_t model_flash_qspi_initialise(void) {
 
     cb_enable();
 
+    if ((QSPI->CR & QUADSPI_CR_EN) == 0U) {
+
 // Compute the log_2 of the size
 
     size = KFLASH_xSPI_SZ_FLASH;
@@ -83,7 +85,8 @@ int32_t model_flash_qspi_initialise(void) {
     QSPI->CR  = (prescaler * QUADSPI_CR_PRESCALER_0)
               | (0U * QUADSPI_CR_FTHRES_0)
               | QUADSPI_CR_EN;
-
+    }
+    cb_select();
     local_flash_qspi_quad_enable();
     return KERR_STORAGE_NOERR;
 }

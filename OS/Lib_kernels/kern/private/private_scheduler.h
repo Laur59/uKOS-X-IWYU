@@ -36,7 +36,7 @@
 
 enum : uint8_t {
         KSCHE_FORCE_SWITCH_NORM = 0U,                           // Switching process nprmal
-        KSCHE_TIMEOUT_SWITCH_NORM                               // Switching process due to a timeaout
+        KSCHE_TIMEOUT_SWITCH_NORM,                              // Switching process due to a timeaout
 };
 
 extern  uintptr_t   *vKern_stackProc[KNB_CORES];                // Process stack (entry point by Trap)

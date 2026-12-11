@@ -82,17 +82,17 @@ typedef struct {
 
 enum : uint8_t {
     PA00 = 0U, PA01, PA02, PA03, PA04, PA05, PA06, PA07,
-    PA08,      PA09, PA10, PA11, PA12, PA13, PA14, PA15
+    PA08,      PA09, PA10, PA11, PA12, PA13, PA14, PA15,
 };
 
 enum : uint8_t {
     PB00 = 20U, PB01, PB02, PB03, PB04, PB05, PB06, PB07,
-    PB08,       PB09, PB10, PB11, PB12, PB13, PB14, PB15
+    PB08,       PB09, PB10, PB11, PB12, PB13, PB14, PB15,
 };
 
 enum : uint8_t {
     PC00 = 40U, PC01, PC02, PC03, PC04, PC05, PC06, PC07,
-    PC08,       PC09, PC10, PC11, PC12, PC13, PC14, PC15
+    PC08,       PC09, PC10, PC11, PC12, PC13, PC14, PC15,
 };
 
 // GPIO configuration modes
@@ -113,25 +113,25 @@ enum : uint8_t {
     KAF_PUSHP_10,                               // Output AF push-pull 10-MHz
     KAF_OPEND_10,                               // Output AF open-drain 10-MHz
     KAF_PUSHP_50,                               // Output AF push-pull 50-MHz
-    KAF_OPEND_50                                // Output AF open-drain 50-MHz
+    KAF_OPEND_50,                               // Output AF open-drain 50-MHz
 };
 
 enum : uint8_t {
     GPIO_CTL0_MD_INPUT              = (0U<<0U),
     GPIO_CTL0_MD_OUTPUT_10MHZ       = (1U<<0U),
     GPIO_CTL0_MD_OUTPUT_2MHZ        = (2U<<0U),
-    GPIO_CTL0_MD_OUTPUT_50MHZ       = (3U<<0U)
+    GPIO_CTL0_MD_OUTPUT_50MHZ       = (3U<<0U),
 };
 
 enum : uint8_t {
     GPIO_CTL0_CTL_INPUT_ANALOG      = (0U<<2U),
     GPIO_CTL0_CTL_INPUT_FLOATING    = (1U<<2U),
-    GPIO_CTL0_CTL_INPUT_PULL        = (2U<<2U)
+    GPIO_CTL0_CTL_INPUT_PULL        = (2U<<2U),
 };
 
 enum : uint8_t {
     GPIO_CTL0_CTL_OUTPUT_GPIO_PP    = (0U<<2U),
     GPIO_CTL0_CTL_OUTPUT_GPIO_OD    = (1U<<2U),
     GPIO_CTL0_CTL_OUTPUT_AFIO_PP    = (2U<<2U),
-    GPIO_CTL0_CTL_OUTPUT_AFIO_OD    = (3U<<2U)
+    GPIO_CTL0_CTL_OUTPUT_AFIO_OD    = (3U<<2U),
 };

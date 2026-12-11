@@ -26,7 +26,7 @@
 
 extern  const   uKOS_module_t   aFs_Specifications;
 
-static  const   char_t  *const  vDevices[] = { "/sdcard", "/sdnand", "/flash" };
+static  const   char_t  *const  vDevices[] = { "/sdcard", "/sdnand", "/flash0", "/flash1" };
 
 #define KNB_DEVICES     (sizeof(vDevices) / sizeof(vDevices[0]))
 

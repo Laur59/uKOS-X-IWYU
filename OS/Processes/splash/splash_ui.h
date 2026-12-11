@@ -28,12 +28,12 @@
 #define KTAG_GAP_Y              4                                           // Tag line shift under the logo
 #define KINFO_GAP_Y             14                                          // Gap between the logo and the information
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 extern  "C" {
 #endif
 
 extern  void    splash_ui_draw(void);
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 }
 #endif

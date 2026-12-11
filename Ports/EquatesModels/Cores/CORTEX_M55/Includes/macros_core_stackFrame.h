@@ -32,12 +32,12 @@
 #endif
 
 #ifndef CHECK_STACK_SANITY
-extern              proc_t  *vKern_runProc[KNB_CORES];
+extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-redundant-declaration): also needed where private_processes.h is not included
 #define CHECK_STACK_SANITY(core)                                                                                                \
-                                if ((vKern_runProc[core]->oInternal.oState != 0U) &&                                            \
-                                    ((vKern_runProc[core]->oInternal.oState & (1U<<BPROC_FIRST)) == 0U)) {                      \
-                                    if ((vKern_runProc[core]->oSpecification.oStackStart > vKern_stackProc[core]) ||            \
-                                        (vKern_runProc[core]->oSpecification.oStackStart[core] != KMAGICSTACK)) {               \
+                                if ((vKern_runProc[(core)]->oInternal.oState != 0U) &&                                          \
+                                    ((vKern_runProc[(core)]->oInternal.oState & (1U<<BPROC_FIRST)) == 0U)) {                    \
+                                    if ((vKern_runProc[(core)]->oSpecification.oStackStart > vKern_stackProc[(core)]) ||        \
+                                        (vKern_runProc[(core)]->oSpecification.oStackStart[(core)] != KMAGICSTACK)) {           \
                                         LOG(KFATAL_KERNEL, "kern: stack underflow");                                            \
                                         BREAK_IFDEBUGGING;                                                                      \
                                         exit(EXIT_OS_PANIC_STACK_UNDERFLOW);                                                    \
@@ -112,24 +112,24 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 
 #ifndef KERN_PREPARE_FRAME
 #define KERN_PREPARE_FRAME(stack, code, core, argument, priority)                                                               \
-                                *(--stack) = 0x01000000U;                                                                       \
-                                *(--stack) = (uintptr_t)code;                                                                   \
-                                *(--stack) = (uintptr_t)exit_terminate;                                                         \
-                                *(--stack) = 0x12121212U;                                                                       \
-                                *(--stack) = 0x03030303U;                                                                       \
-                                *(--stack) = 0x02020202U;                                                                       \
-                                *(--stack) = 0x01010101U;                                                                       \
-                                *(--stack) = (uintptr_t)argument;                                                               \
-                                *(--stack) = 0x11111111U;                                                                       \
-                                *(--stack) = 0x10101010U;                                                                       \
-                                *(--stack) = 0x09090909U;                                                                       \
-                                *(--stack) = 0x08080808U;                                                                       \
-                                *(--stack) = 0x07070707U;                                                                       \
-                                *(--stack) = 0x06060606U;                                                                       \
-                                *(--stack) = 0x05050505U;                                                                       \
-                                *(--stack) = 0x04040404U;                                                                       \
-                                *(--stack) = ((uintptr_t)priority<<(uintptr_t)KNVIC_PRIORITY_SHIFT);                            \
-                                *(--stack) = 0xFFFFFFFDU;                                                                       \
+                                *(--(stack)) = 0x01000000U;                                                                       \
+                                *(--(stack)) = (uintptr_t)(code);                                                                   \
+                                *(--(stack)) = (uintptr_t)exit_terminate;                                                         \
+                                *(--(stack)) = 0x12121212U;                                                                       \
+                                *(--(stack)) = 0x03030303U;                                                                       \
+                                *(--(stack)) = 0x02020202U;                                                                       \
+                                *(--(stack)) = 0x01010101U;                                                                       \
+                                *(--(stack)) = (uintptr_t)(argument);                                                               \
+                                *(--(stack)) = 0x11111111U;                                                                       \
+                                *(--(stack)) = 0x10101010U;                                                                       \
+                                *(--(stack)) = 0x09090909U;                                                                       \
+                                *(--(stack)) = 0x08080808U;                                                                       \
+                                *(--(stack)) = 0x07070707U;                                                                       \
+                                *(--(stack)) = 0x06060606U;                                                                       \
+                                *(--(stack)) = 0x05050505U;                                                                       \
+                                *(--(stack)) = 0x04040404U;                                                                       \
+                                *(--(stack)) = ((uintptr_t)(priority)<<(uintptr_t)KNVIC_PRIORITY_SHIFT);                            \
+                                *(--(stack)) = 0xFFFFFFFDU;                                                                       \
                                 (void)(core)
 #endif
 
@@ -359,7 +359,7 @@ enum : uint8_t {
         PC, xPSR,                                                                           // spp + 35..36
         s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15,     // spp + 37..52
         FPSCR,                                                                              // spp + 53
-        ENDREG                                                                              // spp + 54
+        ENDREG,                                                                             // spp + 54
 };
 
 // IMPORTANT!

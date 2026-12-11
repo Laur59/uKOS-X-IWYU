@@ -14,36 +14,36 @@
 // DMA device number
 // -----------------
 
-typedef enum    _dmac_channel_number : uint8_t {
+typedef enum    k210_dmac_channel_number : uint8_t {
     DMAC_CHANNEL0 = 0U,                                             //
     DMAC_CHANNEL1 = 1U,                                             //
     DMAC_CHANNEL2 = 2U,                                             //
     DMAC_CHANNEL3 = 3U,                                             //
     DMAC_CHANNEL4 = 4U,                                             //
     DMAC_CHANNEL5 = 5U,                                             //
-    DMAC_CHANNEL_MAX                                                //
+    DMAC_CHANNEL_MAX = 6U,                                          //
 } dmac_channel_number_t;
 
-typedef enum    _dmac_master_number : uint8_t {
+typedef enum    k210_dmac_master_number : uint8_t {
     DMAC_MASTER1 = 0x0U,                                            //
-    DMAC_MASTER2 = 0x1U                                             //
+    DMAC_MASTER2 = 0x1U,                                            //
 } dmac_master_number_t;
 
-typedef enum    _dmac_address_increment : uint8_t {
+typedef enum    k210_dmac_address_increment : uint8_t {
     DMAC_ADDR_INCREMENT = 0x0U,                                     //
-    DMAC_ADDR_NOCHANGE  = 0x1U                                      //
+    DMAC_ADDR_NOCHANGE  = 0x1U,                                     //
 } dmac_address_increment_t;
 
-typedef enum    _dmac_transfer_width : uint8_t {
+typedef enum    k210_dmac_transfer_width : uint8_t {
     DMAC_TRANS_WIDTH_8   = 0x0U,                                    //
     DMAC_TRANS_WIDTH_16  = 0x1U,                                    //
     DMAC_TRANS_WIDTH_32  = 0x2U,                                    //
     DMAC_TRANS_WIDTH_64  = 0x3U,                                    //
     DMAC_TRANS_WIDTH_128 = 0x4U,                                    //
-    DMAC_TRANS_WIDTH_256 = 0x5U                                     //
+    DMAC_TRANS_WIDTH_256 = 0x5U,                                    //
 } dmac_transfer_width_t;
 
-typedef enum    _dmac_transfer_flow : uint8_t {
+typedef enum    k210_dmac_transfer_flow : uint8_t {
     DMAC_MEM2MEM_DMA    = 0x0U,                                     //
     DMAC_MEM2PRF_DMA    = 0x1U,                                     //
     DMAC_PRF2MEM_DMA    = 0x2U,                                     //
@@ -51,15 +51,15 @@ typedef enum    _dmac_transfer_flow : uint8_t {
     DMAC_PRF2MEM_PRF    = 0x4U,                                     //
     DMAC_PRF2PRF_SRCPRF = 0x5U,                                     //
     DMAC_MEM2PRF_PRF    = 0x6U,                                     //
-    DMAC_PRF2PRF_DSTPRF = 0x7U                                      //
+    DMAC_PRF2PRF_DSTPRF = 0x7U,                                     //
 } dmac_transfer_flow_t;
 
-typedef enum    _dmac_sw_hw_hs_select : uint8_t {
+typedef enum    k210_dmac_sw_hw_hs_select : uint8_t {
     DMAC_HS_HARDWARE = 0x0U,                                        //
-    DMAC_HS_SOFTWARE = 0x1U                                         //
+    DMAC_HS_SOFTWARE = 0x1U,                                        //
 } dmac_sw_hw_hs_select_t;
 
-typedef enum    _dmac_burst_trans_length : uint8_t {
+typedef enum    k210_dmac_burst_trans_length : uint8_t {
     DMAC_MSIZE_1   = 0x0U,                                          //
     DMAC_MSIZE_4   = 0x1U,                                          //
     DMAC_MSIZE_8   = 0x2U,                                          //
@@ -67,13 +67,13 @@ typedef enum    _dmac_burst_trans_length : uint8_t {
     DMAC_MSIZE_32  = 0x4U,                                          //
     DMAC_MSIZE_64  = 0x5U,                                          //
     DMAC_MSIZE_128 = 0x6U,                                          //
-    DMAC_MSIZE_256 = 0x7U                                           //
+    DMAC_MSIZE_256 = 0x7U,                                          //
 } dmac_burst_trans_length_t;
 
 // Structure for accessing DMAC channel registers
 // ----------------------------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(8)]] _dmac_channel {
+typedef struct  [[gnu::packed, gnu::aligned(8)]] k210_dmac_channel {
     uint64_t    sar;                                                // (0x100) SAR Address Register
     uint64_t    dar;                                                // (0x108) DAR Address Register
     uint64_t    block_ts;                                           // (0x110) Block Transfer Size Register
@@ -97,7 +97,7 @@ typedef struct  [[gnu::packed, gnu::aligned(8)]] _dmac_channel {
 // Structure for accessing DMAC registers
 // --------------------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(8)]] _dmac {
+typedef struct  [[gnu::packed, gnu::aligned(8)]] k210_dmac {
     uint64_t    id;                                                 // (0x00) DMAC ID Rgister
     uint64_t    compver;                                            // (0x08) DMAC COMPVER Register
     uint64_t    cfg;                                                // (0x10) DMAC Configure Register
@@ -116,7 +116,7 @@ typedef struct  [[gnu::packed, gnu::aligned(8)]] _dmac {
 // Structure for accessing DMAC chen registers
 // -------------------------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(8)]] _damc_chen {
+typedef struct  [[gnu::packed, gnu::aligned(8)]] k210_damc_chen {
     uint64_t    ch1_en       : 1;                                   //
     uint64_t    ch2_en       : 1;                                   //
     uint64_t    ch3_en       : 1;                                   //
@@ -162,7 +162,7 @@ typedef struct  [[gnu::packed, gnu::aligned(8)]] _damc_chen {
     uint64_t    rsvd7        : 16;                                  //
 } damc_chen_t;
 
-typedef union   _dmac_chen_u {
+typedef union   k210_dmac_chen_u {
     damc_chen_t     dmac_chen;                                      //
     uint64_t        data;                                           //
 } dmac_chen_u_t;
@@ -170,13 +170,13 @@ typedef union   _dmac_chen_u {
 // Structure for accessing DMAC cfg registers
 // ------------------------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(8)]] _dmac_cfg {
+typedef struct  [[gnu::packed, gnu::aligned(8)]] k210_dmac_cfg {
     uint64_t    dmac_en : 1;                                        //
     uint64_t    int_en  : 1;                                        //
     uint64_t    rsvd    : 62;                                       //
 } dmac_cfg_t;
 
-typedef union   _dmac_cfg_u {
+typedef union   k210_dmac_cfg_u {
     dmac_cfg_t  cfg;                                                //
     uint64_t    data;                                               //
 } dmac_cfg_u_t;
@@ -184,7 +184,7 @@ typedef union   _dmac_cfg_u {
 // Structure for accessing DMAC ctl registers
 // ------------------------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(8)]] _dmac_ch_ctl {
+typedef struct  [[gnu::packed, gnu::aligned(8)]] k210_dmac_ch_ctl {
     uint64_t    sms                    : 1;                         //
     uint64_t    rsvd1                  : 1;                         //
     uint64_t    dms                    : 1;                         //
@@ -215,7 +215,7 @@ typedef struct  [[gnu::packed, gnu::aligned(8)]] _dmac_ch_ctl {
     uint64_t    shadowreg_or_lli_valid : 1;                         //
 } dmac_ch_ctl_t;
 
-typedef union   _dmac_ch_ctl_u {
+typedef union   k210_dmac_ch_ctl_u {
     dmac_ch_ctl_t   ch_ctl;                                         //
     uint64_t        data;                                           //
 } dmac_ch_ctl_u_t;
@@ -223,7 +223,7 @@ typedef union   _dmac_ch_ctl_u {
 // Structure for accessing DMAC cfg registers
 // ------------------------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(8)]] _dmac_ch_cfg {
+typedef struct  [[gnu::packed, gnu::aligned(8)]] k210_dmac_ch_cfg {
     uint64_t    src_multblk_type : 2;                               //
     uint64_t    dst_multblk_type : 2;                               //
     uint64_t    rsvd1            : 28;                              //
@@ -243,7 +243,7 @@ typedef struct  [[gnu::packed, gnu::aligned(8)]] _dmac_ch_cfg {
     uint64_t    dst_osr_lmt      : 4;                               //
 } dmac_ch_cfg_t;
 
-typedef union   _dmac_ch_cfg_u {
+typedef union   k210_dmac_ch_cfg_u {
     dmac_ch_cfg_t   ch_cfg;                                         //
     uint64_t        data;                                           //
 } dmac_ch_cfg_u_t;

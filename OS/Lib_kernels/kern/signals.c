@@ -222,7 +222,7 @@ int32_t kern_createBitSignal(sign_t *handle, uint8_t *bitSignal) {
  *
  * \code{.c}
  * int32_t      status;
- * uint32_t     Signals;
+ * uint32_t     signals;
  * sign_t       *signalGroup;
  * proc_t       *toProcess;
  *
@@ -360,11 +360,11 @@ int32_t kern_signalSignal(sign_t *handle, uint32_t signals, proc_t *toProcess, u
  * sign_t       *signalGroup;
  * proc_t       *fromProcess;
  *
- * #define    BMYSIGNAL    3
+ * #define    BMYSIGNAL    3U
  *
  *    status = kern_getSignalGroupById(“Chrono trigger”, &signalGroup);
  *
- *    waitSignals = (1U<<BMYSIGNAL)
+ *    waitSignals = (1U<<BMYSIGNAL);
  *    status = kern_waitSignal(signalGroup, &waitSignals, fromProcess, 1000);
  * \endcode
  *
@@ -471,7 +471,7 @@ int32_t kern_waitSignal(sign_t *handle, uint32_t *signals, proc_t *fromProcess, 
  *
  * \code{.c}
  * int32_t      status;
- * uint32_t     signal = 0x00000003
+ * uint32_t     signal = 0x00000003;
  * sign_t       *signalGroup;
  *
  *    status = kern_getWaitingSignalMask(signalGroup, &signal);
@@ -521,7 +521,7 @@ int32_t kern_getWaitingSignalMask(sign_t *handle, uint32_t *waitingSignals) {
  *
  * \code{.c}
  * int32_t      status;
- * uint32_t     mask = 0x00000003
+ * uint32_t     mask = 0x00000003;
  * sign_t       *signalGroup;
  *
  *    status = kern_clearPendingSignal(signalGroup, mask);
@@ -574,7 +574,7 @@ int32_t kern_clearPendingSignal(sign_t *handle, uint32_t toClearMask) {
  *    status = kern_killSignalGroup(signalGroup);
  * \endcode
  *
- * - If (process still connected to the signal list)
+ * - If (a process is still connected to the signal list)
  *   - Then return error
  *
  * \param[in]   *handle         Ptr on the handle

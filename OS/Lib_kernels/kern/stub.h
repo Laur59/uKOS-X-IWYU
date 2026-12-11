@@ -94,7 +94,7 @@ extern  void    stub_kern_runKernel(void);
  * // KKERN_CPU_MODE_HIBERNATE  -> CPU in a hibernate mode
  * // KKERN_CPU_MODE_STOP       -> CPU in a stop mode
  *
- * uint8_t    mode = KKERN_CPU_MODE_HIBERNATE
+ * uint8_t    mode = KKERN_CPU_MODE_HIBERNATE;
  *
  *    stub_kern_setLowPower(mode);
  * \endcode
@@ -113,13 +113,13 @@ extern  void    stub_kern_setLowPower(uint8_t mode);
  * Call example in C:
  *
  * \code{.c}
- * #define     KTOPACQ    (1U<<0) | (1U<<28)
+ * #define     KTOPACQ    ((1U<<0) | (1U<<28))
  *
  *    static    void    aProcess(const void *argument) {
  *        uint32_t     signal;
  *        prcs_t       *preciseSignal;
  *        proc_t       *process23;
- *        sign_t       *oSignalGroup = nullptr;
+ *        sign_t       *signalGroup = nullptr;
  *
  *        // In this example the "signal" is hard-coded. The user can also use the
  *        // system call kern_createBitSignal to automatically obtain a signal.
@@ -128,7 +128,7 @@ extern  void    stub_kern_setLowPower(uint8_t mode);
  *        //     Continuous run, period = 200-us, generate the signals (1U<<0) | (1U<<28) on the default signal group, selectively to the process 23
  *
  *        if (kern_createPreciseSignal("Test_prcs", &preciseSignal)                                         != KERR_KERN_NOERR) { exit(EXIT_OS_FAILURE); }
- *        if (kern_setPreciseSignal(preciseSignal, &signalGroup, process23, 200, KPRCS_CONTINUOUS, KTOPACQ) != KERR_KERN_NOERR) { exit(EXIT_OS_FAILURE); }
+ *        if (kern_setPreciseSignal(preciseSignal, &signalGroup, process23, 200U, KPRCS_CONTINUOUS, KTOPACQ) != KERR_KERN_NOERR) { exit(EXIT_OS_FAILURE); }
  *
  *        while (true) {
  *

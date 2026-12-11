@@ -134,8 +134,11 @@ environmental coupling at all** - no clock, no random source, no heap, no port l
 kernel. Nothing for a fake to distort, so its assertions are exact numeric ones rather
 than string comparisons, using `EXPECT_EQ_F32`. Two things there are pinned with a
 tolerance instead, each for a measured reason: `KMLPN_TAN0` goes through the host's
-`tanhf`, and the shipped-network golden's 74-element dot products round differently at
-`-O0` and `-O2`. What it cannot reach is the Helium/MVE path - `__ARM_FEATURE_MVE` is
+`tanhf`, and the class_Py network golden's 74-element dot products round differently at
+`-O0` and `-O2`. That golden runs a frozen copy of the demo's weights
+(`neural/class_Py_network.c_inc`), since the demo's own `network.c_inc` is generated on each
+machine; `ukos_tests_mlpn_trained` runs the generated one with the label-derived checks only,
+and is skipped with a CMake warning until `class_Py/_Training/build.sh` has been run. What it cannot reach is the Helium/MVE path - `__ARM_FEATURE_MVE` is
 M-profile only, so the host compiles the scalar fallback and nothing else.
 
 `text` (`OS/Lib_generics`) is in tier 2 for a purely **lexical** reason: it includes

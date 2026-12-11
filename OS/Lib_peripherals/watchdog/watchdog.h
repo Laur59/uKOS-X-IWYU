@@ -29,7 +29,7 @@
 
 enum : uint8_t {
         KWATCHDOG_AUTO = 0U,                                    // Mode auto (create a daemon to re-activate the watchdog)
-        KWATCHDOG_MANUAL                                        // Mode manual (the user is responsible to re-activate the watchdog)
+        KWATCHDOG_MANUAL,                                       // Mode manual (the user is responsible to re-activate the watchdog)
 };
 
 #define KWATCHDOG_MARGIN        (0.8)                           // Time margin for the watchdog process (timeProcessWatchdog = timeWatchdog * KWATCHDOG_MARGIN)

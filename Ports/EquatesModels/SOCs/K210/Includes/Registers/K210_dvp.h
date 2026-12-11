@@ -80,15 +80,15 @@
 // Clang-format on
 // ---------------
 
-typedef enum    _dvp_output_mode {
+typedef enum k210_dvp_output_mode {
     DVP_OUTPUT_AI,                                              //
-    DVP_OUTPUT_DISPLAY                                          //
+    DVP_OUTPUT_DISPLAY,                                         //
 } dvp_output_mode_t;
 
 // The DVP address map
 // -------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _dvp {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_dvp {
     uint32_t    dvp_cfg;                                        // DVP config Register
     uint32_t    r_addr;                                         // DVP start address R component (output to AI)
     uint32_t    g_addr;                                         // DVP start address G component (output to AI)

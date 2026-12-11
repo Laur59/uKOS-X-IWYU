@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Goal:    stub for the connection of the "serialFlash" manager 1-Wire device by spi1 device.
+ * Goal:    stub for the connection of the "flash0" manager device by spi0 device.
  */
 
 #include <stdint.h>
@@ -17,12 +17,12 @@
 // Connect the physical device to the logical manager
 // --------------------------------------------------
 
-#define model_flash_spi_init        stub_flash_init
-#define model_flash_spi_initialise  stub_flash_initialise
-#define model_flash_spi_isPresent   stub_flash_isPresent
-#define model_flash_spi_read        stub_flash_read
-#define model_flash_spi_write       stub_flash_write
-#define model_flash_spi_ioctl       stub_flash_ioctl
+#define model_flash_spi_init        stub_flash0_init
+#define model_flash_spi_initialise  stub_flash0_initialise
+#define model_flash_spi_isPresent   stub_flash0_isPresent
+#define model_flash_spi_read        stub_flash0_read
+#define model_flash_spi_write       stub_flash0_write
+#define model_flash_spi_ioctl       stub_flash0_ioctl
 
 enum : uint8_t {
         KFLASH_INIT = 0U,

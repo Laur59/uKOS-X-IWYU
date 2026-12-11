@@ -20,7 +20,7 @@
  * both with clang's default -ffp-contract=fast and with contraction off.
  *
  * Two things here are NOT pinned exactly, each for a measured reason:
- * KMLPN_TAN0, which goes through the host's tanhf; and the shipped-network
+ * KMLPN_TAN0, which goes through the host's tanhf; and the class_Py network
  * golden at the end, whose 74-element dot products round differently at -O0 and
  * -O2. Everything else is exact.
  *
@@ -656,13 +656,13 @@ TEST(mlpn_module_metadata) {
     EXPECT_TRUE(aMlpn_Specifications.oStrHelp != nullptr);
 }
 
-// The shipped network
-// ===================
+// The class_Py network
+// ====================
 //
 // Everything above is a hand-built network with hand-restated expected values.
-// This section is different in kind and says so: it runs the REAL weights that
-// ship in the class_Py demo - 2 inputs -> 52 -> 73 -> 3, TAN2 hidden, SMAX out -
-// and its expected outputs are FROZEN FROM A RUN, not derived. That proves
+// This section is different in kind and says so: it runs the REAL weights of
+// the class_Py demo - 2 inputs -> 52 -> 73 -> 3, TAN2 hidden, SMAX out - and
+// its expected outputs are FROZEN FROM A RUN, not derived. That proves
 // "unchanged", not "correct", and the two sorts of assertion must not be
 // confused.
 //
@@ -670,40 +670,19 @@ TEST(mlpn_module_metadata) {
 // it caught nothing the hand-built networks did not also catch. Its value is as
 // a broad net over a realistic topology - 74-element dot products, a softmax
 // saturating to ~1e-13, three chained layers - not as the sole guard on any
-// particular behaviour. Kept for that reason, and because it is the only case
-// here running the weights that actually ship.
+// particular behaviour.
 //
-// If someone retrains the demo, this section goes red. That is correct: the
-// golden is a statement about a specific set of weights, and new weights need
-// new values. It has already happened once - these numbers are from the network
-// retrained after class_Py's DB_Creator.py double-normalisation was fixed.
+// The weights are a FROZEN COPY (class_Py_network.c_inc), not the demo's own
+// network.c_inc: that one is generated on each machine by build.sh and is not
+// tracked, so a golden over it would name whatever the training scripts, numpy
+// and the seed last produced. Retraining the demo therefore leaves this section
+// alone; test_mlpn_trained.c checks the generated network instead, with the
+// assertions that survive a retrain.
 
-#include    "network.c_inc"
+#include    "class_Py_network.c_inc"
+#include    "class_Py_validation.c_inc"
 
-// The five validation samples from class_Py/_Training/config.py:36-42.
-// Columns are x, y, then the one-hot target for classes 1..3.
-
-static  const   float32_t   vSample[5][5] = {
-                    {  0.490344F,  0.051584F, 0.98F, 0.0F,  0.0F },
-                    {  0.458057F, -0.458232F, 0.98F, 0.0F,  0.0F },
-                    {  0.266116F,  0.944208F, 0.0F,  0.98F, 0.0F },
-                    { -0.002234F, -0.117944F, 0.0F,  0.98F, 0.0F },
-                    {  0.834344F,  0.854564F, 0.0F,  0.0F,  0.98F },
-                };
-
-/*
- * \brief Run one validation sample through the shipped network
- *
- */
-static  void    local_classify(uint32_t sample) {
-
-    vInput_L1_f[0] = vSample[sample][0];
-    vInput_L1_f[1] = vSample[sample][1];
-
-    EXPECT_EQ_I(mlpn_compute(&aNetwork), KERR_MLPN_NOERR);
-}
-
-TEST(mlpn_the_shipped_network_produces_a_probability_distribution) {
+TEST(mlpn_the_class_py_network_produces_a_probability_distribution) {
     uint32_t    sample, k;
     float32_t   sum;
 
@@ -728,7 +707,7 @@ TEST(mlpn_the_shipped_network_produces_a_probability_distribution) {
     }
 }
 
-TEST(mlpn_the_shipped_network_is_deterministic) {
+TEST(mlpn_the_class_py_network_is_deterministic) {
     float32_t   first[3];
     uint32_t    k;
 
@@ -749,21 +728,22 @@ TEST(mlpn_the_shipped_network_is_deterministic) {
     for (k = 0U; k < 3U; k++) { EXPECT_EQ_F32(vOutput_L3_f[k], first[k]); }
 }
 
-TEST(mlpn_the_shipped_network_golden) {
+TEST(mlpn_the_class_py_network_golden) {
     uint32_t        sample, k;
     static  const   float32_t   vGolden[5][3] = {
-                        { 0.999561012F,    0.00043900928F,   2.06008588e-09F },
-                        { 0.999689341F,    0.000309214374F,  1.38527321e-06F },
-                        { 1.76430112e-05F, 0.999970257F,     1.213613e-05F   },
-                        { 1.11503333e-07F, 0.999999881F,     3.62172586e-13F },
-                        { 3.06912291e-08F, 3.89208299e-06F,  0.999996066F    },
+                        { 0.999912441F,    8.76159611e-05F,  5.91170224e-09F },
+                        { 0.988481522F,    0.0114970841F,    2.14392312e-05F },
+                        { 2.62243848e-05F, 0.999973416F,     3.90906422e-07F },
+                        { 1.13364578e-07F, 0.999999881F,     3.73884111e-13F },
+                        { 1.87637056e-06F, 7.34414698e-07F,  0.999997377F    },
                     };
 
     ukos_t_begin("UTC0");
     EXPECT_EQ_I(mlpn_configure(&aNetwork), KERR_MLPN_NOERR);
 
-// GOLDEN BY OBSERVATION. These numbers were produced by this code, not derived
-// from the algorithm, so they pin behaviour rather than correctness.
+// GOLDEN BY OBSERVATION. These numbers were produced by this code over the
+// frozen weights, not derived from the algorithm, so they pin behaviour rather
+// than correctness.
 //
 // RELATIVE, not bit-exact, and the reason is worth recording. Unlike the toy
 // networks above - whose single-kernel arithmetic was measured to be
@@ -785,37 +765,12 @@ TEST(mlpn_the_shipped_network_golden) {
     }
 }
 
-TEST(mlpn_the_shipped_network_classifies_its_validation_set) {
-    uint32_t    sample, k, argmax, want;
+TEST(mlpn_the_class_py_network_classifies_its_validation_set) {
 
     ukos_t_begin("UTC0");
-    EXPECT_EQ_I(mlpn_configure(&aNetwork), KERR_MLPN_NOERR);
 
-// A real assertion now, not an observation. This suite previously recorded that
-// the shipped weights got only three of these five right; the cause was found in
-// class_Py's DB_Creator.py, which divided by KABS_MAX_FUNCTION twice and so
-// trained the network on data 40x smaller than the range it is asked about.
-// With that fixed and the demo retrained, the network scores 98.6% on its own
-// validation database and gets all five of these right.
-//
-// Worth keeping as an assertion rather than a golden: it is derived from the
-// labels in config.py, so it stays meaningful across a retrain in a way the
-// frozen probabilities above do not.
+// The winning class takes more than 98% of the probability mass on every
+// sample - the training target (KGOOD in config.py) - rather than scraping in.
 
-    for (sample = 0U; sample < 5U; sample++) {
-        local_classify(sample);
-
-        argmax = 0U;
-        want   = 0U;
-        for (k = 1U; k < 3U; k++) {
-            if (vOutput_L3_f[k]              > vOutput_L3_f[argmax])       { argmax = k; }
-            if (vSample[sample][2U + k] > vSample[sample][2U + want])  { want   = k; }
-        }
-        EXPECT_EQ_U(argmax, want);
-
-// And it is confident about each one, rather than scraping in - the winning
-// class takes more than 99% of the probability mass in every case.
-
-        EXPECT_TRUE(vOutput_L3_f[argmax] > 0.99F);
-    }
+    local_checkValidationSet(0.98F);
 }

@@ -17,7 +17,7 @@
 // Structure for accessing GPIO registers by individual bit
 // --------------------------------------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _gpio_bits {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_gpio_bits {
     uint32_t    b0  : 1;                            //
     uint32_t    b1  : 1;                            //
     uint32_t    b2  : 1;                            //
@@ -55,7 +55,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _gpio_bits {
 // Structure of templates for accessing GPIO registers
 // ---------------------------------------------------
 
-typedef union   [[gnu::packed, gnu::aligned(4)]] _gpio_access_tp {
+typedef union   [[gnu::packed, gnu::aligned(4)]] k210_gpio_access_tp {
     uint32_t        u32[1];                         // 32x1 bit mode
     uint16_t        u16[2];                         // 16x2 bit mode
     uint8_t         u8[4];                          // 8x4 bit mode
@@ -65,7 +65,7 @@ typedef union   [[gnu::packed, gnu::aligned(4)]] _gpio_access_tp {
 // The GPIO address map
 // --------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _gpio {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_gpio {
     gpio_access_tp_t    data_output;                // Offset 0x00: Data (output) registers
     gpio_access_tp_t    direction;                  // Offset 0x04: Data direction registers
     gpio_access_tp_t    source;                     // Offset 0x08: Data source registers

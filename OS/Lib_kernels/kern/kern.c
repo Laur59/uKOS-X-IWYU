@@ -45,7 +45,7 @@
  *          int32_t kern_waitSemaphore(sema_t *handle, uint32_t timeout);
  *          int32_t kern_killSemaphore(sema_t *handle);
  *          int32_t kern_restartSemaphore(sema_t *handle);
- *          int32_t kern_getSemaphoreById(const char_t identifier, sema_t **handle);
+ *          int32_t kern_getSemaphoreById(const char_t *identifier, sema_t **handle);
  *
  *          Mutex system calls
  *          ------------------
@@ -55,7 +55,7 @@
  *          int32_t kern_lockMutex(mutx_t *handle, uint32_t timeout);
  *          int32_t kern_killMutex(mutx_t *handle);
  *          int32_t kern_restartMutex(mutx_t *handle);
- *          int32_t kern_getMutexById(const char_t identifier, mutx_t **handle);
+ *          int32_t kern_getMutexById(const char_t *identifier, mutx_t **handle);
  *
  *          Mailbox system calls
  *          --------------------
@@ -477,6 +477,7 @@ int32_t kern_getSerialForProcess(proc_t *handle, serialManager_t *serialManager)
  *        case: KKERN_NOT_READY    { … break; }
  *        case: KKERN_INITIALISED  { … break; }
  *        case: KKERN_RUNNING      { … break; }
+ *    }
  * \endcode
  *
  * - This function returns the state of the uKernel

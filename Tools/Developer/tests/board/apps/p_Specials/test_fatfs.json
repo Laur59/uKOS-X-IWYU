@@ -1,6 +1,6 @@
 {
   "app": "p_Specials/test_fatfs",
-  "note": "Formats every drive the board selects (WITH_<drive>_S, chosen at compile time from the board macro, not detected), then mounts each, makes three folders and writes one file in each, reads the files back, prints them and lists every drive twice. Each drive has its own three quotes: F1-F3 on /sdcard, F4-F6 on /sdnand, F7-F9 on /flash. A failing FatFs call prints '<call> erreur <n>' and spins, so the run stops there. File dates read 29-02-2024 because the RTC is not set after a reset. The process exits at the end and the console stays.",
+  "note": "Formats every drive the board selects (WITH_<drive>_S, chosen at compile time from the board macro, not detected), then mounts each, makes three folders and writes one file in each, reads the files back, prints them and lists every drive twice. Each drive has its own three quotes: F1-F3 on /sdcard, F4-F6 on /sdnand, F7-F9 on /flash0. A failing FatFs call prints '<call> erreur <n>' and spins, so the run stops there. File dates read 29-02-2024 because the RTC is not set after a reset. The process exits at the end and the console stays.",
   "tests": [
     {
       "id": "p_Specials/test_fatfs/three-drives",
@@ -27,7 +27,7 @@
         "^F9: When in doubt",
         "(?s)^Directory /sdcard/$\\n(^   <DIR>   \\w+$\\n){3}^3 dirs, 0 files\\.$",
         "(?s)^Directory /sdnand/$\\n(^   <DIR>   \\w+$\\n){3}^3 dirs, 0 files\\.$",
-        "(?s)^Directory /flash/$\\n(^   <DIR>   \\w+$\\n){3}^3 dirs, 0 files\\.$",
+        "(?s)^Directory /flash0/$\\n(^   <DIR>   \\w+$\\n){3}^3 dirs, 0 files\\.$",
         {
           "re": "^\\d\\d-\\d\\d-\\d{4} +\\d\\d:\\d\\d:\\d\\d +TEST_\\d\\.TXT$",
           "min": 9
@@ -66,7 +66,7 @@
         "^F8: Measure twice",
         "^F9: When in doubt",
         "(?s)^Directory /sdcard/$\\n(^   <DIR>   \\w+$\\n){3}^3 dirs, 0 files\\.$",
-        "(?s)^Directory /flash/$\\n(^   <DIR>   \\w+$\\n){3}^3 dirs, 0 files\\.$"
+        "(?s)^Directory /flash0/$\\n(^   <DIR>   \\w+$\\n){3}^3 dirs, 0 files\\.$"
       ],
       "refute": [
         "erreur",

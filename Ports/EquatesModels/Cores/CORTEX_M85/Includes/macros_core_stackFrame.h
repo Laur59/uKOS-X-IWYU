@@ -21,23 +21,23 @@
 
 // For the stack sanity
 
-#if (!defined(KMAGICSTACK))
+#ifndef KMAGICSTACK
 #define KMAGICSTACK             (((uint32_t)'u'<<24U) | ((uint32_t)'K'<<16U) | ((uint32_t)'O'<<8U) | (uint32_t)'S')
 #endif
 
-#if (!defined(BREAK_IFDEBUGGING))
+#ifndef BREAK_IFDEBUGGING
 #define BREAK_IFDEBUGGING       if ((REG(CoreDebug)->DEMCR & CoreDebug_DEMCR_TRCENA) != 0U) {                                   \
                                     __asm volatile ("bkpt       #1");                                                           \
                                 }
 #endif
 
-#if (!defined(CHECK_STACK_SANITY))
-extern              proc_t  *vKern_runProc[KNB_CORES];
+#ifndef CHECK_STACK_SANITY
+extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-redundant-declaration): also needed where private_processes.h is not included
 #define CHECK_STACK_SANITY(core)                                                                                                \
-                                if ((vKern_runProc[core]->oInternal.oState != 0U) &&                                            \
-                                    ((vKern_runProc[core]->oInternal.oState & (1U<<BPROC_FIRST)) == 0U)) {                      \
-                                    if ((vKern_runProc[core]->oSpecification.oStackStart > vKern_stackProc[core]) ||            \
-                                        (vKern_runProc[core]->oSpecification.oStackStart[core] != KMAGICSTACK)) {               \
+                                if ((vKern_runProc[(core)]->oInternal.oState != 0U) &&                                          \
+                                    ((vKern_runProc[(core)]->oInternal.oState & (1U<<BPROC_FIRST)) == 0U)) {                    \
+                                    if ((vKern_runProc[(core)]->oSpecification.oStackStart > vKern_stackProc[(core)]) ||        \
+                                        (vKern_runProc[(core)]->oSpecification.oStackStart[(core)] != KMAGICSTACK)) {           \
                                         LOG(KFATAL_KERNEL, "kern: stack underflow");                                            \
                                         BREAK_IFDEBUGGING;                                                                      \
                                         exit(EXIT_OS_PANIC_STACK_UNDERFLOW);                                                    \
@@ -47,7 +47,7 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 
 // Stack alignment (see processes.h)
 
-#if (!defined(KSTACK_ALIGNMENT))
+#ifndef KSTACK_ALIGNMENT
 #define KSTACK_ALIGNMENT        (8U)
 #define KSTACK_ALIGNMENT_MASK   (~(KSTACK_ALIGNMENT - 1U))
 #define KSTACK_ALIGNMENT_MEMO   (KMEMO_ALIGN_8)
@@ -55,31 +55,31 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 
 // Critical stack size when < (51+10) 32-bit words (stack frame + reserve)
 
-#if (!defined(KKERN_CRITICAL_SZ_STACK))
+#ifndef KKERN_CRITICAL_SZ_STACK
 #define KKERN_CRITICAL_SZ_STACK     (51U + 10U)
 #endif
 
 // Stack sizes (in machine words of 32-bit)
 
-#if (!defined(KKERN_SZ_STACK_SS))
+#ifndef KKERN_SZ_STACK_SS
 #define KKERN_SZ_STACK_SS           200U
 #endif
-#if (!defined(KKERN_SZ_STACK_MM))
+#ifndef KKERN_SZ_STACK_MM
 #define KKERN_SZ_STACK_MM           400U
 #endif
-#if (!defined(KKERN_SZ_STACK_LL))
+#ifndef KKERN_SZ_STACK_LL
 #define KKERN_SZ_STACK_LL           600U
 #endif
-#if (!defined(KKERN_SZ_STACK_XL))
+#ifndef KKERN_SZ_STACK_XL
 #define KKERN_SZ_STACK_XL           1000U
 #endif
-#if (!defined(KKERN_SZ_STACK_MIN))
+#ifndef KKERN_SZ_STACK_MIN
 #define KKERN_SZ_STACK_MIN          300U
 #endif
-#if (!defined(KKERN_SZ_STACK_XLIB))
+#ifndef KKERN_SZ_STACK_XLIB
 #define KKERN_SZ_STACK_XLIB         (400U + 1000U)
 #endif
-#if (!defined(KKERN_SZ_STACK_MPY))
+#ifndef KKERN_SZ_STACK_MPY
 #define KKERN_SZ_STACK_MPY          (800U + 2000U)
 #endif
 
@@ -110,26 +110,26 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 //  +4  basepri     = NVIC priority
 //  +0  0xFFFFFFFD  = Initial exception return (Thread mode without FPU, SP = PSP)
 
-#if (!defined(KERN_PREPARE_FRAME))
+#ifndef KERN_PREPARE_FRAME
 #define KERN_PREPARE_FRAME(stack, code, core, argument, priority)                                                               \
-                                *(--stack) = 0x01000000U;                                                                       \
-                                *(--stack) = (uintptr_t)code;                                                                   \
-                                *(--stack) = (uintptr_t)exit_terminate;                                                         \
-                                *(--stack) = 0x12121212U;                                                                       \
-                                *(--stack) = 0x03030303U;                                                                       \
-                                *(--stack) = 0x02020202U;                                                                       \
-                                *(--stack) = 0x01010101U;                                                                       \
-                                *(--stack) = (uintptr_t)argument;                                                               \
-                                *(--stack) = 0x11111111U;                                                                       \
-                                *(--stack) = 0x10101010U;                                                                       \
-                                *(--stack) = 0x09090909U;                                                                       \
-                                *(--stack) = 0x08080808U;                                                                       \
-                                *(--stack) = 0x07070707U;                                                                       \
-                                *(--stack) = 0x06060606U;                                                                       \
-                                *(--stack) = 0x05050505U;                                                                       \
-                                *(--stack) = 0x04040404U;                                                                       \
-                                *(--stack) = ((uintptr_t)priority<<(uintptr_t)KNVIC_PRIORITY_SHIFT);                            \
-                                *(--stack) = 0xFFFFFFFDU;                                                                       \
+                                *(--(stack)) = 0x01000000U;                                                                       \
+                                *(--(stack)) = (uintptr_t)(code);                                                                   \
+                                *(--(stack)) = (uintptr_t)exit_terminate;                                                         \
+                                *(--(stack)) = 0x12121212U;                                                                       \
+                                *(--(stack)) = 0x03030303U;                                                                       \
+                                *(--(stack)) = 0x02020202U;                                                                       \
+                                *(--(stack)) = 0x01010101U;                                                                       \
+                                *(--(stack)) = (uintptr_t)(argument);                                                               \
+                                *(--(stack)) = 0x11111111U;                                                                       \
+                                *(--(stack)) = 0x10101010U;                                                                       \
+                                *(--(stack)) = 0x09090909U;                                                                       \
+                                *(--(stack)) = 0x08080808U;                                                                       \
+                                *(--(stack)) = 0x07070707U;                                                                       \
+                                *(--(stack)) = 0x06060606U;                                                                       \
+                                *(--(stack)) = 0x05050505U;                                                                       \
+                                *(--(stack)) = 0x04040404U;                                                                       \
+                                *(--(stack)) = ((uintptr_t)(priority)<<(uintptr_t)KNVIC_PRIORITY_SHIFT);                            \
+                                *(--(stack)) = 0xFFFFFFFDU;                                                                       \
                                 (void)(core)
 #endif
 
@@ -158,7 +158,7 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 // r0 -> *stack
 // r1 -> message
 
-#if (!defined(KERN_RECOVER_MESSAGE))
+#ifndef KERN_RECOVER_MESSAGE
 #define KERN_RECOVER_MESSAGE    __asm volatile ("                                                                            \n \
                                 tst         lr,#0x4                                                                          \n \
                                 ite         eq                                                                               \n \
@@ -172,7 +172,7 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
                                 )
 #endif
 
-#if (!defined(KERN_SAVE_FRAME_MESSAGE))
+#ifndef KERN_SAVE_FRAME_MESSAGE
 #define KERN_SAVE_FRAME_MESSAGE __asm volatile ("                                                                            \n \
                                 mrs         r2,basepri                                                                       \n \
                                 stmdb       r0!,{r2,r4-r11}                                                                  \n \
@@ -208,7 +208,7 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 //
 // r0 -> *stack
 
-#if (!defined(KERN_SAVE_FRAME_NORMAL))
+#ifndef KERN_SAVE_FRAME_NORMAL
 #define KERN_SAVE_FRAME_NORMAL  __asm volatile ("                                                                            \n \
                                 tst         lr,#0x4                                                                          \n \
                                 ite         eq                                                                               \n \
@@ -248,7 +248,7 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 //
 // r0 -> *stack of the new process
 
-#if (!defined(KERN_NEW_FRAME))
+#ifndef KERN_NEW_FRAME
 #define KERN_NEW_FRAME          __asm volatile ("                                                                            \n \
                                 ldmia       r0!,{lr}                                                                         \n \
                                 tst         lr,#0x10                                                                         \n \
@@ -265,7 +265,7 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 
 // Return to a new context
 
-#if (!defined(KERN_RETURN))
+#ifndef KERN_RETURN
 #define KERN_RETURN             __asm volatile ("                                                                            \n \
                                 dmb                                                                                          \n \
                                 dsb                                                                                          \n \
@@ -276,7 +276,7 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
 
 // Messages: _I (immediate) _M (memory)
 
-#if (!defined(GOTO_KERN_I))
+#ifndef GOTO_KERN_I
 #define GOTO_KERN_I(msg)        stub_kern_stopProcessTimeout();                                                                 \
                                 __asm volatile ("                                                                            \n \
                                 movw        r0,%0                                                                            \n \
@@ -301,7 +301,7 @@ extern              proc_t  *vKern_runProc[KNB_CORES];
                                 )
 #endif
 
-#if (!defined(GOTO_KERN_M))
+#ifndef GOTO_KERN_M
 #define GOTO_KERN_M(msg)        stub_kern_stopProcessTimeout();                                                                 \
                                 __asm volatile ("                                                                            \n \
                                 push        {%0}                                                                             \n \
@@ -359,7 +359,7 @@ enum : uint8_t {
         PC, xPSR,                                                                           // spp + 35..36
         s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15,     // spp + 37..52
         FPSCR,                                                                              // spp + 53
-        ENDREG                                                                              // spp + 54
+        ENDREG,                                                                             // spp + 54
 };
 
 // IMPORTANT!
@@ -379,7 +379,7 @@ enum : uint8_t {
 // These outputs match the ABI expected by:
 //   local_processException(uintptr_t *stackBefore, uintptr_t *stackAfter)
 
-#if (!defined(CORE_DUMP_SAVE_STACK_FRAME))
+#ifndef CORE_DUMP_SAVE_STACK_FRAME
 #define CORE_DUMP_SAVE_STACK_FRAME                                                                                              \
                                 __asm volatile ("                                                                            \n \
                                 cpsid       i                                                                                \n \

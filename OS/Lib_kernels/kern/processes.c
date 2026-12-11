@@ -155,8 +155,7 @@ void    processes_init(void) {
  *                             .oScheduleHook  = nullptr
  *                         };
  *
- *            uintptr_t    *vStack_1 = (uintptr_t *)memo_malloc(KMEMO_ALIGN_16,
- *                                                              (KSZSTACK32 * sizeof(uintptr_t)), "stack");
+ *            uintptr_t    *vStack_1 = (uintptr_t *)memo_malloc(KMEMO_ALIGN_16, (KSZSTACK32 * sizeof(uintptr_t)), "stack");
  * const      spec_t       vSpecs_1 = {
  *                             .oIdentifier    = "User Process 1”,
  *                             .oText          = ”Process to do something (dynamic mode)”,
@@ -307,7 +306,7 @@ int32_t kern_createProcess(const spec_t *specification, const void *argument, pr
  * int32_t    status;
  * proc_t     *process;
  *
- *    status = kern_killProcess();
+ *    status = kern_killProcess(process);
  * \endcode
  *
  * - Disconnect a process from the list to which it is connected
@@ -381,7 +380,7 @@ int32_t kern_killProcess(proc_t *handle) {
 // Here the sequence of the operation is highly sensitive (DO NOT CHANGE THE SEQUENCE)
 //
 // 1. IOFF (only traps can be executed)
-// 2. Give back the memory of the C library, then release the process memory stack (using memo_delayedFree)
+// 2. Release the process memory stack (using memo_delayedFree)
 // 3. Disconnect the process descriptor from the execution list and connect it to the free one
 // 4. Initialise the descriptor
 // 5. Go to the uKernel
@@ -492,7 +491,7 @@ int32_t kern_setPriority(proc_t *handle, priority_t priority) {
  *
  * \code{.c}
  * int32_t    status;
- * uint8_t    priority
+ * priority_t    priority
  * proc_t     *process;
  *
  *    status = kern_getPriority(process, &priority);

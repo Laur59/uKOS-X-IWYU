@@ -46,7 +46,7 @@
                                 do {                                                                                            \
                                     extern  proc_t  *vKern_runProc[KNB_CORES];                                                  \
                                                                                                                                 \
-                                    if (vKern_runProc[(uint32_t)core]->oSpecification.oPriority > KKERN_PRIORITY_LOW_00) {      \
+                                    if (vKern_runProc[(uint32_t)(core)]->oSpecification.oPriority > KKERN_PRIORITY_LOW_00) {      \
                                         PREEMPTION;                                                                             \
                                     }                                                                                           \
                                 } while (0)
@@ -110,7 +110,7 @@
 
 #ifndef GET_ADDRESS_CALLER
 #define GET_ADDRESS_CALLER(address)                                                                                             \
-                                address = core_getLR()
+                                ((address) = core_getLR())
 #endif
 
 #ifndef CALL_FNCT_ELEVATION
@@ -185,19 +185,23 @@
 
 #ifndef RETURN_INT_RESTORE
 #define RETURN_INT_RESTORE(status)                                                                                              \
-                                INTERRUPTION_RESTORE;                                                                           \
-                                return status
+                                do {                                                                                            \
+                                    INTERRUPTION_RESTORE;                                                                       \
+                                    return status;                                                                              \
+                                } while (0)
 #endif
 
 #ifndef INTERRUPTION_OFF_CRITICAL
 #define INTERRUPTION_OFF_CRITICAL(savemMask)                                                                                    \
-                                savemMask = core_getBASEPRI();                                                                  \
-                                core_setBASEPRI((uint32_t)KINT_IMASK_OFF<<(uint32_t)KNVIC_PRIORITY_SHIFT)
+                                do {                                                                                            \
+                                    (savemMask) = core_getBASEPRI();                                                            \
+                                    core_setBASEPRI((uint32_t)KINT_IMASK_OFF<<(uint32_t)KNVIC_PRIORITY_SHIFT);                  \
+                                } while (0)
 #endif
 
 #ifndef INTERRUPTION_RESTORE_CRITICAL
 #define INTERRUPTION_RESTORE_CRITICAL(savemMask)                                                                                \
-                                core_setBASEPRI(savemMask)
+                                core_setBASEPRI((savemMask))
 #endif
 
 #ifndef WAITING_INTERRUPTION
@@ -214,13 +218,11 @@
 
 #ifndef GET_CURRENT_PROCESS_STACK
 #define GET_CURRENT_PROCESS_STACK(stack)                                                                                        \
-                                stack = core_getPSP()
+                                ((stack) = core_getPSP())
 #endif
 
 #ifndef EXCEPTION_SPECIFIC_HANDLER
 #define KEXCEPTION              0U
-
-extern  volatile    bool    vPriv_insideException[KNB_CORES];
 
 [[noreturn]]
 extern              void    model_coreDump_displayExceptions(uintptr_t lr, uintptr_t *msp);
@@ -231,7 +233,7 @@ extern              void    model_coreDump_cleanDCache(void);
                                     uint32_t    core = GET_RUNNING_CORE;                                                        \
                                     void        (*go)(void);                                                                    \
                                                                                                                                 \
-                                    go = vExce_indExcVectors[core][(int32_t)exc##_IRQn + (int32_t)KNB_EXCEPTIONS];              \
+                                    go = vExce_indExcVectors[core][(int32_t)(exc##_IRQn) + (int32_t)KNB_EXCEPTIONS];            \
                                     if (go == nullptr) {                                                                        \
                                         model_coreDump_cleanDCache();                                                           \
                                         model_coreDump_displayExceptions(lr, msp);                                              \
@@ -263,7 +265,7 @@ extern  void    model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp
                                     uint32_t    core = GET_RUNNING_CORE;                                                        \
                                     void        (*go)(void);                                                                    \
                                                                                                                                 \
-                                    go = vExce_indIntVectors[core][(int32_t)irq##_IRQn];                                        \
+                                    go = vExce_indIntVectors[core][(int32_t)(irq##_IRQn)];                                      \
                                     if (go == nullptr) {                                                                        \
                                         model_coreDump_displayInterruptions(lr, msp);                                           \
                                     }                                                                                           \
@@ -288,10 +290,10 @@ extern  void    model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp
 // Moved from macros_soc.h for IWYU compliance (eliminates circular dependency)
 
 #define EXCEPTION_VECTOR(vectorNb, address)                                                                                     \
-                                vExce_indExcVectors[GET_RUNNING_CORE][(int32_t)vectorNb + (int32_t)KNB_EXCEPTIONS] = address
+                                (vExce_indExcVectors[GET_RUNNING_CORE][(int32_t)(vectorNb) + (int32_t)KNB_EXCEPTIONS] = (address))
 
 #define INTERRUPT_VECTOR(vectorNb, address)                                                                                     \
-                                vExce_indIntVectors[GET_RUNNING_CORE][vectorNb] = address
+                                (vExce_indIntVectors[GET_RUNNING_CORE][(vectorNb)] = (address))
 
 // Misc assembler macro
 // --------------------

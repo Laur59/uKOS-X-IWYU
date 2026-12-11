@@ -88,22 +88,22 @@
 #ifndef KKERN_NB_PROCESSES
 #define KKERN_NB_PROCESSES          48U
 #endif
-#if (defined(KKERN_NB_MAILBOXES))
+#ifdef KKERN_NB_MAILBOXES
 static_assert((KKERN_NB_MAILBOXES >= 8U), "KKERN_NB_MAILBOXES shall be >= 8");
 #else
 #define KKERN_NB_MAILBOXES          48U
 #endif
-#if (defined(KKERN_NB_SEMAPHORES))
+#ifdef KKERN_NB_SEMAPHORES
 static_assert((KKERN_NB_SEMAPHORES >= 8U), "KKERN_NB_SEMAPHORES shall be >= 8");
 #else
 #define KKERN_NB_SEMAPHORES         48U
 #endif
-#if (defined(KKERN_NB_MUTEXES))
+#ifdef KKERN_NB_MUTEXES
 static_assert((KKERN_NB_MUTEXES >= 8U), "KKERN_NB_MUTEXES shall be >= 8");
 #else
 #define KKERN_NB_MUTEXES            48U
 #endif
-#if (defined(KKERN_NB_SIGNALS))
+#ifdef KKERN_NB_SIGNALS
 static_assert((KKERN_NB_SIGNALS >= 1U), "KKERN_NB_SIGNALS shall be >= 1");
 #else
 #define KKERN_NB_SIGNALS            8U
@@ -118,7 +118,7 @@ static_assert((KKERN_NB_SIGNALS >= 1U), "KKERN_NB_SIGNALS shall be >= 1");
 #define KKERN_NB_PRECISE_SIGNALS    8U
 #endif
 
-#define KKERN_NB_PRCS_CHECK(x)      ((x * KKERN_NB_SIGNALS) >= x)
+#define KKERN_NB_PRCS_CHECK(x)      (((x) * KKERN_NB_SIGNALS) >= (x))
 static_assert(KKERN_NB_PRCS_CHECK(KKERN_NB_PRECISE_SIGNALS), "KKERN_NB_SIGNALS cannot be 0 when KKERN_NB_PRECISE_SIGNALS > 0");
 
 // The kernel temporal (in ms)
@@ -154,21 +154,21 @@ static_assert(KKERN_NB_PRCS_CHECK(KKERN_NB_PRECISE_SIGNALS), "KKERN_NB_SIGNALS c
 enum : uint8_t {
         KKERN_NOT_READY = 0U,                                   // Kernel not ready
         KKERN_INITIALISED,                                      // Kernel Initialised
-        KKERN_RUNNING                                           // KernelRunning
+        KKERN_RUNNING,                                          // KernelRunning
 };
 
 // Critical sections
 
 enum : uint8_t {
         KENTER_CRITICAL = 0U,                                   // Entry into a critical section
-        KEXIT_CRITICAL                                          // Exit from a critical section
+        KEXIT_CRITICAL,                                         // Exit from a critical section
 };
 
 // Idle states
 
 enum : uint8_t {
         KKERN_IDLE_IN = 0U,                                     // Enter in the idle process
-        KKERN_IDLE_OUT                                          // Output from the idle process
+        KKERN_IDLE_OUT,                                         // Output from the idle process
 };
 
 // uKernel Low power modes (used by the idle process)
@@ -177,7 +177,7 @@ enum : uint8_t {
         KKERN_CPU_MODE_NORMAL = 0U,                             // CPU in a normal running mode
         KKERN_CPU_MODE_DEEP_SLEEP,                              // CPU in a deep low power mode
         KKERN_CPU_MODE_HIBERNATE,                               // CPU in a hibernate low power mode
-        KKERN_CPU_MODE_STOP                                     // CPU in a stop mode
+        KKERN_CPU_MODE_STOP,                                    // CPU in a stop mode
 };
 
 // Priorities

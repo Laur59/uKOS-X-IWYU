@@ -250,7 +250,7 @@ static  void    test_folder(const char_t *folder);
 
 #define DRIVE_SDCARD    "/sdcard"
 #define DRIVE_SDNAND    "/sdnand"
-#define DRIVE_FLASH     "/flash"
+#define DRIVE_FLASH     "/flash0"
 
 [[noreturn]]
 static void aProcess_0([[maybe_unused]] const void *argument) {

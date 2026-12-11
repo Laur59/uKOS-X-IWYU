@@ -97,7 +97,7 @@
 // 64       Hi-speed GPIO30 interrupt
 // 65       Hi-speed GPIO31 interrupt
 
-typedef enum    _internalInterruption {
+typedef enum k210_internalInterruption {
     IINT_USER_SOFTWARE = 0,                                 // User Software Interrupt
     IINT_SUPERVISOR_SOFTWARE,                               // Supervisor Software Interrupt
     IINT_RESERVED_1,                                        // Reserved
@@ -110,10 +110,10 @@ typedef enum    _internalInterruption {
     IINT_SUPERVISOR_EXTERNAL,                               // Supervisor External Interrupt
     IINT_RESERVED_3,                                        // Reserved
     IINT_MACHINE_EXTERNAL,                                  // Machine External Interrupt
-    IINT_MAX                                                // Number of interruptions
+    IINT_MAX,                                               // Number of interruptions
 } internalInterruption_t;
 
-typedef enum    _internalException {
+typedef enum k210_internalException {
     IEXC_INSTRUCTION_ADDRESS_MISALIGNED = 0,                // Instruction Address Misaligned
     IEXC_INSTRUCTION_ACCESS_FAULT,                          // Instruction Access Fault
     IEXC_ILLEGAL_INSTRUCTION,                               // Illegal Instruction
@@ -130,10 +130,10 @@ typedef enum    _internalException {
     IEXC_LOAD_PAGE_FAULT,                                   // Load Page Fault
     IEXC_RESERVED_2,                                        // Reserved
     IEXC_STORE_PAGE_FAULT,                                  // Store/AMO Page Fault
-    IEXC_MAX                                                // Number of exceptions
+    IEXC_MAX,                                               // Number of exceptions
 } internalException_t;
 
-typedef enum    _external_Interruption {
+typedef enum k210_external_Interruption {
     EINT_NO_INTERRUPT = 0,                                  // 0  EINT_NO_INTERRUPT
     EINT_SPI0_INTERRUPT,                                    // 1  EINT_SPI0_INTERRUPT
     EINT_SPI1_INTERRUPT,                                    // 2  EINT_SPI1_INTERRUPT
@@ -200,7 +200,7 @@ typedef enum    _external_Interruption {
     EINT_GPIOHS29_INTERRUPT,                                // 63 EINT_GPIOHS29_INTERRUPT
     EINT_GPIOHS30_INTERRUPT,                                // 64 EINT_GPIOHS30_INTERRUPT
     EINT_GPIOHS31_INTERRUPT,                                // 65 EINT_GPIOHS31_INTERRUPT
-    EINT_MAX                                                // Number of periph interruptions
+    EINT_MAX,                                               // Number of periph interruptions
 } external_Interruption_t;
 
 #define KNB_INT_INTERRUPTIONS   IINT_MAX

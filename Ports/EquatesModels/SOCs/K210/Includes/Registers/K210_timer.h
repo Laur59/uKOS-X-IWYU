@@ -12,22 +12,22 @@
 // TIMER devices number
 // --------------------
 
-typedef enum    _timer_deivce_number {
+typedef enum k210_timer_deivce_number {
     TIMER_DEVICE_0,                                 //
     TIMER_DEVICE_1,                                 //
     TIMER_DEVICE_2,                                 //
-    TIMER_DEVICE_MAX                                //
+    TIMER_DEVICE_MAX,                               //
 } timer_device_number_t;
 
 // TIMER channel number
 // --------------------
 
-typedef enum    _timer_channel_number {
+typedef enum k210_timer_channel_number {
     TIMER_CHANNEL_0,                                //
     TIMER_CHANNEL_1,                                //
     TIMER_CHANNEL_2,                                //
     TIMER_CHANNEL_3,                                //
-    TIMER_CHANNEL_MAX                               //
+    TIMER_CHANNEL_MAX,                              //
 } timer_channel_number_t;
 
 // TIMER Control Register
@@ -43,7 +43,7 @@ typedef enum    _timer_channel_number {
 // The TIMER address map
 // ---------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _timer_channel {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_timer_channel {
 
     volatile    uint32_t        load_count;         // TIMER_N Load Count Register              (0x00+(N-1)*0x14)
     volatile    uint32_t        current_value;      // TIMER_N Current Value Register           (0x04+(N-1)*0x14)
@@ -52,7 +52,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _timer_channel {
     volatile    uint32_t        intr_stat;          // TIMER_N Interrupt Status Register        (0x10+(N-1)*0x14)
 } timer_channel_t;
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _kendryte_timer {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] kendryte_timer {
     volatile    timer_channel_t channel[4];         // TIMER_N Register                         (0x00-0x4c)
     volatile    uint32_t        resv1[20];          // reserverd                                (0x50-0x9c)
     volatile    uint32_t        intr_stat;          // TIMER Interrupt Status Register          (0xa0)

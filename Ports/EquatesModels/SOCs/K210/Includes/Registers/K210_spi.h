@@ -12,71 +12,71 @@
 // SPI device number
 // -----------------
 
-typedef enum    _spi_device_num {
+typedef enum k210_spi_device_num {
     SPI_DEVICE_0,                                   //
     SPI_DEVICE_1,                                   //
     SPI_DEVICE_2,                                   //
     SPI_DEVICE_3,                                   //
-    SPI_DEVICE_MAX                                  //
+    SPI_DEVICE_MAX,                                 //
 } spi_device_num_t;
 
 // SPI work mode
 // -------------
 
-typedef enum    _spi_work_mode {
+typedef enum k210_spi_work_mode {
     SPI_WORK_MODE_0,                                //
     SPI_WORK_MODE_1,                                //
     SPI_WORK_MODE_2,                                //
-    SPI_WORK_MODE_3                                 //
+    SPI_WORK_MODE_3,                                //
 } spi_work_mode_t;
 
 // SPI frame format
 // ----------------
 
-typedef enum    _spi_frame_format {
+typedef enum k210_spi_frame_format {
     SPI_FF_STANDARD,                                //
     SPI_FF_DUAL,                                    //
     SPI_FF_QUAD,                                    //
-    SPI_FF_OCTAL                                    //
+    SPI_FF_OCTAL,                                   //
 } spi_frame_format_t;
 
 // SPI address transfer mode
 // -------------------------
 
-typedef enum    _spi_instruction_address_trans_mode {
+typedef enum k210_spi_instruction_address_trans_mode {
     SPI_AITM_STANDARD,                              //
     SPI_AITM_ADDR_STANDARD,                         //
-    SPI_AITM_AS_FRAME_FORMAT                        //
+    SPI_AITM_AS_FRAME_FORMAT,                       //
 } spi_instruction_address_trans_mode_t;
 
 // SPI transfer mode
 // -----------------
 
-typedef enum    _spi_transfer_mode {
+typedef enum k210_spi_transfer_mode {
     SPI_TMOD_TRANS_RECV,                            //
     SPI_TMOD_TRANS,                                 //
     SPI_TMOD_RECV,                                  //
-    SPI_TMOD_EEROM                                  //
+    SPI_TMOD_EEROM,                                 //
 } spi_transfer_mode_t;
 
 // SPI transfer width
 // ------------------
 
-typedef enum    _spi_transfer_width : uint8_t {
+typedef enum k210_spi_transfer_width : uint8_t {
     SPI_TRANS_CHAR  = 0x1U,                         //
     SPI_TRANS_SHORT = 0x2U,                         //
-    SPI_TRANS_INT   = 0x4U                          //
+    SPI_TRANS_INT   = 0x4U,                         //
 } spi_transfer_width_t;
 
 // SPI chip selects
 // ----------------
 
-typedef enum    _spi_chip_select {
+typedef enum k210_spi_chip_select {
     SPI_CHIP_SELECT_0,                              //
     SPI_CHIP_SELECT_1,                              //
     SPI_CHIP_SELECT_2,                              //
     SPI_CHIP_SELECT_3,                              //
-    SPI_CHIP_SELECT_MAX                             //
+    SPI_CHIP_SELECT_MAX,                            //
 } spi_chip_select_t;
 
 // SPI SSIENR Register
@@ -93,7 +93,7 @@ typedef enum    _spi_chip_select {
 // The SPI address map
 // -------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _spi {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_spi {
     volatile    uint32_t    ctrlr0;                 // SPI Control Register 0                                    (0x00)
     volatile    uint32_t    ctrlr1;                 // SPI Control Register 1                                    (0x04)
     volatile    uint32_t    ssienr;                 // SPI Enable Register                                       (0x08)

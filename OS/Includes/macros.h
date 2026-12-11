@@ -21,7 +21,7 @@
 #define QUOTE(name)             #name
 #define STRG(macro)             QUOTE(macro)
 
-#if (defined(__clang__))
+#ifdef __clang__
 #define uKOS_COMPILER           "clang " STRG(__clang_major__) "." STRG(__clang_minor__) "." STRG(__clang_patchlevel__)
 #define uKOS_COMPILER_VERSION   ((__clang_major__ * 10000) + (__clang_minor__ * 100) + (__clang_patchlevel__))
 
@@ -48,9 +48,18 @@
 // -----------------------------
 
 #define RESERVE(device, reserveMode)                                                        \
-                                device##_reserve(reserveMode, KWAIT_INFINITY)
+                                (device##_reserve(reserveMode, KWAIT_INFINITY))
 #define RELEASE(device, reserveMode)                                                        \
-                                device##_release(reserveMode)
+                                (device##_release(reserveMode))
+
+// Error macros
+// ------------
+
+#define MANAGER_NUMBER(id)      ((((((uint32_t)(id)>>8U) & 0xFFU) - (uint32_t)'0') * 10U) +                 \
+                                (((uint32_t)(id) & 0xFFU) - (uint32_t)'0'))
+
+#define ERROR_ID(family, manager)                                                                           \
+                                (0x80000000U | ((uint32_t)(family)<<16U) | (MANAGER_NUMBER(manager)<<8U))
 
 // Some useful macros
 // ------------------
@@ -79,18 +88,18 @@
 // argc & argv carry [[maybe_unused]]: most entry points ignore them, and the
 // attribute cannot be added by the caller (it must precede the type specifiers).
 
-#if defined(ROMABLE_S)
-#if defined(__cplusplus)
+#ifdef ROMABLE_S
+#ifdef __cplusplus
 #define CPP_INTERNAL_SCOPE_BEGIN        namespace {
 #define CPP_INTERNAL_SCOPE_END          }
-#define MAIN_ENTRY(argc, argv)          int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv)
+#define MAIN_ENTRY(argc, argv)          int32_t prgm([[maybe_unused]] uint32_t (argc), [[maybe_unused]] const char_t *(argv))
 
 #else
-#define MAIN_ENTRY(argc, argv)  static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv)
+#define MAIN_ENTRY(argc, argv)  static  int32_t prgm([[maybe_unused]] uint32_t (argc), [[maybe_unused]] const char_t *(argv))
 #endif
 
 #else
 #define CPP_INTERNAL_SCOPE_BEGIN
 #define CPP_INTERNAL_SCOPE_END
-#define MAIN_ENTRY(argc, argv)  int main([[maybe_unused]] int argc, [[maybe_unused]] const char *argv)
+#define MAIN_ENTRY(argc, argv)  int main([[maybe_unused]] int (argc), [[maybe_unused]] const char *(argv))
 #endif

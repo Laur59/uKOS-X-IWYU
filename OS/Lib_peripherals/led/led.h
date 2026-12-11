@@ -24,7 +24,7 @@ enum {
         KLED_6 = (uint8_t)6U,
         KLED_7 = (uint8_t)7U,
         KLED_8 = (uint8_t)8U,
-        KLED_9 = (uint8_t)9U
+        KLED_9 = (uint8_t)9U,
 };
 
 /*!
@@ -40,12 +40,6 @@ enum {
 #ifdef __cplusplus
 extern  "C" {
 #endif
-
-extern  int32_t stub_led_init(void);
-extern  int32_t stub_led_on(uint8_t ledNb);
-extern  int32_t stub_led_off(uint8_t ledNb);
-extern  int32_t stub_led_toggle(uint8_t ledNb);
-extern  int32_t stub_led_mute(bool mute);
 
 /*!
  * \brief Turn on a LED
@@ -127,11 +121,11 @@ extern  int32_t led_mute(bool mute);
 // Stub functions (target-specific implementations)
 // -------------------------------------------------
 
-int32_t stub_led_init(void);
-int32_t stub_led_on(uint8_t ledNb);
-int32_t stub_led_off(uint8_t ledNb);
-int32_t stub_led_toggle(uint8_t ledNb);
-int32_t stub_led_mute(bool mute);
+extern  int32_t stub_led_init(void);
+extern  int32_t stub_led_on(uint8_t ledNb);
+extern  int32_t stub_led_off(uint8_t ledNb);
+extern  int32_t stub_led_toggle(uint8_t ledNb);
+extern  int32_t stub_led_mute(bool mute);
 
 #ifdef __cplusplus
 }

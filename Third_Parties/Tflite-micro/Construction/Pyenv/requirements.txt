@@ -10,7 +10,7 @@ google-pasta==0.2.0
 grpcio==1.75.1
 h5py==3.14.0
 idna==3.10
-keras>=3.11.3
+keras==3.16.0
 libclang==18.1.1
 Markdown==3.9
 markdown-it-py==4.0.0
@@ -30,11 +30,11 @@ requests==2.32.5
 rich==14.2.0
 scikit-learn==1.9.1
 six==1.17.0
-tensorboard>=2.21, <2.22
+tensorboard==2.21.0
 tensorboard-data-server==0.7.2
 tensorflow==2.21.0
 termcolor==3.1.0
-tflite==2.4.0
+tflite==2.18.0
 tqdm==4.67.1
 typing_extensions==4.15.0
 urllib3==2.5.0

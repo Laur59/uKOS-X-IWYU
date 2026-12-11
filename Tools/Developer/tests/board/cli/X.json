@@ -26,9 +26,9 @@
       "cmd": "X",
       "expect": ["^x(,(27[89][0-9]{2}|2[89][0-9]{3}|3[0-2][0-9]{3}|33[0-2][0-9]{2})){128}$"],
       "timeout": 15,
-      "refute": ["^x(,29809){128}$"],
+      "refute": ["^x(,(\\d+))(,\\2){127}$"],
       "requires": ["sym:temperature_read"],
-      "note": "with a temperature manager (Alastor_H743: the LSM9DS1) getTemp reads the sensor: kelvin x 100, every sample in 27800..33299 (4.8..60.1 degC). A value near 57000 or 0 means the kelvin offset was added twice or the history holds heap garbage. 128 x 29809 is raw -1 (-1/16 + 25 + 273.16 K): the SPI read returned all ones, i.e. the chip did not answer"
+      "note": "with a temperature manager (Alastor_H743: the LSM9DS1) getTemp reads the sensor: kelvin x 100, every sample in 27800..33299 (4.8..60.1 degC). A value near 57000 or 0 means the kelvin offset was added twice or the history holds heap garbage. 128 identical samples mean a sensor that does not answer: a live LSM9DS1 is not expected to hold one value over the 25 s of history (128 samples, one every 200 ms). Seen as 128 x 29809, raw -1 (-1/16 + 25 + 273.16 K), when the SPI read returned all ones, and later as 128 x 29808, which an exact-value refute let through"
     },
     {
       "id": "X/extra-arguments-ignored",

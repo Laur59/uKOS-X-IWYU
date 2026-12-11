@@ -56,7 +56,7 @@ typedef struct {
     volatile    uint32_t    L1DCCR;
     volatile    uint32_t    L1BFCR;
     volatile    uint32_t    L1BLCR;
-    volatile    uint32_t    L1PCR;
+    volatile    uint32_t    L1PCR;          // NOLINT(misc-confusable-identifiers): register name, distinct from LIPCR
     volatile    uint32_t    L1CFBAR;
     volatile    uint32_t    L1CFBLR;
     volatile    uint32_t    L1CFBLNR;

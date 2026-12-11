@@ -23,10 +23,10 @@
 // storage manager.
 //
 // The geometry mirrors the boards: 512-byte sectors on the two cards, 4096-byte
-// sectors on the serial flash (KFLASH_xSPI_SZ_SECTOR), which is the only way to
+// sectors on the two serial flashes (KFLASH_xSPI_SZ_SECTOR), which is the only way to
 // exercise the FF_MAX_SS != FF_MIN_SS arm of FatFs. The cards are 64 MiB, the
 // smallest size FatFs will format as FAT32 with the options the fsys model
-// passes; the flash is 2 MiB, which formats as FAT12. The memory is allocated
+// passes; each flash is 2 MiB, which formats as FAT12. The memory is allocated
 // on first access and zero-filled, so an untouched disk costs nothing and reads
 // as unformatted.
 //
@@ -39,7 +39,8 @@
 typedef enum {
             KUKOS_DISK_SDCARD = 0U,
             KUKOS_DISK_SDNAND,
-            KUKOS_DISK_FLASH,
+            KUKOS_DISK_FLASH0,
+            KUKOS_DISK_FLASH1,
             KUKOS_DISK_NB
 } ukos_diskId_t;
 
@@ -67,6 +68,10 @@ typedef struct {
 
             uint32_t    oLastSize;
             uint32_t    oLastSector;
+
+// The specification storage_initialise received last
+
+            void        *oLastSpecification;
 } ukos_ramDisk_t;
 
 extern  ukos_ramDisk_t  g_disk[KUKOS_DISK_NB];

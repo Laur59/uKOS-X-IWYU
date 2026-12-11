@@ -290,9 +290,9 @@ extern  int32_t lcd0_drawPicture(uint16_t x, uint16_t y, uint16_t width, uint16_
 enum : int32_t {
     KERR_LCD0_NOERR = 0,                            // No error
     KERR_LCD0_SYCNA = (int32_t)(KLCD0ERR + 1U),     // System call not available
-    KERR_LCD0_GEERR,                                // General error
-    KERR_LCD0_CHBSY,                                // The manager is busy
-    KERR_LCD0_CAREL                                 // Cannot release the manager
+    KERR_LCD0_GEERR = (int32_t)(KLCD0ERR + 2U),     // General error
+    KERR_LCD0_CHBSY = (int32_t)(KLCD0ERR + 3U),     // The manager is busy
+    KERR_LCD0_CAREL = (int32_t)(KLCD0ERR + 4U),     // Cannot release the manager
 };
 
 /**@}*/

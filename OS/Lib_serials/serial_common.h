@@ -46,14 +46,14 @@ struct cdcxCnf {
 
 enum : uint8_t {
             KSERIAL_NB_BITS_7 = 0U,                             // Word of 7-bits
-            KSERIAL_NB_BITS_8                                   // Word of 8-bits
+            KSERIAL_NB_BITS_8,                                  // Word of 8-bits
 };
 
 // Number of stop bits (oStopBits)
 
 enum : uint8_t {
             KSERIAL_STOPBITS_1 = 0U,                            // 1-stop bits
-            KSERIAL_STOPBITS_2                                  // 2-stop bits
+            KSERIAL_STOPBITS_2,                                 // 2-stop bits
 };
 
 // Parity (oParity)
@@ -61,7 +61,7 @@ enum : uint8_t {
 enum : uint8_t {
             KSERIAL_PARITY_NONE = 0U,                           // No Parity
             KSERIAL_PARITY_EVEN,                                // Parity even
-            KSERIAL_PARITY_ODD                                  // Parity odd
+            KSERIAL_PARITY_ODD,                                 // Parity odd
 
 };
 
@@ -85,14 +85,14 @@ enum : uint8_t {
             KSERIAL_BAUDRATE_1843200,                           // 1843200-bit/s
             KSERIAL_BAUDRATE_2000000,                           // 2000000-bit/s
             KSERIAL_BAUDRATE_2500000,                           // 2500000-bit/s
-            KSERIAL_BAUDRATE_3000000                            // 3000000-bit/s
+            KSERIAL_BAUDRATE_3000000,                           // 3000000-bit/s
 };
 
 // Kernel synchro semaphores (oKernSync)
 
 enum : uint8_t {
             BSERIAL_SEMAPHORE_RX = 0U,                          // RX semaphore
-            BSERIAL_SEMAPHORE_TX                                // TX semaphore
+            BSERIAL_SEMAPHORE_TX,                               // TX semaphore
 };
 
 /**@}*/

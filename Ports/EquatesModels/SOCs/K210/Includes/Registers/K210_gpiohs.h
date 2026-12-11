@@ -38,7 +38,7 @@
 // GPIO bits raw object
 // --------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _gpiohs_raw {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_gpiohs_raw {
     uint32_t    input_val;                          // Address offset 0x00
     uint32_t    input_en;                           // Address offset 0x04
     uint32_t    output_en;                          // Address offset 0x08
@@ -61,7 +61,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _gpiohs_raw {
 // Structure for accessing GPIOHS registers by individual bit
 // ----------------------------------------------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _gpiohs_bits {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_gpiohs_bits {
     uint32_t    b0  : 1;                            //
     uint32_t    b1  : 1;                            //
     uint32_t    b2  : 1;                            //
@@ -99,7 +99,7 @@ typedef struct  [[gnu::packed, gnu::aligned(4)]] _gpiohs_bits {
 // Structure of templates for accessing GPIOHS registers
 // -----------------------------------------------------
 
-typedef union   [[gnu::packed, gnu::aligned(4)]] _gpiohs_u32 {
+typedef union   [[gnu::packed, gnu::aligned(4)]] k210_gpiohs_u32 {
     uint32_t        u32[1];                         // 32x1 bit mode
     uint16_t        u16[2];                         // 16x2 bit mode
     uint8_t         u8[4];                          // 8x4 bit mode
@@ -109,7 +109,7 @@ typedef union   [[gnu::packed, gnu::aligned(4)]] _gpiohs_u32 {
 // The GPIOHS address map
 // ----------------------
 
-typedef struct  [[gnu::packed, gnu::aligned(4)]] _gpiohs {
+typedef struct  [[gnu::packed, gnu::aligned(4)]] k210_gpiohs {
     gpiohs_u32_t    input_val;                      // Address offset 0x00, Input Values
     gpiohs_u32_t    input_en;                       // Address offset 0x04, Input enable
     gpiohs_u32_t    output_en;                      // Address offset 0x08, Output enable
