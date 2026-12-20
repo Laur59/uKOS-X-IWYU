@@ -1,0 +1,156 @@
+/*
+ * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ *
+ * RP2350 Hazard3 (RV32IMAC) – coreDump SOC model.
+ * Adapted from the Cortex-M33 model in SOCs/rp2350_m33.
+ * Key differences:
+ *  - core_getIPSR()  → the peripheral IRQ number the dispatcher claimed from meinext
+ *    (vFirst_trapIRQ); mcause is 11 for every peripheral IRQ
+ *  - ARM register names (SPP/PSP/PC) → RISC-V names (sp/epcm)
+ *  - Function signature: void(void) instead of void(uintptr_t, uintptr_t*)
+ *
+ * The registers printed are those of the interrupted code, from the trap frame
+ * first_handle_trap saved on entry (vFirst_trapFrame, collected by local_collectFrame).
+ *
+ * Composition: included last by a board exce.c, after model_coreDump_generic.c_inc
+ * (local_printFunction) and model_coreDump_core.c_inc (vStackCoreDump, vExceptionNb,
+ * local_collectFrame, local_printCore, local_printStackFrame). The includer must provide cb_signal().
+ *
+ * The including .c must define:
+ *   cb_signal local_collectFrame local_printCore local_printFunction local_printStackFrame vExceptionNb vStackCoreDump
+ */
+
+#include <stdint.h>
+
+#include "cmns.h"
+#include "core.h"
+#include "core_reg.h"
+#include "macros_core.h"
+#include "macros_core_stackFrame.h"
+#include "macros_soc.h"
+#include "record/private/private_recordDump.h"
+#include "serial/serial.h"
+#include "types.h"
+
+// Prototypes
+
+static  void    local_printInterruption(const char_t **vectorName);
+static  const   char_t  *local_irqName(uint32_t irq);
+
+/*
+ * \brief model_coreDump_displayInterruptions
+ *
+ * - Registered in vExce_indIntVectors[] by exce_init() for every interrupt
+ *   without a handler
+ * - Display the interruption name
+ * - Display the fault routine & process
+ * - Display the core information
+ * - Display the user trace
+ * - Display the stack frame
+ *
+ */
+[[gnu::noinline, gnu::used, noreturn]]
+static  void    model_coreDump_displayInterruptions(void) {
+            uint32_t    core;
+    const   char_t      *vectorName;
+
+    core = GET_RUNNING_CORE;
+
+    local_collectFrame();
+    local_printInterruption(&vectorName);
+    local_printFunction(vStackCoreDump[core][epcm], vectorName, "Interruption: ");
+    local_printCore();
+    record_printTrace();
+    record_printLog();
+    local_printStackFrame();
+    cb_signal(KINTERRUPTION);
+}
+
+/*
+ * \brief local_printInterruption
+ *
+ * - Display the source of the interrupt: the RP2350 peripheral named by the
+ *   IRQ number the dispatcher claimed from meinext, or, for a core-local
+ *   interrupt (software, timer), the mcause name
+ *
+ */
+[[gnu::noinline]]
+static  void    local_printInterruption(const char_t **vectorName) {
+    uint32_t    core, mcause;
+
+    core   = GET_RUNNING_CORE;
+    mcause = (uint32_t)vStackCoreDump[core][causem];
+
+    cmns_send(KDEF0, "\n\n\n\n");
+    cmns_send(KDEF0, "System dead! Core DUMP!!\n");
+    cmns_send(KDEF0, "========================\n\n");
+    if (((mcause & 0x7FFFFFFFU) == 11U) && (vFirst_trapIRQ[core] != KFIRST_NO_IRQ)) {
+        vExceptionNb[core] = vFirst_trapIRQ[core];
+        *vectorName = local_irqName(vExceptionNb[core]);
+    }
+    else {
+        vExceptionNb[core] = mcause;
+        *vectorName = local_causeName(mcause);
+    }
+}
+
+/*
+ * \brief local_irqName
+ *
+ * - Name of an RP2350 peripheral IRQ number
+ *
+ */
+static  const   char_t  *local_irqName(uint32_t irq) {
+    const   char_t  *name;
+
+    switch (irq) {
+        case 0U:   { name = "TIMER0_IRQ_0_IRQ";      break; }
+        case 1U:   { name = "TIMER0_IRQ_1_IRQ";      break; }
+        case 2U:   { name = "TIMER0_IRQ_2_IRQ";      break; }
+        case 3U:   { name = "TIMER0_IRQ_3_IRQ";      break; }
+        case 4U:   { name = "TIMER1_IRQ_0_IRQ";      break; }
+        case 5U:   { name = "TIMER1_IRQ_1_IRQ";      break; }
+        case 6U:   { name = "TIMER1_IRQ_2_IRQ";      break; }
+        case 7U:   { name = "TIMER1_IRQ_3_IRQ";      break; }
+        case 8U:   { name = "PWM_IRQ_WRAP_0_IRQ";    break; }
+        case 9U:   { name = "PWM_IRQ_WRAP_1_IRQ";    break; }
+        case 10U:  { name = "DMA_IRQ_0_IRQ";         break; }
+        case 11U:  { name = "DMA_IRQ_1_IRQ";         break; }
+        case 12U:  { name = "DMA_IRQ_2_IRQ";         break; }
+        case 13U:  { name = "DMA_IRQ_3_IRQ";         break; }
+        case 14U:  { name = "USBCTRL_IRQ_IRQ";       break; }
+        case 15U:  { name = "PIO0_IRQ_0_IRQ";        break; }
+        case 16U:  { name = "PIO0_IRQ_1_IRQ";        break; }
+        case 17U:  { name = "PIO1_IRQ_0_IRQ";        break; }
+        case 18U:  { name = "PIO1_IRQ_1_IRQ";        break; }
+        case 19U:  { name = "PIO2_IRQ_0_IRQ";        break; }
+        case 20U:  { name = "PIO2_IRQ_1_IRQ";        break; }
+        case 21U:  { name = "IO_IRQ_BANK0_IRQ";      break; }
+        case 22U:  { name = "IO_IRQ_BANK0_NS_IRQ";   break; }
+        case 23U:  { name = "IO_IRQ_QSPI_IRQ";       break; }
+        case 24U:  { name = "IO_IRQ_QSPI_NS_IRQ";    break; }
+        case 25U:  { name = "SIO_IRQ_FIFO_IRQ";      break; }
+        case 26U:  { name = "SIO_IRQ_BELL_IRQ";      break; }
+        case 27U:  { name = "SIO_IRQ_FIFO_NS_IRQ";   break; }
+        case 28U:  { name = "SIO_IRQ_BELL_NS_IRQ";   break; }
+        case 29U:  { name = "SIO_IRQ_MTIMECMP_IRQ";  break; }
+        case 30U:  { name = "CLOCKS_IRQ_IRQ";        break; }
+        case 31U:  { name = "SPI0_IRQ_IRQ";          break; }
+        case 32U:  { name = "SPI1_IRQ_IRQ";          break; }
+        case 33U:  { name = "UART0_IRQ_IRQ";         break; }
+        case 34U:  { name = "UART1_IRQ_IRQ";         break; }
+        case 35U:  { name = "ADC_IRQ_FIFO_IRQ";      break; }
+        case 36U:  { name = "I2C0_IRQ_IRQ";          break; }
+        case 37U:  { name = "I2C1_IRQ_IRQ";          break; }
+        case 38U:  { name = "OTP_IRQ_IRQ";           break; }
+        case 39U:  { name = "TRNG_IRQ_IRQ";          break; }
+        case 42U:  { name = "PLL_SYS_IRQ_IRQ";       break; }
+        case 43U:  { name = "PLL_USB_IRQ_IRQ";       break; }
+        case 44U:  { name = "POWMAN_IRQ_POW_IRQ";    break; }
+        case 45U:  { name = "POWMAN_IRQ_TIMER_IRQ";  break; }
+        default:   { name = "Unknown";               break; }
+    }
+    return name;
+}

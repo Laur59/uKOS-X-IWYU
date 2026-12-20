@@ -33,7 +33,7 @@ include_guard(GLOBAL)
 get_filename_component(UKOS_TP_LIBRARY "${CMAKE_CURRENT_LIST_DIR}/../Library" ABSOLUTE)
 
 get_filename_component(UKOS_LIBRARY_CACHE_TOOL
-    "${CMAKE_CURRENT_LIST_DIR}/../../Tools/Developer/third-parties-cache.sh" ABSOLUTE)
+    "${CMAKE_CURRENT_LIST_DIR}/../../Tools/Developer/third-parties-cache.zsh" ABSOLUTE)
 
 function(ukos_library_cache_begin lib)
     # A build tree configured before the libraries moved to Third_Parties/Library
@@ -45,6 +45,11 @@ function(ukos_library_cache_begin lib)
 
     set(_keyfile "${CMAKE_BINARY_DIR}/ukos-sources-key")
     if(NOT EXISTS "${_keyfile}")
+        if(NOT EXISTS "${UKOS_LIBRARY_CACHE_TOOL}")
+            message(WARNING "Library cache: ${UKOS_LIBRARY_CACHE_TOOL} not found, "
+                            "Library/${lib} will not be stamped")
+            return()
+        endif()
         execute_process(
             COMMAND "${UKOS_LIBRARY_CACHE_TOOL}" sources-key ${lib}
             OUTPUT_VARIABLE _key
@@ -52,7 +57,7 @@ function(ukos_library_cache_begin lib)
             RESULT_VARIABLE _rc
         )
         if(NOT _rc EQUAL 0 OR _key STREQUAL "")
-            message(STATUS "Library cache: no sources key for ${lib}, Library/${lib} will not be stamped")
+            message(WARNING "Library cache: no sources key for ${lib}, Library/${lib} will not be stamped")
             return()
         endif()
         file(WRITE "${_keyfile}" "${_key}")

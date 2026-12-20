@@ -494,7 +494,6 @@ static  void    local_init(void) {
             vMemo_heapInfo.oUsdMemory    = sizeof(memoMab_t);
             vMemo_heapInfo.oUsdMaxMemory = sizeof(memoMab_t);
         }
-        INTERRUPTION_RESTORE;
     }
 
 // Delayed memo_free

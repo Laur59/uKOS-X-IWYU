@@ -15,6 +15,7 @@
  *
  *          - main: - Log a message announcing the fault
  *                  - Execute UDF #0 (undefined instruction) -> UsageFault / HardFault
+ *                    (RISC-V: UNIMP -> illegal-instruction exception, mcause = 2)
  *                  - (System halted; the core-dump handler takes over)
  *
  *          Expected output on the serial console:
@@ -56,9 +57,10 @@ STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "This user function module executes a UDF #0 (undefined instruction)\n"
                                     "to exercise the uKOS-X core-dump infrastructure. On ARM Cortex-M\n"
                                     "this raises UsageFault UNDEFINSTR, which escalates to HardFault if\n"
-                                    "UsageFault is not separately enabled. The core-dump handler then\n"
-                                    "prints the complete CPU/FPU register state and the faulting stack\n"
-                                    "to the serial console.\n\n"
+                                    "UsageFault is not separately enabled. On RISC-V it executes UNIMP\n"
+                                    "instead, an illegal-instruction exception (mcause = 2). The core-dump\n"
+                                    "handler then prints the complete CPU/FPU register state and the\n"
+                                    "faulting stack to the serial console.\n\n"
 
                                     "Input format:  coredump\n"
                                     "Output format: System dead! Core DUMP!! [register dump]\n\n"
@@ -123,11 +125,20 @@ MODULE(
  */
 MAIN_ENTRY(argc, argv[]) {
 
+#if defined(__riscv)
+    LOG(KINFO_USER, "Triggering UNIMP -> illegal instruction (mcause 2)");
+
+// Illegal instruction: UNIMP is guaranteed to trap on every RISC-V core
+
+    __asm volatile("unimp");
+
+#else
     LOG(KINFO_USER, "Triggering UDF #0 -> UsageFault UNDEFINSTR");
 
 // Undefined instruction: guaranteed UsageFault UNDEFINSTR on all ARM Cortex-M
 
     __asm volatile("udf #0");
+#endif
 
     return EXIT_OS_SUCCESS_CLI;
 }

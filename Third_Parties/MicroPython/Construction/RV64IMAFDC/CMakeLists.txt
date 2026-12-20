@@ -18,10 +18,6 @@ project(MicroPython_RV64IMAFDC
 
 add_library(core_flags INTERFACE)
 
-target_compile_definitions(core_flags INTERFACE
-    RV64IMAFDC_S
-)
-
 target_compile_options(core_flags INTERFACE
     -march=rv64imafdc
     -mabi=lp64d

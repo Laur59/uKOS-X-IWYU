@@ -12,7 +12,8 @@ is flashed again, so the board is left as it is normally found.
 
 A configuration is a compiler (llvm, gcc), a C library (newlib, picolibc,
 llvmlibc - Clang only) and a mode: default, U (privileged only, USER_MODE=OFF),
-Y (no canary, CANARY=OFF) or UY (both). The full set is 20 per board.
+Y (no canary, CANARY=OFF) or UY (both). The full set is 20 per board, or 10 on
+a board that is always privileged only (KPRIVILEGED), where U changes nothing.
 
 Only the boards in KFLASH are supported. An "stlink" board is found by its
 console, and the probe behind that console port is the one that flashes and
@@ -24,7 +25,9 @@ configuration then builds and flashes them all, in one J-Link connection, and
 tests every console. A "ramboot" board (ukos_board.KRAMBOOT, the N657 boards)
 is kept in development boot: its image is loaded into the SRAM through the
 ST-Link and started, never written to its flash, and a board still silent in
-the boot ROM is started first. A board that needs a physical action to be
+the boot ROM is started first. A "uart" board (ukos_board.KUART, the
+MAiXDUiNO_K210) is flashed by kflash and reset through the USB-UART bridge its
+console runs on, with the session stopped meanwhile. A board that needs a physical action to be
 flashed (BOOTSEL, DFU) gets its own flashing method in KFLASH; none is written
 yet.
 
@@ -56,10 +59,11 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 
 from ukos_board import (KHERE, KJLINK, KRAMBOOT, KRAMBOOT_PROBE,  # noqa: E402
-                        KROOT, Refusal, console_answers, console_ports,
+                        KROOT, KUART, Refusal, console_answers, console_ports,
                         find_programmer, identify, jlink_run, log_mark,
                         log_since, ram_boot, read_variant, send_json, serial,
-                        session_for_port, stlink_board_names, stlink_ports)
+                        session_for_port, stlink_board_names, stlink_ports,
+                        uart_ports, uart_reset, uart_start)
 
 KCOMPILERS = ("llvm", "gcc")
 KLIBS      = ("newlib", "picolibc", "llvmlibc")
@@ -84,11 +88,17 @@ KFLASH = {
     "Discovery_N657": "ramboot",
     "Discovery_U5G9": "stlink",
     "Firefly_H757":   "jlink",
+    "MAiXDUiNO_K210": "uart",
     "Nucleo_F207":    "stlink",
     "Nucleo_H753":    "stlink",
     "Nucleo_L4R5":    "stlink",
     "Nucleo_N657":    "ramboot",
 }
+
+# RISC-V boards without the "user_mode" CPU feature: USER_MODE is ignored there,
+# so U and UY would build the images of default and Y a second time.
+KPRIVILEGED = ("MAiXDUiNO_K210",)
+KMODES_PRIVILEGED = ("default", "Y")
 
 KBOOT_TRIES = 10
 KBOOT_WAIT  = 2            # seconds between attempts
@@ -180,6 +190,38 @@ def find_stlink_board(board):
             serial(["stop"], name)
     raise Refusal("no ST-Link console answers as %s; flash it once by hand "
                   "so that it boots, then run this again" % board)
+
+
+def find_uart_board(board):
+    """The one console of a board behind a USB-UART bridge (KUART). Its `sn`
+    is the port, which is also how it is flashed and reset."""
+
+    variant = os.path.join(KROOT, "Ports", "Targets", board, "Variant_Test")
+    for port in uart_ports(board):
+        name = session_for_port(port)
+        started = False
+        if not name:
+            name = "matrix-" + os.path.basename(port).replace("cu.", "")
+            if uart_start(board, port, name):
+                continue
+            started = True
+        rc, rep = send_json("uKOS", name, 6)
+        if rc == 0 and re.search(r"^Board:\s+%s\s*$" % re.escape(board),
+                                 rep.get("text", ""), re.M):
+            return [{"variant": variant, "core": "", "port": port, "sn": port,
+                     "name": name, "started": started}]
+        if started:
+            serial(["stop"], name)
+    raise Refusal("no UART bridge console answers as %s; flash it once by "
+                  "hand so that it boots, then run this again" % board)
+
+
+def find_board(board):
+    """The consoles of a board, found the way its flashing method needs."""
+
+    return {"jlink": find_jlink_board,
+            "uart": find_uart_board}.get(KFLASH[board],
+                                         find_stlink_board)(board)
 
 
 def find_jlink_board(board):
@@ -329,6 +371,24 @@ def flash_jlink(console, images, logs, tag):
     return None if ran and done == len(images) else "flashing failed (%s)" % log
 
 
+def flash_uart(board, console, artefacts, logs, tag):
+    """Flash FLASH.bin with kflash through the console's own port, then reset
+    the board; None or the problem."""
+
+    kflash = shutil.which("kflash")
+    if kflash is None:
+        return "kflash not found"
+    log = os.path.join(logs, tag + "-flash.log")
+
+    def write():
+        rc = run_logged([kflash, "-B", KUART[board]["kflash"], "-p",
+                         console["port"],
+                         os.path.join(artefacts, "FLASH.bin")], log)
+        return "flashing failed (%s)" % log if rc != 0 else None
+
+    return uart_reset(board, console["port"], console["name"], write)
+
+
 def build_and_flash(config, ctx, tag):
     """Build every variant, flash them and wait for each console; None or the
     problem. Also the marker of what is on the board: ctx["flashed"]."""
@@ -345,6 +405,8 @@ def build_and_flash(config, ctx, tag):
     first = ctx["consoles"][0]
     if KFLASH[ctx["board"]] == "jlink":
         problem = flash_jlink(first, images, ctx["logs"], tag)
+    elif KFLASH[ctx["board"]] == "uart":
+        problem = flash_uart(ctx["board"], first, images[0], ctx["logs"], tag)
     elif KFLASH[ctx["board"]] == "ramboot":
         problem = ram_boot(ctx["board"], first["sn"], images[0],
                            os.path.join(ctx["logs"], tag + "-flash.log"))
@@ -478,8 +540,9 @@ def main():
                     help="comma-separated (default: %(default)s)")
     ap.add_argument("--libs", default=",".join(KLIBS),
                     help="comma-separated (default: %(default)s)")
-    ap.add_argument("--modes", default=",".join(KMODES),
-                    help="comma-separated (default: %(default)s)")
+    ap.add_argument("--modes", help="comma-separated (default: %s; %s on a "
+                    "board that is always privileged only)"
+                    % (",".join(KMODES), ",".join(KMODES_PRIVILEGED)))
     ap.add_argument("--tests", default=",".join(KTESTS),
                     help="comma-separated (default: %(default)s)")
     ap.add_argument("--logs", help="directory for the logs (default: a new "
@@ -494,6 +557,9 @@ def main():
     if args.board not in KFLASH:
         raise Refusal("%s cannot be flashed by this tool yet (supported: %s)"
                       % (args.board, ", ".join(sorted(KFLASH))))
+    if args.modes is None:
+        args.modes = ",".join(KMODES_PRIVILEGED if args.board in KPRIVILEGED
+                              else KMODES)
     configs = configurations(args)
     tests = split(args.tests, KTESTS, "test")
     if not configs:
@@ -513,8 +579,7 @@ def main():
         print("\ndry run: nothing was built or flashed")
         return 0
 
-    consoles = (find_jlink_board if KFLASH[args.board] == "jlink"
-                else find_stlink_board)(args.board)
+    consoles = find_board(args.board)
     facts = read_variant(consoles[0]["variant"])
     ident = identify(consoles[0]["name"])[1] or {}
     soc = args.soc or ident.get("SoC")

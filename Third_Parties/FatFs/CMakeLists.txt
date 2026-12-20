@@ -139,6 +139,7 @@ set(SUPPORTED_CORES
     CORTEX_M85
     RV32IMAC
     RV64IMAFDC
+    HAZARD3
 )
 
 # Determine build type to pass to ExternalProjects

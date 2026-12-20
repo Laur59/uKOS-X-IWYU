@@ -40,7 +40,7 @@ MODULE(
     // Revision string (major . minor)
     " 1.0",
     // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    (1u<<BSHOW),
+    (1U<<BSHOW),
     // Execution cores
     0
 );

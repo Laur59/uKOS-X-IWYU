@@ -157,6 +157,7 @@ The base ISA and the ABI are fixed per core; `CPU_FEATURES` adds ISA extensions 
 | RV32EMAC | `rv32emac` | `ilp32e` | `-gdwarf-4` | `riscv32-unknown-elf` |
 | RV64IMAFC | `rv64imafc` | `lp64f` | `-mcmodel=medany -gdwarf-4` | `riscv64-unknown-elf` |
 | RV64IMAFDC | `rv64imafdc` | `lp64d` | `-mcmodel=medany -gdwarf-4 -ffast-math -fno-math-errno -fno-zero-initialized-in-bss -Wno-format -Wno-format-security` (GCC also: `-fstrict-volatile-bitfields -ffunction-sections -fdata-sections`; Clang also: `-mllvm=--riscv-lower-fpimm-cost=0` for the K210 FPU defect, see `Tools/Developer/tests/DEFECTS.md`) | `riscv64-unknown-elf` |
+| HAZARD3 | `rv32imac` | `ilp32` | `-gdwarf-4` | `riscv32-unknown-elf` |
 
 **`z...`** - Any RISC-V Z-extension (`zicsr`, `zifencei`, `zba`, `zbb`, `zbs`, `zbkb`, `zca`, `zcb`, `zcmp`, ...)
 - Every token matching `z[0-9a-z]+` is appended to `-march` as `_<ext>`, in the listed order, identically for GCC and Clang
@@ -170,11 +171,17 @@ The base ISA and the ABI are fixed per core; `CPU_FEATURES` adds ISA extensions 
 
 Any other token is rejected with `Unknown RISC-V CPU feature: '<name>' (CORE=<core>)`.
 
+**Features implied by the core.** `HAZARD3` (the RP2350's RISC-V core) always comes with
+`zicsr;zifencei;zba;zbb;zbs;zbkb;user_mode` (`HAZARD3_IMPLIED_FEATURES` in `proj_config.cmake`),
+prepended to `CPU_FEATURES` before the `user_mode` gate, so a Hazard3 variant sets no
+`CPU_FEATURES` at all; anything it does list is added after them, duplicates removed.
+`-DUSER_MODE=OFF` still builds it privileged-only.
+
 | Core | `CPU_FEATURES` | Resulting flags |
 |---|---|---|
 | RV32IMAC (Longan Nano) | `"zicsr;zifencei"` | `-march=rv32imac_zicsr_zifencei -mabi=ilp32` |
 | RV64IMAFDC (MAiXDUiNO K210) | `"zicsr;zifencei"` | `-march=rv64imafdc_zicsr_zifencei -mabi=lp64d -mcmodel=medany` |
-| RV32IMAC (Pico2 RP2350) | `"zicsr;zifencei;zba;zbb;zbs;zbkb;user_mode"` | `-march=rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb -mabi=ilp32`, `_pu` build |
+| HAZARD3 (Pico2 RP2350) | none (implied by the core) | `-march=rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb -mabi=ilp32`, `_pu` build |
 | RV32IMAC | `"zicsr;zifencei;zca;zcb;zcmp"` | `-march=rv32ima_zicsr_zifencei_zca_zcb_zcmp -mabi=ilp32` |
 
 ## Behind the Scenes

@@ -23,6 +23,10 @@
 #ifndef NO_KERNEL_S
 static  void    local_compose(const char_t *identifier, const char_t **idSpacer);
 static  void    local_sendString(const char_t *text);
+
+// Printed in place of a nullptr string (the text snprintf("%s") gave)
+
+static  const   char_t  aNullString[] = "(null)";
 #endif
 
 /*
@@ -202,7 +206,10 @@ void    record_printLog(void) {
  * - to accommodate "1234567     "
  * -                "            "
  *
- * \param[in]   *string     Ptr on a string
+ * The identifier of an anonymous process is nullptr: local_sendString()
+ * prints it as aNullString, so the spacer is computed for that text.
+ *
+ * \param[in]   *string     Ptr on a string (may be nullptr)
  * \param[out]  **spacer    Ptr on the final space
  *
  * \note This function does not return a value (None).
@@ -215,7 +222,7 @@ static  void    local_compose(const char_t *identifier, const char_t **idSpacer)
 //                                      "Process_to_count_the_number_xyztu";
     static  const   char_t  aSpacer[] = "                                 ";
 
-    len = strlen(identifier);
+    len = strlen((identifier != nullptr) ? identifier : aNullString);
     *idSpacer = (len <= (sizeof(aSpacer) - 1U)) ? (&aSpacer[len]) : (&aSpacer[0]);
 }
 
@@ -233,6 +240,6 @@ static  void    local_compose(const char_t *identifier, const char_t **idSpacer)
  */
 static  void    local_sendString(const char_t *text) {
 
-    cmns_send(KDEF0, (text != nullptr) ? text : "(null)");
+    cmns_send(KDEF0, (text != nullptr) ? text : aNullString);
 }
 #endif

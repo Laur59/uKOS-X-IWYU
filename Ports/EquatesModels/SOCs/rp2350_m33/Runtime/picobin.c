@@ -1,0 +1,42 @@
+/*
+ * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ *
+ * Goal:    Picobin IMAGE_DEF block for the RP2350 bootrom: marks the image as a
+ *          secure Arm executable. The bootrom takes the entry point and initial SP
+ *          from the vector table.
+ */
+
+#include <stdint.h>
+
+#define NO_PICO_PLATFORM
+#include "picobin.h"
+
+// Item header layout in flash: low byte = item id, high byte = item size in
+// 32-bit words (counted from the start of the item to the start of the next)
+
+#define PICOBIN_HDR(size_words, id)     (uint16_t)(((size_words)<<8U) | (id))
+
+struct [[gnu::packed]] picobin_image_def {
+    uint32_t    start;
+    uint16_t    image_type_hdr;
+    uint16_t    image_type_flags;
+    uint16_t    last_hdr;
+    uint16_t    last_pad;
+    uint32_t    next;
+    uint32_t    end;
+};
+
+[[gnu::used, gnu::section(".picobin_block")]]
+static  const   struct picobin_image_def picobin_block = {
+    .start              = PICOBIN_BLOCK_MARKER_START,
+    .image_type_hdr     = PICOBIN_HDR(1U, PICOBIN_BLOCK_ITEM_1BS_IMAGE_TYPE),
+    .image_type_flags   = (uint16_t)(PICOBIN_IMAGE_TYPE_IMAGE_TYPE_AS_BITS(EXE)
+                                    | PICOBIN_IMAGE_TYPE_EXE_SECURITY_AS_BITS(S)
+                                    | PICOBIN_IMAGE_TYPE_EXE_CPU_AS_BITS(ARM)
+                                    | PICOBIN_IMAGE_TYPE_EXE_CHIP_AS_BITS(RP2350)),
+    .last_hdr           = PICOBIN_HDR(1U, PICOBIN_BLOCK_ITEM_2BS_LAST),
+    .last_pad           = 0U,
+    .next               = 0U,
+    .end                = PICOBIN_BLOCK_MARKER_END,
+};

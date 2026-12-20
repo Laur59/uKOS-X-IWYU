@@ -304,7 +304,7 @@ readonly LOG_FILE="build/compilation.log"
 printf "%bBuilding all the downloadable applications for (USER_MODE=%s CANARY=%s) with:\n   %bcmake --preset %s -DC_LIBRARY=%s%b\n" "${YELLOW}" "${USER_MODE}" "${CANARY_MODE}" "${BOLD}" "${CMAKE_PRESET}" "${C_LIB}" "${NC}"
 # Parse YAML and iterate through all build targets
 while IFS= read -r CURRENT_TARGET; do
-    printf "%-40s " "${CURRENT_TARGET}"
+    printf "%-50s " "${CURRENT_TARGET}"
 
     # Skip the groups that require a C library other than the selected one
     required_clib="${CLIB_ONLY_GROUPS[${CURRENT_TARGET%%/*}]:-}"

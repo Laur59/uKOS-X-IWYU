@@ -198,8 +198,8 @@ always come from the same install, and an edit of the header needs that install 
 (`cmake --build build && cmake --install build` in `Third_Parties/TinyUSB`). The system
 build gets the directory from the `${TINYUSB}` imported target (`TinyUSBConfig.cmake`),
 the application build from `Applications/cmake/application.cmake`. Every user takes
-the declarations from it - the `cdc0` / `cdc1` managers, the viewer, the start-up stub of
-`Pico2_rp2350`, the downloadable `o_Imagings` applications - and none writes a prototype
+the declarations from it - the `cdc0` / `cdc1` managers, the viewer, the start-up stubs of
+`Pico2_rp2350_m33` and `Pico2_rp2350_rv32`, the downloadable `o_Imagings` applications - and none writes a prototype
 by hand. This matters most for a downloadable application: it is linked against the
 system by symbol name only (`--just-symbols`), so a hand-written prototype that has
 drifted from the definition is caught neither by the compiler nor by the linker.

@@ -105,7 +105,7 @@ static  void        local_printStackFrame(void);
  */
         void    local_displayIntInt(int32_t core, uint64_t number);
 
-[[gnu::naked]]
+[[gnu::naked, gnu::used, noreturn]]
 static  void    coreDump_displayInt_Interruption([[maybe_unused]] uint32_t core, [[maybe_unused]] uint64_t number) {
 
     CORE_DUMP_SAVE_STACK_FRAME;
@@ -125,7 +125,7 @@ static  void    local_processIntInt(uint32_t core, uint64_t number, uintptr_t *s
 
         void    local_displayIntExt(int32_t core, uint64_t number);
 
-[[gnu::naked]]
+[[gnu::naked, gnu::used, noreturn]]
 static  void    coreDump_displayInt_Exceptions([[maybe_unused]] uint32_t core, [[maybe_unused]] uint64_t number) {
 
     CORE_DUMP_SAVE_STACK_FRAME;
@@ -153,7 +153,7 @@ static  void    local_processIntExt(uint32_t core, uint64_t number, uintptr_t *s
  * - Display the stack frame
  *
  */
-[[gnu::noinline]]
+[[gnu::noinline, gnu::used, noreturn]]
 void    local_processInt_Interruption(void) {
             uint32_t    core, i;
     const   uintptr_t   *ptr;
@@ -189,7 +189,7 @@ void    local_processInt_Interruption(void) {
  * - Display the stack frame
  *
  */
-[[gnu::noinline]]
+[[gnu::noinline, gnu::used, noreturn]]
 void    local_processInt_Exceptions(void) {
             uint32_t    core, i;
     const   uintptr_t   *ptr;

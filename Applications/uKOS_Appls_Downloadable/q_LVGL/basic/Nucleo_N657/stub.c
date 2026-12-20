@@ -222,10 +222,10 @@ static  void    local_LCD_SetWindow(uint16_t start_x, uint16_t start_y, uint16_t
 
 // X
 
-    startMSB = (uint8_t)((start_x>>8) & 0xFFU);
-    startLSB = (uint8_t)(start_x & 0xFFU);
-    endMSB   = (uint8_t)((end_x>>8) & 0xFFU);
-    endLSB   = (uint8_t)(end_x & 0xFFU);
+    startMSB = (uint8_t)((uint32_t)start_x>>8U);
+    startLSB = (uint8_t)start_x;
+    endMSB   = (uint8_t)((uint32_t)end_x>>8U);
+    endLSB   = (uint8_t)end_x;
 
     local_LCD_WriteCommand(0x2AU);
     local_LCD_WriteData(startMSB);
@@ -235,10 +235,10 @@ static  void    local_LCD_SetWindow(uint16_t start_x, uint16_t start_y, uint16_t
 
 // Y
 
-    startMSB = (uint8_t)((start_y>>8) & 0xFFU);
-    startLSB = (uint8_t)(start_y & 0xFFU);
-    endMSB   = (uint8_t)((end_y>>8) & 0xFFU);
-    endLSB   = (uint8_t)(end_y & 0xFFU);
+    startMSB = (uint8_t)((uint32_t)start_y>>8U);
+    startLSB = (uint8_t)start_y;
+    endMSB   = (uint8_t)((uint32_t)end_y>>8U);
+    endLSB   = (uint8_t)end_y;
 
     local_LCD_WriteCommand(0x2BU);
     local_LCD_WriteData(startMSB);

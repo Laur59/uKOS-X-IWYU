@@ -98,10 +98,14 @@ endif()
 # -------
 
 # Runtime components
-set(RUNTIME
-    ${PATH_UKOS}/Ports/EquatesModels/Generic/Runtime/header.c
-    ${PATH_UKOS}/Ports/EquatesModels/Generic/Runtime/crt0_App.c
-)
+# A data-only application, which defines its own header and has no code to
+# start, sets RUNTIME to "" before including this file (see p_Specials/text).
+if(NOT DEFINED RUNTIME)
+    set(RUNTIME
+        ${PATH_UKOS}/Ports/EquatesModels/Generic/Runtime/header.c
+        ${PATH_UKOS}/Ports/EquatesModels/Generic/Runtime/crt0_App.c
+    )
+endif()
 
 # Project components
 # Get the application name from the directory name

@@ -37,7 +37,7 @@ STRG_LOC_CONST(aStrHelp[])        = "flash0 manager\n"
 
 MODULE(
     // Module name (the first letter has to be upper case)
-    Flash,
+    Flash0,
     // Family (defined in the module.h)
     KID_FAM_STORAGE,
     // Module identifier (defined in the module.h)

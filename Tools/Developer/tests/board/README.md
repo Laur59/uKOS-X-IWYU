@@ -46,9 +46,9 @@ Tools/Developer/bin/board-regression --board Discovery_N657 --expect-libc llvmli
 Flash the board yourself first; the tool never flashes. Then, for one board:
 
 1. **Board.** `--port`, or `--board NAME`, which asks `uKOS` on every ST-Link
-   console and on the consoles `KJLINK` names for that board; with neither, the
-   only ST-Link console that answers. Another board without an ST-Link (K210
-   behind a UART bridge, Firefly_H743 on its own USB CDC port) needs `--port`,
+   console and on the consoles `KJLINK` or `KUART` names for that board; with
+   neither, the only ST-Link console that answers. Another board without an
+   ST-Link (Firefly_H743 on its own USB CDC port) needs `--port`,
    and so does `Firefly_H757`, whose two cores answer on two consoles;
    adding `--board` then checks the answer. A `ukos-serial` session already
    holding the port is reused and left running; otherwise one is started at
@@ -79,7 +79,7 @@ Flash the board yourself first; the tool never flashes. Then, for one board:
 A board that fails the first health check is refused (`--allow-dirty`
 overrides). Besides `verify`, that check reads `mutex`: between commands no
 serial manager may be reserved, and a held one blocks every other writer.
-The one exception is on a multi-core image (K210): the idle console of
+The one exception is on a multi-core image (K210, Pico2): the idle console of
 another core holds its own receiver (`Reserve_urt0_R`, `Console_urt0`) while
 it waits for a line, which is expected.
 That rule came from a run that started on a board left poisoned by the run
@@ -108,8 +108,8 @@ HANG ends as BOARD LOST; to get a fresh boot, fault it first (`dump F0000000
 F0000010` raises a BusFault) and then reset it. Kept in **development boot**,
 it is reachable at any time and every reset loads the image again: see
 *Boards in development boot*. Boards without an ST-Link console (Firefly_H743,
-K210, Pico2) run, but a crash ends them; `Firefly_H757` recovers through its
-J-Link.
+Pico2) run, but a crash ends them; `Firefly_H757` recovers through its J-Link
+and the K210 through its UART bridge.
 
 ### Boards in development boot
 
@@ -241,13 +241,40 @@ set after a reset; that is not a failure. On `Firefly_H757` the full run passes
 on all three drives (`91b6dd839`, the tree of `c77e112f1`, `llvm` + `newlib`,
 2026-11-09). The two H743 boards have not been run since the 6.15.0 change.
 
+### Boards behind a UART bridge
+
+`KUART` in `ukos_board.py` lists the boards whose only link is a USB-UART
+bridge, today `MAiXDUiNO_K210`. The bridge's DTR drives the reset line and its
+RTS the boot-select pin, so the console port also flashes the board (`kflash`,
+about 2 minutes at 10 kB/s) and resets it (a 0.1 s DTR pulse). Both need the
+port to themselves: the `ukos-serial` session is stopped and started again under
+the same name, soon enough for the boot banner, which comes about 0.9 s after
+the reset, to reach its log.
+
+The tools start the session with `--assert-dtr`. Without it DTR is low and RTS
+high, and any reset - `restart` included - leaves the board in its silent boot
+ROM. A session started by hand needs the same:
+
+```sh
+Tools/Developer/ukos-serial start --port /dev/cu.usbserial-XXXXXXXXXXX0 --baud 115200 --assert-dtr
+```
+
 ### Known failures
 
 `KNOWN-FAILURES` lists rows that fail today, and how - one line each:
 
 ```
-<Board>[/<Variant>]  <row id>  <fail|crash|hang>  <reference>
+<Board>[/<Variant>][@<compiler>[+<c library>]]  <row id>  <fail|crash|hang>  <reference>
 ```
+
+`@<compiler>[+<c library>]` limits a line to one toolchain: the compiler family
+the board reports in its `uKOS` answer (`gcc`, `clang`) and the C library whose
+manager it registers (`newlib`, `picolibc`, `llvmlibc`). `MAiXDUiNO_K210@gcc+newlib`
+lists the seven `date`, `cycle` and `microPython` rows that crash in the GCC
+newlib's `strcpy`/`strcmp`, whose misaligned loads the K210 traps on; the same
+rows pass with Clang, where an unqualified line would fail the run as stale.
+`app-regression` shares the parser but knows neither, so a qualified line never
+applies there.
 
 `<Board>/<Variant>` limits a line to one variant, for a row that fails on one
 core of a dual-core board and passes on the other: `bench/all` runs out of heap
@@ -312,7 +339,7 @@ from a hand-maintained per-board table (the runner's original form, whose
 |---|---|
 | `${BOARD}`, `${VARIANT}` | the variant directory's parent and own name |
 | `${SOC}` | the variant's `set(SOC …)`, or the SoC the board reports when it builds on that one or on the same base (`soc_base()`: `SOCs/<SoC>/soc_base.cmake`, else the `STM32H7x<n>` family directory, as in `Ports/cmake/soc-base.cmake`) |
-| `${CORE}` | its `set(CORE …)`; on `Pico2_rp2350`, which declares two, the one the board reports — which must be one of them |
+| `${CORE}` | its `set(CORE …)`; on a variant declaring several (none since `Pico2_rp2350` was split), the one the board reports — which must be one of them |
 | `${CONSOLE}` | the serial manager of the console running the tests - the one `process` shows `Running`; offline, the variant's `KDEF_COMM` |
 | `${sym:NAME}`, `${sym:NAME+HEX}` | the address of symbol `NAME` in the variant's `Artefacts/FLASH.elf`, plus an optional hex offset, as bare uppercase hex (what `dump` and `fill` take). Only when that ELF is the build on the board (`build/version.h` equals the board's `VCS#`): an address from another build is plausible and wrong, and `fill` writes to it. Otherwise the rows that use it **skip with the reason**; the rest of the spec runs |
 | `${VCS}` | the SHA given with `--expect-sha`, else the shape `[0-9a-f]{7,}(-dirty)?` |
@@ -500,7 +527,8 @@ console port (never a probe found by connecting under reset, which reboots the
 other boards), wait for the boot banner, `ukos-serial verify` plus the compiler
 the board reports, then `board-regression` and `coredump-test`. A board
 coredump-test has no faulting address for reports `n/a`. LLVM libc is built with
-Clang only, so the full set is 20, not 24.
+Clang only, so the full set is 20, not 24. It is 10 on `MAiXDUiNO_K210`, which is
+always privileged only (`KPRIVILEGED`): `U` would build the same images again.
 
 It must build in the variant directory: `board-regression` takes the addresses
 of its `sym:` rows (`dump`, `fill`, `test_ram`, `X`) from `Artefacts/FLASH.elf`
@@ -511,13 +539,14 @@ built with another compiler or C library would pass it with wrong addresses -
 another reason the image there has to be the flashed one.
 
 `KFLASH` lists the boards that need no physical action, by method: `stlink`,
-`jlink` for `Firefly_H757` and `Asmodee_H747`, or `ramboot` for the N657 boards
-kept in development boot (see *Boards in development boot*). A J-Link board may have one variant per core: each
+`jlink` for `Firefly_H757` and `Asmodee_H747`, `uart` for `MAiXDUiNO_K210` (see
+*Boards behind a UART bridge*), or `ramboot` for the N657 boards kept in
+development boot (see *Boards in development boot*). A J-Link board may have one variant per core: each
 configuration builds them all, writes them in one connection, so the board
 resets once, and runs both tools on each console, about 4 minutes per
 configuration. Its consoles must answer before the first flash, as the board is
 found by them. A board that needs a physical action before it can be flashed -
-Pico2_rp2350 (BOOTSEL), Firefly_H743 (DFU) - needs a flashing method of its own
+Pico2_rp2350_m33/_rv32 (BOOTSEL), Firefly_H743 (DFU) - needs a flashing method of its own
 there.
 
 ## The core dump test
@@ -743,7 +772,7 @@ works on module names, so **nothing can stop them** short of a reset - and
 `Discovery_N657`, the one board that builds it, cannot be reset over SWD unless
 it is faulted. So `cli/test_malloc.json` covers only the paths that must start
 nothing; the stress run needs either a way to stop it in the OS or an operator
-at the RESET button. `test_mcore` (`Pico2_rp2350`) streams too.
+at the RESET button. `test_mcore` (`Pico2_rp2350_m33`, `Pico2_rp2350_rv32`) streams too.
 The row shape is `nonterminating` plus a
 `stop` command, which the `prompt: false` + `then` steps can now express:
 `await` the streamed pattern, then `send` the stop command. A bare `send ""`

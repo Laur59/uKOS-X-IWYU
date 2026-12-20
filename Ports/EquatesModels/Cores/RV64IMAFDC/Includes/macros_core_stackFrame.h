@@ -62,29 +62,9 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 #define KKERN_CRITICAL_SZ_STACK     (70U + 10U)
 #endif
 
-// Stack sizes (in machine words of 32-bit)
-
-#ifndef KKERN_SZ_STACK_SS
-#define KKERN_SZ_STACK_SS           200U
-#endif
-#ifndef KKERN_SZ_STACK_MM
-#define KKERN_SZ_STACK_MM           400U
-#endif
-#ifndef KKERN_SZ_STACK_LL
-#define KKERN_SZ_STACK_LL           600U
-#endif
-#ifndef KKERN_SZ_STACK_XL
-#define KKERN_SZ_STACK_XL           1000U
-#endif
-#ifndef KKERN_SZ_STACK_MIN
-#define KKERN_SZ_STACK_MIN          300U
-#endif
-#ifndef KKERN_SZ_STACK_XLIB
-#define KKERN_SZ_STACK_XLIB         (400U + 1000U)
-#endif
-#ifndef KKERN_SZ_STACK_MPY
-#define KKERN_SZ_STACK_MPY          (800U + 2000U)
-#endif
+// Stack sizes: defined by the compiler-specific header included below, as upstream
+// does (macros_core_stackFrame_gcc.h and macros_core_stackFrame_clang.h). Defaults
+// here would win over both, since every size is guarded by #ifndef.
 
 // Stack frame macros
 // ------------------

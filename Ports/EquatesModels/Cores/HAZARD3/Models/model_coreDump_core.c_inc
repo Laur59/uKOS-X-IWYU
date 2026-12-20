@@ -1,0 +1,295 @@
+/*
+ * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ *
+ * Goal:    Model for the core dump (Core specific).
+ *
+ * Composition: included by a board exce.c after model_coreDump_generic.c_inc
+ * (local_printFunction) and before model_coredump_soc.c_inc. The includer must
+ * provide cb_signal(). Defines the vStackBefore/After/CoreDump, vExceptionNb dump state and
+ * local_printCore() / local_printStackFrame() used by the SOC fragment.
+ *
+ * The including .c must define:
+ *   cb_signal local_printFunction
+ */
+
+#include <inttypes.h>
+#include <stdio.h>
+
+#include "cmns.h"
+#include "core.h"
+#include "core_reg.h"
+#include "macros_core.h"
+#include "macros_core_stackFrame.h"
+#include "macros_soc.h"
+#include "record/private/private_recordDump.h"
+#include "serial/serial.h"
+#include "types.h"
+
+// Bounds of the SRAM, from the linker script (rp2350.ld)
+
+extern  uint8_t     rp_stSRAM[];
+extern  uint8_t     rp_lnSRAM1[];
+
+static  const   uintptr_t   *vStackBefore[KNB_CORES];
+static          uintptr_t   vStackCoreDump[KNB_CORES][ENDREG];
+static          uint32_t    vExceptionNb[KNB_CORES];
+
+// Prototypes
+
+static  void    local_collectFrame(void);
+static  void    local_printException(const char_t **vectorName);
+static  const   char_t  *local_causeName(uint32_t mcause);
+static  void    local_printCore(void);
+static  void    local_printStackFrame(void);
+
+/*
+ * \brief model_coreDump_displayExceptions
+ *
+ * Display useful postmortem information
+ * Example:
+ *
+ * System dead! Core DUMP!!
+ * ========================
+ *
+ * Exception: eclic_nonvector
+ * Process:   Process_User_0
+ *
+ * mscratch = 0x00008200
+ * mpec     = 0x40000000
+ * mcause   = 0x001FFFFF
+ * mdadaddr = 0x001FFFFF
+ * mip      = 0x001FFFFF
+ *
+ * User trace information
+ *
+ * Stacks contents before the fault
+ * stack[+31] = 0x00000000
+ * stack[+30] = 0x00000000
+ * ...
+ * stack[+01] = 0xBBB10001
+ * stack[+00] = 0xAAA00000
+ *
+ * CPU registers: (PC after the fault instruction)
+ * x0  - zero = 0x00000000    x18 - s2   = 0xAAA00000
+ * x1  - ra   = 0xAAA00000    x19 - s3   = 0xADA80008
+ * x2  - sp   = 0xBBB10001    x20 - s4   = 0xAEA90009
+ * x3  - gp   = 0xCCC20002    x21 - s5   = 0xAFAA000A
+ * x4  - tp   = 0x001FFFFF    x22 - s6   = 0xBABB000B
+ * x5  - t0   = 0x3800FFF0    x23 - s7   = 0xBBBC000C
+ * x6  - t1   = 0xFFF50005    x24 - s8   = 0x73000540
+ * x7  - t2   = 0xABA60006    x25 - s9   = 0x08018629
+ * x8  - fp   = 0xACA70007    x26 - s10  = 0xFFFFFFED
+ * x9  - s1   = 0x61000000    x27 - s11  = 0x7200020A
+ * x10 - a0   = 0x00000070    x28 - t3   = 0x7200020A
+ * x11 - a1   = 0x00000070    x29 - t4   = 0x7200020A
+ * x12 - a2   = 0x00000070    x30 - t5   = 0x7200020A
+ * x13 - a3   = 0x00000070    x31 - t6   = 0x7200020A
+ * x14 - a4   = 0x00000070    pc         = 0x7200020A
+ * x15 - a5   = 0x00000070
+ * x16 - a6   = 0x00000070
+ * x17 - a7   = 0x00000070
+ *
+ */
+[[gnu::used, noreturn]]
+static  void    model_coreDump_displayExceptions(void) {
+    uint32_t    core;
+    const   char_t      *vectorName;
+
+    core = GET_RUNNING_CORE;
+    vExceptionNb[core] = (core_getCSR(RV_CSR_MCAUSE) & 0x7FFFFFFFU);
+
+    local_collectFrame();
+    local_printException(&vectorName);
+    local_printFunction(vStackCoreDump[core][epcm], vectorName, "Exception:    ");
+    local_printCore();
+    record_printTrace();
+    record_printLog();
+    local_printStackFrame();
+    cb_signal(KEXCEPTION);
+}
+
+/*
+ * \brief local_collectFrame
+ *
+ * - Copy the trap frame of the fault into vStackCoreDump[core]
+ * - Point vStackBefore[core] at the stack of the interrupted code
+ *
+ * The registers come from the trap frame first_handle_trap saved on entry
+ * (vFirst_trapFrame[core]), not from the live registers: by now the dispatch
+ * chain has reused them. The stack of the interrupted code is shown only when
+ * its sp lies inside the SRAM, so that a corrupt sp cannot fault again here.
+ *
+ */
+static  void    local_collectFrame(void) {
+            uint32_t    core, i;
+            uintptr_t   stack;
+    const   uintptr_t   *frame;
+    const   uintptr_t   stSRAM = (uintptr_t)rp_stSRAM;
+    const   uintptr_t   enSRAM = stSRAM + (uintptr_t)rp_lnSRAM1;
+
+    core  = GET_RUNNING_CORE;
+    frame = vFirst_trapFrame[core];
+
+    for (i = 0U; i < ENDREG; i++) {
+        vStackCoreDump[core][i] = (frame != nullptr) ? frame[i] : 0U;
+    }
+
+    stack = vStackCoreDump[core][sp];
+    vStackBefore[core] = nullptr;
+    if (((stack & 3U) == 0U) && (stack >= stSRAM) && (stack <= (enSRAM - (32U * sizeof(uintptr_t))))) {
+        vStackBefore[core] = (const uintptr_t *)stack;
+    }
+}
+
+/*
+ * \brief local_printException
+ *
+ * - Display the exception name
+ *
+ */
+[[gnu::noinline]]
+static  void    local_printException(const char_t **vectorName) {
+    uint32_t    core;
+
+    core = GET_RUNNING_CORE;
+    cmns_send(KDEF0, "\n\n\n\n");
+    cmns_send(KDEF0, "System dead! Core DUMP!!\n");
+    cmns_send(KDEF0, "========================\n\n");
+    *vectorName = local_causeName(vExceptionNb[core]);
+}
+
+/*
+ * \brief local_causeName
+ *
+ * - Name of an mcause value: an exception code (bit 31 clear) or
+ *   an interrupt code (bit 31 set), as the RISC-V privileged
+ *   specification numbers them. Hazard3 has no S-mode and no MMU,
+ *   so codes 9, 12, 13 and 15 cannot occur; they are named anyway
+ *
+ */
+static  const   char_t  *local_causeName(uint32_t mcause) {
+    const   char_t  *name;
+
+    if ((mcause & 0x80000000U) != 0U) {
+        switch (mcause & 0x7FFFFFFFU) {
+            case  3U: { name = "Machine software interrupt";       break; }
+            case  7U: { name = "Machine timer interrupt";          break; }
+            case 11U: { name = "Machine external interrupt";       break; }
+            default:  { name = "Unknown interrupt";                break; }
+        }
+        return (name);
+    }
+
+    switch (mcause) {
+        case  0U: { name = "Instruction address misaligned";   break; }
+        case  1U: { name = "Instruction access fault";         break; }
+        case  2U: { name = "Illegal instruction";              break; }
+        case  3U: { name = "Breakpoint";                       break; }
+        case  4U: { name = "Load address misaligned";          break; }
+        case  5U: { name = "Load access fault";                break; }
+        case  6U: { name = "Store/AMO address misaligned";     break; }
+        case  7U: { name = "Store/AMO access fault";           break; }
+        case  8U: { name = "Environment call from U-mode";     break; }
+        case  9U: { name = "Environment call from S-mode";     break; }
+        case 11U: { name = "Environment call from M-mode";     break; }
+        case 12U: { name = "Instruction page fault";           break; }
+        case 13U: { name = "Load page fault";                  break; }
+        case 15U: { name = "Store/AMO page fault";             break; }
+        default:  { name = "Unknown exception";                break; }
+    }
+    return (name);
+}
+
+/*
+ * \brief local_printCore
+ *
+ * - Display the core information
+ *
+ */
+[[gnu::noinline]]
+static  void    local_printCore(void) {
+    char_t      string[80 + 1];
+    int32_t     mvendor, marchid, mimpd, mhartid;
+    int32_t     mscratch, mpec, mcause, mdadaddr, mip;
+
+    mvendor  = (int32_t)core_getCSR(RV_CSR_MVENDORID);
+    marchid  = (int32_t)core_getCSR(RV_CSR_MARCHID);
+    mimpd    = (int32_t)core_getCSR(RV_CSR_MIMPID);
+    mhartid  = (int32_t)core_getCSR(RV_CSR_MHARTID);
+
+    mscratch = (int32_t)core_getCSR(RV_CSR_MSCRATCH);
+    mpec     = (int32_t)core_getCSR(RV_CSR_MEPC);
+    mcause   = (int32_t)core_getCSR(RV_CSR_MCAUSE);
+    mdadaddr = (int32_t)core_getCSR(RV_CSR_MBADADDR);
+    mip      = (int32_t)core_getCSR(RV_CSR_MIP);
+
+    (void)snprintf(&string[0], 80U, "\nRV_CSR_MVENDORID = 0x%08"PRIX32, mvendor);  cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "\nRV_CSR_MARCHID   = 0x%08"PRIX32, marchid);  cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "\nRV_CSR_MIMPID    = 0x%08"PRIX32, mimpd);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "\nRV_CSR_MHARTID   = 0x%08"PRIX32, mhartid);  cmns_send(KDEF0, string);
+
+    (void)snprintf(&string[0], 80U, "\nRV_CSR_MSCRATCH  = 0x%08"PRIX32, mscratch); cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "\nRV_CSR_MEPC      = 0x%08"PRIX32, mpec);     cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "\nRV_CSR_MCAUSE    = 0x%08"PRIX32, mcause);   cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "\nRV_CSR_MBADADDR  = 0x%08"PRIX32, mdadaddr); cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "\nRV_CSR_MIP       = 0x%08"PRIX32, mip);      cmns_send(KDEF0, string);
+                                                                                   cmns_send(KDEF0, "\nCause            > ");
+    cmns_send(KDEF0, local_causeName((uint32_t)mcause));
+    cmns_send(KDEF0, "\n\n");
+}
+
+/*
+ * \brief local_printStackFrame
+ *
+ * - Print the 32 words at the sp of the interrupted code
+ * - Print the registers of the interrupted code, from the trap frame
+ *   (layout in macros_core_stackFrame.h)
+ *
+ */
+static  void    local_printStackFrame(void) {
+            char_t      string[80 + 1];
+            uint32_t    core;
+            uintptr_t   offset, regX0 = 0U;
+    const   uintptr_t   *stack;
+
+    core = GET_RUNNING_CORE;
+
+// Display the stack of the interrupted code: stack[+00] is the word at its sp,
+// stack[+31] the 32nd word above it
+
+    stack = vStackBefore[core];
+    if (stack == nullptr) {
+        (void)snprintf(&string[0], 80U, "Stack content before the fault: sp = 0x%08"PRIXPTR" (outside the SRAM, not read)\n\n", vStackCoreDump[core][sp]); cmns_send(KDEF0, string);
+    }
+    else {
+        (void)snprintf(&string[0], 80U, "Stack content before the fault: sp = 0x%08"PRIXPTR"\n", vStackCoreDump[core][sp]);                     cmns_send(KDEF0, string);
+        for (offset = 32U; offset > 0U; offset--) {
+            (void)snprintf(&string[0], 80U, "stack[+%02"PRIuPTR"] = 0x%08"PRIXPTR"\n", offset - 1U, stack[offset - 1U]);                      cmns_send(KDEF0, string);
+        }
+        cmns_send(KDEF0, "\n");
+    }
+
+// Display the CPU registers
+
+    cmns_send(KDEF0, "CPU registers: (PC after the fault instruction)\n");
+    (void)snprintf(&string[0], 80U, "x0  - zero = 0x%08"PRIXPTR"    x18 - s2  = 0x%08"PRIXPTR"\n", regX0,                     vStackCoreDump[core][s2]);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x1  - ra   = 0x%08"PRIXPTR"    x19 - s3  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][ra],  vStackCoreDump[core][s3]);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x2  - sp   = 0x%08"PRIXPTR"    x20 - s4  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][sp],  vStackCoreDump[core][s4]);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x3  - gp   = 0x%08"PRIXPTR"    x21 - s5  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][gp],  vStackCoreDump[core][s5]);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x4  - tp   = 0x%08"PRIXPTR"    x22 - s6  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][tp],  vStackCoreDump[core][s6]);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x5  - t0   = 0x%08"PRIXPTR"    x23 - s7  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][t0],  vStackCoreDump[core][s7]);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x6  - t1   = 0x%08"PRIXPTR"    x24 - s8  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][t1],  vStackCoreDump[core][s8]);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x7  - t2   = 0x%08"PRIXPTR"    x25 - s9  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][t2],  vStackCoreDump[core][s9]);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x8  - fp   = 0x%08"PRIXPTR"    x26 - s10 = 0x%08"PRIXPTR"\n", vStackCoreDump[core][s0],  vStackCoreDump[core][s10]);   cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x9  - s1   = 0x%08"PRIXPTR"    x27 - s11 = 0x%08"PRIXPTR"\n", vStackCoreDump[core][s1],  vStackCoreDump[core][s11]);   cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x10 - a0   = 0x%08"PRIXPTR"    x28 - t3  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][a0],  vStackCoreDump[core][t3]);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x11 - a1   = 0x%08"PRIXPTR"    x29 - t4  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][a1],  vStackCoreDump[core][t4]);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x12 - a2   = 0x%08"PRIXPTR"    x30 - t5  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][a2],  vStackCoreDump[core][t5]);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x13 - a3   = 0x%08"PRIXPTR"    x31 - t6  = 0x%08"PRIXPTR"\n", vStackCoreDump[core][a3],  vStackCoreDump[core][t6]);    cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x14 - a4   = 0x%08"PRIXPTR"    pc        = 0x%08"PRIXPTR"\n", vStackCoreDump[core][a4],  vStackCoreDump[core][epcm]);  cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x15 - a5   = 0x%08"PRIXPTR"\n",                               vStackCoreDump[core][a5]);                               cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x16 - a6   = 0x%08"PRIXPTR"\n",                               vStackCoreDump[core][a6]);                               cmns_send(KDEF0, string);
+    (void)snprintf(&string[0], 80U, "x17 - a7   = 0x%08"PRIXPTR"\n",                               vStackCoreDump[core][a7]);                               cmns_send(KDEF0, string);
+}

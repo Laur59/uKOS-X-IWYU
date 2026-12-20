@@ -12,7 +12,7 @@
 #include "types.h"
 
 extern  int32_t         aStart(uint32_t argc, const char_t *argv[]);
-extern  uintptr_t       _lnApplication;
+extern  uintptr_t       linker_lnApplication;
 extern  uKOS_module_t   aUserAppl_Specifications;
 
 // The application header is never referenced from C: it is consumed by the
@@ -24,6 +24,6 @@ extern  uKOS_module_t   aUserAppl_Specifications;
 const   uKOS_header_t   appHeader = {   // NOLINT(misc-use-internal-linkage): see above
                             KMEMU,
                             aStart,
-                            (uintptr_t)&_lnApplication,
+                            (uintptr_t)&linker_lnApplication,
                             &aUserAppl_Specifications,
                         };

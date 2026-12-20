@@ -135,6 +135,12 @@
 // Interruption macros
 // -------------------
 
+#define KEXCEPTION              0U
+#define KINTERRUPTION           1U
+
+[[noreturn]]    extern  void    model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp);
+[[noreturn]]    extern  void    model_coreDump_displayExceptions(uintptr_t lr, uintptr_t *msp);
+
 #ifndef INTERRUPTION_SET
 #define INTERRUPTION_SET        core_setBASEPRI((uint32_t)KINT_IMASK_ALL<<(uint32_t)KNVIC_PRIORITY_SHIFT)
 #endif
@@ -222,11 +228,6 @@
 #endif
 
 #ifndef EXCEPTION_SPECIFIC_HANDLER
-#define KEXCEPTION              0U
-
-[[noreturn]]
-extern              void    model_coreDump_displayExceptions(uintptr_t lr, uintptr_t *msp);
-
 #define EXCEPTION_SPECIFIC_HANDLER(exc)                                                                                         \
                                 __attribute__((used)) static void exc##_local_IRQHandler(uintptr_t lr, uintptr_t *msp) {        \
                                     uint32_t    core = GET_RUNNING_CORE;                                                        \
@@ -253,11 +254,6 @@ extern              void    model_coreDump_displayExceptions(uintptr_t lr, uintp
 #endif
 
 #ifndef INTERRUPT_SPECIFIC_HANDLER
-#define KINTERRUPTION           1U
-
-[[noreturn]]
-extern  void    model_coreDump_displayInterruptions(uintptr_t lr, uintptr_t *msp);
-
 #define INTERRUPT_SPECIFIC_HANDLER(irq)                                                                                         \
                                 __attribute__((used)) static void irq##_local_IRQHandler(uintptr_t lr, uintptr_t *msp) {        \
                                     uint32_t    core = GET_RUNNING_CORE;                                                        \

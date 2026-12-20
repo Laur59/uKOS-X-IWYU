@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-#ifdef RV32IMAC_S
+#if defined(RV32IMAC_S) || defined(HAZARD3_S)
 #include "core.h"    // IWYU pragma: keep (for core_setBitCSR)
 #endif
 #include "crt0.h"

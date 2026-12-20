@@ -41,11 +41,13 @@ function(derive_soc_properties SOC_NAME)
     endif()
 
     # Raspberry Pi
-    # Pattern: rp[0-9]...
-    if(SOC_NAME MATCHES "^rp([0-9]+)")
+    # Pattern: rp<digits>_<core>, one SoC directory per core of the rp2350:
+    # rp2350_m33 (Cortex-M33) -> pico2m33, rp2350_rv32 (Hazard3) -> pico2rv32.
+    # The SoC name alone selects the family; CORE is not consulted.
+    if(SOC_NAME MATCHES "^rp[0-9]+_(m33|rv32)$")
         set(PROVIDER "raspberrypi" PARENT_SCOPE)
-        set(FAMILY "pico2" PARENT_SCOPE)
-        message(STATUS "Derived properties for ${SOC_NAME}: PROVIDER=raspberrypi, FAMILY=pico2")
+        set(FAMILY "pico2${CMAKE_MATCH_1}" PARENT_SCOPE)
+        message(STATUS "Derived properties for ${SOC_NAME}: PROVIDER=raspberrypi, FAMILY=pico2${CMAKE_MATCH_1}")
         return()
     endif()
 
@@ -206,6 +208,12 @@ function(configure_riscv_core)
         # this makes it load them from the constant pool with flw, as GCC does. Doubles
         # (fmv.d.x) are not affected. Measured on the board; see Tools/Developer/tests/DEFECTS.md.
         set(EXTRA_FLAGS_CLANG "-mllvm=--riscv-lower-fpimm-cost=0")
+    elseif(${CORE} STREQUAL "HAZARD3")
+        set(LLVM_TARGET "riscv32-unknown-elf")
+        set(MARCH_GNU "rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb_zcb")
+        set(MARCH_LLVM "rv32imac")
+        set(MABI "ilp32")
+        set(EXTRA_FLAGS "-gdwarf-4")
     else()
         message(FATAL_ERROR "Unsupported RISC-V core: ${CORE}")
     endif()

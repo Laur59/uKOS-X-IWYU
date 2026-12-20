@@ -67,9 +67,8 @@ ASSERT((linker_topStackFirst_C0 & 15)  == 0, "Stack user must be 16-byte aligned
 linker_stEXRAM              = 0;                                                            /* 0x00000000: EXRAM, start of the external memory          */
 linker_lnEXRAM              = 0;                                                            /* Length of the external memory                            */
 
-linker_stUMemo              = linker_stHeap + linker_lnHeap;                                /* 0x20007400: UMemo, start of the user memory              */
-linker_lnUMemo              = gd_lnSRAM - linker_sizeStackFirst_C0
-                                - config_sizeData - config_sizeHeap;                        /* Length of the user memory                                */
+linker_stUMemo              = 0;                                                            /* 0x00000000: UMemo, start of the user memory              */
+linker_lnUMemo              = 0;                                                            /* Length of the user memory                                */
 
 /* IMPORTANT:                                               */
 /* The heap has to be maintained aligned                    */

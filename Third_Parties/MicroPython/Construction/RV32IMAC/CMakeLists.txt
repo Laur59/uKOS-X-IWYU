@@ -18,10 +18,6 @@ project(MicroPython_RV32IMAC
 
 add_library(core_flags INTERFACE)
 
-target_compile_definitions(core_flags INTERFACE
-    RV32IMAC_S
-)
-
 target_compile_options(core_flags INTERFACE
     -march=rv32imac
     -mabi=ilp32

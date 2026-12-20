@@ -190,6 +190,7 @@ static void aProcess_1([[maybe_unused]] const void *argument) {
     tm_t        localTime;
     uint32_t    signal;
     sign_t      *group;
+    char_t      timeBuffer[32];
 
 // Get the synchro handles
 
@@ -201,11 +202,12 @@ static void aProcess_1([[maybe_unused]] const void *argument) {
 
         if ((signal & KCALENDAR) != 0U) {
             now = time(nullptr);
-            localtime_r(&now, &localTime);
+            if ((localtime_r(&now, &localTime) == nullptr) || (strftime(timeBuffer, sizeof(timeBuffer), "%a %b %e %H:%M:%S %Y\n", &localTime) == 0U)) {
+                timeBuffer[0] = '\0';
+            }
 
             calendar_readUnixTime(KFROM_TIMER, &unixTime);
-            (void)dprintf(KSYST, "Signal: %08"PRIX32", Epoch = %"PRIu64", Local time: %s",
-                           signal, unixTime, asctime(&localTime));
+            (void)dprintf(KSYST, "Signal: %08"PRIX32", Epoch = %"PRIu64", Local time: %s", signal, unixTime, timeBuffer);
         }
         if ((signal & KALARME) != 0U) {
             (void)dprintf(KSYST, "Signal: %08"PRIX32", Alarme\n", signal);

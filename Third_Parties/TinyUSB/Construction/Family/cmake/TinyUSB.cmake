@@ -244,7 +244,7 @@ function(add_tinyusb_libraries)
         # Use patched DCD driver for uKOS. The patch is rp2040 USB-IP-specific
         # (not arch-specific), so it lives under a fixed "pico2" subdir and is
         # shared by all families that use the rp2040 USB controller (e.g.
-        # pico2 ARM-S and pico2riscv).
+        # pico2m33 and pico2rv32).
         list(APPEND COMMON_SOURCES
             ${PATH_TINYUSB}/TinyUSB-current/src/portable/raspberrypi/rp2040/hcd_rp2040.c
             ${PATH_TINYUSB}/TinyUSB-current/src/portable/raspberrypi/rp2040/rp2040_usb.c

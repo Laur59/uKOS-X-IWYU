@@ -38,7 +38,7 @@ Le fichier `Mkfiles/TinyUSB.cmake` contient une fonction réutilisable `add_tiny
 ### Prérequis
 
 1. Les bibliothèques sont compilées avec Clang/LLVM par défaut : `PATH_LLVM_ARM` (et
-   `PATH_LLVM_RVXX` pour pico2riscv) doivent pointer vers les toolchains LLVM. Avec
+   `PATH_LLVM_RVXX` pour pico2rv32) doivent pointer vers les toolchains LLVM. Avec
    `-DUSE_LLVM=OFF`, GNU gcc est utilisé à la place (`PATH_GCC_ARM`, `PATH_GCC_RVXX`).
 
 ```bash

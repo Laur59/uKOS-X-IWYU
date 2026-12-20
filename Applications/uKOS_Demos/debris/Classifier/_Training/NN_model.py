@@ -30,8 +30,9 @@ import sys
 from pathlib import Path
 
 # Must be set before TensorFlow is imported, otherwise the C++ runtime has
-# already read it. 0 = all logs, 1 = info, 2 = warning, 3 = error only.
-os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
+# already read it. 0 = all messages, 1 = no info, 2 = no info nor warnings
+# (errors are still shown). Set it to 0 in the environment to see everything.
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 
 import numpy as np  # noqa: E402
 import tensorflow as tf  # noqa: E402

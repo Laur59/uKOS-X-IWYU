@@ -82,7 +82,7 @@ message("")
 
 # Package version and commit hash
 set(TINYUSB_VERSION "0.21.0")
-set(TINYUSB_HASH "f2710fc")
+set(TINYUSB_HASH "c904222")
 
 message(STATUS "Fetching TinyUSB version ${TINYUSB_VERSION} (commit ${TINYUSB_HASH})")
 
@@ -294,8 +294,8 @@ set(SUPPORTED_SOCS
     "l4|STM32L4R5|cdc_cdc,cdc_msc"
     "u5|STM32U5G9|cdc_cdc,cdc_msc,cdc_video"
     "n6|STM32N657|cdc_cdc,cdc_msc,cdc_video"
-    "pico2m33|rp2350|cdc_cdc"
-    "pico2riscv|rp2350|cdc_cdc"
+    "pico2m33|rp2350_m33|cdc_cdc"
+    "pico2rv32|rp2350_rv32|cdc_cdc"
 )
 
 #------------------------------------------------------------------------
@@ -329,7 +329,7 @@ foreach(SOC_CONFIG ${SUPPORTED_SOCS})
         message(STATUS "Configuring: ${SOC} (${FAMILY}) - Profiles: ${PROFILES_DISPLAY}")
 
         # Create unique project name (include FAMILY so distinct families
-        # sharing the same SOC name — e.g. pico2 and pico2riscv on rp2350 —
+        # sharing the same SOC name — e.g. pico2m33 and pico2rv32 on the rp2350 —
         # do not collide).
         set(PROJECT_NAME "TinyUSB_${FAMILY}_${SOC}")
 

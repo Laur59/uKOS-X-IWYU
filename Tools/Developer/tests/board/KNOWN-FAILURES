@@ -7,6 +7,8 @@
 #
 # <Board>/<Variant> instead of <Board> limits the line to one variant, for a
 # row that fails on one core of a dual-core board and passes on the other.
+# A suffix @<compiler>[+<c library>] limits it to one toolchain: the compiler
+# family the board reports (gcc, clang) and the C library its manager names.
 #
 # Discovery_N657 test_ram/one-pass crash went when test_ram started sweeping
 # the external RAM privileged (DEFECTS.md).
@@ -16,3 +18,10 @@ Discovery_V873  bench/all  fail  heap = 128K (config_sizeHeap, Base/Runtime/link
 Asmodee_H747/Variant_Test_CM4  bench/all  fail  heap = SRAM2 (Base_CM4/Runtime/link_pu.ld) is too small for Bench 03; left to upstream
 Firefly_H757/Variant_Test_CM4  bench/all  fail  heap = SRAM2 (Base_CM4/Runtime/link_pu.ld) is too small for Bench 03; left to upstream
 Portenta_H747/Variant_Test_CM4  bench/all  fail  heap = SRAM2 (Base_CM4/Runtime/link_pu.ld) is too small for Bench 03; left to upstream
+MAiXDUiNO_K210@gcc+newlib  cycle/two-repetitions  crash  DEFECTS.md / toolchain: GCC newlib strcpy/strcmp do misaligned loads (no -mstrict-align), the K210 traps
+MAiXDUiNO_K210@gcc+newlib  date/read  crash  DEFECTS.md / toolchain: GCC newlib strcpy/strcmp do misaligned loads (no -mstrict-align), the K210 traps
+MAiXDUiNO_K210@gcc+newlib  date/leap-day-accepted  crash  DEFECTS.md / toolchain: GCC newlib strcpy/strcmp do misaligned loads (no -mstrict-align), the K210 traps
+MAiXDUiNO_K210@gcc+newlib  microPython/repl-session  crash  DEFECTS.md / toolchain: GCC newlib strcpy/strcmp do misaligned loads (no -mstrict-align), the K210 traps
+MAiXDUiNO_K210@gcc+newlib  microPython/survives-garbage-collection  crash  DEFECTS.md / toolchain: GCC newlib strcpy/strcmp do misaligned loads (no -mstrict-align), the K210 traps
+MAiXDUiNO_K210@gcc+newlib  microPython/recursion-raises-instead-of-halting  crash  DEFECTS.md / toolchain: GCC newlib strcpy/strcmp do misaligned loads (no -mstrict-align), the K210 traps
+MAiXDUiNO_K210@gcc+newlib  microPython/only-quit-ends-the-session  crash  DEFECTS.md / toolchain: GCC newlib strcpy/strcmp do misaligned loads (no -mstrict-align), the K210 traps

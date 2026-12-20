@@ -152,7 +152,12 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
         rTraceFifo = (rTraceFifo == &traceFifo[KRECORD_SZ_TRACE_FIFO]) ? traceFifo : rTraceFifo;
     }
     (void)dprintf(KSYST, "\n");
-    memo_delayedFree(traceFifo);
+
+// Release the buffer at once. A delayed free keeps it until this core next calls the
+// memo manager, and on a multi-core board the pending block of an idle core splits
+// the free heap the other core allocates from
+
+    memo_free(traceFifo);
     PRIVILEGE_RESTORE;
 
     return EXIT_OS_SUCCESS_CLI;

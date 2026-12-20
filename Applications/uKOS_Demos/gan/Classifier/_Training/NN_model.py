@@ -46,32 +46,40 @@ Discriminator (training only, never exported)::
 
 Output files of a training:
     * ``generated_faces/generated_epoch_xxxx.png``
-    * ``generator_epoch_xxxx.keras``, ``generator_epoch_xxxx.tflite``
+    * ``generator_epoch/xxxx.keras``, ``generator_epoch/xxxx.tflite``
     * the TFLite model named by ``--model_file`` (the last epoch)
 
 Usage:
     python3 NN_model.py --model_file NN_model.tflite [--mode full] [--calibration-seed N]
-    python3 NN_model.py --export generator_epoch_xxxx.keras --model_file NN_model.tflite [--calibration-seed N]
+    python3 NN_model.py --export generator_epoch/xxxx.keras --model_file NN_model.tflite [--calibration-seed N]
 """
 
 import argparse
 import contextlib
 import io
+import os
 import sys
+import warnings
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
-import matplotlib.pyplot as plt
-import numpy as np
-import tensorflow as tf
-from PIL import Image
-from tensorflow.keras import layers
+# Must be set before TensorFlow is imported, otherwise the C++ runtime has
+# already read it. 0 = all messages, 1 = no info, 2 = no info nor warnings
+# (errors are still shown). Set it to 0 in the environment to see everything.
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
+
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import tensorflow as tf  # noqa: E402
+from PIL import Image  # noqa: E402
+from tensorflow.keras import layers  # noqa: E402
 
 # Configuration
 # -------------
 
 IMAGE_FOLDER = Path("DB_faces")             # Training images
 OUTPUT_DIR = Path("generated_faces")        # Plots of the generated faces
+CHECKPOINT_DIR = Path("generator_epoch")    # Generators saved during the training
 IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg")  # Image files loaded from IMAGE_FOLDER
 
 IMG_SIZE = 64                               # Side of the square images, in pixels
@@ -320,7 +328,12 @@ def export_tflite_int8(generator: tf.keras.Model, filename: Path, seed: int) -> 
     # Keras then lists its endpoints and the ~34 captured variables on stdout
     # ("Saved artifact at ...", "Captures: ... TensorSpec(... tf.resource)").
     # Errors are raised and warnings go to stderr, so only that listing is lost.
-    with contextlib.redirect_stdout(io.StringIO()):
+    #
+    # The converter also warns that it has no statistics for the int8 input. It
+    # does so for every int8 conversion, although the ranges are calibrated
+    # afterwards from representative_dataset: only that warning is ignored.
+    with contextlib.redirect_stdout(io.StringIO()), warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message="Statistics for quantized inputs were expected")
         tflite_model = converter.convert()
     filename.write_bytes(tflite_model)
 
@@ -330,10 +343,9 @@ def export_tflite_int8(generator: tf.keras.Model, filename: Path, seed: int) -> 
 
 
 def save_checkpoint(generator: tf.keras.Model, epoch: int, seed: int) -> None:
-    """Save ``generator`` as ``generator_epoch_xxxx`` in Keras and int8 TFLite format."""
-    name = f"generator_epoch_{epoch:04d}"
-    generator.save(f"{name}.keras")
-    export_tflite_int8(generator, Path(f"{name}.tflite"), seed)
+    """Save ``generator`` to CHECKPOINT_DIR as ``xxxx.keras`` and int8 ``xxxx.tflite``."""
+    generator.save(CHECKPOINT_DIR / f"{epoch:04d}.keras")
+    export_tflite_int8(generator, CHECKPOINT_DIR / f"{epoch:04d}.tflite", seed)
 
 
 def export_checkpoint(keras_file: Path, tflite_file: Path, seed: int) -> int:
@@ -371,7 +383,7 @@ def parse_args() -> argparse.Namespace:
         "--export",
         type=Path,
         metavar="CHECKPOINT",
-        help="do not train: export this generator_epoch_xxxx.keras checkpoint to --model_file",
+        help="do not train: export this generator_epoch/xxxx.keras checkpoint to --model_file",
     )
     parser.add_argument(
         "--calibration-seed",
@@ -391,6 +403,7 @@ def main() -> int:
         return export_checkpoint(args.export, args.model_file, seed)
 
     OUTPUT_DIR.mkdir(exist_ok=True)
+    CHECKPOINT_DIR.mkdir(exist_ok=True)
 
     print("Load the images...")
     try:

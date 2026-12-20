@@ -81,7 +81,8 @@ all_targets=(
     "Nucleo_H753/Variant_Test"
     "Nucleo_L4R5/Variant_Test"
     "Nucleo_N657/Variant_Test"
-    "Pico2_rp2350/Variant_Test"
+    "Pico2_rp2350_m33/Variant_Test"
+    "Pico2_rp2350_rv32/Variant_Test"
 )
 targets=("${@:-${all_targets[@]}}")
 

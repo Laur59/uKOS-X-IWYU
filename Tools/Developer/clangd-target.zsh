@@ -95,9 +95,9 @@ detect_arch() {
         return
     fi
     # Fallback: parse variants.yaml
-    # build_path is e.g. "Ports/Targets/Pico2_rp2350/Variant_Test/build"
-    local rel="${build_path#Ports/Targets/}"      # Pico2_rp2350/Variant_Test/build
-    local target="${rel%%/*}"                     # Pico2_rp2350
+    # build_path is e.g. "Ports/Targets/Pico2_rp2350_m33/Variant_Test/build"
+    local rel="${build_path#Ports/Targets/}"      # Pico2_rp2350_m33/Variant_Test/build
+    local target="${rel%%/*}"                     # Pico2_rp2350_m33
     local rest="${rel#*/}"                        # Variant_Test/build
     local variant_dir="${rest%%/*}"               # Variant_Test
     local variant="${variant_dir#Variant_}"       # Test

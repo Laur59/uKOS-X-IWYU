@@ -5,3 +5,4 @@
 # The format of KNOWN-FAILURES. A listed row that passes fails the run: remove
 # its line. Kept apart from KNOWN-FAILURES, where board-regression would report
 # every application row as "not exercised".
+MAiXDUiNO_K210  c_Semaphores/basic/takes-the-console  fail  the application sets 460800 baud on urt0 while the console runs at 115200; its answers are garbled at 460800 through the on-board bridge too

@@ -255,7 +255,7 @@ MAIN_ENTRY(argc, argv[]) {
     #ifdef CONFIG_MAN_LLVMLIBC_S
     #define KLOCAL_SZ_STACK_PROCESS     KKERN_SZ_STACK_XLIB
     #else
-    #define KLOCAL_SZ_STACK_PROCESS     KKERN_SZ_STACK_LL
+    #define KLOCAL_SZ_STACK_PROCESS     KKERN_SZ_STACK_XL
     #endif
     PROCESS_STACKMALLOC(
         0,                                  // Index

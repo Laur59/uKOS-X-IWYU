@@ -57,42 +57,23 @@ extern  bool    vExce_isException[KNB_CORES];
 // Elevation macros
 // ----------------
 
+// No user mode on this core (no board lists the user_mode CPU feature): the
+// elevation macros are empty.
+
 #ifndef PRIVILEGE_ELEVATE
-#ifdef PRIVILEGED_USER_S
-#define PRIVILEGE_ELEVATE       kern_setPrivilegeMode(KPROC_PRIVILEGED)
-#else
 #define PRIVILEGE_ELEVATE
-#endif
 #endif
 
 #ifndef PRIVILEGE_RESTORE
-#ifdef PRIVILEGED_USER_S
-#define PRIVILEGE_RESTORE       kern_setPrivilegeMode(KPROC_USER)
-#else
 #define PRIVILEGE_RESTORE
-#endif
 #endif
 
 #ifndef RIGHTS_ELEVATION
-// Elevate the current process to M-mode (R5). The ecall traps to syscallDispatcher, which
-// recognises the elevation by the saved mepc (== priv_returnElevation, the label right
-// after the ecall) and sets the returning frame's mstatus.MPP = 3 — no context switch;
-// mret returns to this same process now in M-mode. All registers are frame-restored, so
-// the ecall is transparent to kern_setPrivilegeMode.
-#define RIGHTS_ELEVATION        __asm volatile (                                                \
-                                "ecall                          \n"                             \
-                                ".global priv_returnElevation   \n"                             \
-                                "priv_returnElevation:" ::: "memory")
+#define RIGHTS_ELEVATION
 #endif
 
 #ifndef SET_USER_MODE
-// Drop the current process back to U-mode (R5). Mirror of RIGHTS_ELEVATION: syscallDispatcher
-// recognises this ecall by mepc == priv_returnRestore and clears the returning frame's
-// mstatus.MPP (-> U-mode). Used by kern_setPrivilegeMode() when nested privilege reaches 0.
-#define SET_USER_MODE           __asm volatile (                                                \
-                                "ecall                          \n"                             \
-                                ".global priv_returnRestore     \n"                             \
-                                "priv_returnRestore:" ::: "memory")
+#define SET_USER_MODE
 #endif
 
 #ifndef SET_PRIVILEGED_MODE
@@ -117,6 +98,9 @@ extern  bool    vExce_isException[KNB_CORES];
 
 // Interruption macros
 // -------------------
+
+#define KEXCEPTION              0U
+#define KINTERRUPTION           1U
 
 #ifndef KPROCESS_INIT_MCAUSE
 #define KPROCESS_INIT_MCAUSE    (MCAUSE_INTERRUPT | RVBB_MCAUSE_MPP(3U) | RVBB_MCAUSE_MPIE | 11U)
@@ -153,7 +137,6 @@ extern  bool    vExce_isException[KNB_CORES];
 #endif
 
 #ifndef EXCEPTION_SPECIFIC_HANDLER
-#define KEXCEPTION              0U
 
 // Suppress the cppcheck warning for the following code portion
 // ------------------------------------------------------------
@@ -188,7 +171,6 @@ extern  bool    vExce_isException[KNB_CORES];
 #endif
 
 #ifndef INTERRUPT_SPECIFIC_HANDLER
-#define KINTERRUPTION           1U
 
 // Suppress the cppcheck warning for the following code portion
 // ------------------------------------------------------------
@@ -243,16 +225,26 @@ extern  bool    vExce_isException[KNB_CORES];
 #endif
 
 #ifndef INST_SYNC_BARRIER
-#ifdef __riscv_zifencei
-#define INST_SYNC_BARRIER       __asm volatile ("fence.i" ::: "memory")
-#else
-#define INST_SYNC_BARRIER       __asm volatile ("fence" ::: "memory")  // fallback, weaker
-#endif
+#define INST_SYNC_BARRIER       __asm volatile ("        \n \
+                                fence.i"                    \
+                                :                           \
+                                :                           \
+                                : "memory"                  \
+                                )
 #endif
 
 #ifndef DATA_SYNC_BARRIER
 #define DATA_SYNC_BARRIER       __asm volatile ("        \n \
                                 fence"                      \
+                                :                           \
+                                :                           \
+                                : "memory"                  \
+                                )
+#endif
+
+#ifndef IO_SYNC_BARRIER
+#define IO_SYNC_BARRIER         __asm volatile ("        \n \
+                                fence iorw,iorw"            \
                                 :                           \
                                 :                           \
                                 : "memory"                  \

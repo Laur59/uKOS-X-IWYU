@@ -2,13 +2,13 @@
  * SPDX-License-Identifier: MIT
  * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
  *
- * Pico2_rp2350_RV32IMAC – Hazard3 Xh3irq interrupt-controller macros.
+ * Pico2_rp2350_rv32 – Hazard3 Xh3irq interrupt-controller macros.
  *
  * Primary API: h3irq_EnableIRQ / h3irq_DisableIRQ / h3irq_SetPriority /
  *              h3irq_SetPendingIRQ / h3irq_ClearPendingIRQ.
  *
- * NVIC_* aliases are provided so that shared rp2350 model files
- * (model_uart_C0.c_inc etc.) compile on both ARM and RISC-V without change.
+ * NVIC_* aliases are provided so that the rp2350_rv32 model files carried over
+ * from the Cortex-M33 port (model_uart_C0.c_inc etc.) compile unchanged.
  * RISC-V-only code (model_kernel_tim0_ecall_C0.c_inc) uses h3irq_* directly.
  *
  * Hardware notes (Hazard3 Xh3irq):

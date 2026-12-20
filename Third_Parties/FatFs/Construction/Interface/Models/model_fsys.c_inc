@@ -483,7 +483,7 @@ int32_t stub_fsys_dir(const char_t *device, serialManager_t serialManager) {
         return local_getError(res);
     }
 
-    (void)dprintf((int32_t)serialManager, "\nDirectory %s\n", path);
+    (void)dprintf((int)serialManager, "\nDirectory %s\n", path);
 
 // Display the device directory
 
@@ -499,11 +499,11 @@ int32_t stub_fsys_dir(const char_t *device, serialManager_t serialManager) {
         }
 
         if ((DWORD)fno.fattrib & (DWORD)AM_DIR) {
-            (void)dprintf((int32_t)serialManager, "   <DIR>   %s\n", fno.fname);
+            (void)dprintf((int)serialManager, "   <DIR>   %s\n", fno.fname);
             nbDir++;
         }
         else {
-            (void)dprintf((int32_t)serialManager, "%10" PRIu64 " %s\n", (uint64_t)fno.fsize, fno.fname);
+            (void)dprintf((int)serialManager, "%10" PRIu64 " %s\n", (uint64_t)fno.fsize, fno.fname);
             nbFile++;
         }
     }
@@ -544,8 +544,8 @@ int32_t stub_fsys_dir(const char_t *device, serialManager_t serialManager) {
 
 // Display the device information
 
-    (void)dprintf((int32_t)serialManager, "%d dirs, %d files.\n\n", nbDir, nbFile);
-    (void)dprintf((int32_t)serialManager, "Device: %13" PRIu64 " [Bytes] \n"
+    (void)dprintf((int)serialManager, "%d dirs, %d files.\n\n", nbDir, nbFile);
+    (void)dprintf((int)serialManager, "Device: %13" PRIu64 " [Bytes] \n"
                                  "Used:   %13" PRIu64 " [Bytes] \n"
                                  "Free:   %13" PRIu64 " [Bytes] \n",
                                  totalBytes, usedBytes, freeBytes);
@@ -633,20 +633,20 @@ static  int32_t local_listDirectoryTree(serialManager_t serialManager, treeWork_
 // Display the date, time and indentation
 
         local_printDate(serialManager, (uint16_t)work->oFile.fdate, (uint16_t)work->oFile.ftime);
-        (void)dprintf((int32_t)serialManager, "  ");
+        (void)dprintf((int)serialManager, "  ");
         local_printIndent(serialManager, depth);
 
 // Display a file
 
         if (((DWORD)work->oFile.fattrib & (DWORD)AM_DIR) == 0U) {
-            (void)dprintf((int32_t)serialManager, "%s\n", name);
+            (void)dprintf((int)serialManager, "%s\n", name);
                 continue;
             }
 
 // Display a directory
 // Limit the traversal depth
 
-        (void)dprintf((int32_t)serialManager, "%s/\n", name);
+        (void)dprintf((int)serialManager, "%s/\n", name);
         if ((depth + 1U) >= KFSYS_TREE_MAX_DEPTH) {
             continue;
             }
@@ -658,7 +658,7 @@ static  int32_t local_listDirectoryTree(serialManager_t serialManager, treeWork_
         size_t nameLen = strlen(name);
 
         if ((pathLen + nameLen + 2U) > sizeof(child->oPath)) {
-                (void)dprintf((int32_t)serialManager, "Path too long\n");
+                (void)dprintf((int)serialManager, "Path too long\n");
                 status = KERR_FSYS_PLONG;
                 break;
             }
@@ -725,7 +725,7 @@ int32_t stub_fsys_tree(const char_t *device, serialManager_t serialManager) {
 
     work = (treeWork_t *)memo_malloc(KMEMO_ALIGN_8, sizeof(treeWork_t), "fs_tree");
     if (work == nullptr) {
-        (void)dprintf((int32_t)serialManager, "ERR: Cannot allocate directory tree workspace\n");
+        (void)dprintf((int)serialManager, "ERR: Cannot allocate directory tree workspace\n");
         return KERR_FSYS_GEERR;
     }
 
@@ -733,14 +733,14 @@ int32_t stub_fsys_tree(const char_t *device, serialManager_t serialManager) {
 
 // Display the device tree
 
-    (void)dprintf((int32_t)serialManager, "\nDevice %s\n", path);
+    (void)dprintf((int)serialManager, "\nDevice %s\n", path);
 
     volume->oOpenCount++;
     status = local_listDirectoryTree(serialManager, work);
     volume->oOpenCount--;
 
     memo_free(work);
-    (void)dprintf((int32_t)serialManager, "\n");
+    (void)dprintf((int)serialManager, "\n");
 
     return status;
 }
@@ -845,7 +845,7 @@ static  void    local_printDate(serialManager_t serialManager, uint16_t date, ui
     minutes = ((uint32_t)time>>5U) & 0x3FU;
     seconds = (time & 0x1FU) * 2U;
 
-    (void)dprintf((int32_t)serialManager, "%02d-%02d-%04d   %02d:%02d:%02d", days, months, years, hours, minutes, seconds);
+    (void)dprintf((int)serialManager, "%02d-%02d-%04d   %02d:%02d:%02d", days, months, years, hours, minutes, seconds);
 }
 
 /*
@@ -858,7 +858,7 @@ static  void    local_printIndent(serialManager_t serialManager, uint32_t depth)
     uint32_t    i;
 
     for (i = 0U; i < depth; i++) {
-        (void)dprintf((int32_t)serialManager, "|   ");
+        (void)dprintf((int)serialManager, "|   ");
     }
-    (void)dprintf((int32_t)serialManager, "|-- ");
+    (void)dprintf((int)serialManager, "|-- ");
 }

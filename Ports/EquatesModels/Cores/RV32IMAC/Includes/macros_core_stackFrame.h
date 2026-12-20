@@ -50,22 +50,22 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 #define KSTACK_ALIGNMENT_MEMO   (KMEMO_ALIGN_16)
 #endif
 
-// Critical stack size when < (35+10) 32-bit words (stack frame + reserve)
+// Critical stack size when < (40+10) 32-bit words (stack frame + reserve)
 
 #ifndef KKERN_CRITICAL_SZ_STACK
-#define KKERN_CRITICAL_SZ_STACK     (35U + 10U)
+#define KKERN_CRITICAL_SZ_STACK     (40U + 10U)
 #endif
 
 // Stack sizes (in machine words of 32-bit)
 
 #ifndef KKERN_SZ_STACK_SS
-#define KKERN_SZ_STACK_SS           200U
+#define KKERN_SZ_STACK_SS           400U
 #endif
 #ifndef KKERN_SZ_STACK_MM
-#define KKERN_SZ_STACK_MM           400U
+#define KKERN_SZ_STACK_MM           600U
 #endif
 #ifndef KKERN_SZ_STACK_LL
-#define KKERN_SZ_STACK_LL           600U
+#define KKERN_SZ_STACK_LL           900U
 #endif
 #ifndef KKERN_SZ_STACK_XL
 #define KKERN_SZ_STACK_XL           1000U
@@ -85,33 +85,37 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 
 // Prepare the stack frame
 //
-// The running sp (after KERN_NEW_FRAME pops 35 words = 140 bytes) must be 16-byte
-// aligned per the RISC-V ABI, otherwise variadic doubles (e.g. dprintf("%f", ...))
-// are mis-fetched. oStack (P0) is 16-byte aligned, so the frame reserves a 16-byte
-// top region (the magic word + 3 pad words = 4 words): saved_SP = P0 - 156 and the
-// running sp = saved_SP + 140 = P0 - 16, which is 16-byte aligned.
+// The frame is 40 words (160 bytes), two halves of 20 words (80 bytes) each: the
+// upper half is what INTERRUPTION_IN saves, the lower half what KERN_SAVE_FRAME_NO_VECT
+// adds, so each half keeps sp 16-byte aligned on its own. oStack (P0) is 16-byte
+// aligned and KERN_NEW_FRAME pops the whole frame, so the running sp is P0 itself,
+// 16-byte aligned per the RISC-V ABI (otherwise variadic doubles, e.g.
+// dprintf("%f", ...), are mis-fetched). The padding words are not KMAGICSTACK: the
+// stack daemon scans from the bottom of the stack, so they do not matter to it.
 //
-//  +152    pad             = KMAGICSTACK (top region, keeps the running sp 16-aligned)
-//  +148    pad             = KMAGICSTACK (top region, keeps the running sp 16-aligned)
-//  +144    pad             = KMAGICSTACK (top region, keeps the running sp 16-aligned)
-//  +140    "uKOS"          = KMAGICSTACK
-//  +136    x1 ra           = address of the routine exit_terminate()
-//  +132    x5 t0           =
-//  +128    x6 t1           =
-//  +124    x7 t2           =
-//  +120    x8 s0 fp        =
-//  +116    x10 a0          = process arguments
-//  +112    x11 a1          =
-//  +108    x12 a2          =
-//  +104    x13 a3          =
-//  +100    x14 a4          =
-//  +96     x15 a5          =
-//  +92     x16 a6          =
-//  +88     x17 a7          =
-//  +84     x28 t3          =
-//  +80     x29 t4          =
-//  +76     x30 t5          =
-//  +72     x31 t6          =
+//  +160    sp              = sp before the frame / after its restoration
+//  +156    "uKOS"          = KMAGICSTACK (initial frame only)
+//  +152    Padding         =
+//  +148    Padding         =
+//  +144    x1 ra           = address of the routine exit_terminate()
+//  +140    x5 t0           =
+//  +136    x6 t1           =
+//  +132    x7 t2           =
+//  +128    x8 s0 fp        =
+//  +124    x10 a0          = process arguments
+//  +120    x11 a1          =
+//  +116    x12 a2          =
+//  +112    x13 a3          =
+//  +108    x14 a4          =
+//  +104    x15 a5          =
+//  +100    x16 a6          =
+//  +96     x17 a7          =
+//  +92     x28 t3          =
+//  +88     x29 t4          =
+//  +84     x30 t5          =
+//  +80     x31 t6          =
+//  +76     Padding         =
+//  +72     Padding         =
 //  +68     void (skip x0)  =
 //  +64     x3 gp           =
 //  +60     x4 tp           =
@@ -126,17 +130,16 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 //  +24     x25 s9          =
 //  +20     x26 s10         =
 //  +16     x27 s11         =
-//  +12     ECLIC-mth       =
+//  +12     ECLIC-mth       = ECLIC-mth priority (if available)
 //  +8      mstatus         =
 //  +4      mcause          =
 //  +0      mepc            = process address
 
 #ifndef KERN_PREPARE_FRAME
 #define KERN_PREPARE_FRAME(stack, code, core, argument, priority)                                                               \
-                                *(--(stack)) = KMAGICSTACK;                           /* pad              */                      \
-                                *(--(stack)) = KMAGICSTACK;                           /* pad              */                      \
-                                *(--(stack)) = KMAGICSTACK;                           /* pad              */                      \
                                 *(--(stack)) = KMAGICSTACK;                           /* "uKOS"           */                      \
+                                *(--(stack)) = 0U;                                    /* Padding          */                      \
+                                *(--(stack)) = 0U;                                    /* Padding          */                      \
                                 *(--(stack)) = (uintptr_t)exit_terminate;             /* x1 ra            */                      \
                                 *(--(stack)) = 0x05050505U;                           /* x5 t0            */                      \
                                 *(--(stack)) = 0x06060606U;                           /* x6 t1            */                      \
@@ -154,6 +157,8 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
                                 *(--(stack)) = 0x29292929U;                           /* x29 t4           */                      \
                                 *(--(stack)) = 0x30303030U;                           /* x30 t5           */                      \
                                 *(--(stack)) = 0x31313131U;                           /* x31 t6           */                      \
+                                *(--(stack)) = 0U;                                    /* Padding          */                      \
+                                *(--(stack)) = 0U;                                    /* Padding          */                      \
                                 --(stack);                                            /* void (skip x0)   */                      \
                                 *(--(stack)) = 0x03030303U;                           /* x3 gp            */                      \
                                 *(--(stack)) = 0x04040404U;                           /* x4 tp            */                      \
@@ -177,24 +182,29 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 
 // Recover the message
 //
-//  +140    Message         = uKOS-X message
-//  +136    x1 ra           =
-//  +132    x5 t0           =
-//  +128    x6 t1           =
-//  +124    x7 t2           =
-//  +120    x8 s0 fp        =
-//  +116    x10 a0          = process arguments
-//  +112    x11 a1          =
-//  +108    x12 a2          =
-//  +104    x13 a3          =
-//  +100    x14 a4          =
-//  +96     x15 a5          =
-//  +92     x16 a6          =
-//  +88     x17 a7          =
-//  +84     x28 t3          =
-//  +80     x29 t4          =
-//  +76     x30 t5          =
-//  +72     x31 t6          =
+//  +160    Message         = uKOS-X message
+//  +156    Padding         =
+//  +152    Padding         =
+//  +148    Padding         =
+//  +144    x1 ra           =
+//  +140    x5 t0           =
+//  +136    x6 t1           =
+//  +132    x7 t2           =
+//  +128    x8 s0 fp        =
+//  +124    x10 a0          = process arguments
+//  +120    x11 a1          =
+//  +116    x12 a2          =
+//  +112    x13 a3          =
+//  +108    x14 a4          =
+//  +104    x15 a5          =
+//  +100    x16 a6          =
+//  +96     x17 a7          =
+//  +92     x28 t3          =
+//  +88     x29 t4          =
+//  +84     x30 t5          =
+//  +80     x31 t6          =
+//  +76     Padding         =
+//  +72     Padding         =
 //  +68     void (skip x0)  =
 //  +64     x3 gp           =
 //  +60     x4 tp           =
@@ -221,30 +231,36 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 
 #ifndef KERN_RECOVER_MESSAGE
 #define KERN_RECOVER_MESSAGE    __asm volatile ("                                                                            \n \
-                                lw          t0,35*4(sp)                                                                      \n \
+                                lw          t0,40*4(sp)                                                                      \n \
                                 add         a1,x0,t0"                                                                           \
                                 )
 #endif
 
 // Save the frame
 //
-//  +136    x1 ra           =
-//  +132    x5 t0           =
-//  +128    x6 t1           =
-//  +124    x7 t2           =
-//  +120    x8 s0 fp        =
-//  +116    x10 a0          = process arguments
-//  +112    x11 a1          =
-//  +108    x12 a2          =
-//  +104    x13 a3          =
-//  +100    x14 a4          =
-//  +96     x15 a5          =
-//  +92     x16 a6          =
-//  +88     x17 a7          =
-//  +84     x28 t3          =
-//  +80     x29 t4          =
-//  +76     x30 t5          =
-//  +72     x31 t6          =
+//  +160    sp              = sp before the frame allocation / after the restoration
+//  +156    Padding         =
+//  +152    Padding         =
+//  +148    Padding         =
+//  +144    x1 ra           =
+//  +140    x5 t0           =
+//  +136    x6 t1           =
+//  +132    x7 t2           =
+//  +128    x8 s0 fp        =
+//  +124    x10 a0          = process arguments
+//  +120    x11 a1          =
+//  +116    x12 a2          =
+//  +112    x13 a3          =
+//  +108    x14 a4          =
+//  +104    x15 a5          =
+//  +100    x16 a6          =
+//  +96     x17 a7          =
+//  +92     x28 t3          =
+//  +88     x29 t4          =
+//  +84     x30 t5          =
+//  +80     x31 t6          =
+//  +76     Padding         =
+//  +72     Padding         =
 //  +68     void (skip x0)  =
 //  +64     x3 gp           =
 //  +60     x4 tp           =
@@ -270,24 +286,24 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 
 #ifndef KERN_SAVE_FRAME
 #define KERN_SAVE_FRAME         __asm volatile ("           \n \
-                                addi        sp,sp,-(35*4)   \n \
-                                sw          ra,34*4(sp)     \n \
-                                sw          t0,33*4(sp)     \n \
-                                sw          t1,32*4(sp)     \n \
-                                sw          t2,31*4(sp)     \n \
-                                sw          s0,30*4(sp)     \n \
-                                sw          a0,29*4(sp)     \n \
-                                sw          a1,28*4(sp)     \n \
-                                sw          a2,27*4(sp)     \n \
-                                sw          a3,26*4(sp)     \n \
-                                sw          a4,25*4(sp)     \n \
-                                sw          a5,24*4(sp)     \n \
-                                sw          a6,23*4(sp)     \n \
-                                sw          a7,22*4(sp)     \n \
-                                sw          t3,21*4(sp)     \n \
-                                sw          t4,20*4(sp)     \n \
-                                sw          t5,19*4(sp)     \n \
-                                sw          t6,18*4(sp)     \n \
+                                addi        sp,sp,-(40*4)   \n \
+                                sw          ra,36*4(sp)     \n \
+                                sw          t0,35*4(sp)     \n \
+                                sw          t1,34*4(sp)     \n \
+                                sw          t2,33*4(sp)     \n \
+                                sw          s0,32*4(sp)     \n \
+                                sw          a0,31*4(sp)     \n \
+                                sw          a1,30*4(sp)     \n \
+                                sw          a2,29*4(sp)     \n \
+                                sw          a3,28*4(sp)     \n \
+                                sw          a4,27*4(sp)     \n \
+                                sw          a5,26*4(sp)     \n \
+                                sw          a6,25*4(sp)     \n \
+                                sw          a7,24*4(sp)     \n \
+                                sw          t3,23*4(sp)     \n \
+                                sw          t4,22*4(sp)     \n \
+                                sw          t5,21*4(sp)     \n \
+                                sw          t6,20*4(sp)     \n \
                                 sw          gp,16*4(sp)     \n \
                                 sw          tp,15*4(sp)     \n \
                                 sw          s1,14*4(sp)     \n \
@@ -316,23 +332,29 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 // Caller registers already saved on stack with INTERRUPTION_IN macro (stack already increased by 80, 64 remaining):
 // Save the frame
 //
-//  +136    x1 ra           =
-//  +132    x5 t0           =
-//  +128    x6 t1           =
-//  +124    x7 t2           =
-//  +120    x8 s0 fp        =
-//  +116    x10 a0          = process arguments
-//  +112    x11 a1          =
-//  +108    x12 a2          =
-//  +104    x13 a3          =
-//  +100    x14 a4          =
-//  +96     x15 a5          =
-//  +92     x16 a6          =
-//  +88     x17 a7          =
-//  +84     x28 t3          =
-//  +80     x29 t4          =
-//  +76     x30 t5          =
-//  +72     x31 t6          =
+//  +160    sp              = sp before the frame allocation / after the restoration
+//  +156    Padding         =
+//  +152    Padding         =
+//  +148    Padding         =
+//  +144    x1 ra           =
+//  +140    x5 t0           =
+//  +136    x6 t1           =
+//  +132    x7 t2           =
+//  +128    x8 s0 fp        =
+//  +124    x10 a0          = process arguments
+//  +120    x11 a1          =
+//  +116    x12 a2          =
+//  +112    x13 a3          =
+//  +108    x14 a4          =
+//  +104    x15 a5          =
+//  +100    x16 a6          =
+//  +96     x17 a7          =
+//  +92     x28 t3          =
+//  +88     x29 t4          =
+//  +84     x30 t5          =
+//  +80     x31 t6          =
+//  +76     Padding         =
+//  +72     Padding         =
 //
 //  +68     void (skip x0)  =
 //  +64     x3 gp           =
@@ -359,7 +381,7 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 
 #ifndef KERN_SAVE_FRAME_NO_VECT
 #define KERN_SAVE_FRAME_NO_VECT __asm volatile ("                                \n \
-                                addi        sp,sp,-(18*4)                        \n \
+                                addi        sp,sp,-(20*4)                        \n \
                                 sw          gp,16*4(sp)                          \n \
                                 sw          tp,15*4(sp)                          \n \
                                 sw          s1,14*4(sp)                          \n \
@@ -385,23 +407,29 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 
 // New frame
 //
-//  +136    x1 ra           =
-//  +132    x5 t0           =
-//  +128    x6 t1           =
-//  +124    x7 t2           =
-//  +120    x8 s0 fp        =
-//  +116    x10 a0          = process arguments
-//  +112    x11 a1          =
-//  +108    x12 a2          =
-//  +104    x13 a3          =
-//  +100    x14 a4          =
-//  +96     x15 a5          =
-//  +92     x16 a6          =
-//  +88     x17 a7          =
-//  +84     x28 t3          =
-//  +80     x29 t4          =
-//  +76     x30 t5          =
-//  +72     x31 t6          =
+//  +160    sp              = sp before the frame allocation / after the restoration
+//  +156    Padding         =
+//  +152    Padding         =
+//  +148    Padding         =
+//  +144    x1 ra           =
+//  +140    x5 t0           =
+//  +136    x6 t1           =
+//  +132    x7 t2           =
+//  +128    x8 s0 fp        =
+//  +124    x10 a0          = process arguments
+//  +120    x11 a1          =
+//  +116    x12 a2          =
+//  +112    x13 a3          =
+//  +108    x14 a4          =
+//  +104    x15 a5          =
+//  +100    x16 a6          =
+//  +96     x17 a7          =
+//  +92     x28 t3          =
+//  +88     x29 t4          =
+//  +84     x30 t5          =
+//  +80     x31 t6          =
+//  +76     Padding         =
+//  +72     Padding         =
 //  +68     void (skip x0)  =
 //  +64     x3 gp           =
 //  +60     x4 tp           =
@@ -447,24 +475,24 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
                          lw          s1,14*4(sp)     \n \
                          lw          tp,15*4(sp)     \n \
                          lw          gp,16*4(sp)     \n \
-                         lw          t6,18*4(sp)     \n \
-                         lw          t5,19*4(sp)     \n \
-                         lw          t4,20*4(sp)     \n \
-                         lw          t3,21*4(sp)     \n \
-                         lw          a7,22*4(sp)     \n \
-                         lw          a6,23*4(sp)     \n \
-                         lw          a5,24*4(sp)     \n \
-                         lw          a4,25*4(sp)     \n \
-                         lw          a3,26*4(sp)     \n \
-                         lw          a2,27*4(sp)     \n \
-                         lw          a1,28*4(sp)     \n \
-                         lw          a0,29*4(sp)     \n \
-                         lw          s0,30*4(sp)     \n \
-                         lw          t2,31*4(sp)     \n \
-                         lw          t1,32*4(sp)     \n \
-                         lw          t0,33*4(sp)     \n \
-                         lw          ra,34*4(sp)     \n \
-                         addi        sp,sp,(35*4)"      \
+                         lw          t6,20*4(sp)     \n \
+                         lw          t5,21*4(sp)     \n \
+                         lw          t4,22*4(sp)     \n \
+                         lw          t3,23*4(sp)     \n \
+                         lw          a7,24*4(sp)     \n \
+                         lw          a6,25*4(sp)     \n \
+                         lw          a5,26*4(sp)     \n \
+                         lw          a4,27*4(sp)     \n \
+                         lw          a3,28*4(sp)     \n \
+                         lw          a2,29*4(sp)     \n \
+                         lw          a1,30*4(sp)     \n \
+                         lw          a0,31*4(sp)     \n \
+                         lw          s0,32*4(sp)     \n \
+                         lw          t2,33*4(sp)     \n \
+                         lw          t1,34*4(sp)     \n \
+                         lw          t0,35*4(sp)     \n \
+                         lw          ra,36*4(sp)     \n \
+                         addi        sp,sp,(40*4)"      \
                          )
 #endif
 
@@ -476,47 +504,37 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
                                 )
 #endif
 
-// Messages: _I (immediate) _M (memory)
-
-#ifndef GOTO_KERN_I
-#define GOTO_KERN_I(msg)        __asm   volatile ("                                                                          \n \
-                                lui         t0,%%hi(%0)                                                                      \n \
-                                li          t0,%%lo(%0)                                                                      \n \
-                                addi        sp,sp,-8                                                                         \n \
-                                sw          t0,0(sp)                                                                         \n \
-                                sw          t0,4(sp)"                                                                           \
-                                :                                                                                               \
-                                : "i" (msg)                                                                                     \
-                                : "t0"                                                                                          \
-                                );                                                                                              \
-                                SET_MESSAGE;                                                                                    \
-                                __asm volatile ("                                                                            \n \
-                                addi        sp,sp,8"                                                                            \
-                                )
-#endif
-
-#ifndef GOTO_KERN_M
-#define GOTO_KERN_M(msg)        __asm volatile ("                                                                            \n \
-                                add         t0,x0,%0                                                                         \n \
-                                addi        sp,sp,-8                                                                         \n \
-                                sw          t0,0(sp)                                                                         \n \
-                                sw          t0,4(sp)"                                                                           \
-                                :                                                                                               \
-                                : "r" (msg)                                                                                     \
-                                : "t0"                                                                                          \
-                                );                                                                                              \
-                                SET_MESSAGE;                                                                                    \
-                                __asm volatile ("                                                                            \n \
-                                addi        sp,sp,8"                                                                            \
-                                )
-#endif
+// Messages: GOTO_KERN, GOTO_KERN_I and GOTO_KERN_M depend on the SoC (see macros_soc.h)
 
 // Interruption macros (IN / OUT)
-// Position 0*4 is an empty space ()
+// 20 words (80 bytes), the upper half of the full frame: t6 at 0*4 up to ra at 16*4,
+// 17*4..19*4 padding (the +148..+156 words of the full frame).
+//
+//  +80     sp              = sp before the allocation / after the restoration
+//  +76     Padding         =
+//  +72     Padding         =
+//  +68     Padding         =
+//  +64     x1 ra           =
+//  +60     x5 t0           =
+//  +56     x6 t1           =
+//  +52     x7 t2           =
+//  +48     x8 s0 fp        =
+//  +44     x10 a0          =
+//  +40     x11 a1          =
+//  +36     x12 a2          =
+//  +32     x13 a3          =
+//  +28     x14 a4          =
+//  +24     x15 a5          =
+//  +20     x16 a6          =
+//  +16     x17 a7          =
+//  +12     x28 t3          =
+//  +8      x29 t4          =
+//  +4      x30 t5          =
+//  +0      x31 t6          =
 
 #ifndef INTERRUPTION_IN
 #define INTERRUPTION_IN         __asm volatile ("                                                                            \n \
-                                addi        sp,sp,-(17*4)                                                                    \n \
+                                addi        sp,sp,-(20*4)                                                                    \n \
                                 sw          ra,16*4(sp)                                                                      \n \
                                 sw          t0,15*4(sp)                                                                      \n \
                                 sw          t1,14*4(sp)                                                                      \n \
@@ -556,33 +574,44 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
                                 lw          t4,2*4(sp)                                                                       \n \
                                 lw          t5,1*4(sp)                                                                       \n \
                                 lw          t6,0*4(sp)                                                                       \n \
-                                addi        sp,sp,(17*4)                                                                     \n \
+                                addi        sp,sp,(20*4)                                                                     \n \
                                 mret"                                                                                           \
                                 )
 #endif
 
 // Core dump register collection
+// 44 words (176 bytes) lie between the sp of the interrupted code and the sp the
+// dump runs on: 20 saved by INTERRUPTION_IN, the 4-word frame of <irq>_local_IRQHandler
+// (the size GCC and Clang both give it; check the listing if the handler macros change)
+// and the 20 saved here. Each part is a multiple of 16 bytes, so the dump's C code
+// keeps the 16-byte alignment of the RISC-V ABI.
 //
-//  +152    x1 ra           =
-//  +148    x5 t0           =
-//  +144    x6 t1           =
-//  +140    x7 t2           =
-//  +136    x8 s0 fp        =
-//  +132    x10 a0          =
-//  +128    x11 a1          =
-//  +124    x12 a2          =
-//  +120    x13 a3          =
-//  +116    x14 a4          =
-//  +112    x15 a5          =
-//  +108    x16 a6          =
-//  +104    x17 a7          =
-//  +100    x28 t3          =
-//  +96     x29 t4          =
-//  +92     x30 t5          =
-//  +88     x31 t6          = <---- Saved by INTERRUPTION_IN
-//
-// gcc-14 add 4-words
-//
+//  +176    sp              = sp before INTERRUPTION_IN (stackBefore)
+//  +172    Padding         =
+//  +168    Padding         =
+//  +164    Padding         =
+//  +160    x1 ra           =
+//  +156    x5 t0           =
+//  +152    x6 t1           =
+//  +148    x7 t2           =
+//  +144    x8 s0 fp        =
+//  +140    x10 a0          =
+//  +136    x11 a1          =
+//  +132    x12 a2          =
+//  +128    x13 a3          =
+//  +124    x14 a4          =
+//  +120    x15 a5          =
+//  +116    x16 a6          =
+//  +112    x17 a7          =
+//  +108    x28 t3          =
+//  +104    x29 t4          =
+//  +100    x30 t5          =
+//  +96     x31 t6          = <---- Saved by INTERRUPTION_IN
+//  +92     Compiler frame  =
+//  +88     Compiler frame  =
+//  +84     Compiler frame  =
+//  +80     Compiler frame  = <---- Frame of <irq>_local_IRQHandler
+//  +76     Padding         =
 //  +72     x0              =
 //  +68     x3 gp           =
 //  +64     x4 tp           =
@@ -608,19 +637,19 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 // a0 -> *stackBefore saving the frame
 // a1 -> *stackAfter having saved the frame
 
-enum : uint8_t {    // NOLINT(cert-int09-c,readability-enum-initial-value): t6 skips 4 words, the frame layout
+enum : uint8_t {    // NOLINT(cert-int09-c,readability-enum-initial-value): t6 skips 5 words, the frame layout
         sp = 0U,                                        // sp + 0
         epcm, causem, statusm,                          // sp + 1..3
         Reserve,                                        // sp + 4
         s11, s10, s9, s8, s7, s6, s5, s4, s3, s2, s1,   // sp + 5..15
         tp,  gp,                                        // sp + 16..17
         x0,                                             // sp + 18
-        t6 = (x0 + 1 + 4), t5, t4, t3,                  // sp + (20..23) + 5
-        a7, a6, a5, a4, a3, a2, a1, a0,                 // sp + (24..31) + 5
-        s0,                                             // sp + (32) + 5
-        t2, t1, t0,                                     // sp + (33..35) + 5
-        ra,                                             // sp + (36) + 5
-        ENDREG,                                         // sp + (37) + 5
+        t6 = (x0 + 2 + 4), t5, t4, t3,                  // sp + 24..27 (after the padding and the compiler frame)
+        a7, a6, a5, a4, a3, a2, a1, a0,                 // sp + 28..35
+        s0,                                             // sp + 36
+        t2, t1, t0,                                     // sp + 37..39
+        ra,                                             // sp + 40
+        ENDREG,                                         // sp + 41
 };
 
 // IMPORTANT! This macro HAS to prepare a0 & a1 with
@@ -630,7 +659,7 @@ enum : uint8_t {    // NOLINT(cert-int09-c,readability-enum-initial-value): t6 s
 #ifndef CORE_DUMP_SAVE_STACK_FRAME
 #define CORE_DUMP_SAVE_STACK_FRAME                                                                                              \
                                 __asm volatile ("                                                                            \n \
-                                addi        sp,sp,-(19*4)                                                                    \n \
+                                addi        sp,sp,-(20*4)                                                                    \n \
                                 sw          x0,18*4(sp)                                                                      \n \
                                 sw          gp,17*4(sp)                                                                      \n \
                                 sw          tp,16*4(sp)                                                                      \n \
@@ -643,7 +672,7 @@ enum : uint8_t {    // NOLINT(cert-int09-c,readability-enum-initial-value): t6 s
                                 sw          s7,9*4(sp)                                                                       \n \
                                 sw          s8,8*4(sp)                                                                       \n \
                                 sw          s9,7*4(sp)                                                                       \n \
-                                sw          s10,6*6(sp)                                                                      \n \
+                                sw          s10,6*4(sp)                                                                      \n \
                                 sw          s11,5*4(sp)                                                                      \n \
                                 add         t0,x0,x0                                                                         \n \
                                 sw          t0,4*4(sp)                                                                       \n \
@@ -655,8 +684,8 @@ enum : uint8_t {    // NOLINT(cert-int09-c,readability-enum-initial-value): t6 s
                                 sw          t0,1*4(sp)                                                                       \n \
                                 add         t0,x0,sp                                                                         \n \
                                 sw          t0,0*4(sp)                                                                       \n \
-                                add         a1,x0,((19 + 4 + 17)*4)                                                          \n \
-                                add         a1,a1,sp                                                                         \n \
-                                add         a0,x0,sp"                                                                           \
+                                add         a0,x0,((20 + 4 + 20)*4)                                                          \n \
+                                add         a0,a0,sp                                                                         \n \
+                                add         a1,x0,sp"                                                                           \
                                 )
 #endif

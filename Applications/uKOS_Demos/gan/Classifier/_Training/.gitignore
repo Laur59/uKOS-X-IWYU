@@ -1,7 +1,6 @@
 DB_faces/
 generated_faces/
 best_generator.keras
-generator_epoch_*.keras
-generator_epoch_*.tflite
+generator_epoch/
 NN_model.tflite
 NN_model.xxd

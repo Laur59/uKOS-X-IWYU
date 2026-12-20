@@ -215,7 +215,7 @@ static void aProcess_0([[maybe_unused]] const void *argument) {
  *       P1 will commit a suicide
  *
  */
-#define KIDMODULE   ((KID_FAM_CLI<<24U) | (KNUM_LIST<<8U) | '_')
+#define KIDMODULE   ((KID_FAM_CLI<<24U) | (KNUM_LIST<<8U) | (uint32_t)'_')
 
 [[noreturn]]
 static void aProcess_1([[maybe_unused]] const void *argument) {

@@ -86,6 +86,8 @@ MODULE(
 uint32_t    vCrt0_randomSeed;
 
 // For the stack guard, only 32 and 64-bit machines are considered
+// Referenced by the code generated with -fstack-protector-*, and defined in
+// the C library (libc.a); no toolchain header declares it
 
 // NOLINTNEXTLINE(bugprone-reserved-identifier)
 extern  uintptr_t   __stack_chk_guard;

@@ -12,6 +12,30 @@
 
 #include <stdint.h>
 
+// Stack sizes (in machine words, 64-bit on RV64)
+
+#ifndef KKERN_SZ_STACK_SS
+#define KKERN_SZ_STACK_SS           400U
+#endif
+#ifndef KKERN_SZ_STACK_MM
+#define KKERN_SZ_STACK_MM           600U
+#endif
+#ifndef KKERN_SZ_STACK_LL
+#define KKERN_SZ_STACK_LL           900U
+#endif
+#ifndef KKERN_SZ_STACK_XL
+#define KKERN_SZ_STACK_XL           1400U
+#endif
+#ifndef KKERN_SZ_STACK_MIN
+#define KKERN_SZ_STACK_MIN          400U
+#endif
+#ifndef KKERN_SZ_STACK_XLIB
+#define KKERN_SZ_STACK_XLIB         (KKERN_SZ_STACK_XL + 400U)
+#endif
+#ifndef KKERN_SZ_STACK_MPY
+#define KKERN_SZ_STACK_MPY          (KKERN_SZ_STACK_XL + 400U)
+#endif
+
 // Stack frame macros
 // ------------------
 
@@ -480,31 +504,20 @@
 
 // Messages: _I (immediate) _M (memory)
 
+extern void stub_kern_gotoKernel(uint64_t message);
+
 #ifndef GOTO_KERN_I
-#define GOTO_KERN_I(msg)        __asm volatile ("                                                                            \n \
-                                addi        sp,sp,-(1*8)                                                                     \n \
-                                sd          a0,0*8(sp)                                                                       \n \
-                                add         a0,x0,%0                                                                         \n \
-                                ecall                                                                                        \n \
-                                ld          a0,0*8(sp)                                                                       \n \
-                                addi        sp,sp,(1*8)"                                                                        \
-                                :                                                                                               \
-                                : "r" (msg)                                                                                     \
-                                :                                                                                               \
-                                )
+#define GOTO_KERN_I(msg)        stub_kern_gotoKernel((uint64_t)(msg))
 #endif
 
 #ifndef GOTO_KERN_M
-#define GOTO_KERN_M(msg)        __asm volatile ("                                                                            \n \
-                                addi        sp,sp,-(1*8)                                                                     \n \
-                                sd          a0,0*8(sp)                                                                       \n \
-                                add         a0,x0,%0                                                                         \n \
+#define GOTO_KERN_M(msg)        stub_kern_gotoKernel((uint64_t)(msg))
+#endif
+
+#ifndef GOTO_KERN
+#define GOTO_KERN               __asm volatile ("                                                                            \n \
                                 ecall                                                                                        \n \
-                                ld          a0,0*8(sp)                                                                       \n \
-                                addi        sp,sp,(1*8)"                                                                        \
-                                :                                                                                               \
-                                : "r" (msg)                                                                                     \
-                                :                                                                                               \
+                                ret"                                                                                            \
                                 )
 #endif
 

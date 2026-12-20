@@ -149,7 +149,9 @@ void    cmns_receive(serialManager_t serialManager, char_t *data) {
 /*
  * \brief cmns_wait
  *
- * \param[in]   us      Delay in us
+ * - Simple delay loop
+ *
+ * \param[in]   us      Delay in microseconds (approximate)
  *
  * \note This function does not return a value (None).
  *

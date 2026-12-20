@@ -134,6 +134,7 @@ add_source_with_define(libx_p ${PATH_OSYS}/Lib_serials/urt3/urt3.c CONFIG_MAN_UR
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/flash0/flash0.c CONFIG_MAN_FLASH0_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/fsys/fsys.c CONFIG_MAN_FSYS_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/sdcard/sdcard.c CONFIG_MAN_SDCARD_S)
+add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/fsys/fsys.c CONFIG_MAN_FSYS_S)
 add_source_with_define(libx_p ${PATH_OSYS}/Lib_storages/storage/storage.c CONFIG_MAN_STORAGE_S)
 target_sources(libx_p PRIVATE
     ${PATH_BASE}/Lib_generics/machine/stub_machine.c

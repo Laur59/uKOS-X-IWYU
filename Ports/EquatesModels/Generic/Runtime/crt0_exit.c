@@ -14,7 +14,7 @@
 #include <stdlib.h>
 
 #include "cmns.h"
-#ifndef RV32IMAC_S
+#if !defined(RV32IMAC_S) && !defined(HAZARD3_S)
 #include "core.h"  // for core_getMSP, core_getPSP
 #endif
 #include "kern/kern.h"
@@ -157,7 +157,7 @@ static  void    local_panicStackUnderflow(void) {
                    (uintptr_t)vKern_runProc[core]->oSpecification.oStackStart);
     cmns_send(KDEF0, &string[0]);
 
-    #ifndef RV32IMAC_S
+    #if !defined(RV32IMAC_S) && !defined(HAZARD3_S)
     uintptr_t   value;
 
     value = core_getPSP();

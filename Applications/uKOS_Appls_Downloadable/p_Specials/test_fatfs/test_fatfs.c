@@ -329,21 +329,21 @@ static void aProcess_0([[maybe_unused]] const void *argument) {
 // ----------------
 
     #ifdef WITH_SDCARD_S
-    test_create(&fp_sdcard_1,       DRIVE_SDCARD    "/Poppett/test_1.txt", FA_CREATE_ALWAYS | FA_WRITE);
-    test_create(&fp_sdcard_2,       DRIVE_SDCARD    "/Muppett/test_2.txt", FA_CREATE_ALWAYS | FA_WRITE);
-    test_create(&fp_sdcard_3,       DRIVE_SDCARD    "/Floppet/test_3.txt", FA_CREATE_ALWAYS | FA_WRITE);
+    test_create(&fp_sdcard_1,   DRIVE_SDCARD    "/Poppett/test_1.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
+    test_create(&fp_sdcard_2,   DRIVE_SDCARD    "/Muppett/test_2.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
+    test_create(&fp_sdcard_3,   DRIVE_SDCARD    "/Floppet/test_3.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
     #endif
 
     #ifdef WITH_SDNAND_S
-    test_create(&fp_sdnand_1,   DRIVE_SDNAND    "/Buzz/test_1.txt",    FA_CREATE_ALWAYS | FA_WRITE);
-    test_create(&fp_sdnand_2,   DRIVE_SDNAND    "/Neil/test_2.txt",    FA_CREATE_ALWAYS | FA_WRITE);
-    test_create(&fp_sdnand_3,   DRIVE_SDNAND    "/Collins/test_3.txt", FA_CREATE_ALWAYS | FA_WRITE);
+    test_create(&fp_sdnand_1,   DRIVE_SDNAND    "/Buzz/test_1.txt",    (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
+    test_create(&fp_sdnand_2,   DRIVE_SDNAND    "/Neil/test_2.txt",    (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
+    test_create(&fp_sdnand_3,   DRIVE_SDNAND    "/Collins/test_3.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
     #endif
 
     #ifdef WITH_FLASH_S
-    test_create(&fp_flash_1,    DRIVE_FLASH     "/Snuppet/test_1.txt", FA_CREATE_ALWAYS | FA_WRITE);
-    test_create(&fp_flash_2,    DRIVE_FLASH     "/Bloopet/test_2.txt", FA_CREATE_ALWAYS | FA_WRITE);
-    test_create(&fp_flash_3,    DRIVE_FLASH     "/Truppet/test_3.txt", FA_CREATE_ALWAYS | FA_WRITE);
+    test_create(&fp_flash_1,    DRIVE_FLASH     "/Snuppet/test_1.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
+    test_create(&fp_flash_2,    DRIVE_FLASH     "/Bloopet/test_2.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
+    test_create(&fp_flash_3,    DRIVE_FLASH     "/Truppet/test_3.txt", (uint32_t)FA_CREATE_ALWAYS | (uint32_t)FA_WRITE);
     #endif
 
 // Write into the files
@@ -726,7 +726,7 @@ static  void    test_listDirectory(const char_t *path) {
             (void)res;
 
             if (fno.fname[0] == 0) { break; }
-            if (fno.fattrib & AM_DIR) {
+            if ((uint32_t)fno.fattrib & (uint32_t)AM_DIR) {
                 (void)dprintf(KSYST, "   <DIR>   %s\n", fno.fname); nbDir++;
             }
             else {
@@ -750,15 +750,18 @@ static  void    test_listDirectory(const char_t *path) {
  * - Display the directory tree
  *
  */
+
+// NOLINTBEGIN(misc-no-recursion)
+
 static  void    print_date(uint16_t date, uint16_t time) {
     uint16_t    years, months, days, hours, minutes, seconds;
 
-    years   = ((date>>9U) + 1980U);
-    months  = (date>>5U) & 0xFU;
-    days    = date & 0x1FU;
-    hours   = time>>11U;
-    minutes = (time>>5) & 0x3FU;
-    seconds = (time & 0x1FU) * 2U;
+    years   = (uint16_t)(((uint32_t)date>>9U) + 1980U);
+    months  = (uint16_t)(((uint32_t)date>>5U) & 0xFU);
+    days    = (uint16_t)((uint32_t)date & 0x1FU);
+    hours   = (uint16_t)((uint32_t)time>>11U);
+    minutes = (uint16_t)(((uint32_t)time>>5U) & 0x3FU);
+    seconds = (uint16_t)(((uint32_t)time & 0x1FU) * 2U);
 
     (void)dprintf(KSYST, "%02d-%02d-%04d   %02d:%02d:%02d", days, months, years, hours, minutes, seconds);
 }
@@ -767,11 +770,12 @@ static  void    listDirectoryTree(const char *path, uint8_t depth) {
     DIR         localDir;
     FILINFO     localFile;
     char_t      next[128];
+    size_t      lnPath, lnName;
 
     if (f_opendir(&localDir, path) != FR_OK) { return; }
 
     while (true) {
-        if (f_readdir(&localDir, &localFile) != FR_OK || !localFile.fname[0]) { break; }
+        if ((f_readdir(&localDir, &localFile) != FR_OK) || (localFile.fname[0] == '\0')) { break; }
         if (localFile.fname[0] == '.') { continue; }
 
         const   char_t  *name = localFile.fname;
@@ -780,15 +784,28 @@ static  void    listDirectoryTree(const char *path, uint8_t depth) {
 
 // Directory or file
 
-        if ((localFile.fattrib & AM_DIR) != 0) { (void)dprintf(KSYST, "  %s/\n",   name); }
-        else {                                   (void)dprintf(KSYST, "     %s\n", name); }
+        if (((uint32_t)localFile.fattrib & (uint32_t)AM_DIR) != 0U) { (void)dprintf(KSYST, "  %s/\n", name); }
+        else                                                        { (void)dprintf(KSYST, "     %s\n", name); }
 
-        if ((localFile.fattrib & AM_DIR) != 0U) {
-            (void)snprintf(next, sizeof(next), "%s/%s", path, name);
-            listDirectoryTree(next, (depth + 1));
+// Build the next path and check its length
+
+        if (((uint32_t)localFile.fattrib & (uint32_t)AM_DIR) != 0U) {
+            lnPath = strlen(path);
+            lnName = strlen(name);
+
+            if ((lnPath + lnName + 2U) > sizeof(next)) {
+                (void)dprintf(KSYST, "Path too long\n");
+                continue;
+            }
+
+            memcpy(next, path, lnPath);
+            next[lnPath] = '/';
+            memcpy(&next[lnPath + 1U], name, lnName + 1U);
+
+            listDirectoryTree(next, (depth + 1U));
         }
     }
-    f_closedir(&localDir);
+    (void)f_closedir(&localDir);
 }
 
 static  void    test_listDirectoryTree(const char *path, uint8_t depth) {
@@ -797,4 +814,6 @@ static  void    test_listDirectoryTree(const char *path, uint8_t depth) {
     listDirectoryTree(path, depth);
     (void)dprintf(KSYST, "\n");
 }
+
+// NOLINTEND(misc-no-recursion)
 #endif

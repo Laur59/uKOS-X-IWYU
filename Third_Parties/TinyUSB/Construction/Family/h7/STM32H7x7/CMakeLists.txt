@@ -41,7 +41,7 @@ add_tinyusb_libraries(
     FAMILY "h7"
     CPU_SPEC "-mcpu=cortex-m7"
     FLAGS_FP "-mfloat-abi=hard -mfpu=fpv5-sp-d16"
-    DEFS_UKOS_EXTRA "-DCORTEX_M7_S -DCORE_CM7"
+    DEFS_UKOS_EXTRA "-DCORE_CM7"
     PROFILES_LIST ${PROFILES_TO_BUILD}
     PROVIDER "st"
 )

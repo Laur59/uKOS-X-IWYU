@@ -249,7 +249,7 @@ def read_variant(path):
         raise Refusal("%s: no set(CORE ...)" % cmake)
 
     # The console's serial manager, when the variant fixes it in one place
-    # (every board but Pico2_rp2350, which chooses per core). The board's own
+    # (every board but Pico2_rp2350_m33/_rv32, which choose per core). The board's own
     # answer overrides it; this is only for offline use.
     console, baud = None, None
     stub = os.path.join(path, "Processes", "startUp", "stub_startUp.c")
@@ -298,7 +298,8 @@ def console_bauds(board=None):
 
 def resolve_core(variant, ident):
     """The CORE under test: the only one declared, or the one the board reports
-    among several (Pico2_rp2350 builds CORTEX_M33 or RV32IMAC from one dir)."""
+    among several (no variant declares several since Pico2_rp2350 was split
+    into Pico2_rp2350_m33 and Pico2_rp2350_rv32)."""
 
     cores = variant["cores"]
     reported = (ident or {}).get("Core")
@@ -899,6 +900,94 @@ def jlink_run(device, commands, name=None):
     return False, output
 
 
+# Boards behind a plain USB-UART bridge, with no debug probe: the bridge's DTR
+# drives the reset line and its RTS the boot-select pin, so the console port
+# also flashes and resets the board. "product" is the bridge's USB product name
+# and "channel" the end of the device name of the channel that carries the
+# console (its second channel is silent); "kflash" the board name kflash takes.
+KUART = {
+    "MAiXDUiNO_K210": {"product": "Sipeed-Debug", "channel": "0",
+                       "kflash": "maixduino"},
+}
+
+KUART_PULSE = 0.1          # seconds of DTR that reset the board
+KUART_TRIES = 5            # attempts to open a port just released
+
+
+def uart_ports(board):
+    """The console ports of the bridges that `board` (in KUART) comes with."""
+
+    try:
+        from serial.tools import list_ports
+    except ImportError:
+        return []
+    spec = KUART[board]
+    return [info.device
+            for info in sorted(list_ports.comports(), key=lambda i: i.device)
+            if info.device.startswith("/dev/cu.")
+            and info.product == spec["product"]
+            and info.device.endswith(spec["channel"])]
+
+
+def uart_board(port):
+    """The board in KUART whose console may be on `port`, or None."""
+
+    for board in KUART:
+        if port in uart_ports(board):
+            return board
+    return None
+
+
+def uart_start(board, port, name):
+    """Start a session on a KUART board's console; None or the problem. DTR is
+    asserted along with RTS, which releases both lines of the bridge: with RTS
+    alone, ukos-serial's default, a reset enters the silent boot ROM."""
+
+    err = ""
+    bauds = console_bauds(board)
+    args = ["start", "--port", port, "--assert-dtr"]
+    if bauds:
+        args += ["--baud", str(bauds[0])]
+    for attempt in range(KUART_TRIES):
+        if attempt:
+            time.sleep(1)
+        rc, _, err = serial(args, name)
+        if rc == 0:
+            return None
+    return "cannot open %s: %s" % (port, err.strip())
+
+
+def uart_reset(board, port, name, action=None):
+    """Reset a KUART board with a DTR pulse; None or the problem.
+
+    The pulse needs the port, so the session `name` is stopped and started
+    again under the same name; its log is appended to, and the board takes
+    long enough to boot for the banner to reach it. `action` runs between the
+    two, while the port is free (flashing); the board is reset even when it
+    fails, so as not to leave it in the boot ROM.
+    """
+
+    import serial as pyserial
+
+    serial(["stop"], name)
+    time.sleep(0.5)
+    problem = action() if action else None
+    try:
+        line = pyserial.Serial()
+        line.port = port
+        line.rts = False
+        line.dtr = False
+        line.open()
+        time.sleep(0.05)
+        line.dtr = True
+        time.sleep(KUART_PULSE)
+        line.dtr = False
+        line.close()
+    except (OSError, pyserial.SerialException) as exc:
+        problem = problem or "cannot reset through %s: %s" % (port, exc)
+    return uart_start(board, port, name) or problem
+
+
 def find_programmer():
     for cand in KPROGRAMMER_HINTS:
         if os.path.isfile(cand):
@@ -908,7 +997,8 @@ def find_programmer():
 
 def probe_for_port(port, ident=None):
     """The probe behind a console port, or None: the J-Link device of a board
-    in KJLINK, else the ST-Link serial number.
+    in KJLINK, the port itself for a board in KUART, else the ST-Link serial
+    number.
 
     The USB serial number of an ST-Link's virtual COM port is the probe's own
     serial number - the sn= the programmer takes. Knowing it means resetting
@@ -920,6 +1010,8 @@ def probe_for_port(port, ident=None):
                           (ident or {}).get("Variant"))
     if device:
         return device
+    if (ident or {}).get("Board") in KUART:
+        return port
     try:
         from serial.tools import list_ports
     except ImportError:
@@ -972,9 +1064,12 @@ def stlink_board_names():
 
 
 def console_ports(board):
-    """The ports that may carry a console of a board in KJLINK, which has no
-    ST-Link to name it. Only the board's answer on them tells which is which."""
+    """The ports that may carry a console of a board in KJLINK or KUART, which
+    has no ST-Link to name it. Only the board's answer on them tells which is
+    which."""
 
+    if board in KUART:
+        return uart_ports(board)
     variants = KJLINK.get(board, {}).values()
     pinned = {v["port"] for v in variants if "port" in v}
     products = {v["product"] for v in variants if "port" not in v}
@@ -1033,8 +1128,9 @@ def ram_boot(board, sn, artefacts, log=None):
 
 
 def reset_board(board, sn, name):
-    """Reset one board over SWD and wait for its console. `sn` is what
-    probe_for_port() returned: an ST-Link serial number or a J-Link device.
+    """Reset one board and wait for its console. `sn` is what probe_for_port()
+    returned: an ST-Link serial number, a J-Link device, or the console port
+    of a board in KUART, reset through its bridge.
 
     Returns (rebooted, seconds, detail). A console that answers is not proof
     of a reset - a running Discovery_N657 refuses SWD, the reset silently does
@@ -1045,12 +1141,17 @@ def reset_board(board, sn, name):
     """
 
     cli = find_programmer()
-    if not sn or (cli is None and board not in KJLINK):
+    if not sn or (cli is None and board not in KJLINK
+                  and board not in KUART):
         return False, 0.0, "no programmer or no probe"
     mark = log_mark(name)
     started = time.time()
     if board in KJLINK:
         jlink_run(sn, ["r", "g"], name)
+    elif board in KUART:
+        problem = uart_reset(board, sn, name)
+        if problem:
+            return False, time.time() - started, problem
     elif board in KRAMBOOT:
         problem = ram_boot(board, sn, variant_artefacts(board))
         if problem:
@@ -1066,7 +1167,7 @@ def reset_board(board, sn, name):
     if console_answers(name):
         return False, time.time() - started, \
             "no reboot: the console answers, but no boot banner followed " \
-            "the reset (SWD could not reach the core?)"
+            "the reset (the probe could not reach the core?)"
     return False, time.time() - started, "console did NOT come back"
 
 
@@ -1090,7 +1191,8 @@ def parse_dump(text):
             "cfsr":      field(r"^CFSR\s+=\s+(.+)$"),
             "mmfar":     field(r"^MMFAR\s+=\s+(0x[0-9A-Fa-f]+)"),
             "bfar":      field(r"^BFAR\s+=\s+(0x[0-9A-Fa-f]+)"),
-            "pc":        field(r"r15 \(PC\)\s+=\s+(0x[0-9A-Fa-f]+)")}
+            "pc":        field(r"r15 \(PC\)\s+=\s+(0x[0-9A-Fa-f]+)")
+                         or field(r"^RV_CSR_MEPC\s+=\s+(0x[0-9A-Fa-f]+)")}
 
 
 def find_symbolizer():

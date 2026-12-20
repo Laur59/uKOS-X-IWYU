@@ -343,8 +343,8 @@ build_target() {
 # 1. Build System Targets
 #
 # A board that builds several architectures or SoCs out of a single variant
-# directory (Pico2_rp2350, Nucleo_H753) repeats the same variant with a different
-# cmake_core or cmake_soc. The source directory is shared, so the identity that
+# directory repeats the same variant with a different cmake_core or cmake_soc
+# (none today; Pico2_rp2350 did until it was split, Nucleo_H753 until 2026-10-17). The source directory is shared, so the identity that
 # keys the build and install trees carries the core or SoC as well - otherwise
 # the images overwrite each other.
 

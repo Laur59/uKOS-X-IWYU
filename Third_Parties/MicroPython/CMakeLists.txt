@@ -59,8 +59,8 @@ include(FetchContent)
 include(ExternalProject)
 
 message("╔════════════════════════════════════════════════════════════╗")
-message("║          MicroPython Package Build System                  ║")
-message("║    Fetching upstream + Building all Cortex-M cores         ║")
+message("║            MicroPython Package Build System                ║")
+message("║         Fetching upstream + Building all cores             ║")
 message("╚════════════════════════════════════════════════════════════╝")
 message("")
 
@@ -122,7 +122,7 @@ add_custom_target(MicroPython_Fetch_Complete
 # Step 2: Configuration - Cortex-M cores
 #------------------------------------------------------------------------
 
-# Define the supported Cortex-M cores
+# Define the supported cores
 set(SUPPORTED_CORES
     CORTEX_M4
     CORTEX_M7
@@ -131,6 +131,7 @@ set(SUPPORTED_CORES
     CORTEX_M85
     RV32IMAC
     RV64IMAFDC
+    HAZARD3
 )
 
 #------------------------------------------------------------------------

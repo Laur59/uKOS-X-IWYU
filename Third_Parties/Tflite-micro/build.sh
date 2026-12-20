@@ -53,7 +53,7 @@ fi
 # Packages
 # --------
 
-readonly hash=dfa2fe5
+readonly hash=0afb624
 
 printf '\n%bDownload the Tflite-micro package ...%b\n\n' "${BOLD}" "${NC}"
 
@@ -72,6 +72,20 @@ git -C Tflite-micro-current checkout "${hash}"
 cd "Tflite-micro-current/tensorflow/lite/micro/tools/make"
 mkdir -p downloads
 cd downloads
+
+# Upstream's download scripts (CMSIS, CMSIS-NN, flatbuffers, kissfft, ...) skip a
+# library as soon as its folder exists, without checking it against the revision
+# the checked-out commit pins. The clone is kept between builds and Git ignores
+# downloads/, so clear it when it was not filled for this commit (or when the
+# previous export did not complete: the stamp is written after the export).
+# The toolchain symbolic links are kept.
+readonly commit="$(git rev-parse HEAD)"
+readonly DOWNLOADS_STAMP="${PWD}/.ukos-commit"
+if [[ ! -f "${DOWNLOADS_STAMP}" || "$(<"${DOWNLOADS_STAMP}")" != "${commit}" ]]; then
+    printf '\n%bClear the stale Tflite-micro downloads ...%b\n' "${BOLD}" "${NC}"
+    rm -fr -- *(DN^@)
+fi
+
 if [[ ! -L gcc_embedded ]]; then
     rm -fr gcc_embedded
     ln -s "${PATH_GCC_ARM}" gcc_embedded
@@ -100,9 +114,15 @@ python3 tensorflow/lite/micro/tools/project_generation/create_tflm_tree.py \
     --makefile_options='TARGET=cortex_m_generic OPTIMIZED_KERNEL_DIR=cmsis_nn TARGET_ARCH=project_generation' \
     "${GENERIC}/CORTEX_M_generic"
 
+# SKIP_DOWNLOADS=1: the RISC-V target makefile otherwise downloads its own GCC
+# over the riscv_toolchain link, because the installed toolchain does not hold
+# the .download_complete marker that upstream's download_and_extract.sh expects.
 python3 tensorflow/lite/micro/tools/project_generation/create_tflm_tree.py \
-    --makefile_options='TARGET=riscv32_generic TARGET_ARCH=project_generation' \
+    --makefile_options='TARGET=riscv32_generic TARGET_ARCH=project_generation SKIP_DOWNLOADS=1' \
     "${GENERIC}/RISCV64_generic"
+
+# The downloads now match the checked-out commit
+print -r -- "${commit}" > "${DOWNLOADS_STAMP}"
 
 cd "${PATH_PRG}"
 

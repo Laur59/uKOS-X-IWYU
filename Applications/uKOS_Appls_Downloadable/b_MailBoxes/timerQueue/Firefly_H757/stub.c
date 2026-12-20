@@ -18,11 +18,11 @@
 #include "macros_core.h"
 #include "kern/kern.h"
 
-#define KTTIM100US      100u                                    // For 100-us (10000-Hz)
-#define KFPRET8         1000000u                                // 1'000'000-Hz
-#define KFINTT8         KTTIM100US                              // 10'000-Hz
-#define KPSCT8          ((KFREQUENCY_APB2 / KFPRET8) - 1u)      // Prescaler for 1'000'000-Hz
-#define KARRT8          ((KFPRET8 / KFINTT8) - 1u)              // Autoreload
+#define KTTIM1000US     1000U                                   // For 1000-us (1000-Hz)
+#define KFPRET8         1000000U                                // 1'000'000-Hz
+#define KFINTT8         KTTIM1000US                             // 1'000-Hz
+#define KPSCT8          ((KFREQUENCY_APB2 / KFPRET8) - 1U)      // Prescaler for 1'000'000-Hz
+#define KARRT8          ((KFPRET8 / KFINTT8) - 1U)              // Autoreload
 
 // Prototypes
 
@@ -36,7 +36,7 @@ void    stub_intr_timer_init(void) {
 
     RCC->APB2ENR |= RCC_APB2ENR_TIM8EN;
 
-// Timer 8 (100-us)
+// Timer 8 (1000-us)
 
     INTERRUPT_VECTOR(TIM8_UP_TIM13_C0_IRQn, stub_intr_timer_interruption);
     NVIC_SetPriority(TIM8_UP_TIM13_C0_IRQn, KHW_PRIORITY_MODERATE);
@@ -57,11 +57,11 @@ static  void    stub_intr_timer_interruption(void) {
             int32_t     status;
     static  mbox_t      *vQueue;
     static  bool        vInit = false;
-    static  uintptr_t   vCounter = 0u;
+    static  uintptr_t   vCounter = 0U;
 
     core = GET_RUNNING_CORE;
 
-    if (vInit == false) {
+    if (!vInit) {
         if (kern_getMailboxById("Queue tim", &vQueue) == KERR_KERN_NOERR) {
             vInit = true;
         }
@@ -69,11 +69,11 @@ static  void    stub_intr_timer_interruption(void) {
 
 // INT acknowledge
 
-    if ((TIM8->SR & TIM8_SR_UIF) != 0u) {
+    if ((TIM8->SR & TIM8_SR_UIF) != 0U) {
         TIM8->SR &= (uint16_t)~TIM8_SR_UIF;
     }
 
-    status = kern_writeQueue(vQueue, vCounter, 0u);
+    status = kern_writeQueue(vQueue, vCounter, 0U);
     if (status == KERR_KERN_NOERR) {
         vCounter++;
     }

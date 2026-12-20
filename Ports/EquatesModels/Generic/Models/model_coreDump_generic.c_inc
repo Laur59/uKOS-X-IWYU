@@ -9,7 +9,9 @@
  * Provides local_printFunction() to the core and SOC fragments.
  */
 
+#include <inttypes.h>
 #include <stdint.h>
+#include <stdio.h>
 
 #include "cmns.h"
 #include "kern/private/private_processes.h"
@@ -62,12 +64,16 @@ static  void    local_readFunctionName([[maybe_unused]] const uintptr_t pc, cons
  *
  * - Display the function name
  * - Display the process name
+ * - Only ARM GCC builds put the function names in the image
+ *   (-mpoke-function-name); every other build prints the PC instead,
+ *   for llvm-symbolizer and the ELF of the system or of the application
  *
  */
 [[gnu::noinline]]
 static  void    local_printFunction(uintptr_t pc, const char_t *vectorName, const char_t *excepInter) {
             uint32_t    core;
     const   char_t      *functionName;
+            char_t      address[40 + 1];
 
     core = GET_RUNNING_CORE;
 
@@ -76,6 +82,10 @@ static  void    local_printFunction(uintptr_t pc, const char_t *vectorName, cons
     }
     else {
         local_readFunctionName(pc, &functionName);
+        if (functionName == nullptr) {
+            (void)snprintf(&address[0], sizeof(address), "0x%08" PRIXPTR " (no name in the image)", pc);
+            functionName = &address[0];
+        }
         cmns_send(KDEF0, excepInter);       cmns_send(KDEF0, vectorName);   cmns_send(KDEF0, "\n");
         cmns_send(KDEF0, "Routine:      "); cmns_send(KDEF0, functionName); cmns_send(KDEF0, "\n");
     }

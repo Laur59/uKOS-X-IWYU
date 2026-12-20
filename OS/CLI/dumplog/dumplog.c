@@ -220,7 +220,12 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
         (void)dprintf(KSYST, "\n");
     }
 
-    memo_delayedFree(logBuffer);
+
+// Release the buffer at once. A delayed free keeps it until this core next calls the
+// memo manager, and on a multi-core board the pending block of an idle core splits
+// the free heap the other core allocates from
+
+    memo_free(logBuffer);
     PRIVILEGE_RESTORE;
 
     return EXIT_OS_SUCCESS_CLI;

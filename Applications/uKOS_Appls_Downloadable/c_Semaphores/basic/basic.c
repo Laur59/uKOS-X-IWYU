@@ -40,12 +40,12 @@
 #include "record/record.h"
 #include "types.h"
 
-// The Firefly_H757 CM7 and Pico2_rp2350 have no urt0: their console is the cdc0. TinyUSB signals
+// The Firefly_H757 CM7 and the Pico2 (both cores) have no urt0: their console is the cdc0. TinyUSB signals
 // per packet and nothing else reads the characters, so the process flushes
 // them or the FIFO fills up and the events stop. The event is printed because
 // the board has no LED 2, and its LED 1 is shared with the alive of the CM4.
 
-#if defined(Firefly_H757_S) || defined(Pico2_rp2350_S)
+#if defined(Firefly_H757_S) || defined(Pico2_rp2350_m33_S) || defined(Pico2_rp2350_rv32_S)
 #include "cdc0/cdc0.h"
 
 #define FLUSH                   cdc0_flush

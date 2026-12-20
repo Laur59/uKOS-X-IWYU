@@ -81,9 +81,11 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 
 from ukos_board import (KHERE, KJLINK, KRAMBOOT, KROOT,  # noqa: E402
+                        KUART,
                         SELF_BOOT_SKIP, Refusal, elf_revision,
                         find_programmer, have_tags, jlink_run, log_mark,
-                        log_since, ram_boot, rundir, send_json, serial)
+                        log_since, ram_boot, rundir, send_json, serial,
+                        uart_reset)
 
 KAPPS_DIR  = os.path.join(KROOT, "Applications", "uKOS_Appls_Downloadable")
 KAPPS_YAML = os.path.join(KAPPS_DIR, "apps.yaml")
@@ -93,6 +95,7 @@ KKNOWN     = os.path.join(KHERE, "APP-KNOWN-FAILURES")
 KTIMEOUT   = 15
 KSETTLE    = 2
 KLINE_WAIT = 0.001         # seconds between hex lines: the RX buffer is 128 bytes
+KLOADED_TEXT = "Hex: download terminated."
 KLOADED    = re.compile(r"^Hex: download terminated\.$", re.M)
 KHEX_ERROR = re.compile(r"^Hex: (?!download terminated\.).*$", re.M)
 # A core dump, or a panic: both stop the system and go out through
@@ -291,8 +294,12 @@ def download(name, hex_path, args):
         text = log_since(name, mark)
         if KLOADED.search(text):
             return None
+        # The application may stop the system (canary) before the loader's last
+        # line is out: the panic cuts it short, and it is no loader error.
+        if KDUMP.search(text):
+            return None
         error = KHEX_ERROR.search(text)
-        if error:
+        if error and not KLOADED_TEXT.startswith(error.group(0)):
             return error.group(0)
         time.sleep(0.1)
     return "no 'Hex: download terminated.' after the last line"
@@ -314,6 +321,10 @@ def reset(ctx, console):
         ran, output = jlink_run(other[0]["sn"], ["r", "g"], other[0]["name"])
         if not ran:
             return "J-Link reset failed: %s" % output.strip().splitlines()[-1:]
+    elif ctx["board"] in KUART:
+        problem = uart_reset(ctx["board"], console["port"], console["name"])
+        if problem:
+            return problem
     elif ctx["board"] in KRAMBOOT:
         problem = ram_boot(ctx["board"], console["sn"],
                            os.path.join(console["variant"], "Artefacts"))
@@ -469,6 +480,13 @@ def run_row(row, app, ctx, hex_path):
                 failures.append("after %s: rc %d %s" % (
                     step["send"], rc, rep_after.get("error", "")))
         rc, rep = send_json("dumplog", console["name"], 15)
+        if rc == 2:
+            # A command typed into an application's steady output can be lost
+            # (d_Mutexes/basic at 115200 baud), so ask once more - and only a
+            # real answer counts, not a reply to a mangled command.
+            rc, rep = send_json("dumplog", console["name"], 15)
+            if "Log dump." not in rep.get("text", ""):
+                rc = 2
         if rc == 2:
             res["result"] = "hang"
             failures.append("the console no longer answers (pass "
@@ -640,8 +658,7 @@ def main():
         print("\ndry run: nothing was built, flashed or downloaded")
         return 0
 
-    consoles = (matrix.find_jlink_board if matrix.KFLASH[args.board] == "jlink"
-                else matrix.find_stlink_board)(args.board)
+    consoles = matrix.find_board(args.board)
     logs = args.logs or tempfile.mkdtemp(prefix="app-regression-")
     os.makedirs(logs, exist_ok=True)
     if args.record:

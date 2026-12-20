@@ -22,10 +22,6 @@ set(MICROPY_GC_HELPER ${MICROPY_DIR}/shared/runtime/gchelper_thumb2.s)
 
 add_library(core_flags INTERFACE)
 
-target_compile_definitions(core_flags INTERFACE
-    CORTEX_M85_S
-)
-
 target_compile_options(core_flags INTERFACE
     -mthumb
     -mtune=cortex-m85

@@ -35,6 +35,9 @@
 #elifdef RV64IMAFDC_S
 #define uKOS_ARCHITECTURE   2U
 
+#elifdef HAZARD3_S
+#define uKOS_ARCHITECTURE   1U
+
 #else
 #error  "*** Architecture not defined"
 #endif

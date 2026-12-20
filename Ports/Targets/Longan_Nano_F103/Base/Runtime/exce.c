@@ -68,6 +68,9 @@ static  void    local_cpyLEDs(uint8_t value);
 /*
  * \brief exce_init
  *
+ * - Register the core dump handlers in every exception and interrupt vector
+ *   slot of the running core: an unhandled exception or interrupt prints a
+ *   full register dump on the UART, then halts with a blinking LED
  *
  * \note This function does not return a value (None).
  *

@@ -37,7 +37,7 @@ STRG_LOC_CONST(aStrHelp[])        = "flash1 manager\n"
 
 MODULE(
     // Module name (the first letter has to be upper case)
-    Flash,
+    Flash1,
     // Family (defined in the module.h)
     KID_FAM_STORAGE,
     // Module identifier (defined in the module.h)
@@ -331,7 +331,7 @@ static  int32_t local_init(void) {
     if (!vInit[core]) {
         vInit[core] = true;
 
-        if (kern_createMutex(KFLASH1_MUTEX_RESERVE, &vMutex_Reserve[core]) != KERR_KERN_NOERR) { LOG(KFATAL_MANAGER, "flash: create mutx"); exit(EXIT_OS_PANIC); }
+        if (kern_createMutex(KFLASH1_MUTEX_RESERVE, &vMutex_Reserve[core]) != KERR_KERN_NOERR) { LOG(KFATAL_MANAGER, "flash1: create mutx"); exit(EXIT_OS_PANIC); }
 
         status = stub_flash1_init();
     }

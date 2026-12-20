@@ -7,8 +7,8 @@
 #   cmake_core: optional  - CMake CORE value, for a board that builds several
 #               architectures out of a single variant directory. When present,
 #               _build.sh adds -DCORE=<value>, writes into Artefacts-<value>/
-#               and labels the row Variant_<name>-<value>. Only Pico2_rp2350
-#               (Cortex-M33 by default, Hazard3 RV32IMAC) uses it.
+#               and labels the row Variant_<name>-<value>. No board uses it today
+#               (Pico2_rp2350 did until it was split into _m33 and _rv32).
 #   cmake_soc:  optional  - CMake SOC value, for a board that carries one of
 #               several SoCs (one family directory, see Ports/cmake/soc-base.cmake).
 #               Handled like cmake_core: -DSOC=<value>, Artefacts-<value>/,
@@ -75,9 +75,10 @@ MAiXDUiNO_K210:
   - name: Test
     core: riscv
 
-Pico2_rp2350:
+Pico2_rp2350_m33:
   - name: Test
     core: arm
+
+Pico2_rp2350_rv32:
   - name: Test
     core: riscv
-    cmake_core: RV32IMAC

@@ -105,6 +105,45 @@ enum : uint8_t {
 #define BKERN_MESSAGES          0U
 #define BKERN_PREEMPTION        1U
 
+// Messages: _I (immediate) _M (memory)
+
+extern  void    stub_kern_gotoKernel(uint32_t message, uintptr_t address);
+
+#ifndef GOTO_KERN_I
+#define GOTO_KERN_I(msg)                                                                                                        \
+                                do {                                                                                            \
+                                    stub_kern_gotoKernel((uint32_t)(msg), (uintptr_t)&EXTI->SWIEV);                             \
+                                } while (0)
+#endif
+
+#ifndef GOTO_KERN_M
+#define GOTO_KERN_M(msg)                                                                                                        \
+                                do {                                                                                            \
+                                    stub_kern_gotoKernel((uint32_t)(msg), (uintptr_t)&EXTI->SWIEV);                             \
+                                } while (0)
+#endif
+
+// GOTO_KERN parks the message at 0(sp), where KERN_RECOVER_MESSAGE finds it at 40*4(sp) once the
+// software interrupt has saved the task frame, and lowers sp by 16 so the kernel C code called
+// below that frame keeps the 16-byte alignment of the RISC-V ABI.
+
+#ifndef GOTO_KERN
+#define GOTO_KERN               __asm volatile ("                                                                            \n \
+                                addi        sp,sp,-16                                                                        \n \
+                                sw          a0,0(sp)                                                                         \n \
+                                sw          a0,4(sp)                                                                         \n \
+                                fence       rw,io                                                                            \n \
+                                lw          t0,0(a1)                                                                         \n \
+                                ori         t0,t0,1                                                                          \n \
+                                sw          t0,0(a1)                                                                         \n \
+                            1:  lw          t0,0(a1)                                                                         \n \
+                                andi        t0,t0,1                                                                          \n \
+                                bnez        t0,1b                                                                            \n \
+                                addi        sp,sp,16                                                                         \n \
+                                ret"                                                                                            \
+                                )
+#endif
+
 #ifndef SET_MESSAGE
 #define SET_MESSAGE             EXTI->SWIEV |= (1U<<BKERN_MESSAGES);                                                            \
                                 while ((EXTI->SWIEV & (1U<<BKERN_MESSAGES)) != 0U) { ; }

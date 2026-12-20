@@ -260,8 +260,8 @@ printf "   %bcmake --preset %s -DC_LIBRARY=%s -DUSER_MODE=%s -DCANARY=%s%b\n" "$
 while IFS='|' read -r family variant_name cmake_core cmake_soc; do
     VARIANT_DIR="${family}/Variant_${variant_name}"
 
-    # A board that builds several architectures (Pico2_rp2350) or several SoCs
-    # (none today) out of a single variant directory
+    # A board that builds several architectures or several SoCs (none today;
+    # Pico2_rp2350 did until it was split) out of a single variant directory
     # carries cmake_core or cmake_soc. The directory is unchanged; only the
     # label, the CORE / SOC selection and the artefacts directory differ, so
     # the rows cannot overwrite each other's images.
