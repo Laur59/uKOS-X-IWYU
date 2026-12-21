@@ -17,7 +17,7 @@ project(TFLite_RV32IMAC
 )
 
 set(TFLITE_TREE RISCV64_generic)
-set(TFLITE_BUILD_TYPE release)
+set(TFLITE_BUILD_TYPE debug)
 set(CPU_SPEC -march=rv32imac -mabi=ilp32)
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/common-build.cmake)

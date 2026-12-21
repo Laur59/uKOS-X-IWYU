@@ -60,7 +60,7 @@ static  void    model_coreDump_displayInterruptions(void) {
 
     local_collectFrame();
     local_printInterruption(&vectorName);
-    local_printFunction(vStackCoreDump[core][epcm], vectorName, "Interruption: ");
+    local_printFunction(vStackCoreDump[core][KFRM_EPCM], vectorName, "Interruption: ");
     local_printCore();
     record_printTrace();
     record_printLog();
@@ -81,7 +81,7 @@ static  void    local_printInterruption(const char_t **vectorName) {
     uint32_t    core, mcause;
 
     core   = GET_RUNNING_CORE;
-    mcause = (uint32_t)vStackCoreDump[core][causem];
+    mcause = (uint32_t)vStackCoreDump[core][KFRM_CAUSEM];
 
     cmns_send(KDEF0, "\n\n\n\n");
     cmns_send(KDEF0, "System dead! Core DUMP!!\n");

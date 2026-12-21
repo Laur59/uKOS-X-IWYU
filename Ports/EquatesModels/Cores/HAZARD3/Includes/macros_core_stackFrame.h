@@ -605,18 +605,18 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 //  34..35  padding (the frame is 144 bytes, a multiple of 16)
 
 enum : uint8_t {    // NOLINT(readability-enum-initial-value): word indexes of the trap frame
-        ra = 0U,
-        t0, t1, t2,
-        a0, a1, a2, a3, a4, a5, a6, a7,
-        causem,
-        epcm,
-        t3, t4, t5, t6,
-        sp,
-        gp, tp,
-        s0, s1,
-        s2, s3, s4, s5, s6, s7, s8, s9, s10, s11,
-        statusm,
-        ENDREG = 36U                                    // words in the frame (padding included)
+        KFRM_RA = 0U,
+        KFRM_T0, KFRM_T1, KFRM_T2,
+        KFRM_A0, KFRM_A1, KFRM_A2, KFRM_A3, KFRM_A4, KFRM_A5, KFRM_A6, KFRM_A7,
+        KFRM_CAUSEM,
+        KFRM_EPCM,
+        KFRM_T3, KFRM_T4, KFRM_T5, KFRM_T6,
+        KFRM_SP,
+        KFRM_GP, KFRM_TP,
+        KFRM_S0, KFRM_S1,
+        KFRM_S2, KFRM_S3, KFRM_S4, KFRM_S5, KFRM_S6, KFRM_S7, KFRM_S8, KFRM_S9, KFRM_S10, KFRM_S11,
+        KFRM_STATUSM,
+        KFRM_ENDREG = 36U,                                  // words in the frame (padding included)
 };
 
 extern  const   uintptr_t   *vFirst_trapFrame[KNB_CORES];

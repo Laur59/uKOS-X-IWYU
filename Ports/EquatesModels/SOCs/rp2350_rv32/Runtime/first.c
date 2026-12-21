@@ -47,9 +47,9 @@ volatile    uint32_t    vMessage[KNB_CORES];
 const       uintptr_t   *vFirst_trapFrame[KNB_CORES];
 volatile    uint32_t    vFirst_trapIRQ[KNB_CORES];
 
-static_assert((ra == 0U) && (t0 == 1U) && (a0 == 4U) && (a7 == 11U) && (causem == 12U) && (epcm == 13U)
-              && (t3 == 14U) && (t6 == 17U) && (sp == 18U) && (gp == 19U) && (tp == 20U) && (s0 == 21U)
-              && (s1 == 22U) && (s2 == 23U) && (s11 == 32U) && (statusm == 33U) && (ENDREG == 36U),
+static_assert((KFRM_RA == 0U) && (KFRM_T0 == 1U) && (KFRM_A0 == 4U) && (KFRM_A7 == 11U) && (KFRM_CAUSEM == 12U) && (KFRM_EPCM == 13U)
+              && (KFRM_T3 == 14U) && (KFRM_T6 == 17U) && (KFRM_SP == 18U) && (KFRM_GP == 19U) && (KFRM_TP == 20U) && (KFRM_S0 == 21U)
+              && (KFRM_S1 == 22U) && (KFRM_S2 == 23U) && (KFRM_S11 == 32U) && (KFRM_STATUSM == 33U) && (KFRM_ENDREG == 36U),
               "first_handle_trap's word offsets no longer match the trap frame layout");
 
 // Trap handling for RP2350 Hazard3 (RV32IMAC)
@@ -467,7 +467,7 @@ void first_dispatch_exception(const uintptr_t *frame) {
     core = GET_RUNNING_CORE;
 
     vFirst_trapFrame[core] = frame;
-    exception = (uint32_t)frame[causem] & 0x7FFFFFFFU;
+    exception = (uint32_t)frame[KFRM_CAUSEM] & 0x7FFFFFFFU;
 
     if (exception < KNB_EXCEPTIONS && vExce_indExcVectors[core][exception] != nullptr) {
         #ifdef PRIVILEGED_USER_S
@@ -499,7 +499,7 @@ void first_dispatch_interrupt(const uintptr_t *frame) {
     core = GET_RUNNING_CORE;
 
     vFirst_trapFrame[core] = frame;
-    interrupt = (uint32_t)frame[causem] & 0x7FFFFFFFU;
+    interrupt = (uint32_t)frame[KFRM_CAUSEM] & 0x7FFFFFFFU;
 
     if (interrupt == 11U) {
 

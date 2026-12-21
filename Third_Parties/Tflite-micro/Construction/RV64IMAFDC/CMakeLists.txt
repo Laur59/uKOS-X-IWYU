@@ -17,7 +17,7 @@ project(TFLite_RV64IMAFDC
 )
 
 set(TFLITE_TREE RISCV64_generic)
-set(TFLITE_BUILD_TYPE release)
+set(TFLITE_BUILD_TYPE debug)
 set(CPU_SPEC -march=rv64imafdc -mabi=lp64d)
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/common-build.cmake)

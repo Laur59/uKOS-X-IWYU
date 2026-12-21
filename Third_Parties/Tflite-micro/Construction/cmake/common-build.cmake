@@ -53,6 +53,9 @@ endif()
 file(GLOB_RECURSE TFLITE_SOURCES CONFIGURE_DEPENDS "${TREE}/*.cc" "${TREE}/*.c")
 list(REMOVE_ITEM TFLITE_SOURCES
     "${TREE}/tensorflow/lite/kernels/internal/reference/comparisons.cc"
+    "${TREE}/third_party/kissfft/kiss_fft.c"
+    "${TREE}/third_party/kissfft/kiss_fftr.c"
+    "${TREE}/third_party/kissfft/tools/kiss_fftr.c"
 )
 list(FILTER TFLITE_SOURCES EXCLUDE REGEX "/third_party/kissfft/.*\\.c$")
 
@@ -125,16 +128,20 @@ else()
     )
 endif()
 
-# The Arm cores build upstream's "debug" flavour: -g and the TFLite error
-# strings, logged through DebugLogCallback. Both RISC-V cores build "release"
-# (-DNDEBUG -DTF_LITE_STRIP_ERROR_STRINGS):
-# - rv32imac needs it for size: it targets the Pico2's small RAM-resident
-#   downloadable-app region (~116 KB code), and the app strips to match.
-# - riscv32_generic/debug_log.cc logs with std::fputs(..., stdout), unlike
-#   cortex_m_generic/debug_log.cc. That FILE* use drags newlib's _impure_ptr
-#   into debug_log.o, and a uKOS-X application built with C_LIBRARY=llvmlibc
-#   then fails to link (undefined symbol: _impure_ptr). Stripping the error
-#   strings compiles that body away; TFLite log messages are lost on RISC-V.
+# Every core but HAZARD3 builds upstream's "debug" flavour (make
+# BUILD_TYPE=debug): -g and the TFLite error strings. The TFLite headers the
+# applications include (e.g. MicroMutableOpResolver::AddBuiltin) call
+# MicroPrintf() unless the application itself defines
+# TF_LITE_STRIP_ERROR_STRINGS, so a "release" archive, which compiles
+# MicroPrintf away, does not link with plain upstream code (undefined symbol:
+# MicroPrintf).
+# HAZARD3 builds "release" (-DNDEBUG -DTF_LITE_STRIP_ERROR_STRINGS) for size:
+# it targets the Pico2's small RAM-resident downloadable-app region (124 KB
+# code), which class_TFL overflows by ~7 KB with the debug archive (~32 KB
+# more code). Its applications must define TF_LITE_STRIP_ERROR_STRINGS too;
+# TFLite log messages are lost there.
+# On RISC-V, riscv32_generic/debug_log.cc logs with std::fputs(..., stdout),
+# which needs newlib (_impure_ptr), as the upstream build does.
 if(TFLITE_BUILD_TYPE STREQUAL "release")
     target_compile_definitions(${TARGET_LIB} PRIVATE NDEBUG TF_LITE_STRIP_ERROR_STRINGS)
 else()

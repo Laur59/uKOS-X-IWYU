@@ -637,19 +637,22 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 // a0 -> *stackBefore saving the frame
 // a1 -> *stackAfter having saved the frame
 
-enum : uint8_t {    // NOLINT(cert-int09-c,readability-enum-initial-value): t6 skips 5 words, the frame layout
-        sp = 0U,                                        // sp + 0
-        epcm, causem, statusm,                          // sp + 1..3
-        Reserve,                                        // sp + 4
-        s11, s10, s9, s8, s7, s6, s5, s4, s3, s2, s1,   // sp + 5..15
-        tp,  gp,                                        // sp + 16..17
-        x0,                                             // sp + 18
-        t6 = (x0 + 2 + 4), t5, t4, t3,                  // sp + 24..27 (after the padding and the compiler frame)
-        a7, a6, a5, a4, a3, a2, a1, a0,                 // sp + 28..35
-        s0,                                             // sp + 36
-        t2, t1, t0,                                     // sp + 37..39
-        ra,                                             // sp + 40
-        ENDREG,                                         // sp + 41
+enum {
+        KFRM_SP = 0U,                                                       // sp + 0
+        KFRM_EPCM, KFRM_CAUSEM, KFRM_STATUSM,                               // sp + 1..3
+        KFRM_RESERVE,                                                       // sp + 4
+        KFRM_S11, KFRM_S10, KFRM_S9, KFRM_S8, KFRM_S7, KFRM_S6,             // sp + 5..10
+        KFRM_S5, KFRM_S4, KFRM_S3, KFRM_S2, KFRM_S1,                        // sp + 11..15
+        KFRM_TP, KFRM_GP,                                                   // sp + 16..17
+        KFRM_X0,                                                            // sp + 18
+        KFRM_S0,                                                            // sp + 19
+        KFRM_RA = (KFRM_S0 + 1 + 4),                                        // sp + 24
+        KFRM_T0, KFRM_T1, KFRM_T2,                                          // sp + 25..27
+        KFRM_A0, KFRM_A1, KFRM_A2, KFRM_A3,                                 // sp + 28..31
+        KFRM_A4, KFRM_A5, KFRM_A6, KFRM_A7,                                 // sp + 32..35
+        KFRM_T3 = (KFRM_A7 + 3),                                            // sp + 38
+        KFRM_T4, KFRM_T5, KFRM_T6,                                          // sp + 39..41
+        KFRM_ENDREG,                                                        // sp + 42
 };
 
 // IMPORTANT! This macro HAS to prepare a0 & a1 with

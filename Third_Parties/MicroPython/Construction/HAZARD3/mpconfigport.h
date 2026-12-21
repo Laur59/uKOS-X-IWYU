@@ -115,10 +115,10 @@ typedef long        mp_off_t;
 
 #define MICROPY_HW_BOARD_NAME                   "uKOS-X uKernel"
 
-#define MICROPY_HW_MCU_NAME                     "RV32IMAC"
+#define MICROPY_HW_MCU_NAME                     "HAZARD3"
 #define UKOS_INT_BUILD                          "int on 64-bits"
 #define UKOS_FLOAT_BUILD                        "float on simple precision"
-#define UKOS_PACK_NAME                          "Package "MICROPY_VERSION_STRING" for uKOS-X (RV32IMAC)"
+#define UKOS_PACK_NAME                          "Package "MICROPY_VERSION_STRING" for uKOS-X (HAZARD3)"
 
 #ifdef __riscv
 #define MICROPY_MIN_USE_RISCV_CPU               (1)

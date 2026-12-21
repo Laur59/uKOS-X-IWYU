@@ -82,10 +82,6 @@
 #include "record/record.h"
 #include "types.h"
 
-// Size of the buffer the received message is copied into
-
-#define KSZBUFFER   256U
-
 // uKOS-X specific (see the module.h)
 // ==================================
 
@@ -170,7 +166,8 @@ static void aProcess_0([[maybe_unused]] const void *argument) {
                     .oDataEntrySize = 0U
                 };
 
-    bufPtr  = (uint8_t *)memo_malloc(KMEMO_ALIGN_8, (KSZBUFFER * sizeof(uint8_t)), "basic");
+    sizeRec = 256U;
+    bufPtr  = (uint8_t *)memo_malloc(KMEMO_ALIGN_8, (sizeRec * sizeof(uint8_t)), "basic");
     if (bufPtr == nullptr) {
         LOG(KFATAL_USER, "Out of memory");
         exit(EXIT_OS_FAILURE);
@@ -192,7 +189,7 @@ static void aProcess_0([[maybe_unused]] const void *argument) {
 // size of that buffer: sizeRec is the length of the message without its
 // terminator, and would cut the last character
 
-        (void)snprintf((char_t *)bufPtr, KSZBUFFER, "%s", bufRec);
+        (void)snprintf((char_t *)bufPtr, sizeRec, "%s", bufRec);
         memo_free(bufRec);
         (void)dprintf(KSYST, "Message size = %"PRIu32"; 0x%016"PRIXPTR" message -> %s\n", sizeRec, (uintptr_t)bufRec, bufPtr);
         led_toggle(KLED_1);
@@ -230,7 +227,7 @@ static void aProcess_1([[maybe_unused]] const void *argument) {
             exit(EXIT_OS_FAILURE);
         }
 
-        (void)snprintf((char_t *)bufSnd, (sizeSnd + 1U), "%s", message);
+        (void)snprintf((char_t *)bufSnd, sizeSnd + 1U, "%s", message);
 
 // Send a the message (wait until the FIFO is not full)
 
@@ -275,7 +272,7 @@ static void aProcess_2([[maybe_unused]] const void *argument) {
             exit(EXIT_OS_FAILURE);
         }
 
-        (void)snprintf((char_t *)bufSnd, (sizeSnd + 1U), "%s", message);
+        (void)snprintf((char_t *)bufSnd, sizeSnd + 1U, "%s", message);
 
 // Send a the message (wait until the FIFO is not full)
 
@@ -320,7 +317,7 @@ static void aProcess_3([[maybe_unused]] const void *argument) {
             exit(EXIT_OS_FAILURE);
         }
 
-        strcpy((char_t *)bufSnd, message);
+        (void)snprintf((char_t *)bufSnd, sizeSnd + 1U, "%s", message);
 
 // Send a the message (wait until the FIFO is not full)
 
