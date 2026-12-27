@@ -270,7 +270,7 @@ Tools/Developer/ukos-serial start --port /dev/cu.usbserial-XXXXXXXXXXX0 --baud 1
 `@<compiler>[+<c library>]` limits a line to one toolchain: the compiler family
 the board reports in its `uKOS` answer (`gcc`, `clang`) and the C library whose
 manager it registers (`newlib`, `picolibc`, `llvmlibc`). `MAiXDUiNO_K210@gcc+newlib`
-lists the seven `date`, `cycle` and `microPython` rows that crash in the GCC
+lists the nine `date`, `cycle`, `microPython` and `eigenMath` rows that crash in the GCC
 newlib's `strcpy`/`strcmp`, whose misaligned loads the K210 traps on; the same
 rows pass with Clang, where an unqualified line would fail the run as stale.
 `app-regression` shares the parser but knows neither, so a qualified line never

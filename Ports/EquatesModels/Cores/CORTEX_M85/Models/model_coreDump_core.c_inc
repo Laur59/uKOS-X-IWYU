@@ -137,7 +137,7 @@ static  void    local_processException(uintptr_t *stackBefore, uintptr_t *stackA
     }
 
     local_printException(&vectorName);
-    local_printFunction(vStackCoreDump[core][KFRM_PC], vectorName, "Exception:   ");
+    local_printFunction(vStackCoreDump[core][KFRM_PC], vectorName, "Exception:    ");
     local_printCore();
     record_printTrace();
     record_printLog();

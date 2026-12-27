@@ -1,0 +1,71 @@
+{
+  "module": "eigenMath",
+  "note": "A session on ${CONSOLE} takes the console over until 'quit'. EigenMath has no prompt; every answer is distinct because an await reads from the start of the row.",
+
+  "tests": [
+    {
+      "id": "eigenMath/no-argument",
+      "cmd": "eigenMath",
+      "expect": ["^EigenMath launcher\\.$", "^Incorrect arguments\\.$"],
+      "timeout": 10
+    },
+    {
+      "id": "eigenMath/private-math-functions",
+      "cmd": "eigenMath ${CONSOLE} 50000",
+      "prompt": false,
+      "then": [
+        {"await": "^Built with ", "timeout": 10},
+        {"write": "erf(1.0)"},
+        {"await": "0\\.842701", "timeout": 10},
+        {"write": "erfc(1.0)"},
+        {"await": "0\\.157299", "timeout": 5},
+        {"write": "lgamma(5.5)"},
+        {"await": "3\\.95781", "timeout": 5},
+        {"write": "tgamma(5.5)"},
+        {"await": "52\\.3428", "timeout": 5},
+        {"write": "arccosh(2.0)"},
+        {"await": "1\\.31696", "timeout": 5},
+        {"write": "arcsinh(2.0)"},
+        {"await": "1\\.44364", "timeout": 5},
+        {"write": "arctanh(0.5)"},
+        {"await": "0\\.549306", "timeout": 5},
+        {"write": "arcsin(0.5)"},
+        {"await": "0\\.523599", "timeout": 5},
+        {"write": "arccos(0.5)"},
+        {"await": "1\\.0472", "timeout": 5},
+        {"write": "tdist(1.0,5)"},
+        {"await": "0\\.818391", "timeout": 5},
+        {"write": "ab2=7000"},
+        {"write": "ab2+77"},
+        {"await": "7077", "timeout": 5},
+        {"write": "quit"},
+        {"await": "Terminated$", "timeout": 5},
+        {"send": "uKOS", "timeout": 10, "expect": ["^Board:   ${BOARD}$"]}
+      ],
+      "timeout": 10
+    },
+    {
+      "id": "eigenMath/errors-return-to-the-session",
+      "cmd": "eigenMath ${CONSOLE} 50000",
+      "prompt": false,
+      "then": [
+        {"await": "^Built with ", "timeout": 10},
+        {"write": "1/0"},
+        {"await": "Stop: divide by zero", "timeout": 10},
+        {"write": "2.5*3.0"},
+        {"await": "7\\.5", "timeout": 5},
+        {"write": "run(\"nofile\")"},
+        {"await": "Stop: run: cannot read file", "timeout": 5},
+        {"write": "((("},
+        {"await": "Stop: syntax", "timeout": 5},
+        {"write": "erf(1.0)"},
+        {"await": "0\\.842701", "timeout": 5},
+        {"write": "quit"},
+        {"await": "Terminated$", "timeout": 5},
+        {"send": "uKOS", "timeout": 10, "expect": ["^Board:   ${BOARD}$"]}
+      ],
+      "timeout": 10,
+      "note": "every 'Stop:' goes through longjmp(); the evaluation after it shows that the registers and the stack came back"
+    }
+  ]
+}

@@ -477,3 +477,14 @@ enum : int32_t {
     KERR_MICROPYTHON_SYCNA = (int32_t)(KMICROPYTHON_ERR + 1U),  // System call not available
     KERR_MICROPYTHON_GEERR = (int32_t)(KMICROPYTHON_ERR + 2U),  // General error
 };
+
+// eigenmath library errors
+// ------------------------
+
+#define KEIGENMATH_ERR      ERROR_ID(KID_FAM_THIRD_PARTIES, KNUM_EIGENMATH)
+
+enum : int32_t {
+    KERR_EIGENMATH_NOERR = 0,                                   // No error
+    KERR_EIGENMATH_SYCNA = (int32_t)(KEIGENMATH_ERR + 1U),      // System call not available
+    KERR_EIGENMATH_GEERR = (int32_t)(KEIGENMATH_ERR + 2U),      // General error
+};

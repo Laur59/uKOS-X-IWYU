@@ -25,3 +25,5 @@ MAiXDUiNO_K210@gcc+newlib  microPython/repl-session  crash  DEFECTS.md / toolcha
 MAiXDUiNO_K210@gcc+newlib  microPython/survives-garbage-collection  crash  DEFECTS.md / toolchain: GCC newlib strcpy/strcmp do misaligned loads (no -mstrict-align), the K210 traps
 MAiXDUiNO_K210@gcc+newlib  microPython/recursion-raises-instead-of-halting  crash  DEFECTS.md / toolchain: GCC newlib strcpy/strcmp do misaligned loads (no -mstrict-align), the K210 traps
 MAiXDUiNO_K210@gcc+newlib  microPython/only-quit-ends-the-session  crash  DEFECTS.md / toolchain: GCC newlib strcpy/strcmp do misaligned loads (no -mstrict-align), the K210 traps
+MAiXDUiNO_K210@gcc+newlib  eigenMath/private-math-functions  crash  DEFECTS.md / toolchain: GCC newlib strcpy/strcmp do misaligned loads (no -mstrict-align), the K210 traps
+MAiXDUiNO_K210@gcc+newlib  eigenMath/errors-return-to-the-session  crash  DEFECTS.md / toolchain: GCC newlib strcpy/strcmp do misaligned loads (no -mstrict-align), the K210 traps

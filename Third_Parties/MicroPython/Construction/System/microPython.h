@@ -27,8 +27,8 @@
  * @{
  */
 
-// mpyt access macros
-// ------------------
+// microPython access macros
+// -------------------------
 
 #define MICROPYTHON_CMDLINE     microPython_exchangeData(nullptr);
 #define MICROPYTHON_COMPUTE(x)  microPython_exchangeData(x);
@@ -39,8 +39,8 @@
 typedef struct  microPythonCnf      microPythonCnf_t;
 
 struct microPythonCnf {
-            uint32_t    oSize;                                  // Size of the memory
-            uint8_t     *oMemory;                               // Ptr on the memory location
+            size_t      oSize;                              // Size of the memory
+            uint8_t     *oMemory;                           // Ptr on the memory location
 };
 
 // Prototypes

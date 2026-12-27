@@ -79,6 +79,9 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 #ifndef KKERN_SZ_STACK_MPY
 #define KKERN_SZ_STACK_MPY          (800U + 2000U)
 #endif
+#ifndef KKERN_SZ_STACK_EIG
+#define KKERN_SZ_STACK_EIG          (400U + 1000U)
+#endif
 
 // Stack frame macros
 // ------------------
