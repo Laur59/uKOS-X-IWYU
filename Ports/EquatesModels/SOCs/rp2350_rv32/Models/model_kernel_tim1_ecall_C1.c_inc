@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * RP2350 Hazard3 (RV32IMAC) – Kernel model for Core 1.
  *
@@ -70,6 +70,8 @@ static  void    local_timeStop_C1(void);
  */
 static  void    model_kernel_init_C1(void) {
 
+// Reset of the device
+
     REG(RESETS)->RESET &= ~RESETS_RESET_TIMER1;
     while ((REG(RESETS)->RESET_DONE & RESETS_RESET_TIMER1) != RESETS_RESET_TIMER1) { ; }
 
@@ -80,6 +82,9 @@ static  void    model_kernel_init_C1(void) {
 
     h3irq_SetPriority(TIMER_ALA0_VECTOR_NUMBER_C1, KINT_LEVEL_KERNEL_TIMERS);
     h3irq_SetPriority(TIMER_ALA1_VECTOR_NUMBER_C1, KINT_LEVEL_KERNEL_TIMERS);
+
+// Alarme 0 (1-ms or tickless)
+// Alarme 1 (20-ms)
 
     TIMER_C1->ALARM0 = TIMER_C1->TIMERAWL + KTIC_DELTA_C1;
     TIMER_C1->ALARM1 = TIMER_C1->TIMERAWL + KTOUT_DELTA_C1;
@@ -111,7 +116,7 @@ static  void    model_kernel_runKernel_C1(void) {
 }
 
 /*
- * \brief Set the low power mode
+ * \brief model_kernel_setLowPower_C1
  *
  * - Set the low power mode
  *
@@ -145,6 +150,7 @@ static  void    model_kernel_readTickCount_C1(uint64_t *tickCount) {
 
     INTERRUPTION_OFF;
     local_timeStmp_C1(false);
+
     *tickCount = vTickCount_C1;
     INTERRUPTION_RESTORE;
 }
@@ -187,7 +193,7 @@ static  void    model_kernel_stopProcessTimeout_C1(void) {
  *
  */
 [[gnu::naked, gnu::noinline]]
-void    model_kernel_gotoKernel_C1([[maybe_unused]] uint32_t message) {
+static  void    model_kernel_gotoKernel_C1([[maybe_unused]] uint32_t message) {
 
     GOTO_KERN;
 }

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * Pico2_rp2350_rv32 – RISC-V (RV32IMAC/Hazard3) linker memory regions, privileged/user mode.
  *

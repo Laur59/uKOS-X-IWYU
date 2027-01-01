@@ -1,14 +1,10 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 
 cmake_minimum_required(VERSION 4.0...4.5)
 
 # Applications CMake module setup
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/../../../../cmake")
-
-# Microcontroller description (mandatory variables)
-set(SOC rp2350_m33)
-set(CORE CORTEX_M33)
 
 include(set-project-paths)
 
@@ -20,6 +16,10 @@ project(
     LANGUAGES C
 )
 
+# Microcontroller description (mandatory variables)
+set(SOC rp2350_m33)
+set(CORE CORTEX_M33)
+
 # Target
 set(BOARD Pico2_rp2350_m33)
 set(VARIANT Variant_Test)
@@ -28,6 +28,10 @@ set(VARIANT Variant_Test)
 add_compile_options(
     -g3 # include extra information for debugger
     -Os # optimisation
+)
+
+set(PATH_INCLUDES
+    ${PATH_TP_LIBRARY}/MicroPython/include
 )
 
 include(common)

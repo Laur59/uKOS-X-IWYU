@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Model for controlling the "model_kernel_tim_2_3_4_5_svc" device.
  *
@@ -495,7 +495,7 @@ uintptr_t   *local_newContextPRE(uintptr_t *stack) {
 
 // Verify the sanity of the stack
 
-    #if (defined(STUB_KERN_CHECK_XSP_LIMIT_S))
+    #ifdef STUB_KERN_CHECK_XSP_LIMIT_S
     core_setPSPLIM(0U);
     scheduler_callBackSlow();
     local_timeStart();
@@ -526,7 +526,7 @@ uintptr_t   *local_newContextPRE(uintptr_t *stack) {
 // Restore the user / privileged mode
 // vKern_runProc is the process that will run in a short ...
 
-    #if (defined(PRIVILEGED_USER_S))
+    #ifdef PRIVILEGED_USER_S
     if ((vKern_runProc[KCORE_0]->oSpecification.oMode == KPROC_PRIVILEGED) || ((vKern_runProc[KCORE_0]->oInternal.oState & (1U<<BPROC_PRIV_ELEVATED)) != 0U)) { SET_PRIVILEGED_MODE; }
     else                                                                                                                                                      { SET_USER_MODE;       }
     #endif
@@ -613,7 +613,7 @@ uintptr_t   *local_newContextTOU(uintptr_t *stack) {
 
 // Verify the sanity of the stack
 
-    #if (defined(STUB_KERN_CHECK_XSP_LIMIT_S))
+    #ifdef STUB_KERN_CHECK_XSP_LIMIT_S
     core_setPSPLIM(0U);
     scheduler_callBackSlow();
     local_timeStart();
@@ -644,7 +644,7 @@ uintptr_t   *local_newContextTOU(uintptr_t *stack) {
 // Restore the user / privileged mode
 // vKern_runProc is the process that will run in a short ...
 
-    #if (defined(PRIVILEGED_USER_S))
+    #ifdef PRIVILEGED_USER_S
     if ((vKern_runProc[KCORE_0]->oSpecification.oMode == KPROC_PRIVILEGED) || ((vKern_runProc[KCORE_0]->oInternal.oState & (1U<<BPROC_PRIV_ELEVATED)) != 0U)) { SET_PRIVILEGED_MODE; }
     else                                                                                                                                                      { SET_USER_MODE;       }
     #endif
@@ -733,7 +733,7 @@ uintptr_t   *local_newContextMSG(uintptr_t *stack, uint32_t message) {
 
 // Verify the sanity of the stack
 
-    #if (defined(STUB_KERN_CHECK_XSP_LIMIT_S))
+    #ifdef STUB_KERN_CHECK_XSP_LIMIT_S
     core_setPSPLIM(0U);
     scheduler_callBackTrap(message);
     local_timeStart();
@@ -764,7 +764,7 @@ uintptr_t   *local_newContextMSG(uintptr_t *stack, uint32_t message) {
 // Restore the user / privileged mode
 // vKern_runProc is the process that will run in a short ...
 
-    #if (defined(PRIVILEGED_USER_S))
+    #ifdef PRIVILEGED_USER_S
     if ((vKern_runProc[KCORE_0]->oSpecification.oMode == KPROC_PRIVILEGED) || ((vKern_runProc[KCORE_0]->oInternal.oState & (1U<<BPROC_PRIV_ELEVATED)) != 0U)) { SET_PRIVILEGED_MODE; }
     else                                                                                                                                                      { SET_USER_MODE;       }
     #endif

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    crt0 for the uKOS-X system.
  *          Privileged only support (only for multi-cores)
@@ -51,13 +51,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "crt0_r_mc    Runtime crt0.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "crt0_r_mc    Runtime crt0 (multi core).                (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "crt0_r_mc\n"
                                     "=========\n\n"
 
                                     "Runtime crt0 of the system ...\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 MODULE(
     // Module name (the first letter has to be upper case)

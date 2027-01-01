@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Demo of a C application.
  *          Simple UI for the big demo.

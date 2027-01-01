@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * POSIX timezone support for the LLVM libc build.
  *

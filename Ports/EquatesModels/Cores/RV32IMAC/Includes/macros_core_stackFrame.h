@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    Stack frame management macros.
  *          This file conains the most sensitive macros
@@ -29,7 +29,6 @@
 #endif
 
 #ifndef CHECK_STACK_SANITY
-extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-redundant-declaration): also needed where private_processes.h is not included
 #define CHECK_STACK_SANITY(core)                                                                                                \
                                 if ((vKern_runProc[(core)]->oInternal.oState != 0U) &&                                          \
                                     ((vKern_runProc[(core)]->oInternal.oState & (1U<<BPROC_FIRST)) == 0U)) {                    \
@@ -642,20 +641,22 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 
 enum {
         KFRM_SP = 0U,                                                       // sp + 0
-        KFRM_EPCM, KFRM_CAUSEM, KFRM_STATUSM,                               // sp + 1..3
-        KFRM_RESERVE,                                                       // sp + 4
-        KFRM_S11, KFRM_S10, KFRM_S9, KFRM_S8, KFRM_S7, KFRM_S6,             // sp + 5..10
-        KFRM_S5, KFRM_S4, KFRM_S3, KFRM_S2, KFRM_S1,                        // sp + 11..15
-        KFRM_TP, KFRM_GP,                                                   // sp + 16..17
-        KFRM_X0,                                                            // sp + 18
-        KFRM_S0,                                                            // sp + 19
+        KFRM_EPCM = 1U, KFRM_CAUSEM = 2U, KFRM_STATUSM = 3U,                // sp + 1..3
+        KFRM_RESERVE = 4U,                                                  // sp + 4
+        KFRM_S11 = 5U, KFRM_S10 = 6U, KFRM_S9 = 7U,                         // sp + 5..7
+        KFRM_S8 = 8U, KFRM_S7 = 9U, KFRM_S6 = 10U,                          // sp + 8..10
+        KFRM_S5 = 11U, KFRM_S4 = 12U, KFRM_S3 = 13U,                        // sp + 11..13
+        KFRM_S2 = 14U, KFRM_S1 = 15U,                                       // sp + 14..15
+        KFRM_TP = 16U, KFRM_GP = 17U,                                       // sp + 16..17
+        KFRM_X0 = 18U,                                                      // sp + 18
+        KFRM_S0 = 19U,                                                      // sp + 19
         KFRM_RA = (KFRM_S0 + 1 + 4),                                        // sp + 24
-        KFRM_T0, KFRM_T1, KFRM_T2,                                          // sp + 25..27
-        KFRM_A0, KFRM_A1, KFRM_A2, KFRM_A3,                                 // sp + 28..31
-        KFRM_A4, KFRM_A5, KFRM_A6, KFRM_A7,                                 // sp + 32..35
+        KFRM_T0 = 25U, KFRM_T1 = 26U, KFRM_T2 = 27U,                        // sp + 25..27
+        KFRM_A0 = 28U, KFRM_A1 = 29U, KFRM_A2 = 30U, KFRM_A3 = 31U,         // sp + 28..31
+        KFRM_A4 = 32U, KFRM_A5 = 33U, KFRM_A6 = 34U, KFRM_A7 = 35U,         // sp + 32..35
         KFRM_T3 = (KFRM_A7 + 3),                                            // sp + 38
-        KFRM_T4, KFRM_T5, KFRM_T6,                                          // sp + 39..41
-        KFRM_ENDREG,                                                        // sp + 42
+        KFRM_T4 = 39U, KFRM_T5 = 40U, KFRM_T6 = 41U,                        // sp + 39..41
+        KFRM_ENDREG = 42U,                                                  // sp + 42
 };
 
 // IMPORTANT! This macro HAS to prepare a0 & a1 with

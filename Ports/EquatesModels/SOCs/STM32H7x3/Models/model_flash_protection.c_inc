@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
 ; Goal: Model for controlling the "flash" protection.
  */
@@ -36,7 +36,7 @@ void    model_flash_protect(uint8_t level) {
             case 0x00U: { optprg |= (0xAAU<<8U); break; }
             case 0x01U: { optprg |= (0x55U<<8U); break; }
 
-            #if (defined(ALLOW_L2_S))
+            #ifdef ALLOW_L2_S
             case 0x02U: { optprg |= (0xCCU<<8U); break; }
             #endif
 

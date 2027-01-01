@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 #
 # Goal:     script for burning the arm flash via the jlinkexe.
 #

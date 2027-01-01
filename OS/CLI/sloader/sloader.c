@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Motorola S1-9, S2-8, S3-7 loader.
  *          This tool allows to download a S format binary to the memory
@@ -42,7 +42,7 @@
 #include "text/text.h"
 #include "types.h"
 
-#if (defined(CACHE_D_S))
+#ifdef CACHE_D_S
 #include "cache.h"
 #include "macros_core.h"
 #endif
@@ -52,7 +52,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "sloader      Motorola S1-9, S2-8, S3-7 loader.         (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "sloader      Motorola S1-9, S2-8, S3-7 loader.         (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Motorola S1-9, S2-8, S3-7 loader\n"
                                     "================================\n\n"
 
@@ -63,7 +63,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Motorola S1-9, S2-8, S3-7 loader\n"
                                     "Input format:  sloader [-run | -norun]\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
@@ -126,7 +126,7 @@ static  void        local_syncCode(void);
 static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
                         uint8_t         *address = nullptr, byte = 0U, checksum, counter;
                         int32_t         status, error = KERR_S_LOADER_NOT, (*code)(uint32_t argc, const char_t *argv[]);
-                        bool            terminate = false, equals;
+                        bool            terminate = false, equals, application;
                         uint8_t         run = KRUN;
                         uint32_t        size = 0U;
                         uKOS_header_t   ramHeader;
@@ -141,6 +141,10 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
         (void)dprintf(KSYST, "\nS: The user memory is busy.\n\n");
         return EXIT_OS_FAILURE;
     }
+
+// The download overwrites the user memory: what it holds can no longer be run again
+
+    system_sealUserApplication(nullptr);
 
     serial_reserve(KSYST, KMODE_READ, KWAIT_INFINITY);
 
@@ -236,6 +240,15 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
             (void)dprintf(KSYST, "\nS: download terminated.\n\n");
             system_setDownloadCodeAddress(address);
             system_getDownloadCodeAddress((void **)&code);
+
+// Seal the application before anything touches it, so that the
+// run tool can launch it again once it has ended
+
+            application = local_isApplication(code);
+            if (application) {
+                system_sealUserApplication(address);
+            }
+
             if (run == KRUN) {
 
 // Jump only to an application built for this system: a terminator alone
@@ -244,7 +257,7 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 // Invalidate the header to prevent another execution, like after the reset
 // if the automatic execution from a debugger is installed.
 
-                if (local_isApplication(code)) {
+                if (application) {
                     ramHeader.oMemLocation    = KNO_MEM;
                     ramHeader.oStart          = nullptr;
                     ramHeader.oLnApplication  = 0U;
@@ -494,7 +507,7 @@ static  int32_t local_getData(const uint8_t *counter, uint8_t *checksum, uint8_t
  */
 static  void    local_syncCode(void) {
 
-#if (defined(CACHE_D_S))
+#ifdef CACHE_D_S
     PRIVILEGE_ELEVATE;
     cache_I_D_Sync_Add((const void *)linker_stUMemo, (int32_t)(uintptr_t)linker_lnUMemo);
     PRIVILEGE_RESTORE;
@@ -519,6 +532,12 @@ static  bool    local_isApplication(int32_t (*code)(uint32_t argc, const char_t 
             size_t          ln, i = 0U;
     const   uint8_t         *ptr = (const uint8_t *)linker_stUMemo;
     const   char_t          *signature;
+
+// A core without a user memory (its length is 0) has nothing to read there
+
+    if ((uintptr_t)linker_lnUMemo < sizeof(header)) {
+        return false;
+    }
 
     memcpy(&header, (const void *)linker_stUMemo, sizeof(header));
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 
 """
 Generate HTML reports for clang-tidy analysis.
@@ -35,8 +35,9 @@ from typing import Dict, List, Optional
 
 
 # Pre-compile regex patterns for performance
-# Match warning lines: filepath:line:col: warning: message [diagnostic-name]
-WARNING_PATTERN = re.compile(r'^(.+?):(\d+):(\d+):\s+warning:\s+(.+?)\s+\[(.+?)\]$')
+# Match diagnostic lines: filepath:line:col: warning|error: message [diagnostic-name]
+# The location is absent for a macro given with -D and for a token pasted by ##.
+WARNING_PATTERN = re.compile(r'^(?:(.+?):(\d+):(\d+):\s+)?(warning|error):\s+(.+?)\s+\[(.+?)\]$')
 
 
 def parse_txt_file(txt_path: Path) -> List[Dict[str, str]]:
@@ -60,11 +61,12 @@ def parse_txt_file(txt_path: Path) -> List[Dict[str, str]]:
         match = WARNING_PATTERN.match(line)
 
         if match:
-            filepath = match.group(1)
-            line_num = match.group(2)
-            col_num = match.group(3)
-            message = match.group(4)
-            diagnostic = match.group(5)
+            filepath = match.group(1) or '<no location>'
+            line_num = match.group(2) or '-'
+            col_num = match.group(3) or '-'
+            level = match.group(4).capitalize()
+            message = match.group(5)
+            diagnostic = match.group(6)
 
             # Collect code snippet (next lines until empty line or next warning)
             code_lines = []
@@ -80,6 +82,7 @@ def parse_txt_file(txt_path: Path) -> List[Dict[str, str]]:
                 'filepath': filepath,
                 'line': line_num,
                 'column': col_num,
+                'level': level,
                 'message': message,
                 'diagnostic': diagnostic,
                 'code_snippet': '\n'.join(code_lines)
@@ -120,7 +123,6 @@ def generate_html(filename: str, txt_warnings: List[Dict], yaml_data: Dict) -> s
     """
     # Extract source file path from YAML
     source_file = yaml_data.get('MainSourceFile', 'Unknown')
-    diagnostics = yaml_data.get('Diagnostics', [])
 
     # Build HTML
     html_parts = []
@@ -151,10 +153,8 @@ def generate_html(filename: str, txt_warnings: List[Dict], yaml_data: Dict) -> s
     html_parts.append(f'<p class="metadata">Source file: {html.escape(source_file)}</p>')
 
     # Generate sections for each warning
-    for i, warning in enumerate(txt_warnings):
-        # Try to match with YAML diagnostic for additional info
-        yaml_diag = diagnostics[i] if i < len(diagnostics) else {}
-        level = yaml_diag.get('Level', 'Warning')
+    for warning in txt_warnings:
+        level = warning['level']
         diag_name = warning['diagnostic']
 
         html_parts.append(f'<h3>Level: {html.escape(level)}</h3>')
@@ -203,14 +203,11 @@ def process_tidy_reports(reports_dir: Path) -> int:
         # Find corresponding .yaml file
         yaml_file = txt_file.with_suffix('.yaml')
 
-        if not yaml_file.exists():
-            print(f"Warning: No corresponding .yaml file for {txt_file.name}", file=sys.stderr)
-            continue
-
         # Parse both files
         try:
             txt_warnings = parse_txt_file(txt_file)
-            yaml_data = parse_yaml_file(yaml_file)
+            # clang-tidy exports nothing when it dies before its first diagnostic
+            yaml_data = parse_yaml_file(yaml_file) if yaml_file.exists() else {}
 
             # Skip if no warnings
             if not txt_warnings:

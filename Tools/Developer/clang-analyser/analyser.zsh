@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 #
 # Goal:     Run clang analyser; replace scan-build not working with CMake
 #           and use clang-tidy as linter tool.
@@ -244,9 +244,18 @@ printf 'Config: %s%b\n\n' "${tidy_config_file}" "${NC}"
 readonly TIDY_OUTPUT="${OUTPUT_DIR}/tidy-reports"
 mkdir -p "${TIDY_OUTPUT}"
 
+# Count the diagnostics of one level (warning | error) in a clang-tidy text report.
+# A diagnostic in a macro given with -D, or on a token pasted by ##, has no "file:line:col: "
+# in front of it. Quoted source lines carry a "|" gutter, which the pattern excludes.
+count_tidy() {
+    grep -cE "^([^|]*: )?$1: " "$2" 2>/dev/null || true
+}
+
 # Run clang-tidy on all source files
 tidy_warnings=0
 tidy_file_count=0
+tidy_errors=0
+tidy_error_files=0
 
 for current in {1..$length_DB}; do
     filename="${filenames[$current]}"
@@ -276,17 +285,32 @@ for current in {1..$length_DB}; do
     # Both spellings are listed: the checker moved from "core" to "optin.core" in clang 23.
     # Unlike the analyzer, clang-tidy silently ignores an unknown check name, so the spelling
     # that does not apply to this version is harmless.
-    "${CLANG_TIDY}" -config-file="${tidy_config_file}" -p="${BUILD_DIR}" --export-fixes="${tidy_fix_file}" -checks=-clang-analyzer-core.FixedAddressDereference,-clang-analyzer-optin.core.FixedAddressDereference "${source_file}" 2>&1 | \
-        sed -E '/warnings generated\./d; /^Suppressed .* warnings/d; /^Use -header-filter=/d' > "${tidy_output_file}" || true
+    tidy_rc=0
+    tidy_res=$("${CLANG_TIDY}" -config-file="${tidy_config_file}" -p="${BUILD_DIR}" --export-fixes="${tidy_fix_file}" -checks=-clang-analyzer-core.FixedAddressDereference,-clang-analyzer-optin.core.FixedAddressDereference "${source_file}" 2>&1) || tidy_rc=$?
+    printf '%s\n' "${tidy_res}" | \
+        sed -E '/warnings? generated\./d; /^Suppressed .* warnings/d; /^Use -header-filter=/d' > "${tidy_output_file}"
 
-    # Count warnings in output
-    file_warnings=$(grep -c ': warning:' "${tidy_output_file}" 2>/dev/null || echo "0")
-    file_warnings=$(echo "$file_warnings" | tr -d '[:space:]')
+    file_warnings=$(count_tidy warning "${tidy_output_file}")
+    file_errors=$(count_tidy error "${tidy_output_file}")
+
+    # clang-tidy that dies without a diagnostic (crash, bad option) has checked nothing
+    if [[ "$tidy_rc" -ne 0 ]] && [[ "$file_errors" -eq 0 ]]; then
+        printf 'error: clang-tidy exited %d without a diagnostic [run-analyser]\n' "$tidy_rc" >> "${tidy_output_file}"
+        file_errors=1
+    fi
 
     if [[ "$file_warnings" -gt 0 ]]; then
-        printf '✗ %d warnings\n' "$file_warnings"
         tidy_warnings=$((tidy_warnings + file_warnings))
         tidy_file_count=$((tidy_file_count + 1))
+    fi
+
+    if [[ "$file_errors" -gt 0 ]]; then
+        printf '%b⚠ %d errors%b, %d warnings\n' "${RED}" "$file_errors" "${NC}" "$file_warnings"
+        grep -E '^([^|]*: )?error: ' "${tidy_output_file}" | head -3 | sed 's/^/          /'
+        tidy_errors=$((tidy_errors + file_errors))
+        tidy_error_files=$((tidy_error_files + 1))
+    elif [[ "$file_warnings" -gt 0 ]]; then
+        printf '✗ %d warnings\n' "$file_warnings"
     else
         printf '✓\n'
         # Remove empty output file
@@ -297,12 +321,17 @@ done
 # Generate summary report
 printf '\n═══════════════════════════════════════════════════════════════\n'
 
-if [[ "$tidy_warnings" -eq 0 ]]; then
+readonly tidy_issues=$((tidy_warnings + tidy_errors))
+
+if [[ "$tidy_issues" -eq 0 ]]; then
     printf '%b  clang-tidy: No issues found!%b\n' "${BOLD}" "${NC}"
     printf '═══════════════════════════════════════════════════════════════\n'
-    rm -fr "${TIDY_OUTPUT}"
 else
     printf '%b  clang-tidy Complete: %d warnings in %d files%b\n' "${BOLD}" "$tidy_warnings" "$tidy_file_count" "${NC}"
+    if [[ "$tidy_errors" -gt 0 ]]; then
+        printf '%b  clang-tidy: %d errors in %d files - results are incomplete%b\n' \
+               "${RED}" "$tidy_errors" "$tidy_error_files" "${NC}"
+    fi
     printf '═══════════════════════════════════════════════════════════════\n'
     printf '\nTidy reports: %s\n' "${TIDY_OUTPUT}"
 
@@ -313,13 +342,14 @@ else
         echo ""
         echo "Total warnings: ${tidy_warnings}"
         echo "Files with warnings: ${tidy_file_count}"
+        echo "Total errors: ${tidy_errors}"
+        echo "Files with errors: ${tidy_error_files}"
         echo ""
         echo "Individual reports:"
         for report in "${TIDY_OUTPUT}"/*.txt; do
             if [[ -f "$report" ]]; then
                 basename=$(basename "$report")
-                count=$(grep -c ': warning:' "$report" || echo "0")
-                echo "  - ${basename}: ${count} warnings"
+                echo "  - ${basename}: $(count_tidy warning "$report") warnings, $(count_tidy error "$report") errors"
             fi
         done
     } > "${TIDY_OUTPUT}/index.tmp"
@@ -335,7 +365,7 @@ fi
 # Generate unified HTML report (analyzer + tidy)
 # ═══════════════════════════════════════════════════════════════
 
-if [[ "$warnings" -gt 0 ]] || [[ "${tidy_warnings:-0}" -gt 0 ]]; then
+if [[ "$warnings" -gt 0 ]] || [[ "$tidy_issues" -gt 0 ]]; then
     printf '%bGenerating unified HTML report...%b\n\n' "${YELLOW}" "${NC}"
 
     # Prepare analyzer table if warnings exist
@@ -400,12 +430,13 @@ EOF
         fi
 
         # Add tidy section if tidy reports exist
-        if [[ -d "${OUTPUT_DIR}/tidy-reports" ]] && [[ "${tidy_warnings:-0}" -gt 0 ]]; then
+        if [[ -d "${OUTPUT_DIR}/tidy-reports" ]] && [[ "$tidy_issues" -gt 0 ]]; then
             cat <<EOF
 
 <!-- clang-tidy Section -->
 <h2>clang-tidy Results</h2>
 <p>Total warnings: ${tidy_warnings} in ${tidy_file_count} files</p>
+<p>Total errors: ${tidy_errors} in ${tidy_error_files} files</p>
 
 <h3>Check Categories</h3>
 <p>Enabled checks: cert-*, bugprone-*, misc-*, performance-*, portability-*, modernize-* (selected)</p>
@@ -415,6 +446,7 @@ EOF
 <thead><tr>
   <td>File</td>
   <td class="Q">Warnings</td>
+  <td class="Q">Errors</td>
   <td class="sorttable_nosort">Report</td>
 </tr></thead>
 <tbody>
@@ -424,12 +456,14 @@ EOF
                 if [[ -f "$report" ]] && [[ "$(basename "$report")" != "index.txt" ]]; then
                     report_basename=$(basename "$report")
                     report_filename="${report_basename%.txt}"
-                    report_count=$(grep -c ': warning:' "$report" || echo "0")
+                    report_count=$(count_tidy warning "$report")
+                    report_errors=$(count_tidy error "$report")
                     html_report="tidy-reports/${report_filename}.html"
 
                     echo "<tr>"
                     echo "  <td>${report_filename}</td>"
                     echo "  <td class=\"Q\">${report_count}</td>"
+                    echo "  <td class=\"Q\">${report_errors}</td>"
                     echo "  <td><a href=\"${html_report}\">View Report</a></td>"
                     echo "</tr>"
                 fi
@@ -457,8 +491,9 @@ EOF
     printf '%bReport generated: %s/index.html%b\n\n' "${GREEN}" "$OUTPUT_DIR" "${NC}"
 fi
 
-# Final cleanup (keep tidy-reports/ if it exists)
-if [[ "$warnings" -gt 0 ]] || [[ "${tidy_warnings:-0}" -gt 0 ]]; then
+# Final cleanup. tidy-reports/ is kept whatever the counts: it is the evidence behind
+# "No issues found", and what the quality sweep reads.
+if [[ "$warnings" -gt 0 ]] || [[ "$tidy_issues" -gt 0 ]]; then
     # Keep build directory for debugging if warnings found
     case "$(uname)" in
         "Darwin")
@@ -469,6 +504,6 @@ if [[ "$warnings" -gt 0 ]] || [[ "${tidy_warnings:-0}" -gt 0 ]]; then
             ;;
     esac
 else
-    # Clean up build directory if no issues found anywhere
-    rm -fr "${OUTPUT_DIR}"
+    # No issue anywhere: drop everything else
+    rm -fr "${OUTPUT_DIR}"/build
 fi

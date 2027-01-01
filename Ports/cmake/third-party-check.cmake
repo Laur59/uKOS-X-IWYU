@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
 #
 # Purpose:
 #   Tell whether a prebuilt third-party library is the one this checkout would

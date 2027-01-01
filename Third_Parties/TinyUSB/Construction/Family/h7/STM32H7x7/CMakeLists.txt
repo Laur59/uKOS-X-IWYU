@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 #
 # uKOS-X build system
 # Builds libTinyUSB.a for the STM32H747 and STM32H757 (Cortex-M7)

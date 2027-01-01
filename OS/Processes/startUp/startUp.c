@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    startUp process; execute some important initialisations
  *          before jumping to the selected function.
@@ -27,7 +27,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "startUp      StartUp process of the system.            (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "startUp      StartUp process of the system.            (c) EFr-2027";
 #define aStrHelp    aStartUp_StrHelp
 
 // This process has to run on the following cores:
@@ -63,7 +63,7 @@ MODULE(
 // ---------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden[]) = "Process_startUp";
-STRG_LOC_CONST(aStrText[]) = "Process startUp: start of the system.     (c) EFr-2026";
+STRG_LOC_CONST(aStrText[]) = "Process startUp: start of the system.     (c) EFr-2027";
 
 // Prototypes
 
@@ -100,7 +100,7 @@ static  int32_t prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char
         KKERN_PRIORITY_LOW_14               // KKERN_PRIORITY_HIGH < Priority < KKERN_PRIORITY_LOW_14. KKERN_PRIORITY_LOW_15 is reserved for the idle process
     );
 
-    if (kern_createProcess(&specification, nullptr, &process) != KERR_KERN_NOERR) { LOG(KFATAL_SYSTEM, "startup: reate proc"); exit(EXIT_OS_PANIC); }
+    if (kern_createProcess(&specification, nullptr, &process) != KERR_KERN_NOERR) { LOG(KFATAL_SYSTEM, "startup: create proc"); exit(EXIT_OS_PANIC); }
 
     LOG(KINFO_SYSTEM, "startup: process start-up launched");
     return EXIT_OS_SUCCESS_CLI;

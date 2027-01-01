@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * Interface of the system to the TinyUSB device classes (cdc, msc, video).
  *
@@ -18,7 +18,7 @@
 
 #include    <stdint.h>
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 extern  "C" {
 #endif
 
@@ -49,6 +49,6 @@ extern  void    TinyUSB_video_getImageSize(uint32_t *w, uint32_t *h);
 
 extern  bool    TinyUSB_video_sendImage(uint8_t *image, uint32_t w, uint32_t h, void (*callBack)(const void *argument), const void *argument);
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 }
 #endif

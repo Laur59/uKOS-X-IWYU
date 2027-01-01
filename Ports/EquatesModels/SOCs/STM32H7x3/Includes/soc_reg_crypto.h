@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * STM32H7x3 – Register equates of the peripherals the STM32H753 adds to the
  * STM32H743 (CRYP and HASH).
@@ -11,7 +11,7 @@
 
 #pragma once
 
-#if defined(STM32H753_S)
+#ifdef STM32H753_S
 #include "Registers/stm32H753_cryp.h"    // IWYU pragma: export
 #include "Registers/stm32H753_hash.h"    // IWYU pragma: export
 #endif

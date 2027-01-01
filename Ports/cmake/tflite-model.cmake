@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
 #
 # Reconstruct <name>.c_inc ("xxd -i" format) from a committed <name>.xxd hex dump.
 

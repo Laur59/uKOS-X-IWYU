@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    microPython library.
  *          uKOS-X interface for EigenMath.
@@ -46,7 +46,7 @@ struct eigenMathCnf {
 
 // Prototypes
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 extern  "C" {
 #endif
 
@@ -93,7 +93,7 @@ extern  int32_t eigenMath_configure(eigenMathCnf_t *configure);
  */
 extern  int32_t eigenMath_exchangeData(const char_t *eigenProgram);
 
-#if (defined(__cplusplus))
+#ifdef __cplusplus
 }
 #endif
 

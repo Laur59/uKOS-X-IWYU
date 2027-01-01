@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 #
 # CMake file to set up the building for uKOS-X system.
 
@@ -236,19 +236,19 @@ target_link_libraries(tool_u PUBLIC system_compiler_flags)
 target_sources(tool_u PRIVATE
     ${PATH_OSYS}/CLI/fs/fs.c
 )
-target_include_directories(tool_u PUBLIC
-    ${PATH_UKOS}/Third_Parties/Library/FatFs/include
-)
 
 # All library components
 set(UKOS_COMPONENTS rtcb_p kern_p kern_u libx_p libx_u proc_p proc_u tool_u ${TINYUSB})
 
 # Optional manager
 add_EigenMath()
+target_link_libraries(tool_u PRIVATE $<COMPILE_ONLY:EigenMath::EigenMath>)
 add_MicroPython()
+target_link_libraries(tool_u PRIVATE $<COMPILE_ONLY:MicroPython::MicroPython>)
 add_LVGL(DISPLAY WKS43WV067_5_Inches)
 target_include_directories(proc_u PRIVATE ${LVGL_INCLUDE_DIRECTORIES})
 add_FatFs()
+target_link_libraries(tool_u PRIVATE $<COMPILE_ONLY:FatFs::FatFs>)
 
 # System configuration flags
 

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  *  Goal:   Demo of a C application.
  *          This application classify the space objects and display them
@@ -67,7 +67,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "debris       NN 3 layer MLP test.                      (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "debris       NN 3 layer MLP test.                      (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "===============================\n\n"
 
@@ -169,7 +169,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.831441154f,  -0.912057249f,  -0.920713633f,  1.0f,           -0.926907459f,  1.0f,           -0.80033557f,   -0.996282964f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_02 },
     { { -0.802644862f,  -0.884036744f,  -0.50689808f,   -0.749294492f,  -0.279792691f,  0.399912918f,   -0.484899329f,  -0.959234948f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_03 },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.839305455f,  -0.89815348f,   -0.450785384f,  0.145926263f,   -0.664976491f,  -0.998581521f,  -0.813758389f,  -0.995975069f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_04 },
     #endif
 
@@ -187,7 +187,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.494990248f,  -0.785745486f,  -0.497617531f,  -0.978516158f,  -0.263555247f,  1.0f,           -0.783557047f,  -0.972342025f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_01 },
     { { 0.113570072f,   -0.95516806f,   -0.993434357f,  0.787528448f,   -0.994651635f,  1.0f,           -0.917785235f,  -0.999794132f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_02 },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.70909788f,   -0.784415522f,  -0.497188132f,  -0.814838416f,  -0.261498183f,  1.0f,           -0.796979866f,  -0.944478497f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_03 },
     #endif
 
@@ -195,7 +195,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.817382079f,  -0.753982828f,  -0.502798016f,  -0.870732817f,  -0.272584954f,  -0.000278533f,  -0.156040268f,  -0.643582238f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_05 },
     { { -0.558585472f,  -0.910166615f,  -0.48222844f,   -0.929358216f,  -0.240013892f,  -0.991066326f,  -0.588926174f,  -0.995594796f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_01 },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.726868921f,  -0.889174054f,  -0.450785384f,  0.145926263f,   -0.664976491f,  -0.998594528f,  -0.565436242f,  -0.959340201f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_02 },
     #endif
 
@@ -213,7 +213,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.523614221f,  -0.866881953f,  -0.50477879f,   -0.981247155f,  -0.276196837f,  -0.984622643f,  -0.763422819f,  -0.995785614f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_04 },
     { { -0.794434589f,  -0.79502046f,   -0.502798016f,  -0.870732817f,  -0.272584954f,  -0.000278533f,  -0.112416107f,  -0.720510315f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_05 },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.590475254f,  -0.953685976f,  -0.986813309f,  0.637323623f,   -0.989794828f,  1.0f,           -0.872483221f,  -1.0f,          0.0f,   0.0f,   1.0f }, aClass_0, &satellite_01 },
     #endif
 
@@ -240,7 +240,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.315013872f,  -0.740144253f,  -0.497617531f,  -0.978516158f,  -0.263555247f,  1.0f,           -0.813758389f,  -0.95635102f,   0.0f,   0.0f,   1.0f }, aClass_0, &satellite_02 },
     { { -0.742736002f,  -0.905377008f,  -0.737969914f,  0.176695494f,   -0.68633255f,   -0.964166657f,  -0.295302013f,  -0.993205618f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_03 },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.801612511f,  -0.79513781f,   -0.502798016f,  -0.870732817f,  -0.272584954f,  1.0f,           -0.55704698f,   -0.873642702f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_04 },
     #endif
 
@@ -255,13 +255,13 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.224919487f,  -0.9172641f,    -0.984846386f,  0.202366864f,   -0.987625561f,  -0.989942589f,  -0.842281879f,  -0.980611804f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_03 },
     { { -0.80878843f,   -0.912200677f,  -0.920713633f,  1.0f,           -0.926907459f,  1.0f,           -0.86409396f,   -0.994981667f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_04 },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.203953434f,  -0.855512069f,  -0.505166634f,  -0.863268093f,  -0.276544133f,  -0.000278533f,  -0.776845638f,  -0.974574005f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_05 },
     #endif
 
     { { -0.795431541f,  -0.913804456f,  -0.504030806f,  -0.912972235f,  -0.27390468f,   -0.000278533f,  -0.674496644f,  -0.998555312f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_01 },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.058317366f,  -0.933549633f,  -0.506745713f,  -0.973418298f,  -0.28140094f,   -0.000278533f,  -0.974832215f,  -0.995414504f,  0.0f,   0.0f,   1.0f }, aClass_0, &satellite_02 },
     #endif
 
@@ -283,14 +283,14 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.869581813f,  -0.899074893f,  -0.535861706f,  0.134091944f,   -0.727201325f,  -0.983494904f,  -0.486577181f,  -0.984253553f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_01    },
     { { -0.677527799f,  -0.902643194f,  -0.501523672f,  -0.856167501f,  -0.26950203f,   1.0f,           -0.808724832f,  -0.999794286f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_02    },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.806835713f,  -0.902356339f,  -0.528132532f,  -0.678834775f,  -0.67282539f,   1.0f,           -0.793624161f,  -0.999457372f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_03    },
     #endif
 
     { { -0.354973001f,  -0.953116613f,  -0.989265036f,  0.510423305f,   -0.991429793f,  -0.000278533f,  -0.838926174f,  -0.997534421f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_04    },
     { { -0.750868131f,  -0.943328777f,  -0.707815054f,  0.033955394f,   -0.6462866f,    -0.991324049f,  -0.348993289f,  -0.992448417f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_05    },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.521511449f,  -0.861444749f,  -0.511330581f,  -0.924442421f,  -0.289046805f,  1.0f,           -0.791946309f,  -0.992354928f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_01    },
     #endif
 
@@ -303,7 +303,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.712789141f,  -0.946288598f,  -0.669834058f,  -0.513336368f,  -0.824059628f,  -0.967241528f,  -0.338926174f,  -0.99002822f,   0.0f,   1.0f,   0.0f }, aClass_1, &rocket_03    },
     { { -0.251680687f,  -0.877508622f,  -0.775050558f,  0.0002731f,     -0.88741184f,   -0.994242646f,  0.276845638f,   -0.858211395f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_04    },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.779175074f,  -0.861644678f,  -0.508158573f,  -0.766044606f,  -0.283404574f,  -0.99941412f,   -0.701342282f,  -0.912839487f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_05    },
     #endif
 
@@ -340,13 +340,13 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.583224976f,  -0.854860126f,  -0.507119705f,  -0.789167046f,  -0.282229109f,  0.199817193f,   -0.484899329f,  -0.975107079f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_01    },
     { { -0.573021243f,  -0.955176753f,  -0.98920963f,   0.509695039f,   -0.99147788f,   -0.000278533f,  -0.94295302f,   -0.999792875f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_02    },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.766449573f,  -0.847940838f,  -0.506316314f,  -0.949931725f,  -0.279782005f,  1.0f,           -0.573825503f,  -0.976316249f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_03    },
     #endif
 
     { { -0.809997775f,  -0.911487886f,  -0.93014655f,   -0.613472918f,  -0.970741611f,  -0.955459492f,  -0.791946309f,  -0.99661061f,   0.0f,   1.0f,   0.0f }, aClass_1, &rocket_04    },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.716471942f,  -0.863135454f,  -0.508172424f,  -0.832680929f,  -0.298931396f,  -0.985679949f,  -0.506711409f,  -0.996603614f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_05    },
     #endif
 
@@ -369,7 +369,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.023383072f,  -0.914904067f,  -0.515569161f,  -0.792080109f,  -0.633789271f,  -0.000278533f,  -0.795302013f,  -0.999126339f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_02    },
     { { -0.406904907f,  -0.914417283f,  -0.718827049f,  -0.540646336f,  -0.855487284f,  -0.979088996f,  -0.842281879f,  -0.998814915f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_03    },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.765205498f,  -0.900091924f,  -0.447738039f,  0.162858443f,   -0.656977987f,  -0.977822991f,  -0.61409396f,   -0.986922022f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_04    },
     #endif
 
@@ -378,7 +378,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.786537337f,  -0.869502763f,  -0.513117434f,  -0.529540282f,  -0.71143941f,   -0.000278533f,  -0.672818792f,  -0.931650031f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_02    },
     { { -0.758000637f,  -0.926343491f,  -0.583774275f,  -0.89421939f,   -0.765227613f,  1.0f,           0.315436242f,   -0.995101718f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_03    },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.728676259f,  -0.695555705f,  -0.501911516f,  -0.887664998f,  -0.274807651f,  0.199817193f,   -0.694630872f,  -0.958614575f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_04    },
     #endif
 
@@ -388,11 +388,11 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { 0.01225452f,    -0.928825221f,  -0.507299776f,  -0.784433318f,  -0.285632614f,  -0.998125903f,  -0.619127517f,  -0.990503096f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_03    },
     { { -0.754191157f,  -0.924005189f,  -0.705404881f,  -0.485844333f,  -0.84736589f,   -0.89347784f,   -0.172818792f,  -0.98133681f,   0.0f,   1.0f,   0.0f }, aClass_1, &rocket_04    },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.702501698f,  -0.949717817f,  -0.982574729f,  0.503686846f,   -0.986060056f,  -0.000278533f,  -0.931208054f,  -0.996422703f,  0.0f,   1.0f,   0.0f }, aClass_1, &rocket_05    },
     #endif
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.802468537f,  -0.870059088f,  -0.452655345f,  0.158124716f,   -0.655925411f,  -0.998695976f,  -0.832214765f,  -0.99353314f,   0.0f,   1.0f,   0.0f }, aClass_1, &rocket_01    },
     #endif
 
@@ -435,7 +435,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.780941448f,  -0.909957993f,  -0.990151536f,  -0.881292672f,  -0.996543065f,  -0.929381816f,  -0.291946309f,  -0.997764986f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_04     },
     { { -0.668759161f,  -0.623216121f,  -0.501606782f,  -0.905689577f,  -0.270073734f,  1.0f,           -0.659395973f,  -0.827313489f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_05     },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.688119359f,  -0.886253349f,  -0.635537579f,  -0.856895767f,  -0.797809361f,  -0.969735922f,  -0.645973154f,  -0.960146314f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_01     },
     #endif
 
@@ -474,11 +474,11 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.287933416f,  -0.455193051f,  -0.501606782f,  -0.905689577f,  -0.270073734f,  0.399912918f,   -0.761744966f,  -0.960975335f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_04     },
     { { -0.689444473f,  -0.835314878f,  -0.503144306f,  -0.7715066f,    -0.614036119f,  0.199817193f,   -0.441275168f,  -0.947090625f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_05     },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.632700791f,  -0.851087549f,  -0.511358285f,  -0.869458352f,  -0.316750374f,  0.199817193f,   -0.58557047f,   -0.939330394f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_01     },
     #endif
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.446357768f,  -0.855507722f,  -0.506399424f,  -0.899135184f,  -0.279290447f,  -0.997592048f,  -0.753355705f,  -0.990482665f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_02     },
     #endif
 
@@ -490,7 +490,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.783901136f,  -0.90675478f,   -0.820580658f,  -0.903504779f,  -0.914725369f,  -0.976188208f,  -0.181208054f,  -0.995454934f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_03     },
     { { -0.106015231f,  -0.964429995f,  -0.493628279f,  -0.864360492f,  -0.294512716f,  -0.000278533f,  -0.862416107f,  -0.992521475f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_04     },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.707532099f,  -0.857624364f,  -0.493032662f,  -0.616750114f,  -0.69427228f,   1.0f,           0.293624161f,   -0.981914463f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_05     },
     #endif
 
@@ -500,7 +500,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.833736281f,  -0.906198456f,  -0.673283098f,  -0.849248976f,  -0.825074802f,  1.0f,           -0.510067114f,  -0.986093001f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_04     },
     { { -0.353614937f,  -0.955633113f,  -0.992381638f,  0.797724169f,   -0.994469972f,  -0.000278533f,  -0.954697987f,  -0.998821663f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_05     },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.77385948f,   -0.852052425f,  -0.511372136f,  -0.887482931f,  -0.288202607f,  -0.933645056f,  -0.813758389f,  -0.991238628f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_01     },
     #endif
 
@@ -512,7 +512,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.803028237f,  -0.821706656f,  -0.497492866f,  -0.638598088f,  -0.61087305f,   1.0f,           -0.681208054f,  -0.993614247f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_02     },
     { { -0.832517586f,  -0.728787408f,  -0.495983046f,  -0.746563496f,  -0.261081428f,  1.0f,           -0.52852349f,   -0.991027503f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_03     },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.105940871f,  -0.954207531f,  -0.506399424f,  -0.899135184f,  -0.279290447f,  -0.996799269f,  -0.897651007f,  -0.994528647f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_04     },
     #endif
 
@@ -520,7 +520,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { 0.258653787f,   -0.306619611f,  -0.503476743f,  -0.866363223f,  -0.30176854f,   0.399912918f,   -0.874161074f,  -0.999812755f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_01     },
     { { -0.085367544f,  -0.753270037f,  -0.509446768f,  -0.980336823f,  -0.290793973f,  0.199817193f,   -0.937919463f,  -0.986309698f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_02     },
 
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.785941793f,  -0.890769141f,  -0.452239798f,  -0.982157487f,  -0.205679632f,  1.0f,           -0.560402685f,  -0.96266681f,   1.0f,   0.0f,   0.0f }, aClass_2, &debri_03     },
     #endif
 
@@ -529,7 +529,7 @@ const   dataBase_t  aTabEntry[KNB_ENTRY] = {
     { { -0.010121025f,  -0.085089414f,  -0.445618749f,  -0.506964042f,  -0.65f,         1.0f,           -0.526845638f,  0.540595409f,   1.0f,   0.0f,   0.0f }, aClass_2, &debri_01     },
     { { -0.623111749f,  -0.725679813f,  -0.502894977f,  -0.977787893f,  -0.284932678f,  1.0f,           -0.525167785f,  -0.976152178f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_02     },
     { { -0.695034574f,  -0.954811665f,  -0.992381638f,  0.797724169f,   -0.994469972f,  -0.000278533f,  -0.981543624f,  -0.999803357f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_03     },
-    #if (!defined(FILTER_NOT_WELL_CLASSIFIED_S))
+    #ifndef FILTER_NOT_WELL_CLASSIFIED_S
     { { -0.765558817f,  -0.911448769f,  -0.989500513f,  0.297769686f,   -0.992236589f,  -0.000278533f,  -0.894295302f,  -0.989326741f,  1.0f,   0.0f,   0.0f }, aClass_2, &debri_04     }
     #endif
 };
@@ -646,9 +646,9 @@ MAIN_ENTRY(argc, argv[]) {
 // ------------------------------------I-----------------------------------------I--------------I
 
     STRG_LOC_CONST(aStrIden_0[]) =    "Process_debris";
-    STRG_LOC_CONST(aStrText_0[]) =    "Process debris.                           (c) EFr-2026";
+    STRG_LOC_CONST(aStrText_0[]) =    "Process debris.                           (c) EFr-2027";
     STRG_LOC_CONST(aStrIden_1[]) =    "Process_switch";
-    STRG_LOC_CONST(aStrText_1[]) =    "Process switch.                           (c) EFr-2026";
+    STRG_LOC_CONST(aStrText_1[]) =    "Process switch.                           (c) EFr-2027";
 
     lvgl_init();
 

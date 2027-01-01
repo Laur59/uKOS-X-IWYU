@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Kern - Mutex management.
  *
@@ -30,7 +30,7 @@
 #include "kern/private/private_processes.h"
 #include "kern/private/private_kern.h"
 #include "macros_core.h"
-#include "macros_core_stackFrame.h"
+#include "macros_core_stackFrame.h"   // IWYU pragma: keep (for GOTO_KERN_M, defined elsewhere on RV32)
 #include "macros_soc.h"
 #include "os_errors.h"
 #include "syscallDispatcher.h"           // IWYU pragma: keep

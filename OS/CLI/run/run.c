@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Launch a function module.
  */
@@ -13,6 +13,7 @@
 #include "linker.h"
 #include "macros.h"
 #include "modules.h"
+#include "os_errors.h"
 #include "serial/serial.h"
 #include "system/system.h"
 #include "types.h"
@@ -27,7 +28,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "run          Run a downloaded code.                    (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "run          Run a downloaded code.                    (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Launch a function module\n"
                                     "========================\n\n"
 
@@ -36,7 +37,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Launch a function module\n"
                                     "Input format:  run [address]\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
@@ -90,7 +91,34 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     system_getDownloadCodeAddress((void **)&code);
     if (code == nullptr) {
         (void)dprintf(KSYST, "No application in the memory!\n\n");
-        status = EXIT_OS_FAILURE;
+        return EXIT_OS_FAILURE;
+    }
+
+// An application that a loader has verified and sealed can be launched as often as
+// asked, provided that nothing of it is still running and that its image is intact.
+// The address is kept: an application still running can be run again once killed
+
+    switch (system_checkUserApplication((const void *)(uintptr_t)code)) {
+        case KERR_SYSTEM_NOERR: {
+            (void)dprintf(KSYST, "Run the downloaded application...\n\n");
+            local_syncCode();
+            return (*code)(argc, argv);
+        }
+        case KERR_SYSTEM_CHBSY: {
+            (void)dprintf(KSYST, "The application is still running!\n\n");
+            return EXIT_OS_FAILURE;
+        }
+        case KERR_SYSTEM_GEERR: {
+            (void)dprintf(KSYST, "The application in the memory was modified; restart the system and download it again!\n\n");
+            system_setDownloadCodeAddress(nullptr);
+            return EXIT_OS_FAILURE;
+        }
+        default: {
+
+// Not sealed: verify it below, and launch it only once
+
+            break;
+        }
     }
 
 // A loader publishes an address even for a download that is not an application
@@ -98,7 +126,7 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 // that an application for this system is really there before jumping to it,
 // and forget an address that is not one - the next run reports an empty memory
 
-    else if (!local_isApplication(code)) {
+    if (!local_isApplication(code)) {
         (void)dprintf(KSYST, "The downloaded code is not an application for this system!\n\n");
         system_setDownloadCodeAddress(nullptr);
         status = EXIT_OS_FAILURE;

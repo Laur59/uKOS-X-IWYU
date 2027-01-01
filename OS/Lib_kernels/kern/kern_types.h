@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  *   Kernel shared types and forward declarations.
  *
@@ -145,9 +145,9 @@ static_assert(KKERN_NB_PRCS_CHECK(KKERN_NB_PRECISE_SIGNALS), "KKERN_NB_SIGNALS c
 
 // Special process handle (used by semaphores and signals)
 
-#define KKERN_HANDLE_WRONG          ((proc_t *)0x00000000u)     // Wrong handle
-#define KKERN_HANDLE_FROM_ISR       ((proc_t *)0x00000001u)     // From ISR (semaphore or other objects)
-#define KKERN_HANDLE_BROADCAST      ((proc_t *)0x00000002u)     // Broadcast (signal broadcast)
+#define KKERN_HANDLE_WRONG          ((proc_t *)0x00000000U)     // Wrong handle
+#define KKERN_HANDLE_FROM_ISR       ((proc_t *)0x00000001U)     // From ISR (semaphore or other objects)
+#define KKERN_HANDLE_BROADCAST      ((proc_t *)0x00000002U)     // Broadcast (signal broadcast)
 
 // uKernel states
 

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Bridge between uart1 and BLE (transparent mode).
  */
@@ -40,7 +40,7 @@
 
 #define KDEVICE_NAME_MAX_SIZE   32u
 
-#if (defined(KSET_HARD_DEVICE_NAME))
+#ifdef KSET_HARD_DEVICE_NAME
 #define KDEVICE_NAME            "uKOS-X_BLE"
 #endif
 
@@ -52,7 +52,7 @@
 #define KUART_RTS_PIN           UART_PIN_NO_CHANGE
 #define KUART_CTS_PIN           UART_PIN_NO_CHANGE
 
-#if (defined(KUART_0))
+#ifdef KUART_0
 #define KUART_PORT              UART_NUM_0
 #define KUART_TX_PIN            1u
 #define KUART_RX_PIN            3u
@@ -77,7 +77,7 @@ static          uint16_t        vTxValHandle     = 0;
 static          uint16_t        vMtuPayload      = 20;
 static          uint8_t         vOwnAddrType;
 
-#if (!defined(KSET_HARD_DEVICE_NAME))
+#ifndef KSET_HARD_DEVICE_NAME
 static          char            vDeviceName[KDEVICE_NAME_MAX_SIZE + 1];
 #endif
 
@@ -94,7 +94,7 @@ static  int     local_bleUartTXAccess_cb(uint16_t conn_handle, uint16_t attr_han
 static  int     local_bleUartRXAccess_cb(uint16_t conn_handle, uint16_t attr_handle, struct ble_gatt_access_ctxt *ctxt, void *arg);
 static  int     local_gapEvent_cb(struct ble_gap_event *event, void *arg);
 
-#if (!defined(KSET_HARD_DEVICE_NAME))
+#ifndef KSET_HARD_DEVICE_NAME
 static  bool    local_waitBleConfig(void);
 static  bool    local_readUartTag(char *buffer, size_t size);
 static  void    local_writeUartText(const char *text);
@@ -137,7 +137,7 @@ void    app_main(void) {
     esp_err_t   ret;
     BaseType_t  taskCreated;
 
-    #if (defined(KWITHOUT_LOGS))
+    #ifdef KWITHOUT_LOGS
     esp_log_level_set("*", ESP_LOG_NONE);
     esp_log_set_vprintf(NULL);
 
@@ -158,7 +158,7 @@ void    app_main(void) {
     vTaskDelay(pdMS_TO_TICKS(200));
     uart_flush_input(KUART_PORT);
 
-    #if (!defined(KSET_HARD_DEVICE_NAME))
+    #ifndef KSET_HARD_DEVICE_NAME
     if (local_waitBleConfig() == false) {
         local_writeUartText("Configuration error\n");
         return;
@@ -175,7 +175,7 @@ void    app_main(void) {
     ble_svc_gap_init();
     ble_svc_gatt_init();
 
-    #if (defined(KSET_HARD_DEVICE_NAME))
+    #ifdef KSET_HARD_DEVICE_NAME
     ESP_ERROR_CHECK(ble_svc_gap_device_name_set(KDEVICE_NAME));
 
     #else
@@ -190,7 +190,7 @@ void    app_main(void) {
     taskCreated = xTaskCreate(local_uartToBleTask, "uart_to_ble", 4096, NULL, 5, NULL);
     if (taskCreated != pdPASS) { ESP_LOGE(KTAG, "Failed to create uart_to_ble task"); }
 
-    #if (!defined(KSET_HARD_DEVICE_NAME))
+    #ifndef KSET_HARD_DEVICE_NAME
     local_writeUartText("BLE ready\n");
     #endif
 
@@ -215,7 +215,7 @@ static  void    local_startAdvertising(void) {
     memset(&fields, 0, sizeof(fields));
     fields.flags    = BLE_HS_ADV_F_DISC_GEN | BLE_HS_ADV_F_BREDR_UNSUP;
 
-    #if (defined(KSET_HARD_DEVICE_NAME))
+    #ifdef KSET_HARD_DEVICE_NAME
     fields.name     = (const uint8_t *)KDEVICE_NAME;
     fields.name_len = strlen(KDEVICE_NAME);
 
@@ -241,7 +241,7 @@ static  void    local_startAdvertising(void) {
         ESP_LOGE(KTAG, "ble_gap_adv_start failed: %d", rc);
     }
     else {
-        #if (defined(KSET_HARD_DEVICE_NAME))
+        #ifdef KSET_HARD_DEVICE_NAME
         ESP_LOGI(KTAG, "Advertising as %s", KDEVICE_NAME);
 
         #else
@@ -250,7 +250,7 @@ static  void    local_startAdvertising(void) {
     }
 }
 
-#if (!defined(KSET_HARD_DEVICE_NAME))
+#ifndef KSET_HARD_DEVICE_NAME
 /*
  * \brief local_waitBleConfig
  *

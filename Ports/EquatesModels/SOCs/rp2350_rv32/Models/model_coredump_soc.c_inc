@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * RP2350 Hazard3 (RV32IMAC) – coreDump SOC model.
  * Adapted from the Cortex-M33 model in SOCs/rp2350_m33.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+# SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
 #
 # Goal:		Read a 128 element vector (temperature).
 # 			Display the temperature vector

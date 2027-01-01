@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 #
 # uKOS-X build system
 # Builds all MicroPython libraries
@@ -29,6 +29,7 @@
 #
 # Build outputs:
 #   - Library/MicroPython/*/libMicroPython.a
+#   - Library/MicroPython/include/microPython.h
 
 cmake_minimum_required(VERSION 4.0...4.5)
 
@@ -213,6 +214,9 @@ endforeach()
 #
 # cmake --install build gathers libMicroPython.a from each per-core build
 # tree (Construction/<CORE>/build/) and deploys it to Library/MicroPython/<CORE>/.
+# The public header, Construction/System/microPython.h, goes to
+# Library/MicroPython/include/; it includes nothing from upstream. Consumers include
+# it as "MicroPython/include/microPython.h".
 #------------------------------------------------------------------------
 
 foreach(CORE ${SUPPORTED_CORES})
@@ -224,6 +228,10 @@ foreach(CORE ${SUPPORTED_CORES})
         )
     endif()
 endforeach()
+
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/Construction/System/microPython.h"
+        DESTINATION "MicroPython/include"
+)
 
 #------------------------------------------------------------------------
 # Step 5: Create convenience targets
@@ -269,4 +277,5 @@ endforeach()
 message("")
 message("Output libraries will be in:")
 message("  Library/MicroPython/<CORE>/libMicroPython.a")
+message("  Library/MicroPython/include/microPython.h")
 message("══════════════════════════════════════════════════════════════")

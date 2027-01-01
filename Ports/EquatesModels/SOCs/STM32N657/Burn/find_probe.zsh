@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
 #
 # STM32N657 – Select the ST-Link of one board; sourced by the Burn scripts.
 #

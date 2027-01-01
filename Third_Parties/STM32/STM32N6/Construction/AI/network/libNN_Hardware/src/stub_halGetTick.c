@@ -3,7 +3,7 @@
 ; ================
 ;
 ; SPDX-License-Identifier: MIT
-; SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+; SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
 ;
 ;------------------------------------------------------------------------
 ; Author:   Edo. Franzi     The 2025-01-01
@@ -13,7 +13,7 @@
 ; Goal:     Demo of a C application.
 ;           Minimal HAL time-base adapter for uKOS-X integration.
 ;
-;   (c) 2025-2026, Edo. Franzi
+;   (c) 2025-2027, Edo. Franzi
 ;   --------------------------
 ;                                              __ ______  _____
 ;   Edo. Franzi                         __  __/ //_/ __ \/ ___/

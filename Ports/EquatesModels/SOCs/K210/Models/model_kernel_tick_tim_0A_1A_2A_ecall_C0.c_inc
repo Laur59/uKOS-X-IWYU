@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    Model for controlling the "model_kernel_tick_tim_0A_1A_2A_ecall_C0" device.
  *
@@ -256,7 +256,7 @@ static  void    model_kernel_stopProcessTimeout_C0(void) {
  *
  */
 [[gnu::naked, gnu::noinline]]
-void    model_kernel_gotoKernel_C0([[maybe_unused]] uint64_t message) {
+static  void    model_kernel_gotoKernel_C0([[maybe_unused]] uint64_t message) {
 
     GOTO_KERN;
 }

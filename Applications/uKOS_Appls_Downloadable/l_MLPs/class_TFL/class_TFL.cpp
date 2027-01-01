@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Demo of a C application.
  * This application shows how to operate with the uKOS-X uKernel.
@@ -86,7 +86,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "class_TFL    TLF 4 layer MLP test.                     (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "class_TFL    TLF 4 layer MLP test.                     (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "===============================\n\n"
 
@@ -290,7 +290,7 @@ MAIN_ENTRY(argc, argv[]) {
 // ------------------------------------I-----------------------------------------I--------------I
 
     STRG_LOC_CONST(aStrIden_0[]) =    "Process_User";
-    STRG_LOC_CONST(aStrText_0[]) =    "Process user.                             (c) EFr-2026";
+    STRG_LOC_CONST(aStrText_0[]) =    "Process user.                             (c) EFr-2027";
 
 // Initialise the C++ constructors
 

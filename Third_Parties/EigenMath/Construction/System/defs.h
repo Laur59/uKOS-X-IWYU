@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: BSD
  * SPDX-FileCopyrightText: 2024 George Weigt
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Basic EigenMath configuration
  */

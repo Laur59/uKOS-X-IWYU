@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
 #
 # Purpose:
 #   Remove the build trees and the prebuilt libraries of the TensorFlow Lite

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * uKOS-X interface for MicroPython (www.micropython.com).
  */
@@ -11,11 +11,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "MicroPython/Construction/System/microPython.h"
 #include "kern/kern.h"
 #include "macros.h"
 #include "macros_core_stackFrame.h"
 #include "memo/memo.h"
+#include "microPython.h"
 #include "modules.h"
 #include "os_errors.h"
 #include "serial/serial.h"
@@ -26,7 +26,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "microPython  MicroPython for uKOS-X.                   (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "microPython  MicroPython for uKOS-X.                   (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "MicroPython Embedded for uKOS-X\n"
                                     "=================================\n\n"
 
@@ -36,7 +36,7 @@ STRG_LOC_CONST(aStrHelp[])        = "MicroPython Embedded for uKOS-X\n"
                                     "Input format:  microPython {serialManager [urt0 | ... ] memorySize}\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
@@ -67,7 +67,7 @@ MODULE(
 // ---------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden[]) = "Process_MicroPython";
-STRG_LOC_CONST(aStrText[]) = "Process MicroPython (micropython.com)     (c) EFr-2026";
+STRG_LOC_CONST(aStrText[]) = "Process MicroPython (micropython.com)     (c) EFr-2027";
 
 typedef struct  microPythonPack microPythonPack_t;
 

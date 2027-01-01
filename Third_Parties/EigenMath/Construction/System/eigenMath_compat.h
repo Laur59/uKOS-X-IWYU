@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * Keep the EigenMath archive independent of the C library it is linked with.
  *
@@ -41,7 +41,7 @@ static  inline  int eigenMath_isalnum(int c) { return (eigenMath_isalpha(c) || e
 // Non-local jumps. LLVM libc has none on RISC-V (eigenMath_setjmp.c). On Arm the
 // jmp_buf of newlib is the largest of the three, so the one of the library is used.
 
-#if (defined(__riscv))
+#ifdef __riscv
 typedef struct { unsigned long oReg[14]; double oFpReg[12]; } eigenMath_jmpBuf_t[1];
 
 extern  int     eigenMath_setjmp(eigenMath_jmpBuf_t environment) __attribute__((returns_twice));

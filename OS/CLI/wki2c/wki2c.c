@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    wki2c tool.
  *          This tool allows to operate with an i2c device.
@@ -24,7 +24,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "wki2c        Communicate with the i2c x device.        (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "wki2c        Communicate with the i2c x device.        (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Read/write on the i2c x device\n"
                                     "==============================\n\n"
 
@@ -49,7 +49,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Read/write on the i2c x device\n"
                                     "Input format:  wki2c {device} -R address, register nbBytes\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    For the shared_spi0 manager module.
  */
@@ -25,13 +25,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "shared_spi0  Sharing of the spi0 device.               (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "shared_spi0  Sharing of the spi0 device.               (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "spi0 shared device\n"
                                     "==================\n\n"
 
                                     "This manager ...\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 MODULE(
     // Module name (the first letter has to be upper case)

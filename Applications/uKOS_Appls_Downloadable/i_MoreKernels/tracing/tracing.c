@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Demo of a C application.
  * This application shows how to operate with the uKOS-X uKernel.
@@ -205,7 +205,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "tracing      uKernel test of the exceptions.           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "tracing      uKernel test of the exceptions.           (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "===============================\n\n"
 
@@ -214,7 +214,7 @@ STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "Input format:  tracing\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 #ifdef ROMABLE_S
 
@@ -324,7 +324,7 @@ MAIN_ENTRY(argc, argv[]) {
 // -------------------------------I-----------------------------------------I--------------I
 
     STRG_LOC_CONST(aStrIden[]) = "Process_User_0";
-    STRG_LOC_CONST(aStrText[]) = "Process user 0.                           (c) EFr-2026";
+    STRG_LOC_CONST(aStrText[]) = "Process user 0.                           (c) EFr-2027";
 
     LOG(KINFO_USER, "launched");
     record_trace("--> Main: Enter", 0x04040404);

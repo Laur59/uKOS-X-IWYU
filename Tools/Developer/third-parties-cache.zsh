@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
 #
 # Description:
 #   Keep the prebuilt third-party libraries (Third_Parties/Library/<lib>) in a

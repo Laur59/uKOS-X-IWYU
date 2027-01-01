@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    stim daemon; software timer management
  */
@@ -16,6 +16,7 @@
 
 #include "debug.h"
 #include "kern/kern.h"
+#include "kern/private/private_processes.h"
 #include "kern/private/private_softwareTimer.h"
 #include "macros.h"
 #include "macros_core_stackFrame.h"
@@ -34,13 +35,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "stimer       stimer: software timer management.        (c) EFr-2026";
-STRG_LOC_CONST(aStrHelp[])        = "stim deamon\n"
-                                    "===========\n\n"
+STRG_LOC_CONST(aStrApplication[]) = "stimer       Software timer management.                (c) EFr-2027";
+STRG_LOC_CONST(aStrHelp[])        = "software timer deamon\n"
+                                    "=====================\n\n"
 
                                     "Install the stimer deamon\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 // This process has to run on the following cores:
 
@@ -75,7 +76,7 @@ MODULE(
 // ---------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden[]) = "Deamon_stimer";
-STRG_LOC_CONST(aStrText[]) = "Daemon stimer: software timer management. (c) EFr-2026";
+STRG_LOC_CONST(aStrText[]) = "Daemon stimer: software timer management. (c) EFr-2027";
 
 proc_t  *vStimer_handle[KNB_CORES];
 

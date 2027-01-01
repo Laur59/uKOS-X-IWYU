@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Open a console prompt (multi-user).
  */
@@ -27,7 +27,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "console      Console prompt.                           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "console      Console prompt.                           (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Console\n"
                                     "=======\n\n"
 
@@ -46,7 +46,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Console\n"
                                     "   Input format:  name [parms ..]\n"
                                     "   Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
@@ -92,15 +92,15 @@ struct  consolePack {
 // -------------------------------------------------------I-----------------------------------------I--------------I
 
 static  const   console_t   aTabConsole[] = {
-                                { KURT0, "Console_urt0", "Process console urt0.                     (c) EFr-2026" },
-                                { KURT1, "Console_urt1", "Process console urt1.                     (c) EFr-2026" },
-                                { KURT2, "Console_urt2", "Process console urt2.                     (c) EFr-2026" },
-                                { KURT3, "Console_urt3", "Process console urt3.                     (c) EFr-2026" },
-                                { KURT4, "Console_urt4", "Process console urt4.                     (c) EFr-2026" },
-                                { KCDC0, "Console_cdc0", "Process console cdc0.                     (c) EFr-2026" },
-                                { KCDC1, "Console_cdc1", "Process console cdc1.                     (c) EFr-2026" },
-                                { KWFI0, "Console_wfi0", "Process console wfi0.                     (c) EFr-2026" },
-                                { KBLE0, "Console_ble0", "Process console ble0.                     (c) EFr-2026" },
+                                { KURT0, "Console_urt0", "Process console urt0.                     (c) EFr-2027" },
+                                { KURT1, "Console_urt1", "Process console urt1.                     (c) EFr-2027" },
+                                { KURT2, "Console_urt2", "Process console urt2.                     (c) EFr-2027" },
+                                { KURT3, "Console_urt3", "Process console urt3.                     (c) EFr-2027" },
+                                { KURT4, "Console_urt4", "Process console urt4.                     (c) EFr-2027" },
+                                { KCDC0, "Console_cdc0", "Process console cdc0.                     (c) EFr-2027" },
+                                { KCDC1, "Console_cdc1", "Process console cdc1.                     (c) EFr-2027" },
+                                { KWFI0, "Console_wfi0", "Process console wfi0.                     (c) EFr-2027" },
+                                { KBLE0, "Console_ble0", "Process console ble0.                     (c) EFr-2027" },
                             };
 
 #define KNB_CHANNELS            (sizeof(aTabConsole) / sizeof(console_t))
@@ -288,7 +288,7 @@ static void local_process(const void *argument) {
 // Argument passed and saved
 
     (void)dprintf(KSYST, "Console core %1"PRIu32".\n", core);
-    (void)dprintf(KSYST, __DATE__"  "__TIME__" (c) EFr-2026\n\n");
+    (void)dprintf(KSYST, __DATE__"  "__TIME__" (c) EFr-2027\n\n");
 
     local_readArgs(commandLine, argv, &argc);
 

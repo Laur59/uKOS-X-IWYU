@@ -42,7 +42,7 @@ please refer directly to the upstream repository.
 
 # µKOS-X
 
-(c) 2025-2026, Edo. Franzi, [http://www.ukos.ch](http://www.ukos.ch/)
+(c) 2025-2027, Edo. Franzi, [http://www.ukos.ch](http://www.ukos.ch/)
 
 ## Support
 

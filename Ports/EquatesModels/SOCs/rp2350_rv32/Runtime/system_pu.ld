@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * RV32IMAC / Hazard3 (RP2350) – Common section layout for uKOS-X, privileged/user
  * (_pu) split.
@@ -158,26 +158,27 @@ SECTIONS {
         *(EXCLUDE_FILE (lib*_p.a:*) .bss .bss.*)
         *(EXCLUDE_FILE (lib*_p.a:*) .sbss .sbss.*)
 
-/* COMMON cannot be split reliably between _p and _u here. */
+    /* COMMON cannot be split reliably between _p and _u here. */
 
         *(COMMON)
         . = ALIGN(4);
         linker_enBSS_u = ABSOLUTE(.);
     } > prgm_data_u AT> prgm_data_u
 
-/* uKOS-X installs no thread pointer: it links -nostartfiles with its own crt0, so
-   picolibc's crt0 - the only caller of _set_tls() - is never linked and the thread
-   pointer is never set (__tls stays zero on Arm, tp stays unset on RISC-V). Every
-   thread-local access would then land at a near-null address: silently tolerated in
-   privileged mode, where no MPU/PMP region covers 0, but a fault in user mode.
-   Build picolibc with -Dthread-local-storage=false; the ASSERTs below turn a
-   thread-local input that slips through into a link error rather than a fault at
-   run time. */
+    /* uKOS-X installs no thread pointer: it links -nostartfiles with its own crt0, so
+       picolibc's crt0 - the only caller of _set_tls() - is never linked and the thread
+       pointer is never set (__tls stays zero on Arm, tp stays unset on RISC-V). Every
+       thread-local access would then land at a near-null address: silently tolerated in
+       privileged mode, where no MPU/PMP region covers 0, but a fault in user mode.
+       Build picolibc with -Dthread-local-storage=false; the ASSERTs below turn a
+       thread-local input that slips through into a link error rather than a fault at
+       run time. */
 
     .tdata : {
         *(.tdata .tdata.* .gnu.linkonce.td.*)
     } > prgm_data_u
 
+    /* Thread-local storage BSS section - treated as regular BSS for bare-metal */
     .tbss (NOLOAD) : {
         linker_stTBSS = ABSOLUTE(.);
         *(.tbss .tbss.* .gnu.linkonce.tb.*)

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    Stack frame management macros.
  *          This file conains the most sensitive macros
@@ -29,7 +29,6 @@
 #endif
 
 #ifndef CHECK_STACK_SANITY
-extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-redundant-declaration): also needed where private_processes.h is not included
 #define CHECK_STACK_SANITY(core)                                                                                                \
                                 if ((vKern_runProc[(core)]->oInternal.oState != 0U) &&                                          \
                                     ((vKern_runProc[(core)]->oInternal.oState & (1U<<BPROC_FIRST)) == 0U)) {                    \
@@ -607,18 +606,19 @@ extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-re
 //  33      mstatus
 //  34..35  padding (the frame is 144 bytes, a multiple of 16)
 
-enum : uint8_t {    // NOLINT(readability-enum-initial-value): word indexes of the trap frame
+enum : uint8_t {
         KFRM_RA = 0U,
-        KFRM_T0, KFRM_T1, KFRM_T2,
-        KFRM_A0, KFRM_A1, KFRM_A2, KFRM_A3, KFRM_A4, KFRM_A5, KFRM_A6, KFRM_A7,
-        KFRM_CAUSEM,
-        KFRM_EPCM,
-        KFRM_T3, KFRM_T4, KFRM_T5, KFRM_T6,
-        KFRM_SP,
-        KFRM_GP, KFRM_TP,
-        KFRM_S0, KFRM_S1,
-        KFRM_S2, KFRM_S3, KFRM_S4, KFRM_S5, KFRM_S6, KFRM_S7, KFRM_S8, KFRM_S9, KFRM_S10, KFRM_S11,
-        KFRM_STATUSM,
+        KFRM_T0 = 1U, KFRM_T1 = 2U, KFRM_T2 = 3U,
+        KFRM_A0 = 4U, KFRM_A1 = 5U, KFRM_A2 = 6U, KFRM_A3 = 7U, KFRM_A4 = 8U, KFRM_A5 = 9U, KFRM_A6 = 10U, KFRM_A7 = 11U,
+        KFRM_CAUSEM = 12U,
+        KFRM_EPCM = 13U,
+        KFRM_T3 = 14U, KFRM_T4 = 15U, KFRM_T5 = 16U, KFRM_T6 = 17U,
+        KFRM_SP = 18U,
+        KFRM_GP = 19U, KFRM_TP = 20U,
+        KFRM_S0 = 21U, KFRM_S1 = 22U,
+        KFRM_S2 = 23U, KFRM_S3 = 24U, KFRM_S4 = 25U, KFRM_S5 = 26U, KFRM_S6 = 27U,
+        KFRM_S7 = 28U, KFRM_S8 = 29U, KFRM_S9 = 30U, KFRM_S10 = 31U, KFRM_S11 = 32U,
+        KFRM_STATUSM = 33U,
         KFRM_ENDREG = 36U,                                  // words in the frame (padding included)
 };
 

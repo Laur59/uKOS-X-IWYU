@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    Common Linker description for uKOS-X systems.
  *          Privileged only support
@@ -158,19 +158,20 @@ SECTIONS {
         linker_enBSS = ABSOLUTE(.);
     } > prgm_data
 
-/* uKOS-X installs no thread pointer: it links -nostartfiles with its own crt0, so
-   picolibc's crt0 - the only caller of _set_tls() - is never linked and the thread
-   pointer is never set (__tls stays zero on Arm, tp stays unset on RISC-V). Every
-   thread-local access would then land at a near-null address: silently tolerated in
-   privileged mode, where no MPU/PMP region covers 0, but a fault in user mode.
-   Build picolibc with -Dthread-local-storage=false; the ASSERTs below turn a
-   thread-local input that slips through into a link error rather than a fault at
-   run time. */
+    /* uKOS-X installs no thread pointer: it links -nostartfiles with its own crt0, so
+       picolibc's crt0 - the only caller of _set_tls() - is never linked and the thread
+       pointer is never set (__tls stays zero on Arm, tp stays unset on RISC-V). Every
+       thread-local access would then land at a near-null address: silently tolerated in
+       privileged mode, where no MPU/PMP region covers 0, but a fault in user mode.
+       Build picolibc with -Dthread-local-storage=false; the ASSERTs below turn a
+       thread-local input that slips through into a link error rather than a fault at
+       run time. */
 
     .tdata : {
         *(.tdata .tdata.* .gnu.linkonce.td.*)
     } > prgm_data
 
+    /* Thread-local storage BSS section - treated as regular BSS for bare-metal */
     .tbss (NOLOAD) : {
         linker_stTBSS = ABSOLUTE(.);
         *(.tbss .tbss.* .gnu.linkonce.tb.*)
@@ -186,6 +187,5 @@ SECTIONS {
     ASSERT(SIZEOF(.tbss) == 0, "Thread-local bss present: rebuild picolibc with -Dthread-local-storage=false")
 
     /* Global pointer for RISC-V (optional) */
-
     __global_pointer$ = MIN(linker_stDATA + 0x800, MAX(linker_stDATA + 0x800, linker_enBSS - 0x800));
 }

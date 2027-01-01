@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    alive process; blink the LED 0.
  */
@@ -26,13 +26,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "alive        Alive process: everything is OK.          (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "alive        Alive process: everything is OK.          (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "alive process\n"
                                     "=============\n\n"
 
                                     "The system is living\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 // This process has to run on the following cores:
 
@@ -68,7 +68,7 @@ MODULE(
 // ---------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden[]) = "Process_alive";
-STRG_LOC_CONST(aStrText[]) = "Process alive: the system is living.      (c) EFr-2026";
+STRG_LOC_CONST(aStrText[]) = "Process alive: the system is living.      (c) EFr-2027";
 
 static  proc_t  *vProcess[KNB_CORES];
 static  bool    vKillRequest[KNB_CORES] = MCSET(false);

@@ -1,32 +1,32 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  *      uKOS-X interface for EigenMath (https://georgeweigt.github.io).
  */
 
-#if (defined(CONFIG_MAN_EIGENMATH_S))
+#ifdef CONFIG_MAN_EIGENMATH_S
 
-#include    <stdint.h>
-#include    <stdio.h>
-#include    <stdlib.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-#include    "EigenMath/Construction/System/eigenMath.h"
-#include    "kern/kern.h"
-#include    "macros.h"
-#include    "macros_core_stackFrame.h"
-#include    "memo/memo.h"
-#include    "modules.h"
-#include    "os_errors.h"
-#include    "serial/serial.h"
-#include    "types.h"
+#include "eigenMath.h"
+#include "kern/kern.h"
+#include "macros.h"
+#include "macros_core_stackFrame.h"
+#include "memo/memo.h"
+#include "modules.h"
+#include "os_errors.h"
+#include "serial/serial.h"
+#include "types.h"
 
 // uKOS-X specific (see the module.h)
 // ==================================
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "eigenMath    EigenMath for uKOS-X.                     (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "eigenMath    EigenMath for uKOS-X.                     (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "EigenMath Embedded for uKOS-X\n"
                                     "=============================\n\n"
 
@@ -36,20 +36,29 @@ STRG_LOC_CONST(aStrHelp[])        = "EigenMath Embedded for uKOS-X\n"
                                     "Input format:  eigenMath {serialManager [urt0 | ... ] memorySize}\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 
 MODULE(
-    EigenMath,                                          // Module name (the first letter has to be upper case)
-    KID_FAM_CLI,                                        // Family (defined in the module.h)
-    KNUM_WK_EIGENMATH,                                  // Module identifier (defined in the module.h)
-    nullptr,                                            // Address of the initialisation code (early pre-init)
-    prgm,                                               // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
-    nullptr,                                            // Address of the clean code (clean the module)
-    " 1.0",                                             // Revision string (major . minor)
-    ((1u<<BSHOW) | (1u<<BEXE_CONSOLE)),                 // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
-    0                                                   // Execution cores
+    // Module name (the first letter has to be upper case)
+    EigenMath,
+    // Family (defined in the module.h)
+    KID_FAM_CLI,
+    // Module identifier (defined in the module.h)
+    KNUM_WK_EIGENMATH,
+    // Address of the initialisation code (early pre-init)
+    nullptr,
+    // Address of the code (prgm for tools, aStart for applications, nullptr for libraries)
+    prgm,
+    // Address of the clean code (clean the module)
+    nullptr,
+    // Revision string (major . minor)
+    " 1.0",
+    // Flags (BSHOW = visible with "man", BEXE_CONSOLE = executable, BCONFIDENTIAL = hidden)
+    ((1U<<BSHOW) | (1U<<BEXE_CONSOLE)),
+    // Execution cores
+    0
 );
 
 // CLI tool specific
@@ -58,7 +67,7 @@ MODULE(
 // ---------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden[]) = "Process_EigenMath";
-STRG_LOC_CONST(aStrText[]) = "Process EigenMath (georgeweigt.github.io) (c) EFr-2026";
+STRG_LOC_CONST(aStrText[]) = "Process EigenMath (georgeweigt.github.io) (c) EFr-2027";
 
 typedef struct  eigenMathPack   eigenMathPack_t;
 
@@ -100,7 +109,7 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 //                          eigenMath workspace of 62000-byte
 
     switch (argc) {
-        case 3u: {
+        case 3U: {
             EIGSerialManager = (serialManager_t)(GET_PTR_32(argv[1]));
             break;
         }
@@ -114,9 +123,9 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 // Try to reserve the EIG memory segment
 
     if (error == KERR_NOT) {
-        EIGSize   = (uint32_t)strtoul(argv[2], &dummy, 10u);
+        EIGSize   = (uint32_t)strtoul(argv[2], &dummy, 10U);
         EIGMemory = (uint8_t *)memo_malloc(KMEMO_ALIGN_8, (EIGSize * sizeof(uint8_t)), "eig");
-        error = (EIGMemory == nullptr) ? (KERR_NME) : (error);
+        error = (EIGMemory == nullptr) ? KERR_NME : error;
     }
 
 // Launch the eigenMath process only with its workspace
@@ -158,8 +167,8 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 
 // Let the time to the process "local_process" to run
 
-    do { kern_suspendProcess(1u); } while ((releasePack == false) && (error == KERR_NOT));
-    return (status);
+    do { kern_suspendProcess(1U); } while ((!releasePack) && (error == KERR_NOT));
+    return status;
 }
 
 // Local routines
@@ -197,7 +206,7 @@ static  void    local_process(const void *argument) {
 // then, do not release the console (to avoid to have a mix between eigenMath and console).
 // In this case, the release will be done when we leave eigenMath
 
-    *releasePack = (CLISerialManager != EIGSerialManager) ? (true) : (false);
+    *releasePack = CLISerialManager != EIGSerialManager;
 
     kern_setSerialForProcess(process, EIGSerialManager);
 

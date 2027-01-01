@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    sdcard R/W tests.
  */
@@ -27,7 +27,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "test_sdcard  sdcard R/W tests.                         (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "test_sdcard  SDCard R/W tests.                         (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "sdcard R/W tests\n"
                                     "================\n\n"
 
@@ -36,7 +36,7 @@ STRG_LOC_CONST(aStrHelp[])        = "sdcard R/W tests\n"
                                     "Input format:  test_sdcard\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 static  int32_t     test_sdcard_clean(uint32_t argc, const char_t *argv[]);
@@ -78,7 +78,7 @@ enum : uint8_t {
 // ---------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden[]) = "Process_SDCard";
-STRG_LOC_CONST(aStrText[]) = "Process sdcard; R/W 100 sectors.          (c) EFr-2026";
+STRG_LOC_CONST(aStrText[]) = "Process sdcard; R/W 100 sectors.          (c) EFr-2027";
 
 static  bool    vKillRequest[KNB_CORES] = MCSET(false);
 

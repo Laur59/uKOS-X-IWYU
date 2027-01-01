@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    Vectors for the uKOS-X system (first).
  */
@@ -18,19 +18,13 @@
 #include "kern/privileges.h"
 #endif
 #include "macros_core.h"
-#include "macros_core_stackFrame.h"
+#include "macros_core_stackFrame.h" // IWYU pragma: keep (for INTERRUPTION_IN INTERRUPTION_OUT)
 #include "macros_soc.h"
 
 // vPriv_insideException (kern/privileges.h): kern_setPrivilegeMode() checks this flag
 // and skips the RIGHTS_ELEVATION ecall when set, so a kernel service called from an
 // interrupt or exception handler does not trigger a nested ecall that would clobber the
 // non-reentrant mscratch trap-stack swap.
-
-// File-scoped suppression: every external symbol below is referenced either
-// from the boot vector table, from inline asm in this TU, or via a weak
-// override pattern in another TU (main_C1). clang-tidy cannot see those
-// references, so misc-use-internal-linkage produces false positives here.
-// NOLINTBEGIN(misc-use-internal-linkage)
 
 // Ecall context-switch support
 // These are used by the trap handler to pass the message and save/restore sp.
@@ -68,6 +62,7 @@ static_assert((KFRM_RA == 0U) && (KFRM_T0 == 1U) && (KFRM_A0 == 4U) && (KFRM_A7 
  *
  */
 [[gnu::naked, gnu::section(".isr_vector")]]
+// NOLINTNEXTLINE(misc-use-internal-linkage): called by hardware reset vector
 void    Reset_C0_Handler(void) {
 
 // Initialise the RISC-V global pointer (required for small data access)
@@ -111,7 +106,7 @@ void    Reset_C0_Handler(void) {
 /*
  * \brief Reset_C1_Handler
  *
- * This code is called directly by the reset handler for core 1
+ * Entry point of core 1, which core 0 launches from init.c
  * - Initialise the global pointer (per-hart on RISC-V)
  * - Install the trap handler (mtvec is a per-hart CSR)
  * - Initialise the first stack for core 1
@@ -122,6 +117,7 @@ void    Reset_C0_Handler(void) {
  * state core 0 has set up before launching core 1.
  */
 [[gnu::naked]]
+// NOLINTNEXTLINE(misc-use-internal-linkage): launched by core 0 from init.c
 void    Reset_C1_Handler(void) {
 
 // Initialise the RISC-V global pointer (per-hart)
@@ -170,6 +166,7 @@ void    Reset_C1_Handler(void) {
  * at link time.
  */
 [[gnu::weak]]
+// NOLINTNEXTLINE(misc-use-internal-linkage): called by Reset_C1_Handler, overridden in init.c
 void    main_C1(void) {
     while (true) {
         __asm volatile ("wfi");
@@ -186,6 +183,7 @@ void    main_C1(void) {
  * It reads mcause to determine the cause and dispatches to the appropriate handler
  */
 [[gnu::naked, gnu::aligned(4)]]
+// NOLINTNEXTLINE(misc-use-internal-linkage): the trap vector init.c and the reset handlers install
 void    first_handle_trap(void) {
 
     // Save context: the whole trap frame (layout in macros_core_stackFrame.h).
@@ -460,6 +458,7 @@ void    first_handle_trap(void) {
  * \param[in]   *frame  Trap frame saved by first_handle_trap
  *
  */
+// NOLINTNEXTLINE(misc-use-internal-linkage): called by name from the assembly of first_handle_trap
 void first_dispatch_exception(const uintptr_t *frame) {
     uint32_t    core;
     uint32_t    exception;
@@ -492,6 +491,7 @@ void first_dispatch_exception(const uintptr_t *frame) {
  * \param[in]   *frame  Trap frame saved by first_handle_trap
  *
  */
+// NOLINTNEXTLINE(misc-use-internal-linkage): called by name from the assembly of first_handle_trap
 void first_dispatch_interrupt(const uintptr_t *frame) {
     uint32_t    core;
     uint32_t    interrupt;
@@ -540,6 +540,7 @@ void first_dispatch_interrupt(const uintptr_t *frame) {
  * - Called from the ecall path of first_handle_trap after saving
  *   the full process context and setting vMessage/vSaveStack
  */
+// NOLINTNEXTLINE(misc-use-internal-linkage): called by name from the assembly of first_handle_trap
 void first_dispatch_ecall(void) {
     uint32_t    core;
 
@@ -558,7 +559,7 @@ void first_dispatch_ecall(void) {
  *
  */
 [[gnu::interrupt("machine"), gnu::aligned(4), gnu::used]]
-void    default_handler(void) {
+static  void    default_handler(void) {
 
     while (true) {
         NOP;

@@ -53,7 +53,7 @@
   */
 
 #include "stm32n6xx.h"
-#if defined(USER_TZ_SAU_SETUP)
+#ifdef USER_TZ_SAU_SETUP
 #include "partition_stm32n6xx.h"  /* Trustzone-M core secure attributes */
 #endif /* USER_TZ_SAU_SETUP */
 #include <math.h>
@@ -66,7 +66,7 @@
   * @{
   */
 
-#if defined ( __ICCARM__ )
+#ifdef __ICCARM__
 #  define CMSE_NS_ENTRY __cmse_nonsecure_entry
 #else
 #  define CMSE_NS_ENTRY __attribute((cmse_nonsecure_entry))
@@ -103,13 +103,13 @@
      selected boot address */
 /* #define USER_VECT_TAB_ADDRESS */
 
-#if defined(USER_VECT_TAB_ADDRESS)
+#ifdef USER_VECT_TAB_ADDRESS
 #if !defined(VECT_TAB_BASE_ADDRESS)
 #define VECT_TAB_BASE_ADDRESS   SRAM1_AXI_BASE_S /*!< Vector Table base address field.
                                                      This value must be a multiple of 0x400. */
 #endif
 
-#if !defined(VECT_TAB_OFFSET)
+#ifndef VECT_TAB_OFFSET
 #define VECT_TAB_OFFSET         0x00000000U     /*!< Vector Table base offset field.
                                                      This value must be a multiple of 0x400. */
 #endif
@@ -156,7 +156,7 @@ uint32_t SystemCoreClock = HSI_VALUE;
   * @{
   */
 
-#if defined(__ICCARM__)
+#ifdef __ICCARM__
 extern uint32_t __vector_table;
 #define INTVECT_START ((uint32_t)&__vector_table)
 #elif defined(__ARMCC_VERSION)
@@ -176,7 +176,7 @@ void SystemInit(void)
 {
 
   /* Configure the Vector Table location -------------------------------------*/
-#if defined(USER_VECT_TAB_ADDRESS)
+#ifdef USER_VECT_TAB_ADDRESS
   SCB->VTOR = VECT_TAB_BASE_ADDRESS | VECT_TAB_OFFSET;
 #else
   SCB->VTOR = INTVECT_START;
@@ -266,7 +266,7 @@ void SystemInit(void)
   /* Deactivate SYSCFG clock */
   RCC->APB4ENCR2 = RCC_APB4ENCR2_SYSCFGENC;
 
-#if defined(USER_TZ_SAU_SETUP)
+#ifdef USER_TZ_SAU_SETUP
   /* SAU/IDAU, FPU and Interrupts secure/non-secure allocation settings */
   TZ_SAU_Setup();
 #endif /* USER_TZ_SAU_SETUP */

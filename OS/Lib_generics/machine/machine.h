@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    machine manager.
  */
@@ -32,6 +32,10 @@
 #ifdef __cplusplus
 extern  "C" {
 #endif
+
+extern  int32_t stub_machine_restart(void);
+extern  int32_t stub_machine_readPC(const uintptr_t *stackProcess, uintptr_t *pc);
+extern  int32_t stub_machine_readFunctionName(uintptr_t pc, const char_t **function);
 
 /*!
  * \brief Read the PC of a process
@@ -92,13 +96,6 @@ extern  int32_t machine_readFunctionName(uintptr_t pc, const char_t **function);
  *
  */
 extern  int32_t machine_restart(void);
-
-// Stub functions (target-specific implementations)
-// -------------------------------------------------
-
-extern  int32_t stub_machine_restart(void);
-extern  int32_t stub_machine_readPC(const uintptr_t *stackProcess, uintptr_t *pc);
-extern  int32_t stub_machine_readFunctionName(uintptr_t pc, const char_t **function);
 
 #ifdef __cplusplus
 }

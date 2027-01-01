@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    idle daemon; run when all the other processes are suspended.
  */
@@ -29,13 +29,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "stack        stack: verify the stack integrity.        (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "stack        Stack: verify the stack integrity.        (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "stack deamon\n"
                                     "============\n\n"
 
                                     "Install the stack deamon\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 // This process has to run on the following cores:
 
@@ -72,7 +72,7 @@ MODULE(
 // ---------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden[]) = "Deamon_stack";
-STRG_LOC_CONST(aStrText[]) = "Daemon stack: verify the stack integrity. (c) EFr-2026";
+STRG_LOC_CONST(aStrText[]) = "Daemon stack: verify the stack integrity. (c) EFr-2027";
 
 // Prototypes
 

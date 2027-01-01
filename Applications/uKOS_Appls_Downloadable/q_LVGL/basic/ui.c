@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Demo of a C application.
  * Simple UI for the basic demo.
@@ -108,7 +108,7 @@ static  void    local_DrawText_2(void) {
 /*
  * \brief local_DrawText_3
  *
- * - Draw the text 3 "(c) 2025-2026, Edo. Franzi"
+ * - Draw the text 3 "(c) 2025-2027, Edo. Franzi"
  *
  */
 static  void    local_DrawText_3(void) {
@@ -118,7 +118,7 @@ static  void    local_DrawText_3(void) {
 
     kern_lockMutex(vLVGL_API[core], KWAIT_INFINITY);
     vL3[core] = lv_label_create(lv_screen_active());
-    lv_label_set_text(vL3[core], "(c) 2025-2026, Edo. Franzi");
+    lv_label_set_text(vL3[core], "(c) 2025-2027, Edo. Franzi");
     lv_obj_set_style_text_color(vL3[core], lv_color_hex(KBLUE), 0);
     lv_obj_align(vL3[core], LV_ALIGN_CENTER, KTEXT_POS_X, KTEXT_POS_Y_3);
     kern_unlockMutex(vLVGL_API[core]);

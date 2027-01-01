@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * Goal:    Picobin IMAGE_DEF block for the RP2350 bootrom: marks the image as a
  *          secure Arm executable. The bootrom takes the entry point and initial SP

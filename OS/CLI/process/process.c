@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    List the installed processes.
  */
@@ -27,7 +27,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "process      List the installed processes.             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "process      List the installed processes.             (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "List the installed processes\n"
                                     "============================\n\n"
 
@@ -37,7 +37,7 @@ STRG_LOC_CONST(aStrHelp[])        = "List the installed processes\n"
                                     "Input format:  process [-all | -noall]\n"
                                     "Output format: Process information\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
@@ -558,7 +558,7 @@ static  void    local_compose(const char_t *identifier, const char_t **idSpacer)
     size_t  len;
 
 // --------------------------------------|----------------------------------------------------|---
-//                                      "Process xyz: this process ...             (c) EFr-2026";
+//                                      "Process xyz: this process ...             (c) EFr-2027";
     static  const   char_t  aSpacer[] = "                                                      ";
 
     len = strlen(identifier);

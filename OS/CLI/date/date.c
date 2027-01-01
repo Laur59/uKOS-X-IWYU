@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * Display and set the system date and time.
  */
@@ -25,7 +25,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "date         Set / display date and time.              (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "date         Set / display date and time.              (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        =
     "Set/display the date\n"
     "====================\n\n"
@@ -44,7 +44,7 @@ STRG_LOC_CONST(aStrHelp[])        =
     "                       hh 0..23, MM 0..59, ss 0..59\n"
     "Output format: From timer: Epoch = 1743444022204019, Local time:  Mon Mar 31 18:00:22 2025\n\n"
 
-    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 

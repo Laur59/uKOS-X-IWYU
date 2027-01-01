@@ -1,9 +1,9 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
- * RV32IMAC – Syscall dispatcher, called from vExce_indExcVectors[core][11].
+ * Hazard3 – Syscall dispatcher, called from vExce_indExcVectors[core][11].
  * first_dispatch_ecall() in first_riscv.c sets vMessage = a0 before calling here.
  */
 
@@ -32,7 +32,9 @@ void kernel_message_C1(void) { }
  *
  */
 void    syscallDispatcher(void) {
-    uint32_t    core = GET_RUNNING_CORE;
+    uint32_t    core;
+
+    core = GET_RUNNING_CORE;
 
     #ifdef PRIVILEGED_USER_S
 
@@ -75,6 +77,7 @@ void    syscallDispatcher(void) {
     else {
         kernel_message_C1();
     }
+
     #else
     kernel_message_C0();
     #endif

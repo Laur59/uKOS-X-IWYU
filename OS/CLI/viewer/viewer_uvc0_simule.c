@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Image viewer.
  *          This tool allows to send a simulated image via the uvc0 manager.
@@ -30,14 +30,14 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_GLB_CONST(aStrApplication[]) = "viewer       Send an image, via the uvc0 manager.      (c) EFr-2026";
+STRG_GLB_CONST(aStrApplication[]) = "viewer       Send an image, via the uvc0 manager.      (c) EFr-2027";
 STRG_GLB_CONST(aStrHelp[])        = "Send a simulated image to the computer\n"
                                     "======================================\n\n"
 
                                     "Input format:  viewer\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 // CLI tool specific
 // =================
@@ -78,7 +78,7 @@ int32_t viewer_uvc0([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_
 // -------------------------------I-----------------------------------------I--------------I
 
     STRG_LOC_CONST(aStrIden[]) = "Process_User";
-    STRG_LOC_CONST(aStrText[]) = "Process user.                             (c) EFr-2026";
+    STRG_LOC_CONST(aStrText[]) = "Process user.                             (c) EFr-2027";
 
     core = GET_RUNNING_CORE;
     vKillRequest[core] = false;

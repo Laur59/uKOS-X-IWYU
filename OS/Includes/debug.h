@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Some consts that could be necessary for debugging tool
  *          susch as Segger Ozone.
@@ -23,7 +23,7 @@
 // tools such as Segger Ozone plugin
 //
 // cortex -M3, -M4, -M7, -M33 -m55 -m85 = 0
-// risc-v (RV32) RV32IMAC               = 1
+// risc-v (RV32) RV32IMAC, HAZARD3      = 1
 // risc-v (RV64) RV64IMAFDC             = 2
 
 #if (defined(CORTEX_M3_S) || defined(CORTEX_M4_S) || defined(CORTEX_M7_S) || defined(CORTEX_M33_S) || defined(CORTEX_M55_S) || defined(CORTEX_M85_S))
@@ -32,11 +32,11 @@
 #elifdef RV32IMAC_S
 #define uKOS_ARCHITECTURE   1U
 
-#elifdef RV64IMAFDC_S
-#define uKOS_ARCHITECTURE   2U
-
 #elifdef HAZARD3_S
 #define uKOS_ARCHITECTURE   1U
+
+#elifdef RV64IMAFDC_S
+#define uKOS_ARCHITECTURE   2U
 
 #else
 #error  "*** Architecture not defined"

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Give the memory information.
  */
@@ -27,7 +27,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "memory       Give the memory section information.      (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "memory       Give the memory section information.      (c) EFr-2027";
 
 #ifdef PRIVILEGED_USER_S
 STRG_LOC_CONST(aStrHelp[])        = "Give the memory information\n"
@@ -46,7 +46,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Give the memory information\n"
 
                                     "               heap:              address: 0x********, used: x.y%\nn"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 
 #else
@@ -64,7 +64,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Give the memory information\n"
 
                                     "               heap:              address: 0x********, used: x.y%\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 #endif
 

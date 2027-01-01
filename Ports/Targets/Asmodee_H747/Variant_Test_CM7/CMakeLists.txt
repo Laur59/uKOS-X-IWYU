@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 #
 # CMake file to set up the building for uKOS-X system.
 
@@ -235,6 +235,7 @@ set(UKOS_COMPONENTS rtcb_p kern_p kern_u libx_p libx_u shar_p proc_p proc_u tool
 
 # Optional manager
 add_MicroPython()
+target_link_libraries(tool_u PRIVATE $<COMPILE_ONLY:MicroPython::MicroPython>)
 
 # System configuration flags
 

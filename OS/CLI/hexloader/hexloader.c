@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Intel hex+ loader.
  *          This tool allows to download a Intel hex+ format binary
@@ -54,7 +54,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "hexloader    Intel hex+ (32-bit) loader.               (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "hexloader    Intel hex+ (32-bit) loader.               (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Intel hex+ (32-bit) loader\n"
                                     "==========================\n\n"
 
@@ -67,7 +67,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Intel hex+ (32-bit) loader\n"
                                     "Input format:  hexloader [module_name p1 p2 pn][-run | -norun]\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
@@ -132,7 +132,7 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
     uint8_t         *address = nullptr, byte, hexValue, type = 0U, checksum, counter;
     int32_t         status, error = KERR_H_LOADER_NOT, (*code)(uint32_t argc, const char_t *argv[]);
     uintptr_t       offset = 0U, page = 0U;
-    bool            terminate = false, equals;
+    bool            terminate = false, equals, application;
     uint8_t         run = KRUN;
     uKOS_header_t   ramHeader;
 
@@ -145,6 +145,10 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
         (void)dprintf(KSYST, "\nHex: The user memory is busy.\n\n");
         return EXIT_OS_FAILURE;
     }
+
+// The download overwrites the user memory: what it holds can no longer be run again
+
+    system_sealUserApplication(nullptr);
 
     serial_reserve(KSYST, KMODE_READ, KWAIT_INFINITY);
 
@@ -275,6 +279,15 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
             (void)dprintf(KSYST, "\nHex: download terminated.\n\n");
             system_setDownloadCodeAddress(address);
             system_getDownloadCodeAddress((void **)&code);
+
+// Seal the application before anything touches it, so that the
+// run tool can launch it again once it has ended
+
+            application = local_isApplication(code);
+            if (application) {
+                system_sealUserApplication(address);
+            }
+
             if (run == KRUN) {
 
 // Jump only to an application built for this system: a download without a
@@ -283,7 +296,7 @@ static  int32_t prgm(uint32_t argc, const char_t *argv[]) {
 // Invalidate the header to prevent another execution, like after the reset
 // if the automatic execution from a debugger is installed.
 
-                if (local_isApplication(code)) {
+                if (application) {
                     ramHeader.oMemLocation    = KNO_MEM;
                     ramHeader.oStart          = nullptr;
                     ramHeader.oLnApplication  = 0U;
@@ -583,6 +596,12 @@ static  bool    local_isApplication(int32_t (*code)(uint32_t argc, const char_t 
             size_t          ln, i = 0U;
     const   uint8_t         *ptr = (const uint8_t *)linker_stUMemo;
     const   char_t          *signature;
+
+// A core without a user memory (its length is 0) has nothing to read there
+
+    if ((uintptr_t)linker_lnUMemo < sizeof(header)) {
+        return false;
+    }
 
     memcpy(&header, (const void *)linker_stUMemo, sizeof(header));
 

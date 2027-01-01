@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Demo of a C application.
  *          Management of the LVGL.
@@ -135,9 +135,9 @@ void    lvgl_init(void) {
 // -----------------------------------------I-----------------------------------------I--------------I
 
     STRG_LOC_CONST(aStrIden_lvgl_tick[]) = "Process_lvgl_tick";
-    STRG_LOC_CONST(aStrText_lvgl_tick[]) = "Process lvgl_tick.                        (c) EFr-2026";
+    STRG_LOC_CONST(aStrText_lvgl_tick[]) = "Process lvgl_tick.                        (c) EFr-2027";
     STRG_LOC_CONST(aStrIden_lvgl[])      = "Process_lvgl";
-    STRG_LOC_CONST(aStrText_lvgl[])      = "Process lvgl.                             (c) EFr-2026";
+    STRG_LOC_CONST(aStrText_lvgl[])      = "Process lvgl.                             (c) EFr-2027";
 
 // Specifications for the processes
 

@@ -89,7 +89,7 @@ do {                                              \
   (d) = __u.f;                                    \
 } while (0)
 
-#if !defined(DBL_EPSILON)
+#ifndef DBL_EPSILON
 #define DBL_EPSILON 2.22044604925031308085e-16
 #endif
 

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    imager process; continuous acquisition of an image.
  */
@@ -28,13 +28,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "getImage    get image process: image acquisition.     (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "getImage     Get image process: image acquisition.     (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "getImage process\n"
                                     "=================\n\n"
 
                                     "Acquisition of an image\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 // This process has to run on the following cores:
 
@@ -73,7 +73,7 @@ MODULE(
 // ---------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden[]) = "Process_getImage";
-STRG_LOC_CONST(aStrText[]) = "Process getImage: image acquisition.     (c) EFr-2026";
+STRG_LOC_CONST(aStrText[]) = "Process getImage: image acquisition.     (c) EFr-2027";
 
 // Image 328 x 248
 // Fixed exposure
@@ -187,7 +187,7 @@ static void local_process(const void *argument) {
 // Turn on the LED and start with the acquisitions
 
     imager_read(&image);
-    imager_ctrlLeds(0b00000001u);
+    imager_ctrlLeds(0b00000001U);
     imager_acquisition();
 
     while (*killRequest == false) {

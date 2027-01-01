@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    i2c1 manager.
  */
@@ -27,13 +27,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "i2c1         i2c1 manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "i2c1         I2C1 manager.                             (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "i2c1 manager\n"
                                     "============\n\n"
 
                                     "This manager ...\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 MODULE(
     // Module name (the first letter has to be upper case)

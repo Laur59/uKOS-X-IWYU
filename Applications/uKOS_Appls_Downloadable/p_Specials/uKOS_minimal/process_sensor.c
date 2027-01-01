@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  *     Process: sensor.
  *     - Every 100-ms
@@ -41,7 +41,7 @@ bool    installaProcess_sensor(void) {
 // -------------------------------I-----------------------------------------I--------------I
 
     STRG_LOC_CONST(aStrIden[]) = "User_Process_sensor";
-    STRG_LOC_CONST(aStrText[]) = "Process sensor.                           (c) EFr-2026";
+    STRG_LOC_CONST(aStrText[]) = "Process sensor.                           (c) EFr-2027";
 
 // Specifications for the processes
 

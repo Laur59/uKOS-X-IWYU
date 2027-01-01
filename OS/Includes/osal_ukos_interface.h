@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Osal kernel interface for standalone libraries.
  *
@@ -24,7 +24,7 @@
 // --------
 
 typedef enum {
-            KMEMO_ALIGN_4 = 0u,                                 // Alignment 4-bytes
+            KMEMO_ALIGN_4 = 0U,                                 // Alignment 4-bytes
             KMEMO_ALIGN_8,                                      // Alignment 8-bytes (default)
             KMEMO_ALIGN_16,                                     // Alignment 16-bytes
             KMEMO_ALIGN_32,                                     // Alignment 32-bytes

@@ -1,12 +1,12 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * setjmp() and longjmp() for RISC-V, which LLVM libc does not provide there.
  * The layout is the one of eigenMath_jmpBuf_t: ra, sp, s0..s11, fs0..fs11.
  */
 
-#if (defined(__riscv))
+#ifdef __riscv
 #include    <stddef.h>
 
 #include    "eigenMath_compat.h"
@@ -21,7 +21,7 @@
 #define KLOAD       "lw "
 #endif
 
-#if (defined(__riscv_float_abi_single))
+#ifdef __riscv_float_abi_single
 #error "eigenMath_setjmp: the single-precision hard-float ABI is not supported"
 #endif
 
@@ -52,7 +52,7 @@ int     eigenMath_setjmp([[maybe_unused]] eigenMath_jmpBuf_t environment) {
         KSTORE " s9, 11*" KSZ_REG "(a0)   \n"
         KSTORE " s10, 12*" KSZ_REG "(a0)   \n"
         KSTORE " s11, 13*" KSZ_REG "(a0)   \n"
-#if (defined(__riscv_float_abi_double))
+#ifdef __riscv_float_abi_double
         "fsd   fs0, 14*" KSZ_REG "+0*8(a0) \n"
         "fsd   fs1, 14*" KSZ_REG "+1*8(a0) \n"
         "fsd   fs2, 14*" KSZ_REG "+2*8(a0) \n"
@@ -96,7 +96,7 @@ void    eigenMath_longjmp([[maybe_unused]] eigenMath_jmpBuf_t environment, [[may
         KLOAD " s9, 11*" KSZ_REG "(a0)   \n"
         KLOAD " s10, 12*" KSZ_REG "(a0)   \n"
         KLOAD " s11, 13*" KSZ_REG "(a0)   \n"
-#if (defined(__riscv_float_abi_double))
+#ifdef __riscv_float_abi_double
         "fld   fs0, 14*" KSZ_REG "+0*8(a0) \n"
         "fld   fs1, 14*" KSZ_REG "+1*8(a0) \n"
         "fld   fs2, 14*" KSZ_REG "+2*8(a0) \n"

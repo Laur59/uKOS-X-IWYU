@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Demo of a C application.
  * This application shows how to operate with the uKOS-X uKernel.
@@ -65,7 +65,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "basic        Example of how to use semaphores.         (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "basic        Example of how to use semaphores.         (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "===============================\n\n"
 
@@ -74,7 +74,7 @@ STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "Input format:  basic\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 #ifdef ROMABLE_S
 
@@ -162,7 +162,7 @@ static void aProcess_0([[maybe_unused]] const void *argument) {
             kern_suspendProcess(KWAIT_REMAINING_TIMEOUT);
             FLUSH();
 
-            #if (defined(Firefly_H757_S))
+            #ifdef Firefly_H757_S
             (void)dprintf(KSERIAL_RX, "RX event\n");
             #endif
 
@@ -195,7 +195,7 @@ static void aProcess_0([[maybe_unused]] const void *argument) {
 MAIN_ENTRY(argc, argv[]) {
                     proc_t      *process_0;
 
-    #if (defined(Firefly_H757_S))
+    #ifdef Firefly_H757_S
     static  const   cdcxCnf_t   configureRX = {
                                     .oKernSync = ((uint32_t)1U<<(uint32_t)BSERIAL_SEMAPHORE_RX)
                                 };
@@ -217,7 +217,7 @@ MAIN_ENTRY(argc, argv[]) {
 // ---------------------------------I-----------------------------------------I--------------I
 
     STRG_LOC_CONST(aStrIden_0[]) = "Process_User_0";
-    STRG_LOC_CONST(aStrText_0[]) = "Process user 0.                           (c) EFr-2026";
+    STRG_LOC_CONST(aStrText_0[]) = "Process user 0.                           (c) EFr-2027";
 
 // Specifications for the processes
 

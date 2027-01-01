@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * Goal:    Picobin IMAGE_DEF block for RP2350 RISC-V boot. The bootrom reads the
  *          entry point and initial SP from this block * both fields are resolved by

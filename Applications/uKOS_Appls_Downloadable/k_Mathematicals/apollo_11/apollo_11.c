@@ -1,32 +1,68 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Demo of a C application.
- *      This application shows how to operate with the uKOS-X uKernel.
+ *          This application shows how to operate with the uKOS-X uKernel.
  * Expected results:
- *      Serial terminal output
- *      uKOS-X > run
- *      Execute the downloaded application.
- *      Run the downloaded application...
+ *          Serial terminal output
+ *          uKOS-X > run
+ *          Execute the downloaded application.
+ *          Run the downloaded application...
  *
- *  uKOS interface for eigenMath (https://georgeweigt.github.io)
- *  uKOS-X >
- *  Package-352 for uKOS-X
- *  Built with 352 and 6d91121
+ *          uKOS interface for EigenMath (https://georgeweigt.github.io)
+ *          uKOS-X > Package-352 for uKOS-X
+ *          Built with 352 and 6d91121
  *
- *  0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987
- *  0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987
- *  0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987
- *  0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987
- *  0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987
- *  0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987
- *  .....
+ *          g=9.81
+ *          m=1000
+ *          k=30
+ *          v0=11000
+ *          vh=c1*exp(-k*t/m)
+ *          vp=m*g/k
+ *          c1=v0-m*g/k
+ *          v=vh+vp
+ *          v
+ *                       ┌        ┐
+ *                       │   3    │
+ *          v = 10673 exp│−╶───╴ t│ + 327
+ *                       │  100   │
+ *                       └        ┘
+ *
+ *          v=simplify(v)
+ *          v
+ *                       ┌        ┐
+ *                       │   3    │
+ *          v = 10673 exp│−╶───╴ t│ + 327
+ *                       │  100   │
+ *                       └        ┘
+ *
+ *          simplify(eval(v,t,0)-v0)
+ *          0
+ *
+ *          simplify(d(v,t)+(k/m)*v-g)
+ *          0
+ *
+ *          vlim=m*g/k
+ *          vlim
+ *          v    = 327
+ *           lim
+ *
+ *          vkmh=3.6*vlim
+ *          vkmh
+ *          v    = 1177.2
+ *           kmh
+ *
+ *          trace=0
+ *          Time = 0 s, velocity = 11000
+ *          ...
+ *
+ *          Time = 430 s, velocity = 327.027
  */
 
 /*!
  * \file
- * \ingroup app_micropython
+ * \ingroup app_mathematic
  * \brief This application shows how to operate with the uKOS uKernel.
  *
  *          Launch 2 processes:
@@ -35,7 +71,7 @@
  *                  - Toggle LED 1
  *
  *          - P1: Launch the EigenMath Process
- *                Every 200-ms
+ *                Every 100-ms
  *                  - Compute the terminal velocity of the Apollo 11 capsule during atmospheric reentry
  *
  */
@@ -43,10 +79,11 @@
 #include <inttypes.h>
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
-#include "EigenMath/Construction/System/eigenMath.h"
 #include "crt0.h"
+#include "eigenMath.h"
 #include "kern/kern.h"
 #include "led/led.h"
 #include "macros.h"
@@ -64,26 +101,26 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "differential Example of how to use EIG.                (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "apollo_11 Example of how to use EIG.                   (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "===============================\n\n"
 
                                     "This user function module is a C written application.\n\n"
 
-                                    "Input format:  differential\n"
+                                    "Input format:  apollo_11\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 // uKOS-X specific (see the module.h)
 // ==================================
 
-#if (defined(ROMABLE_S))
+#ifdef ROMABLE_S
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
 MODULE(
-    Differential,                       // Module name (the first letter has to be upper case)
+    Apollo_11,                          // Module name (the first letter has to be upper case)
     KID_FAM_CLI,                        // Family (defined in the module.h)
     KNUM_ROMABLE_0,                     // Module identifier (defined in the module.h)
     nullptr,                            // Address of the initialisation code (early pre-init)
@@ -127,9 +164,11 @@ static  void    aProcess_0([[maybe_unused]] const void *argument) {
 /*
  * \brief aProcess 1
  *
- * - P1: Launch the Mycropython Process
- *       Every 200-ms
- *          - Compute the terminal velocity of the Apollo 11 capsule during atmospheric reentry
+ * - P1: Every 100-ms
+ *          - Solve the differential equation of motion
+ *          - Compute the terminal velocity of the Apollo 11 capsule
+ *            during atmospheric reentry using a linear drag model
+ *          - Compute the instantaneous velocity at 10-second intervals
  *
  */
 [[noreturn]]
@@ -139,57 +178,80 @@ static  void    aProcess_1([[maybe_unused]] const void *argument) {
                     uint32_t            time = 0u;
                     eigenMathCnf_t      configure;
                     char_t              command[128];
+                    char_t              *end;
+                    float32_t           vCurrent_f;
+                    float32_t           vOld_f = 0.0F;
     static  const   char_t              eiProgram[] =
                                             "trace=1\n"
 
                                             /* Physical parameters                          */
-                                            /* g = 9.81 m/s^2, m = 1000 kg, k = 30 kg/s     */
+                                            /* g = 9.81 m/s^2, m = 5560 kg, k = 50 kg/s         */
+                                            /* capsule atmospheric reentry speed v0 = 11000 m/s */
 
                                             "g=9.81\n"
-                                            "m=1000\n"
-                                            "k=30\n"
+                                            "m=5560\n"
+                                            "k=50\n"
+                                            "v0=11000\n"
 
                                             /* Newton's second law                          */
                                             /* Sum of forces = m.x''                        */
                                             /* m.g - k.v = m.x''                            */
-                                            /* m.g - k.x' = m.x''                           */
-
+                                            /*                                                  */
                                             /* First-order differential equation            */
                                             /* v = x'                                       */
                                             /* m.g - k.v = m.v'                             */
                                             /* v' + (k/m).v = g                             */
+                                            /*                                                  */
+                                            /* Homogeneous equation                             */
+                                            /* vh' + (k/m).vh = 0                               */
+                                            /*                                                  */
+                                            /* Characteristic equation                          */
+                                            /* r + k/m = 0; r = -k/m                            */
+                                            /*                                                  */
+                                            /* Homogeneous solution                             */
+                                            /* vh = C1.e^(-k.t/m)                               */
 
-                                            /* Compute the integrating factor               */
-                                            /* mu = exp(integral(k/m,t))                    */
-                                            /* mu = exp(k.t/m)                              */
+                                            "vh=c1*exp(-k*t/m)\n"
 
-                                            "mu=exp(k*t/m)\n"
+                                            /* Particular solution                              */
+                                            /* vp  = A                                          */
+                                            /* vp' = 0                                          */
+                                            /* vp' + (k/m).vp = g                               */
+                                            /* 0 + (k/m).A = g; hence A = m.g/k                 */
+                                            /* vp = m.g/k                                       */
 
-                                            /* Multiply the equation by mu                  */
-                                            /* mu.v' + mu.(k/m).v = g.mu                    */
-                                            /* (mu.v)' = g.mu                               */
+                                            "vp=m*g/k\n"
 
-                                            /* Integrate with respect to time               */
-                                            /* mu.v = integral(g.mu,t) + c1                 */
+                                            /* General solution                                 */
+                                            /* v = vh + vp                                      */
+                                            /* v = C1.e^(-k.t/m) + m.g/k                        */
+                                            /*                                                  */
+                                            /* Apply the initial condition v(0) = 11000         */
+                                            /* 11000 = C1 + m.g/k; hence C1 = 11000 - m.g/k     */
 
-                                            /* Compute and simplify the general solution    */
-                                            /* v = (integral(g.mu,t) + c1)/mu               */
-                                            /* v = m.g/k + c1.exp(-k.t/m)                   */
+                                            "c1=v0-m*g/k\n"
 
-                                            "v=simplify((integral(g*mu,t)+c1)/mu)\n"
+                                            /* Solution satisfying the initial condition        */
+                                            /* v(t) = m.g/k + (v0 - m.g/k).e^(-k.t/m)           */
+
+                                            "v=vh+vp\n"
+                                            "v\n"
+                                            "v=simplify(v)\n"
                                             "v\n"
 
-                                            /* Apply the initial condition v(0) = 0         */
-                                            /* 0 = m.g/k + c1                               */
-                                            /* c1 = -m.g/k                                  */
-                                            /* v = (m.g/k).(1 - exp(-k.t/m))                */
+                                            /* Verify the initial condition                     */
+                                            /* v(0) - v0 = 0                                    */
 
-                                            "c1=-m*g/k\n"
-                                            "v\n"
+                                            "simplify(eval(v,t,0)-v0)\n"
+
+                                            /* Verify the differential equation                 */
+                                            /* v' + (k/m).v - g = 0                             */
+
+                                            "simplify(d(v,t)+(k/m)*v-g)\n"
 
                                             /* Compute the terminal velocity                */
-                                            /* When t tends to infinity, v' tends to 0      */
-                                            /* m.g - k.vlim = 0                             */
+                                            /* As t tends to infinity, e^(-k.t/m) tends to 0    */
+                                            /* Therefore, v tends to m.g/k                      */
                                             /* vlim = m.g/k                                 */
 
                                             "vlim=m*g/k\n"
@@ -199,12 +261,6 @@ static  void    aProcess_1([[maybe_unused]] const void *argument) {
 
                                             "vkmh=3.6*vlim\n"
                                             "vkmh\n"
-
-                                            /* Compute the time constant                    */
-                                            /* tau = m/k                                    */
-
-                                            "tau=m/k\n"
-                                            "tau\n"
 
                                             /* Disable the trace mode                       */
 
@@ -235,9 +291,28 @@ static  void    aProcess_1([[maybe_unused]] const void *argument) {
 
         EIGENMATH_COMPUTE(command);
 
+// EigenMath leaves the text of its last output in the configured memory:
+// "11000\n\n" for a result (6 significant digits), "Stop: ...\n" for an error
+
+        vCurrent_f = strtof((const char_t *)memory, &end);
+        if (end == (const char_t *)memory) {
+            LOG(KFATAL_USER, "EigenMath: no numerical result");
+            exit(EXIT_OS_FAILURE);
+        }
+
+// Terminal velocity reached
+
+        if (fabsf(vCurrent_f - vOld_f) < 0.01F) {
+            break;
+        }
+        vOld_f = vCurrent_f;
+
         time += 10u;
         (void)kern_suspendProcess(100u);
     }
+
+    memo_free(memory);
+    exit(EXIT_OS_SUCCESS);
 }
 
 /*
@@ -254,9 +329,9 @@ MAIN_ENTRY(argc, argv[]) {
 // ---------------------------------I-----------------------------------------I--------------I
 
     STRG_LOC_CONST(aStrIden_0[]) = "Process_User_0";
-    STRG_LOC_CONST(aStrText_0[]) = "Process user 0.                           (c) EFr-2026";
+    STRG_LOC_CONST(aStrText_0[]) = "Process user 0.                           (c) EFr-2027";
     STRG_LOC_CONST(aStrIden_1[]) = "Process_User_1";
-    STRG_LOC_CONST(aStrText_1[]) = "Process user 1.                           (c) EFr-2026";
+    STRG_LOC_CONST(aStrText_1[]) = "Process user 1.                           (c) EFr-2027";
 
 // Specifications for the processes
 

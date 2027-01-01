@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 #
 # Switch the default target used by clangd for shared code (OS/, Applications/,
 # Third_Parties/). Rewrites the CompilationDatabase line in the repository's

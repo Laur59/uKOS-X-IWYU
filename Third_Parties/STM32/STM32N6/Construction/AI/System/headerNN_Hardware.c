@@ -3,7 +3,7 @@
 ; ==================
 ;
 ; SPDX-License-Identifier: MIT
-; SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+; SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
 ;
 ;------------------------------------------------------------------------
 ; Author:   Edo. Franzi     The 2026-07-26
@@ -13,7 +13,7 @@
 ; Goal:     header for NN_Hardwarelibrary.
 ;           uKOS-X interface for NPU.
 ;
-;   (c) 2025-2026, Edo. Franzi
+;   (c) 2025-2027, Edo. Franzi
 ;   --------------------------
 ;                                              __ ______  _____
 ;   Edo. Franzi                         __  __/ //_/ __ \/ ___/
@@ -58,13 +58,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "NN_Hardware  Third party NN_Hardware library.          (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "NN_Hardware  Third party NN_Hardware library.          (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "NN_Hardware library\n"
                                     "===================\n\n"
 
                                     "This library ...\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 MODULE(
     // Module name (the first letter has to be upper case)

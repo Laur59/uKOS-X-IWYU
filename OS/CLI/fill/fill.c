@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    This tool allows to fill a memory with a pattern.
  */
@@ -21,7 +21,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "fill         Fill a memory area with a pattern.        (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "fill         Fill a memory area with a pattern.        (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Fill a memory area with a pattern\n"
                                     "=================================\n\n"
 
@@ -35,7 +35,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Fill a memory area with a pattern\n"
                                     "Input format:  fill [-S] {hex_startAdd hex_endAdd data}\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 

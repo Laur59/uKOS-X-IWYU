@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    Stack frame management macros.
  *          This file conains the most sensitive macros
@@ -33,7 +33,6 @@
 #endif
 
 #ifndef CHECK_STACK_SANITY
-extern              proc_t  *vKern_runProc[KNB_CORES];  // NOLINT(readability-redundant-declaration): also needed where private_processes.h is not included
 #define CHECK_STACK_SANITY(core)                                                                                                \
                                 if ((vKern_runProc[core]->oInternal.oState != 0U) &&                                            \
                                     ((vKern_runProc[core]->oInternal.oState & (1U<<BPROC_FIRST)) == 0U)) {                      \
@@ -409,7 +408,7 @@ extern void stub_kern_gotoKernel(uint32_t message);
                                 } while (0)
 #endif
 
-#if (!defined(GOTO_KERN))
+#ifndef GOTO_KERN
 #define GOTO_KERN               __asm volatile ("                                                                            \n \
                                 push        {r0}                                                                             \n \
                                 push        {r0}                                                                             \n \

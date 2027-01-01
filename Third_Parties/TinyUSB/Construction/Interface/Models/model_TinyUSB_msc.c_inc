@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Project:  uKOS-X
  * Goal:    Model for the interface for "TinyUSB msc" device.
@@ -271,7 +271,7 @@ int32_t tud_msc_read10_cb([[maybe_unused]] uint8_t lun, uint32_t lba, uint32_t o
  */
 bool    tud_msc_is_writable_cb([[maybe_unused]] uint8_t lun) {
 
-    #if (defined(CFG_EXAMPLE_MSC_READONLY))
+    #ifdef CFG_EXAMPLE_MSC_READONLY
     return (false);
 
     #else
@@ -298,7 +298,7 @@ int32_t tud_msc_write10_cb([[maybe_unused]] uint8_t lun, uint32_t lba, [[maybe_u
         return (-1);
     }
 
-    #if (defined(CFG_EXAMPLE_MSC_READONLY))
+    #ifdef CFG_EXAMPLE_MSC_READONLY
     uint8_t *addr = msc_disk[lba] + offset;
     memcpy(addr, buffer, bufsize);
     #endif

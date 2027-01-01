@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: BSD-3-Clause
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * Goal:    Picobin file.
  *
@@ -51,7 +51,7 @@
 #ifdef  __ASSEMBLER__
 #define _u(x)   x
 #else
-#define _u(x)   x ## u
+#define _u(x)   x ## U
 #endif
 #endif
 #endif

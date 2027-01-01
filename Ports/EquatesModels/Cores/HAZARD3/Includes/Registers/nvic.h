@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Pico2_rp2350_rv32 – Hazard3 Xh3irq interrupt-controller macros.
  *

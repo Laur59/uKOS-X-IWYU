@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 #
 # CMake for uKOS-X applications (generic part).
 
@@ -205,7 +205,6 @@ target_include_directories(system_compiler_flags INTERFACE
     ${PATH_UKOS}/Ports/EquatesModels/SOCs/${SOC}/Runtime
     ${PATH_UKOS}/Ports/EquatesModels/SOCs/${SOC_BASE}/Runtime
     ${PATH_UKOS}/Ports/EquatesModels/Generic/Runtime
-    ${PATH_UKOS}/Third_Parties
     # "TinyUSB_interface.h", for the applications that call the TinyUSB
     # device classes of the system (the installed copy, as the system uses).
     ${PATH_TP_LIBRARY}/TinyUSB/Include/Interface/Includes

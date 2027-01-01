@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Configuration port for MicroPython.
  */
@@ -119,7 +119,7 @@ typedef long        mp_off_t;
 #define UKOS_FLOAT_BUILD                        "float on simple precision"
 #define UKOS_PACK_NAME                          "Package "MICROPY_VERSION_STRING" for uKOS-X (cortex M85)"
 
-#if (defined(__thumb__))
+#ifdef __thumb__
 #define MICROPY_MIN_USE_CORTEX_CPU              (1)
 #define MICROPY_MIN_USE_STM32_MCU               (1)
 #endif

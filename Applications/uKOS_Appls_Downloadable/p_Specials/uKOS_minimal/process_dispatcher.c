@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  *     Process: dispatcher.
  *     - As soon as a new data is available on the queue
@@ -40,7 +40,7 @@ bool    installaProcess_dispatcher(void) {
 // -------------------------------I-----------------------------------------I--------------I
 
     STRG_LOC_CONST(aStrIden[]) = "User_Process_dispatcher";
-    STRG_LOC_CONST(aStrText[]) = "Process dispatcher.                       (c) EFr-2026";
+    STRG_LOC_CONST(aStrText[]) = "Process dispatcher.                       (c) EFr-2027";
 
 // Specifications for the processes
 

@@ -1,6 +1,6 @@
 # Cppcheck for uKOS-X
 
-(c) 2025-2026, Laurent von Allmen
+(c) 2025-2027, Laurent von Allmen
 
 ## Environment
 

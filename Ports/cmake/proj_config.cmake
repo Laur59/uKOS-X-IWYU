@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 #
 # Configuring options to build kernel and os
 
@@ -702,10 +702,21 @@ macro(add_clib_manager_source the_lib)
     endif()
 endmacro()
 
+# add_MicroPython(), add_EigenMath() and add_FatFs() link their archive through
+# UKOS_COMPONENTS and define an imported target, <lib>::<lib>, that carries the
+# include path of the library. Give it to each component that includes its headers:
+#   target_link_libraries(tool_u PRIVATE $<COMPILE_ONLY:MicroPython::MicroPython>)
+# COMPILE_ONLY takes the include path without linking the archive a second time.
+
 # MicroPython Engine integration (MicroPython manager)
 macro(add_MicroPython)
     add_compile_definitions(CONFIG_MAN_MICROPYTHON_S)
     find_library(MICROPYTHON MicroPython ${PATH_TP_LIBRARY}/MicroPython/${CORE})
+    add_library(MicroPython::MicroPython STATIC IMPORTED)
+    set_target_properties(MicroPython::MicroPython PROPERTIES
+        IMPORTED_LOCATION "${MICROPYTHON}"
+        INTERFACE_INCLUDE_DIRECTORIES "${PATH_TP_LIBRARY}/MicroPython/include"
+    )
     ukos_check_third_party(MicroPython)
     file(APPEND "${ARTEFACTS_DIR}/FLASH.cnf" "-DCONFIG_MAN_MICROPYTHON_S ")
     list(APPEND UKOS_COMPONENTS ${MICROPYTHON})
@@ -715,6 +726,11 @@ endmacro()
 macro(add_EigenMath)
     add_compile_definitions(CONFIG_MAN_EIGENMATH_S)
     find_library(EIGENMATH EigenMath ${PATH_TP_LIBRARY}/EigenMath/${CORE})
+    add_library(EigenMath::EigenMath STATIC IMPORTED)
+    set_target_properties(EigenMath::EigenMath PROPERTIES
+        IMPORTED_LOCATION "${EIGENMATH}"
+        INTERFACE_INCLUDE_DIRECTORIES "${PATH_TP_LIBRARY}/EigenMath/include"
+    )
     ukos_check_third_party(EigenMath)
     file(APPEND "${ARTEFACTS_DIR}/FLASH.cnf" "-DCONFIG_MAN_EIGENMATH_S ")
     list(APPEND UKOS_COMPONENTS ${EIGENMATH})
@@ -726,6 +742,11 @@ endmacro()
 macro(add_FatFs)
     add_compile_definitions(CONFIG_MAN_FATFS_S)
     find_library(FATFS FatFs ${PATH_TP_LIBRARY}/FatFs/${CORE})
+    add_library(FatFs::FatFs STATIC IMPORTED)
+    set_target_properties(FatFs::FatFs PROPERTIES
+        IMPORTED_LOCATION "${FATFS}"
+        INTERFACE_INCLUDE_DIRECTORIES "${PATH_TP_LIBRARY}/FatFs/include;${PATH_TP_LIBRARY}/FatFs/include/Models"
+    )
     ukos_check_third_party(FatFs)
     file(APPEND "${ARTEFACTS_DIR}/FLASH.cnf" "-DCONFIG_MAN_FATFS_S ")
     list(APPEND UKOS_COMPONENTS ${FATFS})

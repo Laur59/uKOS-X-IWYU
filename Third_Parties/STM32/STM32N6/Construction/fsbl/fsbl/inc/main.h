@@ -26,7 +26,7 @@
 extern "C" {
 #endif
 
-#if defined ( __ICCARM__ )
+#ifdef __ICCARM__
 #  define CMSE_NS_CALL  __cmse_nonsecure_call
 #  define CMSE_NS_ENTRY __cmse_nonsecure_entry
 #else

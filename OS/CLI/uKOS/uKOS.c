@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * Display the uKOS-X target implementation and its history.
  */
@@ -22,7 +22,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "uKOS         The uKOS-X information.                   (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "uKOS         The uKOS-X information.                   (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "The uKOS-X information\n"
                                     "========================\n\n"
 
@@ -32,7 +32,7 @@ STRG_LOC_CONST(aStrHelp[])        = "The uKOS-X information\n"
                                     "Input format:  uKOS {-history}\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 

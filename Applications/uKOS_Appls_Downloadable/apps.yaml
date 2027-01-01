@@ -416,6 +416,13 @@ k_Mathematicals:
     - Nucleo_L4R5
     - Nucleo_N657
     - Pico2_rp2350_m33
+    - Pico2_rp2350_rv32
+
+  LEM_landing:
+    - Alastor_H743
+    - Firefly_H743
+    - Firefly_H757
+    - MAiXDUiNO_K210
 
   rpn:
     - Alastor_H743
@@ -495,6 +502,8 @@ l_MLPs:
     - MAiXDUiNO_K210
     - Nucleo_H753
     - Nucleo_N657
+    - Pico2_rp2350_m33
+    - Pico2_rp2350_rv32
 
 m_MicroPythons:
   basic:

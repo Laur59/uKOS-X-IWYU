@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    mcore process; multi-core layer via mbox & asmp.
  *          For the moment, this layer is limited to 2 cores.
@@ -27,13 +27,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "mcore        mcore process: manage the multi-core      (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "mcore        Mcore process: manage the multi-core      (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "mcore process\n"
                                     "=============\n\n"
 
                                     "Management of the multi-cores\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 // This process has to run on the following cores:
 
@@ -69,8 +69,8 @@ MODULE(
 
 STRG_LOC_CONST(aStrIden_RecX[]) = "Daemon_rec_from_core_x";
 STRG_LOC_CONST(aStrIden_SndX[]) = "Daemon_snd_to_core_x";
-STRG_LOC_CONST(aStrText_RecX[]) = "Daemon mcore: receive from core x.        (c) EFr-2026";
-STRG_LOC_CONST(aStrText_SndX[]) = "Daemon mcore: send to core x.             (c) EFr-2026";
+STRG_LOC_CONST(aStrText_RecX[]) = "Daemon mcore: receive from core x.        (c) EFr-2027";
+STRG_LOC_CONST(aStrText_SndX[]) = "Daemon mcore: send to core x.             (c) EFr-2027";
 
 // Prototypes
 

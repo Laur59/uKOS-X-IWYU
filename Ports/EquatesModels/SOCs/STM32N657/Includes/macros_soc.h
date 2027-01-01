@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    Important macros.
  */
@@ -37,7 +37,7 @@
     return (uint32_t)(((256ULL * ck) + (baudrate / 2U)) / baudrate);  // round(256 ck/b)
 }
 [[maybe_unused]] static inline uint32_t BAUDRATE(uint32_t ck, uint32_t baudrate) {
-    return (ck + (baudrate / 2U)) / baudrate;                  // round(ck/b)
+    return (ck + (baudrate / 2U)) / baudrate;                         // round(ck/b)
 }
 
 // Interruption macros

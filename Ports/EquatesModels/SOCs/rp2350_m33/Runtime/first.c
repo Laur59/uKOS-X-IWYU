@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    Vectors for the uKOS-X system (first).
  */
@@ -97,6 +97,7 @@ const   uintptr_t   g_pfnVectors_C0[] = {
 
 // cppcheck-suppress-begin premium-unreadVariable
 //
+
 EXCEPTION_SPECIFIC_HANDLER(NonMaskableInt_C0)
 EXCEPTION_SPECIFIC_HANDLER(HardFault_C0)
 EXCEPTION_SPECIFIC_HANDLER(MemoryManagement_C0)
@@ -230,6 +231,7 @@ const   uintptr_t   g_pfnVectors_C1[] = {
 
 // cppcheck-suppress-begin premium-unreadVariable
 //
+
 EXCEPTION_SPECIFIC_HANDLER(NonMaskableInt_C1)
 EXCEPTION_SPECIFIC_HANDLER(HardFault_C1)
 EXCEPTION_SPECIFIC_HANDLER(MemoryManagement_C1)
@@ -307,7 +309,7 @@ void    Reset_C0_Handler(void) {
  * - Call the crt0
  *
  */
-void    Reset_C1_Handler(void) {  // NOLINT(misc-use-internal-linkage): called by hardware reset vector for core 1
+void    Reset_C1_Handler(void) {  // NOLINT(misc-use-internal-linkage): launched by core 0 from init.c
 
     cmns_wait(1000000U);
 

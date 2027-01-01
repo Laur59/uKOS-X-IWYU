@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    cycle tool; launch a program cyclically.
  */
@@ -26,7 +26,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "cycle        Cycle function.                           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "cycle        Cycle function.                           (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        =
     "cycle\n"
     "=====\n\n"
@@ -40,7 +40,7 @@ STRG_LOC_CONST(aStrHelp[])        =
     "Input format:  cycle -stop [commDevice]\n"
     "Output format: [result]\n\n"
 
-    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 static  int32_t     cycle_clean(uint32_t argc, const char_t *argv[]);
@@ -103,16 +103,16 @@ struct  cyclePack {
 // -----------------------------------------------------I-----------------------------------------I--------------I
 
 static  const   cycle_t     aTabCycle[] = {
-                                { KSYST, "Cycle_syst", "Process cycle syst.                       (c) EFr-2026" },
-                                { KURT0, "Cycle_urt0", "Process cycle urt0.                       (c) EFr-2026" },
-                                { KURT1, "Cycle_urt1", "Process cycle urt1.                       (c) EFr-2026" },
-                                { KURT2, "Cycle_urt2", "Process cycle urt2.                       (c) EFr-2026" },
-                                { KURT3, "Cycle_urt3", "Process cycle urt3.                       (c) EFr-2026" },
-                                { KURT4, "Cycle_urt4", "Process cycle urt4.                       (c) EFr-2026" },
-                                { KCDC0, "Cycle_cdc0", "Process cycle cdc0.                       (c) EFr-2026" },
-                                { KCDC1, "Cycle_cdc1", "Process cycle cdc1.                       (c) EFr-2026" },
-                                { KWFI0, "Cycle_wfi0", "Process cycle wfi0.                       (c) EFr-2026" },
-                                { KBLE0, "Cycle_ble0", "Process cycle ble0.                       (c) EFr-2026" },
+                                { KSYST, "Cycle_syst", "Process cycle syst.                       (c) EFr-2027" },
+                                { KURT0, "Cycle_urt0", "Process cycle urt0.                       (c) EFr-2027" },
+                                { KURT1, "Cycle_urt1", "Process cycle urt1.                       (c) EFr-2027" },
+                                { KURT2, "Cycle_urt2", "Process cycle urt2.                       (c) EFr-2027" },
+                                { KURT3, "Cycle_urt3", "Process cycle urt3.                       (c) EFr-2027" },
+                                { KURT4, "Cycle_urt4", "Process cycle urt4.                       (c) EFr-2027" },
+                                { KCDC0, "Cycle_cdc0", "Process cycle cdc0.                       (c) EFr-2027" },
+                                { KCDC1, "Cycle_cdc1", "Process cycle cdc1.                       (c) EFr-2027" },
+                                { KWFI0, "Cycle_wfi0", "Process cycle wfi0.                       (c) EFr-2027" },
+                                { KBLE0, "Cycle_ble0", "Process cycle ble0.                       (c) EFr-2027" },
                             };
 
 #define KNB_CHANNELS    (sizeof(aTabCycle) / sizeof(cycle_t))

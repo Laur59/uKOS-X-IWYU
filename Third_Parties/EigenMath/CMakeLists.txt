@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 #
 # uKOS-X build system
 # Builds all EigenMath libraries
@@ -33,6 +33,7 @@
 #
 # Build outputs:
 #   - Library/EigenMath/*/libEigenMath.a
+#   - Library/EigenMath/include/eigenMath.h
 
 cmake_minimum_required(VERSION 4.0...4.5)
 
@@ -71,7 +72,7 @@ message("")
 
 # Package version and commit hash
 set(EIGENMATH_VERSION "352")
-set(EIGENMATH_HASH "6d91121")
+set(EIGENMATH_HASH "652e142")
 
 message(STATUS "Fetching EigenMath version ${EIGENMATH_VERSION} (commit ${EIGENMATH_HASH})")
 
@@ -195,9 +196,9 @@ endforeach()
 # Step 3: Install rules
 #
 # cmake --install build gathers libEigenMath.a from each per-core build tree
-# (Construction/<CORE>/build/) and deploys it to Library/EigenMath/<CORE>/. No header is
-# installed: the public one, Construction/System/eigenMath.h, is part of this repository
-# and includes nothing from upstream.
+# (Construction/<CORE>/build/) and deploys it to Library/EigenMath/<CORE>/. The public
+# header, Construction/System/eigenMath.h, goes to Library/EigenMath/include/; it includes
+# nothing from upstream. Consumers include it as "EigenMath/include/eigenMath.h".
 #------------------------------------------------------------------------
 
 foreach(CORE ${SUPPORTED_CORES})
@@ -209,6 +210,10 @@ foreach(CORE ${SUPPORTED_CORES})
         )
     endif()
 endforeach()
+
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/Construction/System/eigenMath.h"
+        DESTINATION "EigenMath/include"
+)
 
 #------------------------------------------------------------------------
 # Step 4: Create convenience targets
@@ -254,4 +259,5 @@ endforeach()
 message("")
 message("Output libraries will be in:")
 message("  Library/EigenMath/<CORE>/libEigenMath.a")
+message("  Library/EigenMath/include/eigenMath.h")
 message("══════════════════════════════════════════════════════════════")

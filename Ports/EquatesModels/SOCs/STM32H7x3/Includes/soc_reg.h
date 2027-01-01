@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    stm32H743 and stm32H753 equates (the STM32H753's CRYP and HASH: soc_reg_crypto.h).
  *          Generated using the .svd description

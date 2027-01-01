@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * Splash process; draw the boot banner on the LCD display, then terminate.
  */
@@ -28,14 +28,14 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "splash       Splash process: banner on the display.    (c) LvA-2026";
+STRG_LOC_CONST(aStrApplication[]) = "splash       Splash process: banner on the display.    (c) LvA-2027";
 STRG_LOC_CONST(aStrHelp[])        = "splash process\n"
                                     "==============\n\n"
 
                                     "Draw the boot banner on the LCD display.\n"
                                     "The system is then ready for a terminal.\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) LvA-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) LvA-2027\n\n";
 
 // This process has to run on the following cores:
 
@@ -70,7 +70,7 @@ MODULE(
 // ---------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden[]) = "Process_splash";
-STRG_LOC_CONST(aStrText[]) = "Process splash: banner on the display.    (c) LvA-2026";
+STRG_LOC_CONST(aStrText[]) = "Process splash: banner on the display.    (c) LvA-2027";
 
 // Prototypes
 

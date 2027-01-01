@@ -42,8 +42,8 @@ Example:
 ```c
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Short file description.
  */
@@ -67,8 +67,8 @@ Add a new copyright line only for substantial authorship, according to the proje
 
 Use:
 
-- `2026 Name` for work limited to a single year
-- `2025-2026 Name` for work spanning multiple years
+- `2027 Name` for work limited to a single year
+- `2025-2027 Name` for work spanning multiple years
 
 Do not update years for every minor change.
 
@@ -100,7 +100,7 @@ Use block comments:
 ```c
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Short file description.
  */
@@ -122,7 +122,7 @@ Keep the shebang on the first line, then add SPDX comment lines:
 ```sh
 #!/usr/bin/env sh
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+# SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
 #
 # Short file description.
 ```
@@ -133,7 +133,7 @@ Use CMake comments:
 
 ```cmake
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+# SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
 #
 # Short file description.
 ```
@@ -150,7 +150,7 @@ Use block comments:
 ```c
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Short file description.
  */
@@ -169,7 +169,7 @@ Example:
 
 ```asm
 ; SPDX-License-Identifier: MIT
-; SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+; SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
 ;
 ; Short file description.
 ```
@@ -182,7 +182,7 @@ Use `#` comments:
 
 ```python
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+# SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
 #
 # Short file description.
 ```
@@ -200,7 +200,7 @@ Use `#` comments:
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Edo Franzi
+# SPDX-FileCopyrightText: 2025-2027 Edo Franzi
 
 """
 uKOS-X — Generate database files for learning and validation.
@@ -216,8 +216,8 @@ Unless there is a good reason to do otherwise, use this template:
 ```c
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Short file description.
  */

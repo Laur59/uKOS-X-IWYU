@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 #
 # Description:
 #   Full regression build script using CMake out-of-source builds.
@@ -175,7 +175,7 @@ if (( NO_RESULTS == 0 )); then
         {
             print -r -- '#!/usr/bin/env zsh'
             print -r -- '# SPDX-License-Identifier: MIT'
-            print -r -- '# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen'
+            print -r -- '# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen'
             print -r -- '#'
             print -r -- "# Regression results recorded on $(date '+%Y-%m-%d %H:%M:%S')."
             print -r -- "# Invocation: ${0:t} ${results_argv[*]}"

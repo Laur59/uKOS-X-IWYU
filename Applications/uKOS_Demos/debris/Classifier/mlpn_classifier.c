@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  *  Goal:   Demo of a C application.
  *          mlpn classifier.
@@ -71,7 +71,7 @@ void    mlpn_classify(const dataBase_t *entry) {
 
 // Display the results
 
-    #if (defined(PRINT_THE_RESULTS_S))
+    #ifdef PRINT_THE_RESULTS_S
     (void)dprintf(KSYST, "uKOS-X mlpn: result Out-Expected: %7.3f, %7.3f    %7.3f, %7.3f    %7.3f, %7.3f    Class DB = %s   Class Recognised = %s   "
                          "Exec time %"PRIu32" [us]\n", vOutput_L3_f[0],
                                                        entry->oDataSet_f[8],

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    mlpn manager.
  */
@@ -112,11 +112,15 @@ extern  "C" {
  * static                  float32_t          vActivation_L2[KMLPN_L2_NB_OUT];
  * static                  float32_t          vOutput_L2[KMLPN_L2_NB_OUT + 1];
  * static     const        float32_t          vWeight_L2[KMLPN_L2_NB_OUT][KMLPN_L2_NB_IN] = {
- *                                                { -0.3654f,  0.4654f,  0.3654f,  0.4654f,  0.5684f,  0.0654f },
- *                                                {  6.3442f,  7.3432f,  9.3482f,  8.3442f,  3.3472f,  2.3442f }
+ *                                                { -0.3654f, 6.3442f },
+ *                                                { 0.4654f,  7.3432f },
+ *                                                { 0.3654f,  9.3482f },
+ *                                                { 0.4654f,  8.3442f },
+ *                                                { 0.5684f,  3.3472f },
+ *                                                { 0.0654f,  2.3442f }
  *                                            };
  *
- * static                  mlpnLayer_t        aLayer_L2 = {
+ * static     const        mlpnLayer_t        aLayer_L2 = {
  *                                                KMLPN_TAN0,
  *                                                KMLPN_L2_NB_IN,
  *                                                KMLPN_L2_NB_OUT,

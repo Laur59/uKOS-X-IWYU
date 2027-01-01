@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    wkspi tool.
  *          This tool allows to operate with an spi device.
@@ -34,7 +34,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "wkspi        Communicate with the spi x device.        (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "wkspi        Communicate with the spi x device.        (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Read/write on the spi x device (valid only for STM32 SoCs)\n"
                                     "==========================================================\n\n"
 
@@ -60,7 +60,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Read/write on the spi x device (valid only 
                                     "Input format:  wkspi {device} value\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Image viewer.
  *          This tool allows to send an image via the uvc0 manager.
@@ -34,14 +34,14 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_GLB_CONST(aStrApplication[]) = "viewer       Send img0 images, via the uvc0 manager.   (c) EFr-2026";
+STRG_GLB_CONST(aStrApplication[]) = "viewer       Send img0 images, via the uvc0 manager.   (c) EFr-2027";
 STRG_GLB_CONST(aStrHelp[])        = "Acquire & send an image to the computer\n"
                                     "=======================================\n\n"
 
                                     "Input format:  viewer\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 // CLI tool specific
 // =================
@@ -49,7 +49,7 @@ STRG_GLB_CONST(aStrHelp[])        = "Acquire & send an image to the computer\n"
 // ---------------------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden_acquisition[]) = "Process_Acquisition";
-STRG_LOC_CONST(aStrText_acquisition[]) = "Process Acquisition.                      (c) EFr-2026";
+STRG_LOC_CONST(aStrText_acquisition[]) = "Process Acquisition.                      (c) EFr-2027";
 
 static  bool    vKillRequest[KNB_CORES] = MCSET(false);
 

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Control the temperature.
  */
@@ -24,7 +24,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "X            Control the temperature.                  (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "X            Control the temperature.                  (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Control the temperature\n"
                                     "=======================\n\n"
 
@@ -34,7 +34,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Control the temperature\n"
                                     "Input format:  X\n"
                                     "Output format: x,t0,t1,t...t127\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 

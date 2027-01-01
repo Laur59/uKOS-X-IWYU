@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    List the system modules.
  */
@@ -20,7 +20,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "list         List the system modules.                  (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "list         List the system modules.                  (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "List the system modules\n"
                                     "=======================\n\n"
 
@@ -47,7 +47,7 @@ STRG_LOC_CONST(aStrHelp[])        = "List the system modules\n"
                                     "   'X' for CLI family\n"
                                     "   'Z' for Third Party family\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 

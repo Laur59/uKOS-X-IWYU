@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    wkserial tool.
  *          This tool allows to operate with a communication device.
@@ -34,7 +34,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "wkserial     Work with a communication device.         (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "wkserial     Work with a communication device.         (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Operate with a communication device\n"
                                     "===================================\n\n"
 
@@ -62,7 +62,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Operate with a communication device\n"
                                     "Input format:  wkserial {serialManager} -R\n\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 

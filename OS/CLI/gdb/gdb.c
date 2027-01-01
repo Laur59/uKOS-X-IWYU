@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Freeze the µKernel for gdb.
  *          - Freeze the uKernel in order to support gdb sessions
@@ -23,7 +23,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "gdb          Support a gdb session.                    (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "gdb          Support a gdb session.                    (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "gdb\n"
                                     "===\n\n"
 
@@ -32,7 +32,7 @@ STRG_LOC_CONST(aStrHelp[])        = "gdb\n"
                                     "Input format:  gdb\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 
@@ -62,7 +62,7 @@ MODULE(
 
 // ---------------------------I-----------------------------------------I--------------I
 
-STRG_LOC_STATI(vStrText[]) = "GDB process.                              (c) EFr-2026";
+STRG_LOC_STATI(vStrText[]) = "GDB process.                              (c) EFr-2027";
 STRG_LOC_STATI(vStrIden[]) = "GDB_process";
 
 // Prototypes

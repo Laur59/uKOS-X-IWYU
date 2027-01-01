@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Exercise the core-dump capture infrastructure of the uKOS-X uKernel.
  */
@@ -50,7 +50,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "coredump     Exercise the core-dump capture.            (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "coredump     Exercise the core-dump capture.            (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "===============================\n\n"
 
@@ -65,7 +65,7 @@ STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "Input format:  coredump\n"
                                     "Output format: System dead! Core DUMP!! [register dump]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 #ifdef ROMABLE_S
 
@@ -125,7 +125,7 @@ MODULE(
  */
 MAIN_ENTRY(argc, argv[]) {
 
-#if defined(__riscv)
+#ifdef __riscv
     LOG(KINFO_USER, "Triggering UNIMP -> illegal instruction (mcause 2)");
 
 // Illegal instruction: UNIMP is guaranteed to trap on every RISC-V core

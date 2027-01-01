@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    IP macros.
  */
@@ -10,7 +10,7 @@
 // String macros
 // -------------
 
-#define STRG_COPYRIGHT_FRANZI   "uKOS-X uKernel is (c) of Edo. Franzi, 2025-2026\n"                                                             \
+#define STRG_COPYRIGHT_FRANZI   "uKOS-X uKernel is (c) of Edo. Franzi, 2025-2027\n"                                                             \
                                 "                              All rights reserved\n"                                                           \
                                 "                              edo.franzi@ukos.ch\n\n"
 
@@ -22,7 +22,7 @@
                                 "                     email: edo.franzi@ukos.ch\n\n"
 
 #define STRG_LOGO               "\n"                                                                                                            \
-                                "uKOS-X, (c) 2025-2026, Edo. Franzi\n"                                                                          \
+                                "uKOS-X, (c) 2025-2027, Edo. Franzi\n"                                                                          \
                                 "__________________________________\n\n"                                                                        \
                                 "                 _/    _/    _/_/      _/_/_/            _/      _/\n"                                         \
                                 "      _/    _/  _/  _/    _/    _/  _/                    _/  _/         ______   uKernel Operating System\n"  \
@@ -34,7 +34,7 @@
                                 "Design & Development by Edo. Franzi\n"                                                                         \
                                 "All rights reserved.\n\n"
 
-#define STRG_LOGO_BOOT          "uKOS-X, (c) 2025-2026, Edo. Franzi\n"                                                                          \
+#define STRG_LOGO_BOOT          "uKOS-X, (c) 2025-2027, Edo. Franzi\n"                                                                          \
                                 "__________________________________\n\n"                                                                        \
                                 "                 _/    _/    _/_/      _/_/_/            _/      _/\n"                                         \
                                 "      _/    _/  _/  _/    _/    _/  _/                    _/  _/         ______   uKernel Operating System\n"  \

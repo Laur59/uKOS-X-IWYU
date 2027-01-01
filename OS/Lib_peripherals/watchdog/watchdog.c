@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    watchdog manager.
  */
@@ -28,13 +28,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "watchdog     watchdog manager.                         (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "watchdog     Watchdog manager.                         (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "watchdog manager\n"
                                     "================\n\n"
 
                                     "This manager ...\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 MODULE(
     // Module name (the first letter has to be upper case)
@@ -109,7 +109,7 @@ int32_t watchdog_arm(uint32_t time, uint8_t mode) {
 // -------------------------------I-----------------------------------------I--------------I
 
     STRG_LOC_CONST(aStrIden[]) = "Daemon_watchdog";
-    STRG_LOC_CONST(aStrText[]) = "Daemon, watchdog process.                 (c) EFr-2026";
+    STRG_LOC_CONST(aStrText[]) = "Daemon, watchdog process.                 (c) EFr-2027";
 
     #undef  KDAEMON_STACK_SIZE
     #define KDAEMON_STACK_SIZE  KKERN_SZ_STACK_SS

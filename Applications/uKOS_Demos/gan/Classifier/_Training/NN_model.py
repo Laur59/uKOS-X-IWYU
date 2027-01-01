@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+# SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
 
 """Train a GAN to generate faces and export its generator as a TensorFlow Lite model.
 

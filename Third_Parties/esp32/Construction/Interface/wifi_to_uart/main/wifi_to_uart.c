@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Bridge between uart1 and Wi-Fi TCP socket (transparent mode).
  *          This firmware connect the board to an existing network.
@@ -39,7 +39,7 @@
 
 #define KWIFI_MAXIMUM_RETRY     10u
 
-#if (defined(KSET_HARD_SSID))
+#ifdef KSET_HARD_SSID
 #define KWIFI_SSID              "La Taverne du Diable"
 #define KWIFI_PASSWORD          "xxxxxxxxx"
 
@@ -64,7 +64,7 @@
 #define KUART_RTS_PIN           UART_PIN_NO_CHANGE
 #define KUART_CTS_PIN           UART_PIN_NO_CHANGE
 
-#if (defined(KUART_0))
+#ifdef KUART_0
 #define KUART_PORT              UART_NUM_0
 #define KUART_TX_PIN            1u
 #define KUART_RX_PIN            3u
@@ -83,7 +83,7 @@ static  EventGroupHandle_t      vWifiEventGroup = NULL;
 static  char                    vWifiIp[16];
 static  char                    vFinalIPAndPort[32];
 
-#if (!defined(KSET_HARD_SSID))
+#ifndef KSET_HARD_SSID
 static  char                    vWifiSsid[KWIFI_SSID_MAX_SIZE + 1];
 static  char                    vWifiPassword[KWIFI_PASSWORD_MAX_SIZE + 1];
 #endif
@@ -99,7 +99,7 @@ static  void    local_closeClient(void);
 static  void    local_setClientSock(int sock);
 static  int     local_getClientSock(void);
 
-#if (!defined(KSET_HARD_SSID))
+#ifndef KSET_HARD_SSID
 static  bool    local_waitWifiConfig(void);
 static  bool    local_readUartTag(char *buffer, size_t size);
 static  void    local_writeUartTag(const char *text);
@@ -120,7 +120,7 @@ void    app_main(void) {
     esp_err_t   ret;
     BaseType_t  taskCreated;
 
-    #if (defined(KWITHOUT_LOGS))
+    #ifdef KWITHOUT_LOGS
     esp_log_level_set("*", ESP_LOG_NONE);
 
     #else
@@ -143,7 +143,7 @@ void    app_main(void) {
 
     local_initUart();
 
-    #if (!defined(KSET_HARD_SSID))
+    #ifndef KSET_HARD_SSID
     if (local_waitWifiConfig() == false) {
         local_writeUartTag("Configuration error\n");
         return;
@@ -152,14 +152,14 @@ void    app_main(void) {
 
     if (local_initWifiSta() == false) {
 
-        #if (!defined(KSET_HARD_SSID))
+        #ifndef KSET_HARD_SSID
         local_writeUartTag("No connection\n");
         #endif
 
         return;
     }
 
-    #if (!defined(KSET_HARD_SSID))
+    #ifndef KSET_HARD_SSID
     snprintf(vFinalIPAndPort, sizeof(vFinalIPAndPort), "%s:%d\n", vWifiIp, KTCP_PORT);
 
     local_writeUartTag(vFinalIPAndPort);
@@ -236,7 +236,7 @@ static  bool    local_initWifiSta(void) {
 
     memset(&wifiConfig, 0, sizeof(wifiConfig));
 
-    #if (defined(KSET_HARD_SSID))
+    #ifdef KSET_HARD_SSID
     strncpy((char *)wifiConfig.sta.ssid,     KWIFI_SSID,     sizeof(wifiConfig.sta.ssid) -1 );
     strncpy((char *)wifiConfig.sta.password, KWIFI_PASSWORD, sizeof(wifiConfig.sta.password) - 1);
 
@@ -276,7 +276,7 @@ static  bool    local_initWifiSta(void) {
     return (false);
 }
 
-#if (!defined(KSET_HARD_SSID))
+#ifndef KSET_HARD_SSID
 /*
  * \brief local_waitWifiConfig
  *

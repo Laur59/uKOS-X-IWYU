@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+# SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
 
 """Train the debris classifier and export it as a TensorFlow Lite model.
 

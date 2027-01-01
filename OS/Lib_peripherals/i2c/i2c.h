@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    i2c manager.
  */
@@ -27,7 +27,7 @@
 #include "i2c_common.h"
 #include "types.h"
 
-typedef enum {
+typedef enum : uint32_t {
             KI2C0 = (((uint32_t)'i'<<24U) | ((uint32_t)'2'<<16U) | ((uint32_t)'c'<<8U) | (uint32_t)'0'),    // i2c0 manager
             KI2C1 = (((uint32_t)'i'<<24U) | ((uint32_t)'2'<<16U) | ((uint32_t)'c'<<8U) | (uint32_t)'1'),    // i2c1 manager
             KI2C2 = (((uint32_t)'i'<<24U) | ((uint32_t)'2'<<16U) | ((uint32_t)'c'<<8U) | (uint32_t)'2'),    // i2c2 manager

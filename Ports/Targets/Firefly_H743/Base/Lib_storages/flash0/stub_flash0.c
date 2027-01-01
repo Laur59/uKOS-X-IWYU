@@ -1,9 +1,11 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    stub for the connection of the "flash0" manager device by qspi device.
  */
+
+#include <stdint.h>
 
 #include "Registers/stm32H7x3_quadspi.h"  // for QUADSPI
 #include "Registers/stm32H7x3_rcc.h"

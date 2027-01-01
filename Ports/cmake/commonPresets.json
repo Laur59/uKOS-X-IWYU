@@ -63,17 +63,35 @@
   ],
 
   "buildPresets": [
-    { "name": "gcc",           "configurePreset": "gcc" },
-    { "name": "gcc-picolibc",  "configurePreset": "gcc-picolibc" },
-    { "name": "llvm",          "configurePreset": "llvm" },
-    { "name": "llvm-picolibc", "configurePreset": "llvm-picolibc" },
-    { "name": "llvm-llvmlibc", "configurePreset": "llvm-llvmlibc" }
+    {
+      "name": "gcc",
+      "configurePreset": "gcc",
+      "description": "Build step of the gcc workflow; builds build/ as already configured"
+    },
+    {
+      "name": "gcc-picolibc",
+      "configurePreset": "gcc-picolibc"
+    },
+    {
+      "name": "llvm",
+      "configurePreset": "llvm",
+      "description": "Build step of the llvm workflow; builds build/ as already configured"
+    },
+    {
+      "name": "llvm-picolibc",
+      "configurePreset": "llvm-picolibc"
+    },
+    {
+      "name": "llvm-llvmlibc",
+      "configurePreset": "llvm-llvmlibc"
+    }
   ],
 
   "workflowPresets": [
     {
       "name": "llvm",
       "displayName": "Clang · newlib",
+      "description": "Configure and build: Clang/LLVM toolchain, user mode ON, stack protection ON",
       "steps": [
         { "type": "configure", "name": "llvm" },
         { "type": "build",     "name": "llvm" }
@@ -98,6 +116,7 @@
     {
       "name": "gcc",
       "displayName": "GCC   · newlib",
+      "description": "Configure and build: GCC toolchain, user mode ON, stack protection ON",
       "steps": [
         { "type": "configure", "name": "gcc" },
         { "type": "build",     "name": "gcc" }

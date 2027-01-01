@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * TensorFlow Lite Micro classifier for the debris demo.
  */
@@ -135,7 +135,7 @@ void    tfl_classify(const dataBase_t *entry) {
 
 // The winner take all
 
-    #if (defined(PRINT_THE_RESULTS_S))
+    #ifdef PRINT_THE_RESULTS_S
     float32_t       max_f;
     uint32_t        winner;
     tflite::micro::TfLiteTensor     *output;;

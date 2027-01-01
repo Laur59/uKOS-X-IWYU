@@ -37,7 +37,14 @@ set(UKOS_COMPONENTS rtcb_p kern_p kern_u libx_p libx_u proc_p proc_u tool_u ${TI
 
 # Optional manager
 add_MicroPython()
+target_link_libraries(tool_u PRIVATE $<COMPILE_ONLY:MicroPython::MicroPython>)
 ```
+
+`add_MicroPython()`, `add_EigenMath()` and `add_FatFs()` link the archive and define an
+imported target (`MicroPython::MicroPython`, `EigenMath::EigenMath`, `FatFs::FatFs`) that
+carries the include path of the library. The last line gives that path to `tool_u`, the
+component whose source includes `microPython.h`. `COMPILE_ONLY` takes the include path only:
+the archive is already linked through `UKOS_COMPONENTS`.
 
 ### Adding third party TinyUSB library
 
@@ -63,6 +70,8 @@ target_sources(proc_u PRIVATE
 # "sdcard", "sdnand" and "flash"; each is reached through the storage manager,
 # so the variant must also compile the managers of the drives it uses.
 add_FatFs()
+# The components that include its headers: here the "fs" command
+target_link_libraries(tool_u PRIVATE $<COMPILE_ONLY:FatFs::FatFs>)
 ```
 
 ### Adding third party LVGL library

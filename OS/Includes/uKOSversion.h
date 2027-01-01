@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  */
 
 #pragma once
@@ -9,8 +9,8 @@
 // -----------------------
 
 #define uKOS_VERSION_OS         10
-#define uKOS_VERSION_NUMBER     "7.5.0"
+#define uKOS_VERSION_NUMBER     "7.7.0"
 #define uKOS_VERSION_MAJOR      7
-#define uKOS_VERSION_MINOR      5
+#define uKOS_VERSION_MINOR      7
 #define uKOS_VERSION_PATCH      0
 #define uKOS_VERSION            uKOS_VERSION_NUMBER " " STRG(uKOS_NAME) "\n" STRG(uKOS_OWNER)

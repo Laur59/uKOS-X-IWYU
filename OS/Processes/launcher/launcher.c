@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    launcher process; launch all the defined daemon & processes.
  */
@@ -26,13 +26,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "launcher     Launcher: launch the daemons & processes. (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "launcher     Launcher: launch the daemons & processes. (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "launcher process\n"
                                     "================\n\n"
 
                                     "Launch all the available daemons & processes of the system\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 // This process has to run on the following cores:
 
@@ -71,7 +71,7 @@ MODULE(
 // ---------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden[]) = "Process_launcher";
-STRG_LOC_CONST(aStrText[]) = "Process launcher: launch processes.       (c) EFr-2026";
+STRG_LOC_CONST(aStrText[]) = "Process launcher: launch processes.       (c) EFr-2027";
 
 // Prototypes
 

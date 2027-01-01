@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    Model for controlling the "model_kernel_tim_0_a0_a1_svc_C0" device.
  *
@@ -43,7 +43,6 @@
 #define K1ms_C0         ((float64_t)(0.001))
 
 #define KTIC_DELTA_C0   ((uint32_t)(KFREQUENCY_TIM * KKERN_TIC_TIME * K1ms_C0))         // 1-ms tic
-
 #define KTOUT_DELTA_C0  ((uint32_t)(KFREQUENCY_TIM * KKERN_PROC_TIMEOUT * K1ms_C0))     // 20-ms timeout
 
 static  volatile    uint32_t    vTimeStart_C0     = 0U;                                 // Time-stamp: when the process was scheduled
@@ -185,7 +184,7 @@ static  void    model_kernel_stopProcessTimeout_C0(void) {
  *
  */
 [[gnu::naked, gnu::noinline]]
-void    model_kernel_gotoKernel_C0([[maybe_unused]] uint32_t message) {
+static  void    model_kernel_gotoKernel_C0([[maybe_unused]] uint32_t message) {
 
     GOTO_KERN;
 }

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    tft0 manager (for nt35310).
  */
@@ -22,13 +22,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "tft0         tft0 manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "tft0         TFT0 manager.                             (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "tft0 manager\n"
                                     "============\n\n"
 
                                     "This manager ...\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 MODULE(
     // Module name (the first letter has to be upper case)

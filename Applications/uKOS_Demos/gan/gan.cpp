@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Demo of a C application.
  *          This application classify the space objects and display them
@@ -61,7 +61,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "gan          Complex CNN 4 layer for test.             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "gan          Complex CNN 4 layer for test.             (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "===============================\n\n"
 
@@ -70,7 +70,7 @@ STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "Input format:  gan\n"
                                     "Output format: [result]\n\n";
 
-#if (defined(ROMABLE_S))
+#ifdef ROMABLE_S
 
 // Prototypes
 
@@ -122,7 +122,7 @@ MODULE(
 );
 #endif
 
-#if (defined(USE_NN_HARDWARE))
+#ifdef USE_NN_HARDWARE
 #define NNH_INIT        nnh_init()
 #define NNH_CLASSIFY    nnh_classify(&vInput_f[0], &vOutput[0])
 
@@ -213,7 +213,7 @@ MAIN_ENTRY(argc, argv[]) {
 // ------------------------------------I-----------------------------------------I--------------I
 
     STRG_LOC_CONST(aStrIden_0[]) =    "Process_gan";
-    STRG_LOC_CONST(aStrText_0[]) =    "Process gan.                              (c) EFr-2026";
+    STRG_LOC_CONST(aStrText_0[]) =    "Process gan.                              (c) EFr-2027";
 
     lvgl_init();
 

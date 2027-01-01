@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 #
 # CMake for uKOS-X systems (generic part).
 
@@ -177,7 +177,6 @@ target_include_directories(system_compiler_flags INTERFACE
     ${PATH_UKOS}/Ports/EquatesModels/Cores/${CORE}/Models
     ${PATH_UKOS}/Ports/EquatesModels/Generic/Runtime
     ${CMAKE_CURRENT_BINARY_DIR}
-    ${PATH_UKOS}/Third_Parties
     ${EXTRA_INCLUDE_DIRECTORIES}
 )
 

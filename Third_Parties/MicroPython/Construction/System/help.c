@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    uKOS help
  */
@@ -8,7 +8,7 @@
 #include    "py/builtin.h"
 
 const   char    aUKOSHELP[] =  "\n"                                                                                                             \
-                               "uKOS-X, (c) 2025-2026, Edo. Franzi\n"                                                                           \
+                               "uKOS-X, (c) 2025-2027, Edo. Franzi\n"                                                                           \
                                "__________________________________\n\n"                                                                         \
                                "                 _/    _/    _/_/      _/_/_/            _/      _/\n"                                          \
                                "      _/    _/  _/  _/    _/    _/  _/                    _/  _/         ______   uKernel Operating System\n"   \

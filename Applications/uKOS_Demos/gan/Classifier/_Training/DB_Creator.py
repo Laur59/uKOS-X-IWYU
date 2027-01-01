@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+# SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
 
 """Create the face dataset of the GAN from Labeled Faces in the Wild (LFW).
 

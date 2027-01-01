@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+# SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
 #
 # Goal:		Extract the NN architecture from a TensorFlow Lite model
 #
@@ -217,7 +217,7 @@ def main() -> int:
 
 		# --- Print header
 		print( "// SPDX-License-Identifier: MIT", file=out)
-		print( "// SPDX-FileCopyrightText: 2025-2026 Edo. Franzi", file=out)
+		print( "// SPDX-FileCopyrightText: 2025-2027 Edo. Franzi", file=out)
 		print( "//", file=out)
 		print( "// uKOS-X", file=out)
 		print( "// TFLite MLP dump (pip-only) - float32", file=out)

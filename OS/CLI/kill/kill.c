@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Kill a module (process or other).
  */
@@ -20,7 +20,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "kill         Kill a module.                            (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "kill         Kill a module.                            (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Kill a module\n"
                                     "=============\n\n"
 
@@ -29,7 +29,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Kill a module\n"
                                     "Input format:  kill {module_name}\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 

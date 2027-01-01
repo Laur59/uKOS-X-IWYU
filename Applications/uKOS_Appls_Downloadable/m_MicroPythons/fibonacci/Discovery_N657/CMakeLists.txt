@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 
 cmake_minimum_required(VERSION 4.0...4.5)
 
@@ -28,6 +28,10 @@ set(VARIANT Variant_Test)
 add_compile_options(
     -g3 # include extra information for debugger
     -Os # optimisation
+)
+
+set(PATH_INCLUDES
+    ${PATH_TP_LIBRARY}/MicroPython/include
 )
 
 include(common)

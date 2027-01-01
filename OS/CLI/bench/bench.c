@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    System benches.
  *
@@ -26,7 +26,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "bench        CPU core performance benches.             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "bench        CPU core performance benches.             (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "The CPU cores benches\n"
                                     "=====================\n\n"
 
@@ -36,7 +36,7 @@ STRG_LOC_CONST(aStrHelp[])        = "The CPU cores benches\n"
                                     "Input format:  bench\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm([[maybe_unused]] uint32_t argc, [[maybe_unused]] const char_t *argv[]);
 

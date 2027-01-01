@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    Model for the core dump (Core specific).
  *
@@ -334,7 +334,6 @@ static  void    local_printStackFrame(void) {
     (void)snprintf(&string[0], 80U, "r07      = 0x%08"PRIXPTR"    lr       = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_R07],     vStackCoreDump[core][KFRM_LR]);     cmns_send(KDEF0, string);
     (void)snprintf(&string[0], 80U, "xPSR     = 0x%08"PRIXPTR"    r15 (PC) = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_XPSR],    vStackCoreDump[core][KFRM_PC]);     cmns_send(KDEF0, string);
     (void)snprintf(&string[0], 80U, "BASEPRI  = 0x%08"PRIXPTR"\n\n",                            vStackCoreDump[core][KFRM_BASEPRI]);                                    cmns_send(KDEF0, string);
-
     #ifdef NOFPU_S
 
     #else
@@ -342,7 +341,7 @@ static  void    local_printStackFrame(void) {
 // Verify if the FPU registers were stacked
 // if yes, display the FPU registers
 
-    if ((vStackCoreDump[core][KFRM_LR] & (1u<<4u)) != 0U) { return; }
+    if ((vStackCoreDump[core][KFRM_LR] & (1U<<4U)) != 0U) { return; }
 
     cmns_send(KDEF0, "FPU registers\n");
     (void)snprintf(&string[0], 80U, "s00      = 0x%08"PRIXPTR"    s16      = 0x%08"PRIXPTR"\n", vStackCoreDump[core][KFRM_S00],     vStackCoreDump[core][KFRM_S16]);    cmns_send(KDEF0, string);

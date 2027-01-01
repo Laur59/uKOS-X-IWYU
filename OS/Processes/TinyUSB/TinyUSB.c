@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    "TinyUSB" management.
  */
@@ -42,13 +42,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "TinyUSB      TinyUSB process: management of the USB.   (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "TinyUSB      TinyUSB process: management of the USB.   (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "TinyUSB process\n"
                                     "===============\n\n"
 
                                     "TinyUSB management\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 // This process has to run on the following cores:
 
@@ -85,7 +85,7 @@ MODULE(
 // ---------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden[]) = "Process_tinyusb";
-STRG_LOC_CONST(aStrText[]) = "Process TinyUSB: USB management.          (c) EFr-2026";
+STRG_LOC_CONST(aStrText[]) = "Process TinyUSB: USB management.          (c) EFr-2027";
 
 mutx_t  *vTinyUSB_API[KNB_CORES];
 

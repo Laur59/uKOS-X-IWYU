@@ -1,13 +1,14 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Nucleo_H753 – Connect the kern manager to the uKernel device.
  */
 
 #include "clockTree.h"
 #include "kern/kern.h"
+#include "macros_core_stackFrame.h"
 
 // Connect the physical device to the logical manager
 // --------------------------------------------------

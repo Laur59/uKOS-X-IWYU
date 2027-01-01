@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Display the structure of a uKOS-X object.
  */
@@ -34,7 +34,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "object       Display the structure of an object.       (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "object       Display the structure of an object.       (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        =
     "Display the structure of an object\n"
     "==================================\n\n"
@@ -45,7 +45,7 @@ STRG_LOC_CONST(aStrHelp[])        =
     "Input format:  object {{core} [-proc | -sema | -mutx | -mbox | -stim | -prcs] number}\n"
     "Output format: object information\n\n"
 
-    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 

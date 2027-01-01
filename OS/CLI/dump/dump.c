@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    This tool allows to dump a memory area.
  */
@@ -21,7 +21,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "dump         Dump a memory area.                       (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "dump         Dump a memory area.                       (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Dump a memory area\n"
                                     "==================\n\n"
 
@@ -33,7 +33,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Dump a memory area\n"
                                     "Input format:  dump [-S] {hex_startAdd hex_endAdd}\n"
                                     "Output format: add  hexadecimal field\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 

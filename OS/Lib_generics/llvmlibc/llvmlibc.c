@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * Goal:    LLVM libc interface for the Arm Toolchain for Embedded (ATfE >= 22.1.0).
  *
@@ -60,7 +60,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "llvmlibc     LLVM libc manager (ATfE 22.1+)            (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "llvmlibc     LLVM libc manager (ATfE 22.1+)            (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "llvmlibc manager\n"
                                     "================\n\n"
 
@@ -75,7 +75,7 @@ STRG_LOC_CONST(aStrHelp[])        = "llvmlibc manager\n"
                                     "- Will become the default C library in ATfE 24\n"
                                     "- Modular, testable implementation\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 MODULE(
     // Module name

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
 #
 # Standalone Pico SDK app that links against our prebuilt validation
 # archive (libTinyUSB_FS.a built with BUILD_VALIDATE_PICO=ON, OPT_OS_PICO).

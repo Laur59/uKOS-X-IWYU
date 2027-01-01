@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    crt0 for the uKOS-X applications.
  *          User only support
@@ -167,6 +167,7 @@ int32_t     aStart(uint32_t argc, const char_t *argv[]) {
  */
 #ifndef __clang__
 [[noreturn]]
+// NOLINTNEXTLINE(bugprone-reserved-identifier)
 void    __wrap___stack_chk_fail(void) {
 
     PRIVILEGE_ELEVATE;

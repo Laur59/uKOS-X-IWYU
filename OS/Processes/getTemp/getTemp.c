@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * Acquire the temperature every 200 ms and post the last 128 samples to the
  * "Temperature" mailbox, which the X tool reads. The samples come from the
@@ -46,13 +46,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "getTemp      temperature acquisition process           (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "getTemp      Temperature acquisition process           (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "temperature process\n"
                                     "===================\n\n"
 
                                     "Acquisition of the temperature\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 // This process has to run on the following cores:
 
@@ -91,7 +91,7 @@ MODULE(
 // ---------------------------I-----------------------------------------I--------------I
 
 STRG_LOC_CONST(aStrIden[]) = "Process_getTemp";
-STRG_LOC_CONST(aStrText[]) = "Process get temp: temp acquisition.       (c) EFr-2026";
+STRG_LOC_CONST(aStrText[]) = "Process get temp: temp acquisition.       (c) EFr-2027";
 
 static  bool    vKillRequest[KNB_CORES] = MCSET(false);
 

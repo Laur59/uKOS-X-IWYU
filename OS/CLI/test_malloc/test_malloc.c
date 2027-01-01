@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Randomly test the memo_maloc.
  *
@@ -33,16 +33,16 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "test_malloc  memo_malloc tests.                        (c) EFr-2026";
-STRG_LOC_CONST(aStrHelp[])        = "memo_malloc tests\n"
-                                    "=================\n\n"
+STRG_LOC_CONST(aStrApplication[]) = "test_malloc  Memory management tests.                  (c) EFr-2027";
+STRG_LOC_CONST(aStrHelp[])        = "Memory management tests\n"
+                                    "=======================\n\n"
 
                                     "Random test of the memo_malloc\n\n"
 
                                     "Input format:  test_malloc {nbSamples}\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 

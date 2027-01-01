@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
- * SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
  *
  * Goal:    Model for the core dump (Core specific).
  *
@@ -179,7 +179,7 @@ static  const   char_t  *local_causeName(uint32_t mcause) {
             case 11U: { name = "Machine external interrupt";       break; }
             default:  { name = "Unknown interrupt";                break; }
         }
-        return (name);
+        return name;
     }
 
     switch (mcause) {
@@ -199,7 +199,7 @@ static  const   char_t  *local_causeName(uint32_t mcause) {
         case 15U: { name = "Store/AMO page fault";             break; }
         default:  { name = "Unknown exception";                break; }
     }
-    return (name);
+    return name;
 }
 
 /*

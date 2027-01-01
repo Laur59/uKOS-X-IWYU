@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
 #
 # uKOS-X build system
 # Builds the Tflite-micro library for HAZARD3 (RP2350 RISC-V core)

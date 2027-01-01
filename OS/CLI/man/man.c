@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Show the help of the module.
  */
@@ -21,7 +21,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "man          Show the help of the module.              (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "man          Show the help of the module.              (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Show the help of the module\n"
                                     "===========================\n\n"
 
@@ -31,7 +31,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Show the help of the module\n"
                                     "Input format:  man [moduleName]\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 

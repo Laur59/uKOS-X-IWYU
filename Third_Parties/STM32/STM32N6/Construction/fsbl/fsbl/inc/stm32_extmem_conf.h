@@ -27,7 +27,7 @@ extern "C" {
 /** @defgroup EXTMEN_CONF
   * @{
   */
- 
+
 /*
   @brief management of the driver layer enable
 */
@@ -88,7 +88,7 @@ enum {
   * @{
   */
 extern EXTMEM_DefinitionTypeDef extmem_list_config[1];
-#if defined(EXTMEM_C)
+#ifdef EXTMEM_C
 EXTMEM_DefinitionTypeDef extmem_list_config[1] =
 {
   /* MEMORY_SERIAL_0 */
@@ -116,13 +116,13 @@ EXTMEM_DefinitionTypeDef extmem_list_config[1] =
 //////////        {
 //////////          {.WriteMask = 0x40, .WriteValue = 0x40, .REGAddress = 8}
 //////////        },
-//////////        
+//////////
 //////////        /* Memory command configuration */
 //////////        .ReadREG           = 0x40u,
 //////////        .WriteREG          = 0xC0u,
 //////////        .ReadREGSize       = 2u,
 //////////        .REG_DummyCycle    = 4u,
-//////////        
+//////////
 //////////        .Write_command     = 0xA0u,
 //////////        .Write_DummyCycle  = 4u,
 //////////        .Read_command      = 0x20u,

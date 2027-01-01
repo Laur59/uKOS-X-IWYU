@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: 2025-2026 Laurent von Allmen
+# SPDX-FileCopyrightText: 2025-2027 Laurent von Allmen
 
 cmake_minimum_required(VERSION 4.0...4.5)
 
@@ -8,7 +8,6 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/../../../../cmake")
 
 include(set-project-paths)
 
-set(CORE CORTEX_M33)
 include(${PATH_UKOS}/Ports/cmake/select-arm-toolchain.cmake)
 
 project(
@@ -19,6 +18,7 @@ project(
 
 # Microcontroller description (mandatory variables)
 set(SOC rp2350_m33)
+set(CORE CORTEX_M33)
 
 # Target
 set(BOARD Pico2_rp2350_m33)

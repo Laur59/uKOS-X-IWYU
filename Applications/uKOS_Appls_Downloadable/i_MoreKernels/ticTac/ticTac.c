@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Demo of a C application.
  * This application shows how to operate with the uKOS-X uKernel.
@@ -86,7 +86,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "ticTac       Example of how to measure exec. times.    (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "ticTac       Example of how to measure exec. times.    (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "===============================\n\n"
 
@@ -95,7 +95,7 @@ STRG_LOC_CONST(aStrHelp[])        = "This is a romable C application\n"
                                     "Input format:  ticTac\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 #ifdef ROMABLE_S
 
@@ -232,9 +232,9 @@ MAIN_ENTRY(argc, argv[]) {
     STRG_LOC_CONST(aStrIden_0[]) = "Process_User_0";
     STRG_LOC_CONST(aStrIden_1[]) = "Process_User_1";
     STRG_LOC_CONST(aStrIden_2[]) = "Process_User_2";
-    STRG_LOC_CONST(aStrText_0[]) = "Process user 0.                           (c) EFr-2026";
-    STRG_LOC_CONST(aStrText_1[]) = "Process user 1.                           (c) EFr-2026";
-    STRG_LOC_CONST(aStrText_2[]) = "Process user 2.                           (c) EFr-2026";
+    STRG_LOC_CONST(aStrText_0[]) = "Process user 0.                           (c) EFr-2027";
+    STRG_LOC_CONST(aStrText_1[]) = "Process user 1.                           (c) EFr-2027";
+    STRG_LOC_CONST(aStrText_2[]) = "Process user 2.                           (c) EFr-2027";
 
 // Specifications for the processes
 

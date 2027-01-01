@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Kern - Process management.
  *
@@ -35,7 +35,7 @@
 #include "macros_soc.h"
 
 #define KPROC_ANONYMOUS_ID  "Proc_anonymous"
-#define KPROC_ANONYMOUS_TX  "Process anonymous.                        (c) EFr-2026"
+#define KPROC_ANONYMOUS_TX  "Process anonymous.                        (c) EFr-2027"
 
 extern          void        (*vKern_codeRoutine[KNB_CORES])(uint8_t state);     // Ptr on the Code for the call-back routine
 extern          proc_t      *vKern_runProc[KNB_CORES];                          // Ptr on the current process

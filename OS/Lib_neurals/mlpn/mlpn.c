@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    mlpn manager.
  */
@@ -45,13 +45,13 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "mlpn         mlpn manager.                             (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "mlpn         Mlpn manager.                             (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "mlpn manager\n"
                                     "============\n\n"
 
                                     "This manager ...\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 MODULE(
     // Module name (the first letter has to be upper case)
@@ -136,11 +136,15 @@ static  void    local_nonLinear_smax(const float32_t *w_f, const float32_t *x_f,
  * static                  float32_t          vActivation_L2[KMLPN_L2_NB_OUT];
  * static                  float32_t          vOutput_L2[KMLPN_L2_NB_OUT + 1];
  * static     const        float32_t          vWeight_L2[KMLPN_L2_NB_OUT][KMLPN_L2_NB_IN] = {
- *                                                { -0.3654f,  0.4654f,  0.3654f,  0.4654f,  0.5684f,  0.0654f },
- *                                                {  6.3442f,  7.3432f,  9.3482f,  8.3442f,  3.3472f,  2.3442f }
+ *                                                { -0.3654f, 6.3442f },
+ *                                                { 0.4654f,  7.3432f },
+ *                                                { 0.3654f,  9.3482f },
+ *                                                { 0.4654f,  8.3442f },
+ *                                                { 0.5684f,  3.3472f },
+ *                                                { 0.0654f,  2.3442f }
  *                                            };
  *
- * static                  mlpnLayer_t        aLayer_L2 = {
+ * static     const        mlpnLayer_t        aLayer_L2 = {
  *                                                KMLPN_TAN0,
  *                                                KMLPN_L2_NB_IN,
  *                                                KMLPN_L2_NB_OUT,

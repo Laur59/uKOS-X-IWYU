@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2026 Laurent von Allmen
+ * SPDX-FileCopyrightText: 2026-2027 Laurent von Allmen
  *
  * Validation test for the prebuilt libTinyUSB_FS.a / libTinyUSB_HS.a
  * archives, built for rp2350-riscv with OPT_OS_PICO (BUILD_VALIDATE_PICO).

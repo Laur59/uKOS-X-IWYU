@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: 2025-2026 Edo. Franzi
+ * SPDX-FileCopyrightText: 2025-2027 Edo. Franzi
  *
  * Goal:    Minimal test of the RAM (hardware).
  */
@@ -24,7 +24,7 @@
 
 // ----------------------------------I------------I-----------------------------------------I--------------I
 
-STRG_LOC_CONST(aStrApplication[]) = "test_ram     Minimal test of the RAM (hardware).       (c) EFr-2026";
+STRG_LOC_CONST(aStrApplication[]) = "test_ram     Minimal test of the RAM (hardware).       (c) EFr-2027";
 STRG_LOC_CONST(aStrHelp[])        = "Minimal test of the hardware\n"
                                     "============================\n\n"
 
@@ -35,7 +35,7 @@ STRG_LOC_CONST(aStrHelp[])        = "Minimal test of the hardware\n"
                                     "Input format:  test_ram {numberOfTests}\n"
                                     "Output format: [result]\n\n"
 
-                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2026\n\n";
+                                    "Module built on "__DATE__"  "__TIME__" (c) EFr-2027\n\n";
 
 static  int32_t     prgm(uint32_t argc, const char_t *argv[]);
 
